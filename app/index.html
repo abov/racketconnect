@@ -111,7 +111,7 @@
   .searchrow { display: flex; align-items: center; gap: 8px; padding: 10px 16px 0; } .searchrow > div { flex: 1; min-width: 0; } .searchrow .chip { flex: none; min-height: 39px; border-radius: var(--r-sm); }
   .searchrow #nearMe { display: inline-flex; align-items: center; justify-content: center; width: 44px; padding: 0; color: var(--accent); }
   #nearMe svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; } #nearMe svg .f { fill: currentColor; stroke: none; }
-  .mlist { display: grid; gap: 2px; max-height: 38vh; overflow: auto; border: 1px solid var(--line, #8885); border-radius: 8px; padding: 4px; }
+  .mlist { display: grid; gap: 2px; max-height: 38vh; overflow: auto; overscroll-behavior: contain; border: 1px solid var(--line, #8885); border-radius: 8px; padding: 4px; }
   .mlist label { display: flex; gap: 8px; align-items: flex-start; padding: 5px 6px; border-radius: 6px; cursor: pointer; font-size: 14px; }
   .mlist label:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
   .mlist input { margin-top: 3px; flex: none; }
@@ -135,7 +135,7 @@
   #filtersBtn.on, #filtersBtn[aria-expanded=true] { background: var(--chip-on); border-color: var(--accent); }
   #clearFilters { flex: none; font-size: 13px; } #clearFilters[hidden] { display: none; }
   /* Filters drop over the panel like the sport list (a popover, a bottom sheet on phones), so opening them never pushes the results down. */
-  #filtersBox { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; display: grid; gap: 8px; padding: 10px 8px 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow); max-height: max(240px, calc(100vh - 260px)); overflow-y: auto; }
+  #filtersBox { position: absolute; left: 0; right: 0; top: calc(100% + 4px); z-index: 30; display: grid; gap: 8px; padding: 10px 8px 0; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow); max-height: max(240px, calc(100vh - 260px)); overflow-y: auto; overscroll-behavior: contain; }
   #filtersBox[hidden] { display: none; }
   .filtfoot { position: sticky; bottom: 0; display: flex; justify-content: flex-end; padding: 4px 0 6px; background: var(--panel); border-top: 1px solid var(--line); }
   /* One list, labels down the side. A row that does not apply is hidden with its label. */
@@ -274,7 +274,7 @@
   @media (pointer: coarse) { .chip, .tab, select, input[type=search], .msel > summary { min-height: 44px; } .searchrow .chip, #filtersBtn { min-height: 44px; } .infobtn { width: 44px; height: 44px; } #list button { padding-top: 10px; padding-bottom: 10px; } #list li.empty button { min-height: 44px; } .drop .mlist label { min-height: 44px; align-items: center; } .drop .mlist input { margin-top: 0; } }
   .maplibregl-popup-content { background: var(--bg); color: var(--text); font: 13px/1.45 var(--font-body); max-width: 290px; border-radius: var(--r-md); box-shadow: var(--shadow); padding: 14px 16px; animation: pop var(--ease); }
   @keyframes pop { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-  .maplibregl-popup-content { max-height: min(55vh, 470px); overflow-y: auto; }
+  .maplibregl-popup-content { max-height: min(55vh, 470px); overflow-y: auto; overscroll-behavior: contain; }
   .maplibregl-popup-content h2 { font-size: 15px; margin: 0 0 4px; padding-right: 14px; }
   .maplibregl-popup-close-button { color: var(--muted); }
   .maplibregl-popup-anchor-bottom .maplibregl-popup-tip, .maplibregl-popup-anchor-bottom-left .maplibregl-popup-tip, .maplibregl-popup-anchor-bottom-right .maplibregl-popup-tip { border-top-color: var(--bg); }
@@ -289,7 +289,7 @@
   .dlg-h h2 { margin: 0; font-size: 16px; }
   .crow { padding: 9px 0; border-bottom: 1px solid var(--line); } .crow .chip { margin-top: 6px; }
   .dlg-b h3 { margin: 14px 0 2px; font-size: 14px; }
-  .dlg-b { padding: 14px 18px 18px; overflow: auto; max-height: calc(86vh - 60px); }
+  .dlg-b { padding: 14px 18px 18px; overflow: auto; overscroll-behavior: contain; max-height: calc(86vh - 60px); }
   table { border-collapse: collapse; width: 100%; font-size: 13px; }
   th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { color: var(--muted); font-size: 12px; }
@@ -332,7 +332,9 @@
   }
   @media (max-width: 800px) {
     body { grid-template-columns: 1fr; }
-    #panel { overflow-y: auto; }
+    html, body { overflow: hidden; overscroll-behavior: none; }   /* the page itself never scrolls or rubber-bands: only the sheet does, so the map and the fixed sheets stay put (iOS Safari) */
+    #panel { overflow-y: auto; overscroll-behavior: contain; }
+    #panel:has(#sportBox[open]), #panel:has(#filtersBox:not([hidden])) { overflow: hidden; }   /* a bottom sheet is open: freeze the panel behind it, or a swipe on the sheet scrolls the panel and the fixed sheet tears (iOS Safari) */
     #list { overflow: visible; flex: none; }
     .controls { padding: 6px 14px 10px; }
     /* phones: logo (opens About), search and Near me float as one pill over the map; the sheet holds the tabs, sport + Filters, court size and the list */
@@ -432,13 +434,13 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
       <div class="wizfoot"><span id="wizCount" aria-live="polite"></span><button type="button" id="wizAll" role="switch" aria-checked="false">Show everything</button></div>
       <button class="link" id="wizMore" type="button">More options</button>
     </div>
-    <div class="typerow" id="tiers" role="group" aria-label="Sport type: show only the kinds you pick (none picked = all sports)">
+    <div class="typerow playonly" id="tiers" role="group" aria-label="Sport type: show only the kinds you pick (none picked = all sports)">
       <button class="chip" type="button" data-t="0" aria-pressed="true" title="Every racket sport">All</button>
       <button class="chip" type="button" data-t="1" aria-pressed="false" title="Established: sports with a world federation and organized competition (inferred)">Established</button>
       <button class="chip" type="button" data-t="2" aria-pressed="false" title="Organized: competitive sports with a named governing body (inferred)">Organized</button>
       <button class="chip" type="button" data-t="3" aria-pressed="false" title="Casual: recreational sports with no governing body listed (inferred)">Casual</button>
     </div>
-    <p id="tiernote" class="note" hidden></p>
+    <p id="tiernote" class="note playonly" hidden></p>
     <p id="searchnote" class="note" hidden aria-live="polite"></p>
     <div class="tabs" role="group" aria-label="What are you looking for?">
       <button class="tab" id="modePlay" type="button" aria-pressed="true">Play</button>
@@ -2037,7 +2039,7 @@ function wizPicks() {
   if (state.mode === "watch") out.push("Events"); else if (state.mode === "trips") out.push("Racket vacations");
   for (const i of pickedSports()) if (sports[i]) out.push(sports[i].n);
   if (state.solo) out.push("Hitting alone");
-  if (!pickedSports().length && state.tier.size) out.push([...state.tier].sort().map(t => ["", "Established", "Organized", "Casual"][t]).join(" + ") + " sports");
+  if (!pickedSports().length && tierOn()) out.push([...state.tier].sort().map(t => ["", "Established", "Organized", "Casual"][t]).join(" + ") + " sports");
   const where = state.text ? titleCase(state.text) : userPos || askNear ? "Near you" : "";
   const mi = state.mi ? state.mi + " mi" : "";   // distance limits every path (ADR 0046)
   if (where || mi) out.push([where, mi && (radiusCentre() ? mi : "Within " + mi + " (no centre yet)")].filter(Boolean).join(" · "));
@@ -2293,7 +2295,7 @@ function greySportsOutOfView() {
 }
 // How organized the sport is (not a player's ability level): INFERRED from the sport sheet (world federation / named governing body / neither), never a claim about a venue or a player. Ability levels (beginner to advanced) are a separate, later feature.
 const TIER_NOTE = {1: "Established: sports with a world federation and organized competition.", 2: "Organized: competitive sports with a named governing body.", 3: "Casual: recreational sports with no governing body listed. Most are played on another sport's courts, so they have few pins of their own; pick one from the list to see where."};
-const tierOn = () => state.tier.size > 0;   // the chips sit at the top of the panel, so every mode (Play, Events, Vacations) honours them
+const tierOn = () => state.mode === "play" && state.tier.size > 0;   // the chips show on Play only: Events and Vacations have their own sport picker, so a tier picked earlier is ignored there (kept for when Play is back)
 const tierOk = s => !tierOn() || state.tier.has(s.t);
 const evTierOk = ev => { if (!tierOn()) return true; const s = sports.find(x => x.n === ev.sp); return !!s && state.tier.has(s.t); };
 const ageBadge = ev => ev.ag ? el("span", {class: "badge", text: SOCIAL_AGE[ev.ag] || ev.ag}) : null;   // `ag` is only what the organizer states; none = no badge
