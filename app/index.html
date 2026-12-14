@@ -1306,6 +1306,9 @@ function initMap() {
     map.addSource("mx-state-outline", {type: "geojson", data: "data/mx_state_outline.json"});   // Mexico's 32 federal entities (Overture divisions, simplified); a lighter line than the covered states
     map.addLayer({id: "mx-state-outline-line", type: "line", source: "mx-state-outline",
                   paint: {"line-color": "#2f6f5e", "line-width": 0.5, "line-opacity": 0.35}});
+    map.addSource("us-ca-outline", {type: "geojson", data: "data/us_ca_outline.json"});   // the other US states and Canadian provinces (Overture divisions, simplified); same light line as Mexico's
+    map.addLayer({id: "us-ca-outline-line", type: "line", source: "us-ca-outline",
+                  paint: {"line-color": "#2f6f5e", "line-width": 0.5, "line-opacity": 0.35}});
     map.addSource("v", {type: "geojson", data: geojson(current), cluster: true, clusterRadius: 38, clusterMaxZoom: 13});
     map.addLayer({id: "clusters", type: "circle", source: "v", filter: ["has", "point_count"],
       paint: {"circle-color": "#cfe0f1", "circle-opacity": 0.78, "circle-stroke-color": "#6f95bd", "circle-stroke-width": 1.5, "circle-stroke-opacity": 0.9,

@@ -226,8 +226,22 @@ def check_outlines() -> int:
     return bool(missing)
 
 
+def check_us_ca_outline() -> int:
+    """app/data/us_ca_outline.json draws every US state (and DC) and Canadian province or territory that is not a covered region. It must
+    hold exactly those 64 minus the covered ones, so a new region fails CI until `python ingestion/build_us_ca_outline.py` is rerun."""
+    fc = json.loads((Path(__file__).resolve().parent.parent / "app" / "data" / "us_ca_outline.json").read_text(encoding="utf-8"))
+    have = sorted(f["properties"]["code"] for f in fc["features"])
+    covered = {f"{cfg['country']}-{code}" for code, cfg in overpass.REGIONS.items() if code != "MX"}
+    bad = sorted(c for c in have if c in covered)
+    ok = len(have) == len(set(have)) == 64 - len(covered) and not bad
+    print(f"{'ok  ' if ok else 'FAIL'} us_ca_outline.json has {len(have)} lines: every US state, DC and Canadian province left out of regions.json (want {64 - len(covered)})")
+    if not ok:
+        print(f"  also covered (should be dropped): {bad}; rerun python ingestion/build_us_ca_outline.py and commit app/data/us_ca_outline.json")
+    return not ok
+
+
 def main() -> int:
-    bad = check_dbt_var() + check_outlines()
+    bad = check_dbt_var() + check_outlines() + check_us_ca_outline()
     if "--config-only" in sys.argv:
         return 1 if bad else 0
     for lat, lon, want in POINTS:

@@ -17,6 +17,7 @@ FOLDER_ONLY = {
     "court_usage_plan.md",
     "email_provider_comparison.md",
     "feedback.md",
+    "greenland_iceland_plan.md",
     "gym_chain_scan.md",
     "hawaii_resorts.md",
     "market_insights.md",
