@@ -12,8 +12,8 @@ from rawdir import raw_path
 from useragent import HEADERS
 
 URLS = [  # ordered by observed reliability; the first healthy one wins
-    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",   # reachable when the others time out or 403 (2026-11-29)
-    "https://overpass.openstreetmap.fr/api/interpreter",
+    "https://overpass.openstreetmap.fr/api/interpreter",   # works from the cloud sandbox (2026-12-14)
+    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",   # reachable when the others time out or 403 (2026-11-29); 504 from the cloud 2026-12-14
     "https://overpass-api.de/api/interpreter",
     "https://z.overpass-api.de/api/interpreter",
 ]
@@ -204,7 +204,10 @@ def border(region: str):
         # A mirror can serve a stale copy of the relation (the .fr one returned 248 of Arizona's 255 border ways), so the ways
         # leave a gap and polygonize gives nothing: never cache an empty border, ask the next mirror.
         for url in URLS:
-            rel = run(f"[out:json][timeout:120];rel({cfg['relation']});out geom;", f"{region} border", attempts=1, urls=[url])[0]
+            try:
+                rel = run(f"[out:json][timeout:120];rel({cfg['relation']});out geom;", f"{region} border", attempts=1, urls=[url])[0]
+            except RuntimeError:   # this mirror is down: ask the next one (run() raises after one URL)
+                continue
             lines = [LineString([(p["lon"], p["lat"]) for p in m["geometry"]])
                      for m in rel["members"] if m["type"] == "way" and m.get("role") == "outer" and m.get("geometry")]
             lines += _gap_closers(linemerge(unary_union(lines)))
@@ -229,6 +232,8 @@ def region_at(lat, lon):
     if lat is None or lon is None:
         return None
     for code, cfg in REGIONS.items():
+        if not cfg["relation"] and not Path(cfg["cache"]).exists():
+            continue   # stage-1 region (ADR 0050): no border yet, so no polygon test
         s, w, n, e = cfg["bbox"]
         if s <= lat <= n and w <= lon <= e and in_region(lat, lon, code):
             return code
