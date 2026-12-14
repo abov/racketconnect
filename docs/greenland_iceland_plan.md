@@ -2,7 +2,7 @@
 
 ## Done: US and Canada
 
-`app/data/us_ca_outline.json` (175 KB, 41 features) draws a light line around every US state, DC and Canadian province or territory that is not a covered region: 29 US (28 states + DC) and 12 Canadian. Covered regions keep their stronger line in `state_outline.json`; the layer style matches Mexico's (`mx_state_outline.json`). Source: Overture divisions `region` polygons (CDLA-Permissive), class `land`. Rebuild with `python ingestion/build_us_ca_outline.py` (cloud sandbox: unset `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` first). Tolerance 3 km, 10 km north of 55 N. When a region joins `regions.json`, rerun it: `ci/check_regions.py` fails while the file still holds a covered region. Where two outlines meet (a covered state against a new one) the two sources can sit a few hundred metres apart; the lines are light and drawn under the pins.
+`app/data/us_ca_outline.json` (175 KB, 41 features) draws a light line around every US state, DC and Canadian province or territory that is not a covered region: 29 US (28 states + DC) and 12 Canadian. Covered regions keep their stronger line in `state_outline.json`; the layer style matches Mexico's (`mx_state_outline.json`). Source: Overture divisions `region` polygons (CDLA-Permissive), class `land`. Rebuild with `python ingestion/build_us_ca_outline.py` (it clears the sandbox's placeholder AWS keys itself). Tolerance 3 km, 10 km north of 55 N. When a region joins `regions.json`, rerun it: `ci/check_regions.py` fails while the file still holds a covered region. Where two outlines meet (a covered state against a new one) the two sources can sit a few hundred metres apart; the lines are light and drawn under the pins.
 
 ## Plan: Greenland and Iceland
 
