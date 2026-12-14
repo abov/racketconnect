@@ -116,6 +116,9 @@
   .mlist label:hover { background: color-mix(in srgb, var(--accent) 10%, transparent); }
   .mlist input { margin-top: 3px; flex: none; }
   .mlist .nomap { color: color-mix(in srgb, var(--muted) 60%, var(--panel)); font-style: italic; }
+  .mlist label[hidden] { display: none; }
+  .mfilter { display: block; width: 100%; box-sizing: border-box; margin: 0 0 6px; padding: 7px 10px; font-size: 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg); color: var(--text); }
+  .mnone { margin: 6px 4px; font-size: 13px; color: var(--muted); }
   /* Sport + Filters row. The sport list drops over the panel and spans the whole row. */
   .sportrow { position: relative; display: flex; align-items: center; gap: 8px; }
   .sportrow .sico { margin: 0; }
@@ -2279,6 +2282,27 @@ function renderMulti() {
   }
   $("sportSum").textContent = names.length ? names.join(", ") : state.solo ? "Hitting walls (all types)" : sel.options[0] ? sel.options[0].textContent : "All sports";
   if (focused !== null) list.querySelector('input[value="' + focused + '"]')?.focus({preventScroll: true});
+  list._filter?.();   // a tick rebuilds the list: keep what was typed in the "find a sport" box applied
+}
+// A type-to-find box above a long tick list: narrows the rows as you type (letters and digits only, any case); Enter ticks the first match.
+function typeFilter(list, label) {
+  const norm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "");
+  const inp = el("input", {type: "search", class: "mfilter", placeholder: "Type to find a sport", "aria-label": label, autocomplete: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "go"});
+  const none = el("p", {class: "mnone", text: "No sport matches that.", role: "status"}); none.hidden = true;
+  list.before(inp); list.after(none);
+  const run = () => {
+    const q = norm(inp.value); let n = 0;
+    for (const l of list.children) { const hit = !q || (!l.classList.contains("allrow") && norm(l.textContent).includes(q)); l.hidden = !hit; if (hit && q) n++; }
+    none.hidden = !q || n > 0;
+  };
+  inp.addEventListener("input", run);
+  inp.addEventListener("keydown", e => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    const first = [...list.children].find(l => !l.hidden && l.querySelector("input"));
+    if (first && norm(inp.value)) { first.querySelector("input").click(); inp.value = ""; run(); inp.focus(); }
+  });
+  list._filter = run; list._input = inp;
 }
 function applyPick() { updateSportIcon(); renderActive(); showAnywhere(); if (state.text) runSearch(true); else { refresh(); trackEmpty(); if (state.mode !== "play" || wallSportNow()) applyMode(true); } }
 // Zoomed to a place: racket sports with no venue in view stay listed but greyed ("none in view"), updated in place so an open list does not jump.
@@ -2556,6 +2580,7 @@ function openPlayers(idx, src) {   // idx: one sport index, a list of them, or -
     const cb = el("input", {type: "checkbox", value: String(i)}); cb.checked = want.has(i); cb.addEventListener("change", renderPlayers);
     sel.append(el("label", {}, cb, el("span", {text: s.n + " (" + counts[i] + ")"})));
   });
+  sel._input.value = ""; sel._filter();
   renderPlayers();
   $("players").showModal();
   trackD("players-open", src);
@@ -2702,6 +2727,9 @@ function initControls() {
   $("modeWatch").addEventListener("click", () => setMode("watch"));   // Watch: dated tournaments (pro or amateur) to watch; recurring series live in Play
   $("modeCourt").addEventListener("click", () => { closeFilters(false); openCourt("sport"); });
   // The sport list drops over the panel: a click or tab elsewhere, or Escape, closes it.
+  typeFilter($("sportList"), "Find a sport by typing its name"); typeFilter($("playersSport"), "Find a sport by typing its name");
+  // Opening the list on a mouse-and-keyboard device puts the cursor in the find box (not on phones: it would pop the keyboard); closing clears it.
+  $("sportBox").addEventListener("toggle", () => { const f = $("sportList")._input; if ($("sportBox").open) { if (matchMedia("(pointer: fine)").matches) f.focus({preventScroll: true}); } else { f.value = ""; $("sportList")._filter(); } });
   document.addEventListener("pointerdown", e => { if (!$("sportBox").contains(e.target)) $("sportBox").open = false; });
   $("sportBox").addEventListener("focusout", e => { if (e.relatedTarget && !$("sportBox").contains(e.relatedTarget)) $("sportBox").open = false; });
   $("sportBox").addEventListener("keydown", e => { if (e.key === "Escape" && $("sportBox").open) { e.preventDefault(); $("sportBox").open = false; $("sportBox").querySelector("summary").focus(); } });
