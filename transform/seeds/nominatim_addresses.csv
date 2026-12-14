@@ -739,6 +739,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 3b63d085105c12039cc478dbe52aeb3c,25.617121,-100.304304,street_only,Privada Sonona,Monterrey,,way/683574124,2026-11-10
 3b75294fe7b05772b128c5fcceda6681,48.442385,-123.345893,address,2859 Cedar Hill Road,Victoria,19,way/1064625980,2026-12-07
 3b78c2a714ada45ab7dab50c06934741,48.586412,-123.422021,street_only,Hovey Road,Central Saanich,,way/967361654,2026-12-07
+3b845f6cf7e1415644866ff49ec6f06e,40.046532,-105.014145,street_only,Erie Parkway,Erie,,way/192560173,2026-12-14
 3bb11cfe6f1a78f98fb5415fa8f07b81,36.080726,-115.066525,street_only,Vo Tech School Road,Whitney,,way/27750011,2026-10-16
 3bbf0eba47b94b3cb0e5578a563aca0f,36.225616,-115.279666,street_only,West Gowan Road,Las Vegas,,way/1188773663,2026-10-16
 3bc1e6a9eaef36b2bce2ff6a6c30bf29,47.200352,-122.215431,address,16101 64th Street East,Sumner,0,way/699923659,2026-11-05
@@ -1964,6 +1965,7 @@ a227b5fe10b875f6448776d89a7c17a6,20.89043,-100.75986,street_only,Carretera Celay
 a22a2acaf2fbc58fd4ce5a7929111679,33.076533,-117.061495,street_only,Park Drive,Escondido,,node/9867093961,2026-10-16
 a22bd9f49acdbef493288017afa2057b,36.187282,-115.176078,street_only,Vegas Drive,Las Vegas,,way/232967157,2026-10-16
 a2331130c2eefdbcf3df6cf0276b5de0,33.196743,-97.092222,address,1300 South Loop 288,Denton,50,node/5355622996,2026-11-18
+a2704b76757336406ef1ea163c18827c,39.979721,-105.232613,street_only,Bruce Says Go Faster,Boulder,,way/86096355,2026-12-14
 a272570e639edcb4158a6da98e254957,25.652148,-100.313415,street_only,Privada José Ojeda P.,Monterrey,,way/450388496,2026-11-12
 a2a741b7d0c294d8b46949ec4dcfc348,49.198519,-122.774883,street_only,108 Avenue,Surrey,,way/84914523,2026-12-07
 a2ad37a74417f4002d2c64870af9083d,36.025834,-115.18698,city_only,,Enterprise,,,2026-10-17
@@ -2986,6 +2988,7 @@ fbde6415a764fe5ce90e17688e21133c,49.300563,-122.797057,street_only,Johnson Stree
 fbecd851bb6d2857941df9339b1e2087,49.201376,-122.944637,street_only,BC Parkway,New Westminster,,node/10266613453,2026-12-07
 fbef2ff3b3d3bd3d77d83030268deca8,33.762951,-117.965377,street_only,Deodara Drive,Garden Grove,,way/1418879024,2026-10-16
 fc10d12d714b951e364cc9a4cae8c7b4,19.392163,-99.174872,street_only,Calle Louisiana,Ciudad de México,,way/25282831,2026-11-10
+fc2a24f3e53961daf6c1f7f9edc35b32,40.370827,-105.497612,street_only,Manford Avenue,Estes Park,,way/800653090,2026-12-14
 fc9f10106c121439e21e0196284ad293,49.210806,-122.599229,street_only,225 Street,Maple Ridge,,way/464105784,2026-12-07
 fcad0026760f1f40fb2926de9dfa38ae,49.338878,-123.023666,street_only,Westover Road,District of North Vancouver,,way/398595407,2026-11-26
 fcd0ae730b0572ca4509ddc6ec72b2da,36.131727,-115.232386,city_only,,Spring Valley,,,2026-10-17
