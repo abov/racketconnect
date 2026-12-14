@@ -265,6 +265,10 @@ def workflow_rows() -> list[list]:
     rows = []
     for wf in api(f"repos/{REPO}/actions/workflows?per_page=100")["workflows"]:
         wid, fname = wf["id"], Path(wf["path"]).name
+        # GitHub's own built-in workflows (path "dynamic/...", e.g. pages-build-deployment from "Deploy from a branch") are not ours:
+        # the site deploys through pages.yml, and two stray Jekyll runs on 2026-12-08 kept that one "failing" on the dashboard for good.
+        if not wf["path"].startswith(".github/workflows/"):
+            continue
         try:
             recent = api(f"repos/{REPO}/actions/workflows/{wid}/runs?branch={DEFAULT_BRANCH}&status=completed&per_page=30")["workflow_runs"]
             scope = "main"
