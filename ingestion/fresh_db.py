@@ -7,6 +7,7 @@ branch), run:
 
 It loads data/raw (the shared folder, see rawdir.py; the same one for every worktree) and builds seeds, models and tests
 with this branch's seeds, so the result matches this branch. About a minute, mostly the address rows.
+With no raw data (a cloud checkout) it first downloads the `raw-data` release.
 """
 from __future__ import annotations
 
@@ -20,6 +21,10 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def main() -> None:
     py = sys.executable
+    from rawdir import raw_dir
+    if not (raw_dir() / "osm_courts.csv").exists():   # a cloud checkout has no raw data: pull the raw-data release (~1 min) instead of failing in load_raw
+        print(f"No raw data in {raw_dir()}: fetching the raw-data release (ingestion/fetch_data_bundle.py)", flush=True)
+        subprocess.run([py, str(ROOT / "ingestion" / "fetch_data_bundle.py")], cwd=ROOT, check=True)
     env = {**os.environ, "RACKETCONNECT_DB": str(ROOT / "racketconnect.duckdb")}   # always the new name, never the old-file fallback
     subprocess.run([py, str(ROOT / "ingestion" / "load_raw.py")], cwd=ROOT, check=True, env=env)   # the shrink guard still protects an existing db
     exe = Path(py).parent / ("dbt.exe" if sys.platform == "win32" else "dbt")
