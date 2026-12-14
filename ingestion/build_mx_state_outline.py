@@ -20,7 +20,7 @@ import duckdb
 from shapely import wkt
 from shapely.geometry import MultiPolygon, mapping
 
-from extract_overture_places import BUCKET, latest_release
+from extract_overture_places import BUCKET, latest_release, overture_connection
 
 OUT = Path(__file__).resolve().parent.parent / "app" / "data" / "mx_state_outline.json"
 SIMPLIFY_DEG = 0.03   # about 3 km: the line is light and drawn under the pins
@@ -37,8 +37,7 @@ def main() -> None:
     ap.add_argument("--release", default=None)
     args = ap.parse_args()
     release = args.release or latest_release()
-    con = duckdb.connect()
-    con.execute("install httpfs; load httpfs; set s3_region='us-west-2';")
+    con = overture_connection()
     try:
         con.execute("load spatial")
     except duckdb.Error:

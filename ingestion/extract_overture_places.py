@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import os
 import re
 import sys
 import unicodedata
@@ -33,6 +34,16 @@ BUCKET = "overturemaps-us-west-2"
 SEEDS = Path("transform/seeds")
 FIELDS = ["place_id", "name", "category", "top_category", "sub_category", "lat", "lon", "confidence", "operating_status",
           "website", "phone", "address", "city", "postcode", "address_region", "license", "source_dataset", "release", "region"]
+
+
+def overture_connection() -> "duckdb.DuckDBPyConnection":
+    """A DuckDB connection that can read the public Overture bucket. The cloud sandbox's proxy injects placeholder AWS keys that the bucket
+    rejects with 403, so they are cleared first (a no-op locally); the bucket needs no key."""
+    for k in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"):
+        os.environ.pop(k, None)
+    con = duckdb.connect()
+    con.execute("install httpfs; load httpfs; set s3_region='us-west-2';")
+    return con
 
 
 def latest_release() -> str:
@@ -57,8 +68,7 @@ def fetch_places(release: str, region: str | None = None) -> list[tuple]:
     terms = [r["term"] for r in csv.DictReader((SEEDS / "sport_search_terms.csv").open(encoding="utf-8"))]
     needles = [" " + t + " " for t in terms]
 
-    con = duckdb.connect()
-    con.execute("install httpfs; load httpfs; set s3_region='us-west-2';")
+    con = overture_connection()
     path = f"s3://{BUCKET}/release/{release}/theme=places/type=place/*"
     # Pre-filter by category in SQL (cheap: only the taxonomy columns are read) and by name in Python.
     rows = con.execute(f"""

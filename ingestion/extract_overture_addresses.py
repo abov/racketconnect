@@ -25,7 +25,7 @@ from pathlib import Path
 import duckdb
 
 import overpass
-from extract_overture_places import BUCKET, latest_release
+from extract_overture_places import BUCKET, latest_release, overture_connection
 from rawdir import raw_path
 
 CELLS_PER_DEGREE = 250   # 0.004 deg cells
@@ -42,8 +42,7 @@ def main() -> None:
     release = args.release or latest_release()
     print(f"Overture release {release}")
 
-    con = duckdb.connect()
-    con.execute("install httpfs; load httpfs; set s3_region='us-west-2';")
+    con = overture_connection()
     src = [raw_path("osm_courts.csv"), raw_path("overture_places.csv"), "transform/seeds/manual_venues.csv"]
     src += [p.as_posix() for p in sorted(Path(raw_path("")).glob("osm_courts_??.csv"))]   # one file per extra state (overpass.out_name)
     con.execute("create table pins (lat double, lon double)")
