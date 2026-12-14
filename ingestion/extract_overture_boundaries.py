@@ -22,7 +22,7 @@ from pathlib import Path
 
 import duckdb
 
-from extract_overture_places import BUCKET, latest_release
+from extract_overture_places import BUCKET, latest_release, overture_connection
 from rawdir import raw_path
 
 SIMPLIFY_DEG = 0.001   # about 100 m; the US files are 1:500k
@@ -41,8 +41,7 @@ def main() -> None:
     release = args.release or latest_release()
     print(f"Overture release {release}")
 
-    con = duckdb.connect()
-    con.execute("install httpfs; load httpfs; set s3_region='us-west-2';")
+    con = overture_connection()
     try:
         con.execute("load spatial")
     except duckdb.Error:

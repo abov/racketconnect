@@ -7,14 +7,12 @@ The covered regions (ingestion/regions.json) keep their stronger line in state_o
 so the map shows where each state and province ends before it is covered. Source: Overture divisions `division_area`, subtype `region`,
 class `land` (CDLA-Permissive, the same bucket as build_mx_state_outline.py). Simplified to about 0.03 degrees (3 km), islands under about
 200 km2 dropped (0.1 degrees and 0.3 deg2 north of 55 N), rounded to 2 decimals. Each feature has `name` and `code` (ISO 3166-2, e.g. US-NY, CA-ON). Needs DuckDB's spatial extension
-and network access (range reads of the public bucket; no API key). The script clears AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY itself:
-the cloud sandbox's proxy injects placeholders the public bucket rejects with 403.
+and network access (range reads of the public bucket; no API key). (`overture_connection` clears the cloud sandbox's placeholder AWS keys, which the public bucket rejects with 403.)
 """
 from __future__ import annotations
 
 import argparse
 import json
-import os
 import sys
 from pathlib import Path
 
@@ -22,7 +20,7 @@ import duckdb
 from shapely import wkt
 from shapely.geometry import MultiPolygon, mapping
 
-from extract_overture_places import BUCKET, latest_release
+from extract_overture_places import BUCKET, latest_release, overture_connection
 from overpass import REGIONS
 
 OUT = Path(__file__).resolve().parent.parent / "app" / "data" / "us_ca_outline.json"
@@ -54,11 +52,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--release", default=None)
     args = ap.parse_args()
-    for k in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY"):   # the cloud sandbox injects placeholders the public bucket rejects (403); read it anonymously
-        os.environ.pop(k, None)
     release = args.release or latest_release()
-    con = duckdb.connect()
-    con.execute("install httpfs; load httpfs; set s3_region='us-west-2';")
+    con = overture_connection()
     try:
         con.execute("load spatial")
     except duckdb.Error:
