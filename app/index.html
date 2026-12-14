@@ -547,18 +547,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
         <button class="chip" id="atChip" type="button" aria-pressed="false" hidden title="Pick a day and time: events on that date. Listings with no clear time stay in the list, marked, never hidden">At a time</button>
         <button class="chip" id="nowChip" type="button" aria-pressed="false" hidden title="Get-togethers whose listing gives a day and a start-end time that covers this moment, by the clock where each one is. Listings with no clear time stay in the list, marked, never hidden">On now</button>
       </span>
-      <select id="ageSel" aria-label="Your age: hides listings that state a higher minimum age">
-        <option value="0">Age: any</option>
-        <option value="39">Age: under 40</option>
-        <option value="40">Age: 40–44</option>
-        <option value="45">Age: 45–49</option>
-        <option value="50">Age: 50–54</option>
-        <option value="55">Age: 55–59</option>
-        <option value="60">Age: 60–64</option>
-        <option value="65">Age: 65 or over</option>
-      </select>
     </div>
-    <p class="meta watchonly" id="ageNote" hidden>Hides listings that state a minimum age above yours. Most state no age, and those stay: check the page.</p>
     <p class="meta watchonly" id="todayNote" hidden>Today uses the dates and weekdays organizers list, which RacketConnect has not checked: it says when something is listed for today, not that courts are free. Items with no readable day stay in the list, marked "Day not listed".</p>
     <p class="meta watchonly" id="nowNote" hidden>On now reads the day and start-end time in the organizer's own listing, on the clock where the pin is. RacketConnect has not checked it: it says when something is listed as on, not that courts are free, and holidays or changes are not known. Listings with no clear time stay in the list, marked "Time not listed". Watch events are matched by date only.</p>
     <p class="meta watchonly" id="atNote" hidden></p>
@@ -820,7 +809,7 @@ const PROVIDER = {la_rap: "LA Recreation & Parks", mbbc_site: "Manhattan Beach B
   ivgid: "Incline Village (IVGID)", washoetennis_site: "Washoe Tennis Club", vba_site: "Vegas Badminton Academy", reno_gov: "City of Reno", henderson_gov: "City of Henderson", washoe_county: "Washoe County Regional Parks", clark_county: "Clark County Parks & Recreation", suncity_summerlin: "Sun City Summerlin", lifetime_site: "Life Time", nlv_gov: "City of North Las Vegas"};
 
 let DATA, sports, venues, events = [], socials = [], socialPins = [], platforms = [], gear = [], trips = [];
-const state = {mode: "play", sport: -1, multi: new Set(), tier: new Set(), text: "", on: new Set(), today: false, now: false, at: false, dayKnown: false, age: 0, offers: new Set(), solo: false, soloPub: false, mi: 0};   // mi: "within N miles" of the searched place or the Near me position (0 = any distance; a #mi= link, e.g. from the start-up questions, ADR 0045)   // solo = the hitting-alone filter: hitting-wall venues and court venues with walls on site, every wall type together   // tier: empty = all; else any of 1-3 = inferred competitive tier (sports[].t)
+const state = {mode: "play", sport: -1, multi: new Set(), tier: new Set(), text: "", on: new Set(), today: false, now: false, at: false, dayKnown: false, offers: new Set(), solo: false, soloPub: false, mi: 0};   // mi: "within N miles" of the searched place or the Near me position (0 = any distance; a #mi= link, e.g. from the start-up questions, ADR 0045)   // solo = the hitting-alone filter: hitting-wall venues and court venues with walls on site, every wall type together   // tier: empty = all; else any of 1-3 = inferred competitive tier (sports[].t)
 const $ = id => document.getElementById(id);
 let sharedVenue = "";   // map id from a #venue= link, opened once the map is ready
 let userPos = null, askNear = false;   // {lat, lng} after a successful "Near me"
@@ -872,7 +861,7 @@ document.addEventListener("visibilitychange", () => {
 function hideResume() { $("resume").hidden = true; }
 function showResume() {
   const n = state.on.size + state.offers.size;
-  const bits = [state.mode === "watch" ? "Events" : state.mode === "trips" ? "Racket vacations" : "", pickedSports().filter(i => sports[i]).map(i => sports[i].n).join(" + "), state.text ? "“" + state.text + "”" : "", state.mode === "watch" && state.age ? $("ageSel").querySelector('option[value="' + state.age + '"]').textContent : "", n ? n + (n === 1 ? " filter" : " filters") : ""].filter(Boolean);
+  const bits = [state.mode === "watch" ? "Events" : state.mode === "trips" ? "Racket vacations" : "", pickedSports().filter(i => sports[i]).map(i => sports[i].n).join(" + "), state.text ? "“" + state.text + "”" : "", n ? n + (n === 1 ? " filter" : " filters") : ""].filter(Boolean);
   if (!bits.length) return;
   const b = el("button", {class: "link", type: "button", text: "Start over"});
   b.addEventListener("click", () => {
@@ -991,11 +980,9 @@ function todayBadge(st, dateOnly) {   // dateOnly: watch events carry dates, no 
   if (state.at) return el("span", {class: "badge" + (st === "yes" ? "" : " warn"), text: st === "yes" ? (pick.mode === "today" ? "Listed for today" : "Listed for that day") : dateOnly ? "Dates not listed" : "Day not listed"});
   return !(state.today || state.now || state.at) ? null : st === "yes" ? el("span", {class: "badge", text: "Listed for today"}) : el("span", {class: "badge warn", text: "Day not listed"});
 }
-// Age (Events only): the viewer's bracket hides listings whose STATED minimum (`ag` = 40_plus ... 65_plus) is above it. No stated age, 18+, 21+, juniors and all ages all stay.
-const ageOk = ev => !state.age || !(parseInt(ev.ag, 10) > state.age);
 function eventsFiltered() {
   const names = pickedNames();
-  return upcomingEvents().filter(ev => (!names || names.has(ev.sp)) && evTierOk(ev) && ageOk(ev) && textHit(evText(ev)) && todayOk(eventStatus(ev)) && inRadius(ev)).sort((a, b) => nearCmp(a, b) || (a.s || "9999").localeCompare(b.s || "9999") || a.n.localeCompare(b.n));
+  return upcomingEvents().filter(ev => (!names || names.has(ev.sp)) && evTierOk(ev) && textHit(evText(ev)) && todayOk(eventStatus(ev)) && inRadius(ev)).sort((a, b) => nearCmp(a, b) || (a.s || "9999").localeCompare(b.s || "9999") || a.n.localeCompare(b.n));
 }
 function fmtDate(iso, o) { return new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", Object.assign({timeZone: "UTC"}, o)); }
 function fmtRange(ev) {
@@ -1137,7 +1124,7 @@ const isCurrentSocial = s => !s.ll || s.ll >= todayIso();                // reco
 // The Events (Watch) view lists dated tournaments only. Recurring series (leagues, open play, social nights, mixers) belong to Play: "Join a game" and "Find people to play with".
 function socialFiltered() {
   const names = pickedNames();
-  return socials.filter(s => isCurrentSocial(s) && (!names || names.has(s.sp)) && evTierOk(s) && ageOk(s) && textHit(evText(s)) && todayOk(socialStatus(s)) && inRadius(s)).sort((a, b) => nearCmp(a, b) || a.c.localeCompare(b.c) || a.v.localeCompare(b.v) || a.n.localeCompare(b.n));
+  return socials.filter(s => isCurrentSocial(s) && (!names || names.has(s.sp)) && evTierOk(s) && textHit(evText(s)) && todayOk(socialStatus(s)) && inRadius(s)).sort((a, b) => nearCmp(a, b) || a.c.localeCompare(b.c) || a.v.localeCompare(b.v) || a.n.localeCompare(b.n));
 }
 function socialGroups(list) {                                            // one pin per venue; every series there shares its popup
   const g = new Map();
@@ -2094,7 +2081,6 @@ function writeHash() {
   if (state.on.size) p.set("on", [...state.on].join(","));
   if (dayOn()) p.set("date", DatePick.serialize(pick));   // days only; old #at=, #today=, #now= links are still read (below), never written
   if (dayOn() && state.dayKnown) p.set("dayknown", "1");
-  if (state.age) p.set("age", state.age);
   if (state.offers.size) p.set("offer", [...state.offers].join(""));
   if (state.tier.size) p.set("tier", [...state.tier].sort().join(","));
   if (state.mi) p.set("mi", state.mi);
@@ -2116,7 +2102,6 @@ function readHash() {
   pick = DatePick.dayOnly(dp || old || (p.get("today") === "1" || p.get("now") === "1" || on.includes("opennow") ? {mode: "today"} : {mode: "any"}), new Date(), USER_ZONE);   // times are dropped: days only for now
   state.dayKnown = p.get("dayknown") === "1";
   state.today = false; state.now = false; state.at = dayOn();
-  state.age = [...$("ageSel").options].some(o => o.value === p.get("age")) ? +p.get("age") : 0;
   for (const c of (p.get("offer") || "")) if (OFFER[c]) state.offers.add(c);
   state.text = (p.get("q") || "").toLowerCase();
   for (const t of (p.get("tier") || "").split(",")) if (["1", "2", "3"].includes(t)) state.tier.add(+t);
@@ -2233,7 +2218,6 @@ function syncControls() {
   $("nowChip").setAttribute("aria-pressed", state.now); $("nowNote").hidden = !state.now;
   $("atChip").setAttribute("aria-pressed", state.at);
   $("atNote").hidden = true;   // the day row's note says what the day picker matched
-  $("ageSel").value = String(state.age); $("ageSel").classList.toggle("on", !!state.age); $("ageNote").hidden = !state.age;
   for (const b of document.querySelectorAll("[data-o]")) b.setAttribute("aria-pressed", state.offers.has(b.dataset.o));
 }
 function populateSports() {
@@ -2763,7 +2747,6 @@ function initControls() {
   $("todayChip").addEventListener("click", () => { state.today = !state.today; syncControls(); reSearch(false); if (state.today) trackD("filter", "today"); });
   $("atChip").addEventListener("click", () => { state.at = !state.at; syncControls(); reSearch(false); if (state.at) trackD("filter", "at-a-time"); });
   $("nowChip").addEventListener("click", () => { state.now = !state.now; syncControls(); reSearch(false); if (state.now) trackD("filter", "on-now"); });
-  $("ageSel").addEventListener("change", () => { state.age = +$("ageSel").value; syncControls(); reSearch(false); if (state.age) trackD("filter", "age"); });   // the bracket itself is not counted
   for (const b of document.querySelectorAll("[data-seg]")) b.addEventListener("click", () => {   // one pick per group; "Any" clears it
     const keys = SEGS[b.dataset.seg], k = b.dataset.k;
     if (k && state.on.has(k)) return;
@@ -2796,7 +2779,7 @@ function initControls() {
   });
   $("keytoggle").addEventListener("click", () => { const open = $("mapkey").hidden; setKey(open); if (open) track("map-key"); });
   $("clearFilters").addEventListener("click", () => $("reset").click());
-  $("reset").addEventListener("click", () => { state.solo = false; state.soloPub = false; state.sport = -1; state.multi.clear(); state.tier.clear(); populateSports(); state.text = ""; state.on.clear(); state.today = false; state.now = false; state.at = false; pick = DatePick.dayOnly({mode: "any"}, new Date(), USER_ZONE); state.dayKnown = false; state.age = 0; state.offers.clear(); state.mi = 0; syncControls(); refresh(); });
+  $("reset").addEventListener("click", () => { state.solo = false; state.soloPub = false; state.sport = -1; state.multi.clear(); state.tier.clear(); populateSports(); state.text = ""; state.on.clear(); state.today = false; state.now = false; state.at = false; pick = DatePick.dayOnly({mode: "any"}, new Date(), USER_ZONE); state.dayKnown = false; state.offers.clear(); state.mi = 0; syncControls(); refresh(); });
   $("offerBox").hidden = !venues.some(v => v.o);
   for (const ev of ["input", "change"]) $("panel").addEventListener(ev, hideResume);   // the "picked up where you left off" note goes once they change something
   $("nearMe").addEventListener("click", () => {

@@ -23,6 +23,9 @@ P1 Padel's weekly programs page lists a men's night, a ladies match-play clinic,
   organizer-published fee or limit.
 - **Rosters stay unread.** Booking systems show "View roster" pages; they list people and are not read or stored (ADR 0007).
 
+## Update 2026-12-14: age filter removed, to revisit in January
+The "Age" drop-down on the Watch & Social tab (built 2026-12-03, `docs/player_finding_plan.md`) is removed (owner). It was meant to hide listings that only allow another age group, but it still showed all age groups: most listings state no age and stay visible by design, and an upper limit or "juniors" is never used to hide. What stays: `age_focus` / `audience` as organizer-stated facts, the stated-age badges, and the `ag` field in the export. Still no age prediction. A rework is planned for January 2027: first decide what a filter promises, and whether `age_focus` needs an upper limit and more coverage.
+
 ## Consequences
 New seed `social_events.csv` -> `stg_social_events` -> `mart_social_events` -> `social` array in `venues.json` -> Social mode in `app/index.html`.
 Re-read each series page at every twice-monthly sync (`docs/monthly_refresh.md`) and when `verified_on` is older than 35 days.
