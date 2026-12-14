@@ -15,13 +15,11 @@ FOLDER_ONLY = {
     "community_reports_plan.md",
     "competitor_scan.md",
     "court_usage_plan.md",
-    "email_provider_comparison.md",
     "feedback.md",
     "greenland_iceland_plan.md",
     "gym_chain_scan.md",
     "hawaii_resorts.md",
     "market_insights.md",
-    "mexico_apps_research.md",
     "mexico_metro_trial.md",
     "mexico_states_outline.md",
     "monetization_ideas.md",
@@ -38,8 +36,6 @@ FOLDER_ONLY = {
     "sport_name_review.md",
     "sport_recommendation_plan.md",
     "ux_polish.md",
-    "value_proposition.md",
-    "walls_into_venues_plan.md",
     "website_finder.md",
 }
 hub = "\n".join((DOCS / name).read_text(encoding="utf-8") for name in LISTS)
