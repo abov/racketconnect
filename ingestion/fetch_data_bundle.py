@@ -2,7 +2,7 @@
 
     python ingestion/fetch_data_bundle.py [--repo OWNER/NAME] [--tag TAG] [--build]
 
-Default: the latest release of abov/racketconnect (a fork passes --repo). Assets are the gzipped CSVs made by
+Default: the `raw-data` release of abov/racketconnect (a fork passes --repo; `latest` is the venues.json export release, not this bundle). Assets are the gzipped CSVs made by
 `python ingestion/make_data_bundle.py` (big files split in `.partNN` chunks, same layout as cloud_bootstrap.py unpacks).
 Public release: no token needed. Unpacks into the default raw folder (ingestion/rawdir.py); --build then runs fresh_db.py.
 The bundle is a snapshot of OSM + Overture extracts (ODbL / Overture licences, see NOTICE.md); it is never committed to git.
@@ -35,7 +35,7 @@ def get(url: str, dest: Path | None = None):
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--repo", default="abov/racketconnect")
-    ap.add_argument("--tag", default="latest")
+    ap.add_argument("--tag", default="raw-data")
     ap.add_argument("--build", action="store_true", help="run ingestion/fresh_db.py afterwards")
     a = ap.parse_args()
 
