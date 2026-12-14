@@ -11,7 +11,7 @@ The map answers "where", not "when". A player at 6 pm wants courts open now, a m
 
 ## Decision
 - Add a time filter in the app, next to the sport and age chips: **Open now** and **Today** (later: pick a day/time). It applies to venues, social/open-play series and watch events together.
-- Three states per item, never collapsed: **open/on** (hours or schedule say so), **closed/not today**, **unknown** (no hours). Unknown stays visible with a note ("Hours not listed"), as the age filter does; hiding it would drop most pins. A "Hide unknown" toggle is optional.
+- Three states per item, never collapsed: **open/on** (hours or schedule say so), **closed/not today**, **unknown** (no hours). Unknown stays visible with a note ("Hours not listed"), as the removed age filter did (ADR 0021); hiding it would drop most pins. A "Hide unknown" toggle is optional.
 - Sources, in order of trust:
   1. Events: `watch_events` dates (today inside start..end) and a parsed `social_events.schedule` (weekday + time range). Rows that do not parse stay "unknown" and are listed in a check, not guessed.
   2. Venue hours from OSM `opening_hours` (and Overture hours only if its licence passes the ADR 0005 / 0034 filter). Never Google hours (ADR 0005).
