@@ -393,3 +393,9 @@ Last run: 2026-12-15. Added 0 events; re-dated 25 upcoming rows (same dates at s
 - Paused until 2027-01-15: padel lead recheck, Bay Padel / Padel N9NE opening rechecks, Teq live-pin and lead rechecks, Southwest Regional recheck.
 - Discovery: Teq search found no CA/NV standing table; padel search (Phoenix, Portland, Boise, Albuquerque) found only places already pinned or in leads (Boise Padel Club, PURE Scottsdale); nothing new.
 - Dev note: cloud bootstrap needed abov/racketconnect attached; its dbt build has 1 failing test (`assert_place_sport_overrides_place_exists`, 3 MA place ids, raw bundle lacks Massachusetts files); narrow build and seed-evidence check pass.
+
+### Part 4 (Instagram sweep, social handles, player groups) - Last run: 2026-12-15
+- Instagram sweep: needs browser, not read. WebFetch on @btcaliclub returned HTTP 429 (one try, no workaround); the other provider=instagram accounts were not tried. Instagram rotation: last account covered: none (next cycle starts at @btcaliclub).
+- Social handles for new venues: not read (no browser; Instagram blocked). No player-group links added from bios.
+- Player-group recheck: paused until 2027-01-15.
+- Not yet processed: all ~66 provider=instagram accounts.
