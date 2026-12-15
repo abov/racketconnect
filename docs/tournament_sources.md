@@ -363,3 +363,7 @@ Last run: 2026-12-02 (cycle 2026-12-01 already merged). Added 0 events, 1 pin (P
 
 ## British Columbia: Kamloops and Nanaimo (2026-12-15)
 - pickleballtournaments.com (Kamloops Open, Nanaimo Pickleball Club indoor tournament), secure.pickleballcanada.org/register/kamloops-pickleball-club/1043/, kamloopspickleballclub.ca, nanaimopickleball.org, nanaimo.ca outdoor courts and activity guide, recreation.nanaimo.ca, tennisbc.org Kamloops events, kamloops.ca pickleball page (bot check from cloud).
+
+## British Columbia: Victoria and Okanagan (2026-12-15)
+- Club pages: kelownabadminton.ca (membership and junior training dates, no drop-in times); vernonpickleball.ca (Marshall Fields complex; CourtReserve links for open play); pentictontennisclub.com (675 Marina Way; visitor pass and season dates). Pickleball Canada Victoria Regional club page returned a bot check.
+- Directories: ASRC club listing for Victoria Squash Club (phone only). Oak Bay racquet sports drop-in PDFs (Fall 2026 PDF returned 404; check the live Oak Bay recreation page instead).
