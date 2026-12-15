@@ -53,7 +53,8 @@ The long version is the owner's Google Sheet [RacketConnect tool dictionary](htt
 
 ## Front end
 - Static MapLibre page (`app/index.html`) over one `venues.json`; Play / Watch / Social modes; filters in the URL; link-outs; suggest-a-change form; GoatCounter analytics (ADR 0013); GitHub Pages hosting.
-- `ingestion/build_us_ca_outline.py`: Overture division polygons -> `app/data/us_ca_outline.json`, the light state and province lines for every US state and Canadian province not yet covered (plan for Greenland and Iceland: `greenland_iceland_plan.md`). Dictionary Sheet row to add by the owner.
+- `ingestion/build_us_ca_outline.py`: Overture division polygons -> `app/data/us_ca_outline.json`, the light state and province lines for every US state and Canadian province not yet covered (Greenland and Iceland: `greenland_iceland_plan.md`). Dictionary Sheet row to add by the owner.
+- `ingestion/build_is_gl_outline.py`: Overture division polygons -> `app/data/is_gl_outline.json`, the light outline of Iceland's 8 regions and Greenland's 5 municipalities (13 features, outline only, no pins; count check `check_is_gl_outline` in `ci/check_regions.py`). Dictionary Sheet row to add by the owner.
 - `ingestion/popular_views.py`: usage events CSV -> `app/data/popular.json` for the "Popular on RacketConnect" tag (20+ city opens in 30 days, rounded down, views only; ADR 0048). Dictionary Sheet row to add by the owner.
 
 ## Workflow and agentic strategies
