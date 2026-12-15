@@ -31,6 +31,32 @@
     }
     return {open: false, text: ""};
   }
-  root.OpeningHours = {status, local};
+  // Days-only venues (ADR 0053): `dw` = weekday bitmask (Monday = bit 0), no times. The venue's zone is inferred from its region and pin exactly as
+  // ingestion/opening_hours.py zone_for does (keep the two in step); "" = unknown region, then the weekday is not read at all.
+  function zoneFor(r, lat, lon) {
+    if (r === "CA" || r === "WA") return "America/Los_Angeles";
+    if (r === "NV") return lon > -114.1 && lat > 40.6 ? "America/Boise" : "America/Los_Angeles";
+    if (r === "OR") return lat < 44.35 && lon > -117.5 ? "America/Boise" : "America/Los_Angeles";
+    if (r === "ID") return lat > 45.45 ? "America/Los_Angeles" : "America/Boise";
+    if (r === "UT" || r === "NM") return "America/Denver";
+    if (r === "AZ") return "America/Phoenix";
+    if (r === "HI") return "Pacific/Honolulu";
+    if (r === "TX") return lon < -105.0 ? "America/Denver" : "America/Chicago";
+    if (r === "BC") return lon > -116.3 ? "America/Edmonton" : "America/Vancouver";
+    if (r === "MX") {
+      if (lat > 28.0 && lon <= -114.85) return "America/Tijuana";
+      if (lon > -114.85 && lon < -108.4 && ((lat >= 28.0 && lat < 32.6) || (lat > 26.3 && lon > -111.3))) return "America/Hermosillo";
+      if (lat < 28.0 && lon < -109.0) return "America/Mazatlan";
+      return "America/Mexico_City";
+    }
+    return "";
+  }
+  // {open, day}: is the weekday `now` in the venue's own zone one of `dw`? open = true / false, null when the zone cannot be read (then nothing is said). Never "open now": no times.
+  function dayStatus(dw, zone, now) {
+    if (dw === undefined || dw === null || !zone) return null;
+    const l = local(zone, now || new Date()); if (!l) return null;
+    return {open: (dw >> l.day & 1) === 1, day: l.day};
+  }
+  root.OpeningHours = {status, local, zoneFor, dayStatus};
   if (typeof module !== "undefined") module.exports = root.OpeningHours;
 })(typeof window !== "undefined" ? window : globalThis);

@@ -5,6 +5,7 @@
 (function (root) {
   const OP = root.OpenPlay || (typeof require !== "undefined" ? require("./open-play.js") : null);
   const MAX_DAYS = 62;   // a range longer than this is cut, so a typo cannot scan years
+  const NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
   const ISO = /^\d{4}-\d{2}-\d{2}$/, pad = n => String(n).padStart(2, "0");
   const dayIdx = iso => (new Date(iso + "T00:00:00Z").getUTCDay() + 6) % 7;   // 0 = Monday
   const addDays = (iso, n) => new Date(Date.parse(iso + "T00:00:00Z") + n * 864e5).toISOString().slice(0, 10);
@@ -85,6 +86,20 @@
     }
     return out;
   }
+  // Days-only venue (ADR 0053): `dw` weekday bitmask (Mon = bit 0), no times. The dates (on the venue's own calendar, `zone`) whose weekday is in `dw`;
+  // the picked time is ignored, so one answer for every pick. Closed days are simply absent: a day not in `dw` is "closed that day", not unknown.
+  function maskDays(dw, pick, zone, now) {
+    if (dw === undefined || dw === null) return [];
+    return datesFor(pick, zone, now).filter(iso => dw >> dayIdx(iso) & 1);
+  }
+  // "Tue-Sun" / "Mon, Wed, Sat" / "every day" from a bitmask (OSM style ranges, wrapping allowed)
+  function fmtMask(dw) {
+    const on = NAMES.map((_, i) => dw >> i & 1); if (on.every(Boolean)) return "every day";
+    const runs = []; let i = 0;
+    while (i < 7) { if (!on[i]) { i++; continue; } let j = i; while (j + 1 < 7 && on[j + 1]) j++; runs.push([i, j]); i = j + 1; }
+    if (runs.length > 1 && runs[0][0] === 0 && runs[runs.length - 1][1] === 6) { const l = runs.pop(); runs[0][0] = l[0]; runs[0][1] += 7; }   // Sat-Mon wraps
+    return runs.map(([a, b]) => b - a >= 2 ? NAMES[a] + "-" + NAMES[b % 7] : NAMES.slice(a, b + 1).map((_, k) => NAMES[(a + k) % 7]).join(", ")).join(", ");
+  }
   // Event (dates, no times): "yes" when any picked date falls in its start-end dates, "unk" with no start date, else "no".
   function eventStatus(ev, pick, userZone, now) {
     if (!ev.s) return "unk";
@@ -125,13 +140,13 @@
     for (let i = 1; i <= (span || 60) && !prev; i++) { const iso = addDays(base, -i); if (iso < t) break; prev = one(iso); }
     return {prev, next};
   }
-  const NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const fmt = iso => NAMES[dayIdx(iso)] + " " + +iso.slice(8) + " " + MON[+iso.slice(5, 7) - 1];
   const fmtDays = list => list.length > 6 ? fmt(list[0]) + " to " + fmt(list[list.length - 1]) + " (" + list.length + " days)" : list.map(fmt).join(", ");
   function label(pick) {
     const t = pick.time ? " at " + pick.time : "";
     return pick.mode === "any" ? "any day" : pick.mode === "now" ? "now" : pick.mode === "today" ? "today" + t : pick.mode === "weekend" ? "this weekend" + t : pick.mode === "date" ? fmt(pick.from) + t : fmt(pick.from) + " to " + fmt(pick.to) + t;
   }
-  root.DatePick = {clean, dayOnly, datesFor, weekendDates, todayIn, serialize, parse, fromLegacyAt, instantFor, openDays, eventStatus, tripStatus, socialStatus, nearestListed, fmt, fmtDays, label, dayIdx, addDays, MAX_DAYS};
+  root.DatePick = {clean, dayOnly, datesFor, weekendDates, todayIn, serialize, parse, fromLegacyAt, instantFor, openDays, maskDays, fmtMask, eventStatus, tripStatus, socialStatus, nearestListed, fmt, fmtDays, label, dayIdx, addDays, MAX_DAYS};
   if (typeof module !== "undefined") module.exports = root.DatePick;
 })(typeof window !== "undefined" ? window : globalThis);
