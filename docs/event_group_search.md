@@ -405,3 +405,12 @@ Searched: the club site (southbaytt.com) and its activity calendar, which is an 
 - **Skipped:** BCTTA's Nanaimo drop-in times (list is old; kept in the venue rules); UVic Vikes pickleball ladders (term programs ending Dec 16).
 - **Watch events:** unchanged from the 2026-12-04 pass (Canadian Doubles squash).
 - **Recheck:** Tennis BC, Pickleball BC and Squash BC calendars in January 2027; Meetup groups.
+
+## Mexico: events and leads recheck (2026-12-15, ADR 0034, no extract/load)
+Eight standard web searches (Spanish and English) plus direct reads of the wtatennis.com/tournaments/1145 and premierpadel.com/en/calendar URLs (both returned 404 from a cloud checkout; atptour.com blocked automated reads). **No 2027 event confirmed, so `watch_events.csv` is unchanged.**
+- **Querétaro Open (WTA 125, Club Campestre de Querétaro):** 2026 was Oct 26-Nov 1; no 2027 dates published. Recheck wtatennis.com in spring 2027.
+- **Mexico City Open (ATP Challenger 125, Centro Deportivo Chapultepec):** 2026 was Apr 5-12 (2025: Apr 6-13); no 2027 dates. Recheck January 2027.
+- **Mifel Tennis Open Los Cabos:** seed row stays `dates_not_confirmed` (Jul 26-Aug 1 2027 is the expected window). Mexico News Daily reports a possible demotion from ATP 250 to a Challenger 175; unverified, so the row's level is not changed. Recheck once ATP publishes the 2027 calendar.
+- **Premier Padel Cancún P2:** 2026 was Mar 16-22 at the Rafa Nadal Tennis Center, Costa Mujeres; no 2027 calendar yet (mid-March is an inference only, not added).
+- **CUPRA Pádel Tour Imagen:** only 2026 stops found (Guadalajara Apr 23-26 at Padel Sport; Mexico City Aug 27-30); no 2027 calendar. **Pro Padel League:** 2026 had Playa del Carmen Sep 24-27 and Guadalajara Nov 19-22; no 2027 schedule. **FMR Monterrey Open:** 2025 was Oct 22-26 at Cumbres; nothing for 2027. **FEMEPA:** only the 1st national championship 2026 (Mérida, Épica Pádel Club); no 2027 dates. FMT/FMTM calendars: no 2027 events published beyond the 2026-11-11 read.
+- Recheck all of these in January 2027; the FIP 2027 calendar was still taking applications in October 2026.
