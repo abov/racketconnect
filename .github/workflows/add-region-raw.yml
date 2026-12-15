@@ -1,7 +1,7 @@
 name: add-region-raw
 # By hand: refresh ONE region's raw data in the `raw-data` release, from the current release, so export-venues can build it:
 # Overture places + addresses, a Census border when the OSM one is missing, and the OSM courts, parents and walls (Overpass;
-# overpass.openstreetmap.fr is first in ingestion/overpass.py). For when the extract was not pushed from a local checkout
+# overpass-api.de first when GITHUB_ACTIONS, see ingestion/overpass.py). For when the extract was not pushed from a local checkout
 # (cloud sessions cannot upload release assets; Actions can). Then (geocode) builds the warehouse and reverse-geocodes the
 # region's blank pins (Nominatim, 1 req/s, cached in transform/seeds/nominatim_addresses.csv) and opens or updates ONE PR per
 # region (branch raw/geocode-<code>; a rerun adds to it). Uses the built-in token (or EXPORT_PR_TOKEN for the PR, as export-venues).
