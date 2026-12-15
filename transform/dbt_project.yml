@@ -371,6 +371,15 @@ seeds:
         source: varchar
         evidence: varchar
         verified_on: varchar
+    venue_days:   # days of the week a venue's own page says it is open, no times (ADR 0053); columns pinned like venue_hours
+      +column_types:
+        venue_id: varchar
+        lat: double
+        lon: double
+        days: varchar
+        source: varchar
+        evidence: varchar
+        verified_on: varchar
     venue_fee:   # fees a public page states; columns pinned like venue_setting
       +column_types:
         venue_id: varchar

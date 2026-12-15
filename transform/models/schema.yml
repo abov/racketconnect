@@ -226,6 +226,28 @@ seeds:
       - name: verified_on
         tests: [not_null]
 
+  - name: venue_days
+    description: >
+      Days of the week a venue's own or an official public page says it is open, with no times (ADR 0053), as an OSM day selector (`Tu-Su`, `Mo,We,Sa`, `Fr-Mo`).
+      mart_venue_finder exposes it as days_text (basis venue_page); the export turns it into the `dw` weekday bitmask. A venue that also has a venue_hours row is an error
+      (its days come from the hours). `source` is the https page read, `evidence` quotes it. Same keying as venue_hours: venue_id or the 10-character app id plus the pin's lat/lon.
+      Never Google hours or a logged-in page. ci/check_venue_days.py checks the format with the same parser the export uses.
+    columns:
+      - name: venue_id
+        tests: [not_null, unique]
+      - name: lat
+        tests: [not_null]
+      - name: lon
+        tests: [not_null]
+      - name: days
+        tests: [not_null]
+      - name: source
+        tests: [not_null]
+      - name: evidence
+        tests: [not_null]
+      - name: verified_on
+        tests: [not_null]
+
   - name: venue_hours
     description: >
       Opening hours a venue's own or an official public page states (ADR 0043), for any pin, in the simple OSM opening_hours subset that
@@ -1647,6 +1669,16 @@ models:
       - name: hours_source
         data_type: varchar
       - name: hours_verified_on
+        data_type: date
+      - name: days_text
+        data_type: varchar
+        description: "Days a venue_days row (the venue's own page, ADR 0053) says it is open, as an OSM day selector; null = no such row. OSM-derived days are read at export (ingestion/opening_hours.py days_from_osm)."
+      - name: days_basis
+        data_type: varchar
+        description: "venue_page = a venue_days row; null = none here (days may still come from hours: venue_hours rows or OSM opening_hours)."
+      - name: days_source
+        data_type: varchar
+      - name: days_verified_on
         data_type: date
       - name: google_place_id
         data_type: varchar

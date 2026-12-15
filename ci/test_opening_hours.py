@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "ingestion"))
-from opening_hours import parse, zone_for
+from opening_hours import parse, zone_for, parse_days, days_from_osm, days_mask, days_problem
 
 def week(*days):
     return [list(d) for d in days]
@@ -24,6 +24,24 @@ for text, want in cases.items():
     assert parse(text) == want, (text, parse(text))
 for text in ["dawn-dusk", "sunrise-sunset", "Apr-Oct 08:00-20:00", "Mo-Fr 09:00-17:00; 10:00-12:00", "by appointment", "open", "Mo-Fr 09:00-17:00 \"call\"", "Mo 10:00-10:00", "", None, "PH off", "Mo off"]:
     assert parse(text) is None, text
+# Days only (ADR 0053): the venue_days.csv format (strict) and the days of OSM text whose times parse() cannot evaluate (lenient on times only)
+MASK = lambda s: days_mask(parse_days(s))
+assert MASK("Tu-Su") == 0b1111110 and MASK("Mo-Su") == 127 and MASK("Mo,We,Sa") == 0b0100101 and MASK("Fr-Mo") == 0b1110001 and MASK("Sa, Su") == 0b1100000
+for text in ["Mo-Fr 09:00-17:00", "Tu-Su off", "Mon-Fri", "Apr-Oct", "Mo-Fr PH", "daily", "", None, "Mo-Fr;Sa", "Mo-Xx"]:
+    assert parse_days(text) is None and days_problem(text), text
+assert "venue_hours" in days_problem("Mo-Fr 09:00-17:00") and "season" in days_problem("Apr-Oct")
+osm = {
+    "sunrise-sunset": 127, "Mo-Fr 07:00-dusk": 0b0011111, "Mo-Su 08:00-sunset": 127, "24/7": 127, "07:00-dusk": 127,
+    "Mo-Fr 07:00-21:00; Sa-Su 07:00- 19:00": 127, "Mo-Fr 05:00-07:45,17:30-22:00; Sa-Su 05:00-22:00; SH 05:00-22:00": 127,
+    "Mo-Th 05:00-21:00; Fr 05:00-20:00; PH closed; Sa 08:00-19:00; Su 09:00-17:00": 127, "Mo-Sa 09:00-17:00; Sa off": 0b0011111,
+    "Mo 06:00-12:00, 16:00-21:00, Tu-Fr 06:00-22:00, Sa-Su 07:00-21:00": 127,
+}
+for text, want in osm.items():
+    got = days_from_osm(text)
+    assert got is not None and days_mask(got) == want, (text, got)
+for text in ["Apr-Oct Mo-Fr 08:00-20:00", "Mo-Fr 09:00-17:00; 10:00-12:00", 'Mo-Fr 09:00-17:00 "call"', "by appointment", "open", "Mo off", "PH off", "", None,
+             "Mo-Fr 09:00-17:00; PH,Mo 10:00-12:00", "Mo[1] 09:00-17:00", "Mo-Fr 09:00-17:99"]:
+    assert days_from_osm(text) is None, text
 zones = [("CA", 34.0, -118.2, "America/Los_Angeles"), ("AZ", 33.4, -112.0, "America/Phoenix"), ("HI", 21.3, -157.8, "Pacific/Honolulu"),
          ("ID", 43.6, -116.2, "America/Boise"), ("ID", 47.7, -116.8, "America/Los_Angeles"), ("TX", 32.8, -96.8, "America/Chicago"),
          ("TX", 31.8, -106.4, "America/Denver"), ("UT", 40.7, -111.9, "America/Denver"), ("BC", 49.3, -123.1, "America/Vancouver"),

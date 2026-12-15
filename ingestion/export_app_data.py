@@ -20,6 +20,8 @@ File shape (kept small on purpose; ~2 MB for ~10,000 venues):
      a street address; ai 1 + ad metres = nearest address point (inferred); ap 1 = address of the enclosing park/school/club (inferred); ns = nearest road name when no address (shown "Near <street>", inferred)
      r region, a state code from regions.json (CA/NV today; ADR 0014, 0028); ac link-outs [type,title,url,provider,start,end,price]; ru notes (hand-curated); xu 1 = public access not confirmed; cf v/o/r confirmation; cd date; cn number of different people who confirmed it; up 'Opening soon' = confirmed but not open yet, or 'Reported: opening soon' with ul 1 = only a directory said so (ud = date checked)
      oh posted hours text; hv [source URL, verified on] = the text and the hs table come from a venue's own page (seeds/venue_hours.csv, wins over OSM), absent = OSM opening_hours (third party, unchecked)
+     dw weekday bitmask of the days the venue is open, bit 0 = Monday (as the series dw), only when days are known and there is no hs (a venue with hs has its days in the table); no times (ADR 0053).
+        With hv = a venue's own page (seeds/venue_days.csv, no oh); without hv = read from the OSM `oh` text whose times do not parse (third party, unchecked)
      op open play / drop-in windows stated on an official page: [[sport index, index into `hours` (venue-local weekly table), access p public / m members / n not stated, note, source name, source URL, verified on]] (seeds/open_play_schedule.csv; app/open-play.js)
      wl hitting walls on site (int_wall_venue_link): [[wall types joined by ';', walls at this venue, confirmation tagged/inferred/reported/official, access label or ''], ...], only on court venues
         with a wall pin at them; the wall sports they suit join p (flag 128), the walls themselves are not courts (tagged = from OpenStreetMap tags, not checked)
@@ -52,7 +54,7 @@ from pathlib import Path
 import duckdb
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from opening_hours import parse as parse_hours, zone_for
+from opening_hours import parse as parse_hours, zone_for, parse_days, days_from_osm, days_mask
 from open_play import week_table
 from overpass import region_at
 from schedule_days import weekday_mask, weekly_slots
@@ -203,7 +205,7 @@ def main() -> None:
         select venue_id, venue_name, name_source, venue_source, venue_kind, in_courts, sport_name, courts_for_sport, lat, lon, city, region, address_line,
                website_usable, offerings, address_source, address_distance_m, has_indoor, has_outdoor, has_outdoor_tagged, has_covered, indoor_inferred, indoor_inferred_reason, has_sand_beach, has_clay, has_grass, has_hard, has_turf,
                surface_inferred_reason, has_lit_courts, has_unlit_courts, is_confirmed_public, has_free_courts, is_members_only, also_listed_as, near_street, is_home_like, setting_report_on, opening_hours,
-               has_paid_courts, fee_basis, fee_source, fee_verified_on, hours_basis, hours_source, hours_verified_on
+               has_paid_courts, fee_basis, fee_source, fee_verified_on, hours_basis, hours_source, hours_verified_on, days_text, days_source, days_verified_on
         from marts.mart_venue_finder
         order by venue_id, sport_name""").fetchall()   # fixed order: the `hours` table (and every hs index) is filled in this order
 
@@ -271,7 +273,7 @@ def main() -> None:
     venues: dict[str, dict] = {}
     entries: dict[str, list] = defaultdict(list)
     for (vid, name, nsrc, vsrc, kind, in_courts, sport, courts, lat, lon, city, region, addr, web, offers, asrc, adist, indoor, outdoor, outdoor_tagged, covered, indoor_inf, indoor_why, sand, clay, grass, hard, turf,
-         surf_why, lit, unlit, public, free, members, also, near, home, report_on, hours_text, paid, fee_basis, fee_src, fee_on, hours_basis, hours_src, hours_on) in rows:
+         surf_why, lit, unlit, public, free, members, also, near, home, report_on, hours_text, paid, fee_basis, fee_src, fee_on, hours_basis, hours_src, hours_on, days_text, days_src, days_on) in rows:
         if lat is None or lon is None:
             continue
         if vid not in venues:
@@ -307,6 +309,11 @@ def main() -> None:
                 venues[vid]["oh"] = " ".join(hours_text.split())
                 if hours_basis == "venue_page" and hours_src:   # a venue_hours row (the venue's own page, seeds/venue_hours.csv) won over OSM: shown "from the venue's page, verified <date>"; absent = from OSM
                     venues[vid]["hv"] = [hours_src, str(hours_on)]
+            if days_text and days_text.strip():   # days a venue_days row (the venue's own page, ADR 0053) states, no times: dw + hv below; the mart hid any OSM hours for this venue
+                days_week = parse_days(days_text)
+                if days_week is not None:   # ci/check_venue_days.py keeps the seed valid; an unreadable row is left out rather than guessed
+                    venues[vid]["dw"] = days_mask(days_week)
+                    venues[vid]["hv"] = [days_src, str(days_on)]
             if also:
                 venues[vid]["al"] = also   # other listed names at the same address (merged duplicates)
         mask = sum(bit for flag, bit in ((indoor, 1), (outdoor, 2), (sand, 4), (clay, 8), (grass, 16), (hard, 32), (turf, 64), (outdoor and outdoor_tagged, 256), (indoor_inf and not indoor, 512), (covered and outdoor, 2048), (report_on is not None, 8192), (indoor_inf and not indoor and indoor_why == 'in_building', 4096), (surf_why is not None, 16384), (surf_why == 'basketball', 32768)) if flag) if in_courts else 128   # 128: only walls support this sport here
@@ -330,6 +337,7 @@ def main() -> None:
     hours_table: list = []
     hours_index: dict = {}
     hours_stats: dict = defaultdict(lambda: [0, 0])   # region -> [venues with hours, parsed]
+    days_only_osm = 0   # venues whose OSM hours do not parse but whose days read (dw without hs)
     # Open play / drop-in windows stated on the venue's own or an official page (seeds/open_play_schedule.csv): op = [[sport index, index into
     # `hours` (same [zone, week] shape as posted hours), access code (p public, m members, n not stated), note, source name, source URL, verified_on]].
     op_groups: dict = defaultdict(list)
@@ -348,6 +356,11 @@ def main() -> None:
                 if v["hs"] == len(hours_table):
                     hours_table.append([zone, week])
                 st[1] += 1
+            elif "dw" not in v:   # times the parser cannot read (sunrise-sunset, 07:00-dusk): the days may still be clear (ADR 0053); OSM text, so no hv
+                osm_days = days_from_osm(v["oh"])
+                if osm_days is not None:
+                    v["dw"] = days_mask(osm_days)
+                    days_only_osm += 1
         for (gvid, gsport, gacc, gnote, gsrc, gurl, gon), grows in op_groups.items():
             if gvid != vid or gsport not in sport_index:
                 continue
@@ -491,6 +504,7 @@ def main() -> None:
                    encoding="utf-8", newline=NL)   # LF on Windows too: the merge driver and .gitattributes expect it
     size = OUT.stat().st_size / 1e6
     with_hours = sum(1 for v in out_venues if v.get("oh"))
+    print(f"Days (ADR 0053): {sum(1 for v in out_venues if 'dw' in v):,} venues have days without a weekly table ({days_only_osm} from OSM text whose times do not parse, the rest from venue_days.csv)")
     print(f"Posted hours: {with_hours:,} venues have OSM opening_hours, {sum(1 for v in out_venues if 'hs' in v):,} parse ({len(hours_table)} distinct schedules); by region (with hours / parse): "
           + ", ".join(f"{r} {a}/{b}" for r, (a, b) in sorted(hours_stats.items())))
     print(f"Social series: {len(social)}; {sum(1 for e in social if 'dw' in e)} name readable days (Today), {social_slots} state clear times (On now); the rest show 'not listed' (python ci/check_schedule_coverage.py)")
