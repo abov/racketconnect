@@ -215,3 +215,12 @@ f8b069f8-afbc-47ff-9460-d28ed7d15d35,node/2629371851,different,region_seed_100_3
 a76605d8-1378-49a4-8e25-6b5000a1824d,way/1063355167,different,region_seed_100_300m,"OSM element is an unnamed public table-tennis table; the place is HEAD Tennis at 157 W 35th St, a tennis business",2026-12-15
 c05693f7-02f8-4684-849b-bd54d9fcefd9,way/842765803,different,region_seed_100_300m,"OSM element is an outdoor artificial-turf tennis court; the place is New York City Table Tennis Academy, indoors at 351 E 74th St",2026-12-15
 2d46cba3-c04b-4937-aa0e-e9abdf3b7d66,way/723629959,different,region_seed_100_300m,"OSM court's parent is P.S. 452 at 210 West 61st Street (school); the place is New York City Table Tennis Academy at 300 W 61st St",2026-12-15
+fceee7ca-a79b-4b39-b5a6-c05a2919d222,way/326406045,same,region_seed_matched,"OSM parent is University Tennis Center; the place is UNO (University of New Orleans) Tennis Courts at 2901 Leon C Simon Blvd",2026-12-15
+eaead367-042c-41b5-831c-8018ed231329,way/1530381454,same,region_seed_matched,"OSM parent is University of Louisiana at Monroe; the place is Heard Tennis Stadium on Warhawk Way (the university's teams are the Warhawks)",2026-12-15
+e0735e03-ac9a-451c-8b35-4ba5983d669a,way/1037024109,same,region_seed_matched,"OSM court is named Lamar Tennis Center, parent Paula G. Manship YMCA at 8100 YMCA Plaza Drive; the place name and address",2026-12-15
+1e378df3-5dc5-4066-b32e-471101f3b332,way/488779785,same,region_seed_matched,"OSM parent is McNeese State University; the place is McNeese Tennis Courts",2026-12-15
+69cde702-1006-449f-88fb-38a614f6d9d7,way/1531680473,same,region_seed_matched,"OSM parent is City-Brooks Community Park; the place is Capital One City Park Tennis Center at 1442 City Park Ave",2026-12-15
+7202b236-37e4-41ff-a1ee-211432ff78e2,way/712428057,same,region_seed_matched,"OSM parent is Capitano's Tennis & Athletic Club, the place name",2026-12-15
+500c32e5-38a4-4ffc-8403-75a5e9d89425,way/881414885,same,region_seed_matched,"OSM parent is Tennis Center; the place is XULA (Xavier University) Tennis Center",2026-12-15
+92d4e1c8-853f-4272-a10d-b512dc78184b,way/862786665,same,region_seed_matched,"OSM parent is Forest Community Park at 13900 South Harrell's Ferry Road; the place is Forest Park Tennis Center at 13900 S Harrells Ferry Rd",2026-12-15
+c3d49ae6-3d8c-4b69-83e6-c95e21684da1,way/862786655,different,region_seed_100_300m,"OSM element is an outdoor tennis court in Forest Community Park; the place is Baton Rouge Table Tennis Club, a table-tennis club 264 m away",2026-12-15
