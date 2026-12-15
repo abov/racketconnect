@@ -73,6 +73,27 @@ assert.strictEqual(D.socialStatus(noTime, null, pk({mode: "range", from: "2026-1
 assert.strictEqual(D.socialStatus({z: LA}, null, pk({mode: "date", from: "2026-12-12"}), LA, wed), "unk");
 assert.strictEqual(D.socialStatus({dw: satOnly, z: LA}, ven, pk({mode: "date", from: "2026-12-12", time: "10:00"}), LA, wed), "yes");
 assert.strictEqual(D.socialStatus({dw: satOnly, z: LA}, ven, pk({mode: "date", from: "2026-12-12", time: "23:00"}), LA, wed), "no");
+// days-only venue (ADR 0053): mask Tue-Sun (bit 1..6), no times; read on the venue's own calendar, the picked time ignored
+const tuSu = 0b1111110;
+assert.deepStrictEqual(D.maskDays(tuSu, pk({mode: "date", from: "2026-12-12"}), LA, wed), ["2026-12-12"]);   // Sat in mask
+assert.deepStrictEqual(D.maskDays(tuSu, pk({mode: "date", from: "2026-12-14"}), LA, wed), []);               // Mon not in mask: closed that day
+assert.deepStrictEqual(D.maskDays(tuSu, pk({mode: "date", from: "2026-12-12", time: "06:00"}), LA, wed), ["2026-12-12"]);   // time ignored
+assert.deepStrictEqual(D.maskDays(tuSu, pk({mode: "range", from: "2026-12-12", to: "2026-12-15"}), LA, wed), ["2026-12-12", "2026-12-13", "2026-12-15"]);   // names which days
+assert.deepStrictEqual(D.maskDays(1, pk({mode: "range", from: "2026-12-10", to: "2026-12-13"}), LA, wed), []);   // Monday only, range without a Monday
+assert.deepStrictEqual(D.maskDays(tuSu, pk({mode: "weekend"}), LA, wed), ["2026-12-12", "2026-12-13"]);
+assert.deepStrictEqual(D.maskDays(tuSu, pk({mode: "today"}), LA, d("2026-12-14T20:00:00Z")), []);   // Monday noon in LA
+assert.deepStrictEqual(D.maskDays(undefined, pk({mode: "today"}), LA, wed), []);   // no days: not a match (the app shows "Days not listed")
+assert.deepStrictEqual(D.maskDays(tuSu, pk({mode: "today"}), "Pacific/Auckland", d("2026-12-14T20:00:00Z")), ["2026-12-15"]);   // Tuesday already in NZ: the venue's own clock
+assert.strictEqual(D.fmtMask(tuSu), "Tue-Sun"); assert.strictEqual(D.fmtMask(127), "every day"); assert.strictEqual(D.fmtMask(0b0100101), "Mon, Wed, Sat");
+assert.strictEqual(D.fmtMask(0b1100001), "Sat-Mon");
+// zone and Open now for a days-only venue: weekday on the venue's clock, never "open now"
+const H = require(process.argv[1] + "/app/opening-hours.js");
+assert.strictEqual(H.zoneFor("CA", 37, -122), LA); assert.strictEqual(H.zoneFor("AZ", 33, -112), AZ); assert.strictEqual(H.zoneFor("", 0, 0), "");
+assert.strictEqual(H.dayStatus(tuSu, LA, d("2026-12-14T20:00:00Z")).open, false);   // Monday in LA
+assert.strictEqual(H.dayStatus(tuSu, LA, d("2026-12-15T20:00:00Z")).open, true);
+assert.strictEqual(H.dayStatus(tuSu, "Pacific/Auckland", d("2026-12-14T20:00:00Z")).open, true);   // Tuesday there
+assert.strictEqual(H.dayStatus(undefined, LA, wed), null); assert.strictEqual(H.dayStatus(tuSu, "", wed), null);
+assert.strictEqual(H.status(undefined, wed), null);   // no hs: status() has nothing to say, so a days-only venue is never "Open now"
 // labels
 assert.strictEqual(D.label(pk({mode: "range", from: "2026-12-12", to: "2026-12-14", time: "09:00"})), "Sat 12 Dec to Mon 14 Dec at 09:00");
 assert.strictEqual(D.fmtDays(["2026-12-12", "2026-12-19"]), "Sat 12 Dec, Sat 19 Dec");
