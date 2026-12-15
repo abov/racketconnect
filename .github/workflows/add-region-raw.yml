@@ -70,20 +70,35 @@ jobs:
           python ingestion/extract_overture_places.py --region "$REGION"
           python ingestion/extract_overture_addresses.py --region "$REGION"
       - name: OSM courts, parents and walls for the region
+        id: osm
         if: inputs.osm
         timeout-minutes: 120
+        env:
+          OVERPASS_WORKERS: "1"   # one tile at a time: 3 in parallel got 429s from overpass.openstreetmap.fr (run 49606785747, 2026-12-15)
         run: |
           area=$(python -c "import json,os; print(json.load(open('ingestion/regions.json'))['regions'][os.environ['REGION']]['name'])")
-          # public Overpass mirrors drop tiles (429/504); failed tiles are not checkpointed, so --resume retries only those
-          extract() { python "ingestion/$1" --area "$area" && return 0
-            for n in 1 2 3; do sleep 180; python "ingestion/$1" --area "$area" --resume && return 0; done; return 1; }
-          extract extract_osm_courts.py
-          extract extract_osm_parents.py
-          extract extract_osm_walls.py   # merges into the shared osm_walls.csv; other states' rows stay
+          code=$(echo "$REGION" | tr '[:upper:]' '[:lower:]')
+          incomplete=""
+          # Each extract on its own: up to 3 tries, each --resume (only failed tiles are fetched again) after a 5-min cooldown,
+          # so one busy mirror no longer throws away the files that did finish.
+          for kind in courts parents walls; do
+            ok=""
+            for try in 1 2 3; do
+              if python ingestion/extract_osm_$kind.py --area "$area" --resume; then ok=1; break; fi
+              [ "$try" -lt 3 ] && { echo "::warning::osm $kind try $try incomplete; retrying failed tiles in 5 min"; sleep 300; }
+            done
+            if [ -z "$ok" ]; then
+              incomplete="$incomplete $kind"
+              # never publish a file with missing tiles (osm_walls.csv is shared and keeps its old rows on failure, so it stays)
+              [ "$kind" = walls ] || rm -f "data/raw/osm_${kind}_${code}.csv"
+            fi
+          done
+          echo "incomplete=${incomplete# }" >> "$GITHUB_OUTPUT"
+          [ -z "$incomplete" ] || echo "::warning::OSM extracts left incomplete:$incomplete (not pushed; rerun with overture off)"
       - name: Push the changed files to the raw-data release
-        run: python ingestion/push_data_bundle.py --push   # refuses a >10% shrink per file
+        run: python ingestion/push_data_bundle.py --push   # refuses a >10% shrink per file; incomplete OSM files were removed above
       - name: Build and reverse-geocode the region's blank pins
-        if: inputs.geocode
+        if: inputs.geocode && steps.osm.outputs.incomplete == ''
         run: |
           seed=transform/seeds/nominatim_addresses.csv
           branch="raw/geocode-$REGION"
@@ -104,7 +119,7 @@ jobs:
           # Saves after every pin, so stopping at the time limit loses nothing; a rerun continues.
           timeout 200m python ingestion/reverse_geocode_blanks.py --region "$REGION" || echo "::warning::reverse-geocode stopped (time limit or error); rerun to continue"
       - name: Open or update the geocode pull request
-        if: inputs.geocode
+        if: inputs.geocode && steps.osm.outputs.incomplete == ''
         env:
           PR_TOKEN: ${{ secrets.EXPORT_PR_TOKEN }}
         run: |
@@ -126,3 +141,6 @@ jobs:
           fi
           # A push with GITHUB_TOKEN starts no ci: dispatch it so the required dbt-build check reports.
           [ -n "$PR_TOKEN" ] || gh workflow run ci.yml --ref "$branch"
+      - name: Fail when an OSM extract stayed incomplete
+        if: steps.osm.outputs.incomplete != ''
+        run: echo "::error::OSM extracts incomplete after 3 tries:${{ steps.osm.outputs.incomplete }}. Finished files were pushed; rerun with overture off." && exit 1

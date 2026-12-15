@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -18,7 +19,7 @@ from pathlib import Path
 import overpass
 from rawdir import raw_path
 
-WORKERS = 3   # parallel tiles (public Overpass allows a few slots per IP)
+WORKERS = int(os.environ.get("OVERPASS_WORKERS", "3"))   # parallel tiles (public Overpass allows a few slots per IP; add-region-raw sets 1: 3 got 429s from the .fr mirror, 2026-12-15)
 
 # OSM `sport=` values we search for. Keep in sync with transform/seeds/osm_sport_map.csv.
 SPORT_KEYS = [
