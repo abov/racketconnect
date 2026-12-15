@@ -89,6 +89,8 @@ Added as pins from the club's own or Playtomic page (Playtomic club pages carry 
 - Padel pins come from the research passes (logs in `public_facility_scan.md`: pass 1 Vancouver, Okanagan, Victoria). Weekly nights found for Lake Country Padel only.
 - **Open:** owner ruling on the padel guard (BC is exempt from `assert_padel_has_supporting_signal`, like Mexico).
 
+## Greenland (2026-12-15, ADR 0054)
+No padel court, club or federation found for Greenland (GIF's federation list has none; searches in English and Danish). Nothing pinned.
 ## US padel discovery (2026-12-15)
 Owner ask (2026-12-15): find padel in US areas not searched yet, during the recheck pause. No rechecks of existing pins or leads. Public pages only; each club's own site read as text.
 
