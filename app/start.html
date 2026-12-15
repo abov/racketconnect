@@ -21,7 +21,8 @@
 <link rel="prefetch" href="https://tiles.openfreemap.org/styles/liberty" crossorigin="anonymous">
 <link rel="prefetch" href="https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/0-255.pbf" crossorigin="anonymous"><!-- the cluster numbers' font: pins wait for it (index.html preloads it too) -->
 <link rel="prefetch" href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.css" integrity="sha384-S+OnE5M4U3Qc2nR0RgljGrVs06xqfRg8L7uFk/pOF5+sRuSDG4oKkqKZmFrx7w09" crossorigin="anonymous">
-<script>window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null);</script>
+<script>window.CC_PINS = fetch("data/pins.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null);
+window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null);</script>
 <style>
   @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/plus-jakarta-sans-latin.woff2) format("woff2"); }
   :root {
@@ -747,8 +748,8 @@ function renderSports2() {   // every sport of the map data, each with its own b
   }));
 }
 
-// Data: map.json on the live site (or locally after make app-data), else the full venues.json, as on the map.
-window.CC_CORE.then(core => core && core.vc ? VenueData.decodeCore(core) : fetch("data/venues.json", {cache: "no-cache"}).then(r => r.json()))
+// Data: map.json + pins.json on the live site (or locally after make app-data), else the full venues.json, as on the map.
+Promise.all([window.CC_CORE, window.CC_PINS]).then(([core, pins]) => core && core.vc && (core.vc.dy || pins) ? VenueData.decodeCore(core, pins) : fetch("data/venues.json", {cache: "no-cache"}).then(r => r.json()))
   .then(d => { D = d; sports = d.sports || []; venues = d.venues || []; draw(); update(); })
   .catch(() => { $("count").textContent = ""; });
 $("wq").value = A.q;
