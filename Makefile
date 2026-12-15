@@ -10,16 +10,16 @@ RAW = $(shell $(PY) ingestion/rawdir.py)   # shared raw-CSV folder: the main che
 setup:            ## one-time: create venv and install deps
 	$(PY) -m venv .venv && .venv/bin/pip install -r requirements.txt || .venv/Scripts/pip install -r requirements.txt
 
-extract-osm:      ## one section of the extract: OSM courts + parents for ONE state (AREA=texas; RESUME=1 continues a dropped run from its tile checkpoint); `make extract` loops this over every state
-	$(PY) ingestion/extract_osm_courts.py --area $(AREA) $(if $(RESUME),--resume) && $(PY) ingestion/extract_osm_parents.py --area $(AREA) $(if $(RESUME),--resume)
+extract-osm:      ## one section of the extract: OSM courts + parents for ONE state (AREA=texas; RESUME=1 continues a dropped run from its tile checkpoint; a file extracted under 7 days ago is skipped, FORCE=1 re-extracts); `make extract` loops this over every state
+	$(PY) ingestion/extract_osm_courts.py --area $(AREA) $(if $(RESUME),--resume) $(if $(FORCE),--force) && $(PY) ingestion/extract_osm_parents.py --area $(AREA) $(if $(RESUME),--resume) $(if $(FORCE),--force)
 
 extract-court-buildings: ## untagged pitches inside a mapped building (indoor INFERRED; not yet in `make extract`): AREA=oregon for one state, else every state; RESUME=1 continues
 	for a in $(or $(AREA),$(STATES)); do $(PY) ingestion/extract_osm_court_buildings.py --area $$a $(if $(RESUME),--resume) || exit 1; done
 
-extract:          ## pull ALL courts for every state in regions.json + named parent features from OpenStreetMap, then places from Overture (~20 min)
-	for a in $(STATES); do $(MAKE) extract-osm AREA=$$a RESUME=$(RESUME) || exit 1; done   # California -> osm_courts.csv, other states -> osm_courts_<code>.csv
-	$(PY) ingestion/extract_overture_places.py
-	$(PY) ingestion/extract_overture_addresses.py
+extract:          ## pull ALL courts for every state in regions.json + named parent features from OpenStreetMap, then places from Overture; skips states extracted in the last 7 days and an Overture file already at the newest release (seconds when nothing is due); FORCE=1 re-extracts everything
+	for a in $(STATES); do $(MAKE) extract-osm AREA=$$a RESUME=$(RESUME) FORCE=$(FORCE) || exit 1; done   # California -> osm_courts.csv, other states -> osm_courts_<code>.csv
+	$(PY) ingestion/extract_overture_places.py $(if $(FORCE),--force)
+	$(PY) ingestion/extract_overture_addresses.py $(if $(FORCE),--force)
 
 fetch-data:        ## download the public raw-data bundle (GitHub Release) into data/raw instead of running the extract; then make fresh-db
 	$(PY) ingestion/fetch_data_bundle.py

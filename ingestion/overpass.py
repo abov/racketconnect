@@ -44,6 +44,28 @@ def out_name(stem: str, area: str) -> str:
     return f"{stem}_{codes[0].lower()}.csv" if len(codes) == 1 and codes[0] != next(iter(REGIONS)) else f"{stem}.csv"
 
 
+def is_fresh(out: str | Path, max_age_days: float) -> bool:
+    """True when <out> was extracted less than max_age_days ago, so `make extract` can skip that state. The age comes from
+    the first row's extracted_at (a downloaded raw-data bundle keeps it; the file's mtime would be the download time),
+    else the file's mtime. 0 or less: never fresh."""
+    p = Path(out)
+    if max_age_days <= 0 or not p.exists():
+        return False
+    import csv
+    from datetime import datetime, timezone
+    with p.open(newline="", encoding="utf-8") as f:
+        row = next(csv.DictReader(f), None)
+    try:
+        at = datetime.fromisoformat(row["extracted_at"]).timestamp()
+    except (TypeError, KeyError, ValueError):
+        at = p.stat().st_mtime
+    age = (time.time() - at) / 86400
+    if age < max_age_days:
+        print(f"{p.name} extracted {age:.1f} days ago (< {max_age_days:g}), skipping (--force or --max-age-days 0 to re-extract)")
+        return True
+    return False
+
+
 def sql_bbox(xcol: str, ycol: str, region: str | None = None) -> str:
     """A SQL condition for 'inside any region's bounding box' (Overture's bbox.xmin / bbox.ymin), skipping boxes
     that lie inside another one; with region, just that region's box (a deferred region only when asked for by code). A cheap pre-filter for the parquet read;
