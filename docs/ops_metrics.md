@@ -36,7 +36,7 @@ Computed with `gh api` REST (the script's `gh pr list` / `gh run list` are Graph
 - **Throughput:** 350 merged PRs, 25 per day (up from 14.7); 32 bot (28 export, 4 Dependabot); median 2.1 min open.
 - **Collisions:** 48 of 318 non-bot PRs (15%, was 25%) carried `venues.json`; 41 (13%, was 42% in November) had a merge, rebase or regenerate commit. Most of the 48 were `social_events`, `venue_hours`/`venue_days` and `watch_events` rows that `ci/check_export_fresh.py` made them export.
 - **Churn:** 92 of 318 non-bot PRs (29%) were the 2nd or later PR of a same-title-prefix run within 24 h (19 "ADR N", 9 "Routines: skip <state>", 7 "Minnesota stage N", 8 "Filters").
-- **Changes:** `venue_hours`/`venue_days` rows verified in the last 2 days are export-pending in `check_export_fresh.py` (`--strict` in `export-venues.yml`); `ci/check_theme_runs.py` warns in pre-push and `ship-pr` about open or same-day PRs of the same theme. Re-read both shares after 2026-12-29.
+- **Changes:** `venue_hours`/`venue_days`/`watch_events`/`social_events` rows verified in the last 2 days are export-pending in `check_export_fresh.py` (`--strict` in `export-venues.yml`); `ci/check_theme_runs.py` warns in pre-push and `ship-pr` about open or same-day PRs of the same theme. Re-read both shares after 2026-12-29.
 
 ## Limits
 - GitHub does not record conflicts. The signal is inferred from commit messages (`CONFLICT_RE` in the script) and can over- or under-count.

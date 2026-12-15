@@ -4,7 +4,8 @@ CI only has a small fixture dataset, so it cannot regenerate the full export. In
 every `also_sport` in sport_also_played.csv must be listed with venues, and every watch event that has not ended by the
 export date must be present with its dates (editions of one name are matched by dates). If it fails: `make app-data` (or run ingestion/export_app_data.py) after a full build, commit venues.json.
 
-Export-pending (2026-12-15, fewer PRs carrying the generated file): a venue_hours / venue_days row the pins do not show yet passes
+Export-pending (2026-12-15, fewer PRs carrying the generated file): a venue_hours / venue_days / watch_events / social_events row
+(owner 2026-12-15 for the last two) the export does not show yet passes
 as "pending" while its `verified_on` is at most PENDING_DAYS old; export-venues.yml (twice a day) carries it. Older rows still
 fail, so a broken or stopped export is caught within PENDING_DAYS. `--strict` (export-venues.yml, right after exporting) allows none.
 """
@@ -68,14 +69,16 @@ def main(argv=None):
                 problems.append(f"{row['also_sport']} (also played on {row['sport']} courts) has no venues in venues.json")
 
     with open(seeds / "watch_events.csv", encoding="utf-8", newline="") as f:
-        problems += watch_event_problems(list(csv.DictReader(f)), data["events"], generated)
+        for r in csv.DictReader(f):
+            (pending if pending_ok(r, today, strict) else problems).extend(watch_event_problems([r], data["events"], generated))
     exported = data["events"]
 
     with open(seeds / "social_events.csv", encoding="utf-8", newline="") as f:
-        expected_social = {r["series_name"] for r in csv.DictReader(f) if (r["last_listed_date"] or "9999-12-31") >= generated}
+        social_rows = [r for r in csv.DictReader(f) if (r["last_listed_date"] or "9999-12-31") >= generated]
     exported_social = {e["n"] for e in data.get("social", [])}
-    for name in sorted(expected_social - exported_social):
-        problems.append(f"social series missing from venues.json: {name}")
+    for r in sorted(social_rows, key=lambda r: r["series_name"]):
+        if r["series_name"] not in exported_social:
+            (pending if pending_ok(r, today, strict) else problems).append(f"social series missing from venues.json: {r['series_name']}")
 
     with open(seeds / "racket_vacations.csv", encoding="utf-8", newline="") as f:
         expected_vac = {r["name"] for r in csv.DictReader(f) if r["status"].strip().lower() == "verified"}

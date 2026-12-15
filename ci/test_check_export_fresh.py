@@ -17,7 +17,7 @@ p = watch_event_problems([r26, r27], two[1:], G)   # 2026 edition absent while 2
 assert len(p) == 1 and "a-2026" in p[0] and "2027-12-03" in p[0], p
 p = watch_event_problems([row("a-2026", "2026-12-05", "2026-12-06"), r27], two, G)   # wrong dates on one edition
 assert len(p) == 1 and "dates differ" in p[0], p
-# export-pending grace: a new venue_hours/venue_days row may wait for export-venues.yml; old rows, --strict and bad dates may not
+# export-pending grace: a new venue_hours/venue_days/watch_events/social_events row may wait for export-venues.yml; old rows, --strict and bad dates may not
 T = date(2026, 12, 15)
 assert pending_ok({"verified_on": "2026-12-14"}, T, False)
 assert not pending_ok({"verified_on": "2026-12-14"}, T, True)
