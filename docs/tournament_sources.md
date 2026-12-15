@@ -386,3 +386,16 @@ Last run: 2026-12-15. Added 0 events; re-dated 25 upcoming rows (same dates at s
 - **Stale-event sweep:** 25 rows set to verified 2026-12-15 (R2 TID rows with matching dates, Omnipong table tennis rows, two junior badminton rows). 31 upcoming rows 10+ days old not touched (tennis, pickleball, Mexico and BC rows belong to other parts; PPA/Golden Ticket rows read in Part 1); not yet processed: all of those.
 - **Browser-only, skipped in cloud:** Club Locker squash, Fremont Table Tennis, OCTTA schedule page (Omnipong entry forms matched instead). Event-report issues and the "Finding new event sites" searches: not read (GitHub issue listing via gh blocked here, no searches run).
 - **Environment:** raw-data release not downloadable, so no dbt build or export ran; CI decides.
+
+### Part 3 (padel, beach tennis, discovery) - Last run: 2026-12-15
+- Page-watch issue: none open. Official USA Padel list: failed (`read_usa_padel_list.js`: list did not load). Read padelusa.org/calendar by curl instead (readable, 319 rows to Dec 2027): added 8 calendar-only 2027 rows (`dates_not_confirmed`) at existing pins: The Padel Courts Jan 9-10, Pura Padel Jan 30-31 / Feb 27-28 / Mar 27-28, Taktika Carson Feb 13-14, Padel N9NE Feb 27-28, Bay Padel SF Mar 13-14, Taktika San Diego Mar 20-21. Not yet processed (next cycle starts at Apr 2027): later CA/NV rows; Padel California Oceanside (Jan 30-31, Apr 10-11), Kingdom of Padel San Diego, Chiquitas LA, P1 Padel Las Vegas (Apr 30-May 2), Evo Padel Las Vegas, Park Padel SSF, Bay Padel Marina del Rey, Padel Up Culver City, AZ/WA/UT/CO/TX rows (no pin or later than Mar).
+- Beach tennis: BTSM, OLA, BT Cali Club, Beach Tennis Love read (200): nothing dated after the seeded Dec 12 CaliClub event; one web search for beach tennis Jan 2027 found nothing; sfbeachtennis.com 404. Browser-only, skipped in cloud: Instagram handles, ITF beach calendar (a provisional 2027 ITF beach PDF exists at itftennis.com/media/17567; month headers only, not read as a source).
+- Paused until 2027-01-15: padel lead recheck, Bay Padel / Padel N9NE opening rechecks, Teq live-pin and lead rechecks, Southwest Regional recheck.
+- Discovery: Teq search found no CA/NV standing table; padel search (Phoenix, Portland, Boise, Albuquerque) found only places already pinned or in leads (Boise Padel Club, PURE Scottsdale); nothing new.
+- Dev note: cloud bootstrap needed abov/racketconnect attached; its dbt build has 1 failing test (`assert_place_sport_overrides_place_exists`, 3 MA place ids, raw bundle lacks Massachusetts files); narrow build and seed-evidence check pass.
+
+### Part 4 (Instagram sweep, social handles, player groups) - Last run: 2026-12-15
+- Instagram sweep: needs browser, not read. WebFetch on @btcaliclub returned HTTP 429 (one try, no workaround); the other provider=instagram accounts were not tried. Instagram rotation: last account covered: none (next cycle starts at @btcaliclub).
+- Social handles for new venues: not read (no browser; Instagram blocked). No player-group links added from bios.
+- Player-group recheck: paused until 2027-01-15.
+- Not yet processed: all ~66 provider=instagram accounts.
