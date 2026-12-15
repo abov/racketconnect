@@ -10,20 +10,20 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10151c" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Find where to play racket sports in the western and central US, British Columbia and parts of Mexico: tennis, pickleball, padel, beach tennis and more, with honest notes on how complete the data is.">
+<meta name="description" content="Find where to play racket sports in the western, central and northeastern US, British Columbia and parts of Mexico: tennis, pickleball, padel, beach tennis and more, with honest notes on how complete the data is.">
 <!-- Pages URL appears here and in og:url / og:image: update all three when the repo is renamed (roadmap item 1). -->
 <link rel="canonical" href="https://abov.github.io/racketconnect/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RacketConnect">
-<meta property="og:title" content="RacketConnect: where to play racket sports in the western and central US, British Columbia and parts of Mexico">
+<meta property="og:title" content="RacketConnect: where to play racket sports in the western, central and northeastern US, British Columbia and parts of Mexico">
 <meta property="og:description" content="Tennis, pickleball, padel, squash, badminton and more on one map, with honest notes on how complete the data is. Links out; no bookings or payments.">
 <meta property="og:url" content="https://abov.github.io/racketconnect/">
 <meta property="og:image" content="https://abov.github.io/racketconnect/share-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="RacketConnect logo: a racket with a map pin. Where to play racket sports in the western and central US, British Columbia and parts of Mexico.">
+<meta property="og:image:alt" content="RacketConnect logo: a racket with a map pin. Where to play racket sports in the western, central and northeastern US, British Columbia and parts of Mexico.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RacketConnect: where to play racket sports in the western and central US, British Columbia and parts of Mexico">
+<meta name="twitter:title" content="RacketConnect: where to play racket sports in the western, central and northeastern US, British Columbia and parts of Mexico">
 <meta name="twitter:description" content="Tennis, pickleball, padel, squash, badminton and more on one map, with honest notes on how complete the data is.">
 <meta name="twitter:image" content="https://abov.github.io/racketconnect/share-card.png">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.css" integrity="sha384-S+OnE5M4U3Qc2nR0RgljGrVs06xqfRg8L7uFk/pOF5+sRuSDG4oKkqKZmFrx7w09" crossorigin="anonymous">
@@ -410,7 +410,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 </head>
 <body>
-<div id="loading" role="status"><div class="spin" aria-hidden="true"></div><div id="loadmsg">Finding courts in the western and central US, British Columbia and parts of Mexico...</div></div>
+<div id="loading" role="status"><div class="spin" aria-hidden="true"></div><div id="loadmsg">Finding courts in the western, central and northeastern US, British Columbia and parts of Mexico...</div></div>
 
 <aside id="panel" aria-label="Filters and results">
   <button id="sheetHandle" type="button" aria-expanded="false" aria-controls="panel" aria-label="Show more results"><span aria-hidden="true"></span></button>
@@ -582,7 +582,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
   <ul id="list"></ul>
 </aside>
 
-<main id="map" aria-label="Map of racket-sport venues in the western and central US, British Columbia and parts of Mexico"></main>
+<main id="map" aria-label="Map of racket-sport venues in the western, central and northeastern US, British Columbia and parts of Mexico"></main>
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -590,7 +590,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
   <div class="dlg-h"><h2 id="aboutTitle">About RacketConnect</h2><button class="link" id="closeAbout" type="button">Close</button></div>
   <div class="dlg-b">
     <p class="lead">Find a court for any racket sport near you.</p>
-    <p>One free map of every racket sport in the western and central US, British Columbia and parts of Mexico, from free parks to private clubs. Each place says how sure we are and when it was last checked. We link out and never book or charge: no bookings, payments or accounts.</p>
+    <p>One free map of every racket sport in the western, central and northeastern US, British Columbia and parts of Mexico, from free parks to private clubs. Each place says how sure we are and when it was last checked. We link out and never book or charge: no bookings, payments or accounts.</p>
     <p id="aboutMexico">Mexico is a pilot: partial coverage, ZIP search is US-only.</p>
     <p id="aboutCanada">British Columbia is new: partial coverage, search by city.</p>
     <p id="aboutColorado">Colorado: partial, clubs and facilities from Overture only; public park courts and walls pending the OSM extract.</p>
@@ -606,6 +606,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
     <p class="meta" id="aboutMT">Montana: automatic pins only, research not done; pins load after the next extract.</p>
     <p class="meta" id="aboutWY">Wyoming: automatic pins only, research not done; pins load after the next extract.</p>
     <p class="meta" id="aboutLA">Louisiana: automatic pins only (OpenStreetMap and Overture, labelled inferred), research not done.</p>
+    <p class="meta" id="aboutNY">New York: automatic pins only (OpenStreetMap and Overture, labelled inferred), research not done.</p>
     <h3>For players</h3>
     <p>Find a court, see what is on to watch, and find groups to play with. <button class="link" id="aboutUse" type="button">Use the map</button></p>
     <h3>For clubs and facilities</h3>
@@ -633,7 +634,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
     <div id="playersGroups"></div>
     <h3>Apps that match players</h3>
     <div id="playersApps" class="apps"></div>
-    <p class="meta" style="margin-top:12px">Groups come from the organizer's own public page, with the date we last checked. RacketConnect stores no members, takes no sign-ups and has not checked how many players each app has in the western and central US, British Columbia or parts of Mexico. <a id="playersTell" href="#" target="_blank" rel="noopener noreferrer">Know a group we are missing?</a> (no sign-in)</p>
+    <p class="meta" style="margin-top:12px">Groups come from the organizer's own public page, with the date we last checked. RacketConnect stores no members, takes no sign-ups and has not checked how many players each app has in the western, central and northeastern US, British Columbia or parts of Mexico. <a id="playersTell" href="#" target="_blank" rel="noopener noreferrer">Know a group we are missing?</a> (no sign-in)</p>
   </div>
 </dialog>
 
@@ -679,7 +680,7 @@ import * as maplibregl from "maplibre-gl";
 // ---------- anonymous usage counts (ADR 0013) ----------
 // GoatCounter: no cookies, no personal data, honours Do Not Track. OFF until the owner sets the site code (the part before .goatcounter.com).
 // Display name and scope for text built in script. The static <title>, <meta> and About text below repeat them: change both (docs/decisions/0029).
-const BRAND = "RacketConnect", REGION = "the western and central US, British Columbia and parts of Mexico";
+const BRAND = "RacketConnect", REGION = "the western, central and northeastern US, British Columbia and parts of Mexico";
 const GOATCOUNTER_CODE = "courts";
 const ANALYTICS_ON = !!GOATCOUNTER_CODE && navigator.doNotTrack !== "1" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 // Owner visits: open the live URL with #owner once per browser to tag them (paths get an "owner" prefix, e.g. /owner/ and owner/event/...), #owner-off to stop. Nothing is stored beyond a local flag.
@@ -816,13 +817,13 @@ let sharedVenue = "";   // map id from a #venue= link, opened once the map is re
 let userPos = null, askNear = false;   // {lat, lng} after a successful "Near me"
 // Picking a country or state from the search box only zooms the map (it never filters pins); the page still opens on HOME_BOUNDS. Rough state boxes, [west, south], [east, north].
 const STATE_NAMES = {AZ: "Arizona", NM: "New Mexico", CA: "California", HI: "Hawaii", NV: "Nevada", OR: "Oregon", TX: "Texas", WA: "Washington", ID: "Idaho", UT: "Utah", CO: "Colorado",
-  MN: "Minnesota", IA: "Iowa", MO: "Missouri", AR: "Arkansas", KS: "Kansas", NE: "Nebraska", OK: "Oklahoma", SD: "South Dakota", ND: "North Dakota", MT: "Montana", WY: "Wyoming", LA: "Louisiana"};
+  MN: "Minnesota", IA: "Iowa", MO: "Missouri", AR: "Arkansas", KS: "Kansas", NE: "Nebraska", OK: "Oklahoma", SD: "South Dakota", ND: "North Dakota", MT: "Montana", WY: "Wyoming", LA: "Louisiana", NY: "New York"};
 // Stage 1 states (ADR 0050): in the region config and the search, automatic pins only, research not done (the About card says so). Reachable in the state picker even before any pin loads.
-const STAGE1 = new Set(["MN", "IA", "MO", "AR", "KS", "NE", "OK", "SD", "ND", "MT", "WY", "LA"]);
+const STAGE1 = new Set(["MN", "IA", "MO", "AR", "KS", "NE", "OK", "SD", "ND", "MT", "WY", "LA", "NY"]);
 const STATE_BOUNDS = {AZ: [[-114.9, 31.3], [-109.0, 37.0]], NM: [[-109.1, 31.3], [-103.0, 37.0]], CA: [[-124.5, 32.5], [-114.1, 42.0]], HI: [[-160.3, 18.9], [-154.8, 22.3]],
   NV: [[-120.0, 35.0], [-114.0, 42.0]], OR: [[-124.6, 42.0], [-116.4, 46.3]], TX: [[-106.7, 25.8], [-93.5, 36.6]], WA: [[-124.8, 45.5], [-116.9, 49.0]],
   ID: [[-117.3, 41.9], [-111.0, 49.1]], UT: [[-114.1, 36.9], [-109.0, 42.1]], CO: [[-109.1, 36.9], [-102.0, 41.1]],
-  MN: [[-97.3, 43.4], [-89.4, 49.5]], IA: [[-96.7, 40.3], [-90.1, 43.6]], MO: [[-95.8, 35.9], [-89.0, 40.7]], AR: [[-94.7, 32.9], [-89.6, 36.6]], KS: [[-102.1, 36.9], [-94.5, 40.1]], NE: [[-104.1, 39.9], [-95.2, 43.1]], OK: [[-103.1, 33.5], [-94.4, 37.1]], SD: [[-104.1, 42.4], [-96.4, 46.0]], ND: [[-104.1, 45.9], [-96.5, 49.1]], MT: [[-116.1, 44.3], [-104.0, 49.1]], WY: [[-111.1, 40.9], [-104.0, 45.1]], LA: [[-94.1, 28.8], [-88.7, 33.1]]};
+  MN: [[-97.3, 43.4], [-89.4, 49.5]], IA: [[-96.7, 40.3], [-90.1, 43.6]], MO: [[-95.8, 35.9], [-89.0, 40.7]], AR: [[-94.7, 32.9], [-89.6, 36.6]], KS: [[-102.1, 36.9], [-94.5, 40.1]], NE: [[-104.1, 39.9], [-95.2, 43.1]], OK: [[-103.1, 33.5], [-94.4, 37.1]], SD: [[-104.1, 42.4], [-96.4, 46.0]], ND: [[-104.1, 45.9], [-96.5, 49.1]], MT: [[-116.1, 44.3], [-104.0, 49.1]], WY: [[-111.1, 40.9], [-104.0, 45.1]], LA: [[-94.1, 28.8], [-88.7, 33.1]], NY: [[-79.8, 40.4], [-71.7, 45.1]]};
 const HOME_BOUNDS = [[-170.0, 14.0], [-52.0, 62.0]];   // the map's starting view and the "show everything" view: every U.S. state (Alaska and Hawaii included), all of Canada's south and all of Mexico (owner 2026-12-11: always open on the whole US + Canada + Mexico; before that -160.6..-85, which cut off the eastern states and Canada north of 49.3). Places to play and Events frame the same area
 const US_BOUNDS = [[-160.6, 18.5], [-108.4, 49.3]];   // the "United States" country pick: every state we cover
 let textOff = false, searchCentre = null, zips = null, places = null, hasMx = false, hasCa = false, hasGl = false, hasIs = false;   // search: textOff = the typed text is a ZIP or matched nothing, so pins follow the other filters only
@@ -2364,7 +2365,7 @@ function showSportInfo() {
 }
 // "Find people to play with" (social phase A, ADR 0015): recurring groups and open plays (the social series) plus link-outs to player-matching apps, for one sport.
 // It is a dialog with two doors: the line under the sport picker (once a sport is picked) and a link in venue popups.
-// RacketConnect stores no members and has not checked how many players each app has in the western and central US, British Columbia or parts of Mexico, so the dialog says so.
+// RacketConnect stores no members and has not checked how many players each app has in the western, central and northeastern US, British Columbia or parts of Mexico, so the dialog says so.
 // Once the map is zoomed to a place (SCOPE_ZOOM), groups, court sizes and sports follow the view; zoomed out, they cover everything.
 const SCOPE_ZOOM = 7;
 const scopeBounds = () => typeof mapReady !== "undefined" && mapReady && map.getZoom() >= SCOPE_ZOOM ? map.getBounds() : null;
@@ -2679,7 +2680,7 @@ function showAnywhere() {
   n.replaceChildren();
   if (s && s.w) n.textContent = s.wn;
   else if (none) {
-    n.append(document.createTextNode("No place for " + s.n + " is listed in the western and central US, British Columbia or parts of Mexico yet. Know one? "),
+    n.append(document.createTextNode("No place for " + s.n + " is listed in the western, central and northeastern US, British Columbia or parts of Mexico yet. Know one? "),
       el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: "Tell us about it"}), document.createTextNode("."));
   }
   syncSportMore();
@@ -2687,14 +2688,14 @@ function showAnywhere() {
 function showNoPrograms() {
   const n = $("noprog"), name = noPrograms() ? sports[state.sport].n : "";
   n.hidden = !name;
-  if (name) n.textContent = "No " + name + " clinics, lessons, classes or leagues are known in the western and central US, British Columbia or parts of Mexico, so these filters show nothing for it. Venues listed for " + name + " are regular courts of another sport.";
+  if (name) n.textContent = "No " + name + " clinics, lessons, classes or leagues are known in the western, central and northeastern US, British Columbia or parts of Mexico, so these filters show nothing for it. Venues listed for " + name + " are regular courts of another sport.";
 }
 function showWallNote() {
   const n = $("wallnote"), s = state.mode === "play" && state.sport >= 0 ? sports[state.sport] : null;
   n.hidden = !(s && s.ws);
   if (!n.hidden) {
     $("wallnote-b").textContent = "Orange pins are hitting walls where " + s.n + " can be played" + (s.ws === 2 ? " (only walls marked public; the others are left out)" : "") + ": " + fmt(s.v) + (s.v === 1 ? " place" : " places") + " so far, inferred from the wall type, not confirmed play. Wall sizes are the sport's standard, not measured at each wall. "
-      + fmt(DATA.meta.walls_unchecked || 0) + " more handball and wall courts are mapped, but their wall type was not checked, so they are left out. Walls come from OpenStreetMap, city pages and visit reports across the western and central US, British Columbia and parts of Mexico; ones nobody has mapped or reported are missing.";
+      + fmt(DATA.meta.walls_unchecked || 0) + " more handball and wall courts are mapped, but their wall type was not checked, so they are left out. Walls come from OpenStreetMap, city pages and visit reports across the western, central and northeastern US, British Columbia and parts of Mexico; ones nobody has mapped or reported are missing.";
   }
   syncSportMore();
 }

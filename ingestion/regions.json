@@ -20,6 +20,7 @@
     "MT": {"name": "montana", "bbox": [44.38, -116.05, 49.01, -104.03], "relation": null, "fips": "30", "cache": "mt_border.wkt", "defer": true},
     "WY": {"name": "wyoming", "bbox": [40.99, -111.06, 45.01, -104.05], "relation": null, "fips": "56", "cache": "wy_border.wkt", "defer": true},
     "LA": {"name": "louisiana", "bbox": [28.85, -94.05, 33.03, -88.75], "relation": 224922, "fips": "22", "cache": "la_border.wkt"},
+    "NY": {"name": "new_york", "bbox": [40.47, -79.77, 45.02, -71.78], "relation": 61320, "fips": "36", "cache": "ny_border.wkt", "defer": true},
     "HI": {"name": "hawaii", "bbox": [18.85, -160.3, 22.35, -154.75], "relation": 166563, "fips": "15", "cache": "hi_border.wkt"},
     "AZ": {"name": "arizona", "bbox": [31.33, -114.82, 37.01, -109.04], "relation": 162018, "fips": "04", "cache": "az_border.wkt"},
     "NM": {"name": "new_mexico", "bbox": [31.33, -109.06, 37.01, -103.0], "relation": 162014, "fips": "35", "cache": "nm_border.wkt"},

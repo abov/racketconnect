@@ -7,7 +7,7 @@ exposures:
     maturity: medium
     url: https://abov.github.io/racketconnect/
     description: >
-      Static MapLibre map of racket-sport venues in the western and central US, British Columbia and parts of Mexico (ADR 0014, 0028). Reads app/data/venues.json, exported from the marts by
+      Static MapLibre map of racket-sport venues in the western, central and northeastern US, British Columbia and parts of Mexico (ADR 0014, 0028). Reads app/data/venues.json, exported from the marts by
       ingestion/export_app_data.py (checked fresh in CI by ci/check_export_fresh.py).
     depends_on:
       - ref('mart_venue_finder')
