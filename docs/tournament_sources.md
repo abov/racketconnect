@@ -367,3 +367,6 @@ Last run: 2026-12-02 (cycle 2026-12-01 already merged). Added 0 events, 1 pin (P
 ## British Columbia: Victoria and Okanagan (2026-12-15)
 - Club pages: kelownabadminton.ca (membership and junior training dates, no drop-in times); vernonpickleball.ca (Marshall Fields complex; CourtReserve links for open play); pentictontennisclub.com (675 Marina Way; visitor pass and season dates). Pickleball Canada Victoria Regional club page returned a bot check.
 - Directories: ASRC club listing for Victoria Squash Club (phone only). Oak Bay racquet sports drop-in PDFs (Fall 2026 PDF returned 404; check the live Oak Bay recreation page instead).
+
+## British Columbia: Kootenays (2026-12-15)
+- Pickleball Canada club pages (Invermere 1057, Kimberley 1039); pickleballfernie.org; Cranbrook Rally in the Rockies (Aug 29 2026, past); Nelson Pickleball Club blog (2017-2022 posts only, not current); Nelson Squash Club news; Tennis BC community leagues (province-wide); Tourism Fernie; Bounce and Pickleheads listings (aggregators, leads only).
