@@ -2,6 +2,8 @@
 
 Date: 2026-12-01. Status: accepted (owner 2026-12-01). Slice 1 built 2026-12-01 (Today filter in Watch & Social); venue "Open now" from OSM hours was already live (#1134, `app/opening-hours.js`).
 
+Update 2026-12-14: venue days without times (days-only seed, parser, picker states and labels): ADR 0053, proposed.
+
 Update 2026-12-08: `venue_hours.csv` (Slice 5 below) is built; the venue day/time picker was already built (Slice 2 below); series now also get "On now" (Slice 3).
 
 Update 2026-12-04: the "Open play today" and "Open play tonight" venue filter chips were removed from the Filters popover (owner request); "Open at a time" stays. The Watch & Social Today chip is unchanged.
