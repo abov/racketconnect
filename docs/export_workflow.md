@@ -11,7 +11,7 @@
 - **Live check (2026-12-04):** `live-events-watch.yml` runs every 12 hours and `ci/check_live_events.py` compares the upcoming rows of `watch_events.csv` on main with the deployed `data/venues.json`. A row missing, or with other dates, for more than 30 hours fails the run and opens or updates one issue ("Live map is missing upcoming events from the seeds"). It catches a failed export run, an unmerged export PR and a failed Pages deploy. Why: a beach tennis tournament sat in the seeds for nine days before it reached the map.
 - **What still needs a local export:** a change the owner wants live before the workflow finishes; a new region, sport or monthly refresh (ADR 0041 decision 3).
 
-- **What the map downloads:** `pages.yml` and CI split `venues.json` into `map.json` + `details.json` (`ingestion/split_app_data.py`); `node ci/test_split_data.js --measure` checks the round trip and the map.json size budget (`docs/scale.md`, Map payload).
+- **What the map downloads:** `pages.yml` and CI split `venues.json` into `pins.json` + `map.json` + `details.json` (`ingestion/split_app_data.py`); `node ci/test_split_data.js --measure` checks the round trip and the size budgets (pins.json alone, pins.json + map.json) (`docs/scale.md`, Map payload).
 
 ## Export release (P0, dual-write)
 Step one of "publish the export, don't commit it". Besides the PR above (unchanged: committed `venues.json` + `changes.json`, `pages.yml`, CI gates), every successful run also publishes the pair to this repo's public `export` release.

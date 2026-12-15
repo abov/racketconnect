@@ -27,14 +27,14 @@ Venues merge OSM courts, Overture places and manual pins. Names are confirmed or
 
 ## Export and publish
 
-- `make app-data` runs `export_app_data.py`, which writes `app/data/venues.json` (committed). It then runs `split_app_data.py`, which writes `map.json` (pins, loaded first) and `details.json` (popup fields). Those two split files are not committed.
+- `make app-data` runs `export_app_data.py`, which writes `app/data/venues.json` (committed). It then runs `split_app_data.py`, which writes `pins.json` (pin positions, status and sport: the first file), `map.json` (list, search, filters) and `details.json` (popup fields). Those three split files are not committed.
 - `export-venues.yml` runs twice a day when a data change (seeds, models, macros, the export script) has merged to main since the last export. It opens a PR with the refreshed `venues.json`.
 - `pages.yml` deploys `app/` and the dbt docs to GitHub Pages on pushes that touch its listed paths, once a day, and by hand.
 - Phone numbers are never exported. Home-like pins show no street.
 
 ## Readers
 
-- **Static map** (`app/`, MapLibre) loads `map.json`, then `details.json`. The Ask box (`app/ask.js`) is rule-based: it answers only from `venues.json`, with no model and no database in the browser.
+- **Static map** (`app/`, MapLibre) loads `pins.json` and `map.json` together (an unfiltered map draws its pins from `pins.json` before `map.json` arrives), then `details.json`. The Ask box (`app/ask.js`) is rule-based: it answers only from `venues.json`, with no model and no database in the browser.
 - **`dashboard/`** (Evidence): quality, usage and ops pages.
 - **`chatbot/`**: a prototype that calls the Claude API with tools over `venues.json`.
 

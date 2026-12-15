@@ -64,7 +64,7 @@ jobs:
       - run: npm run sources && npm run build
         working-directory: dashboard
       - run: mkdir -p app/dashboard && cp -r dashboard/build/. app/dashboard/
-      # The map loads venues.json in two parts: map.json (pins, list, search, filters) first, details.json after. Not committed; the test checks they rebuild venues.json exactly.
+      # The map loads venues.json in three parts: pins.json (pins; an unfiltered map draws them first) with map.json (list, search, filters), then details.json. Not committed; the test checks they rebuild venues.json exactly.
       - run: python ingestion/split_app_data.py && node ci/test_split_data.js
       # Retries after pauses for GitHub API rate-limit blips ("Get Pages site failed"); fails the job if all three attempts fail.
       - id: configure_pages

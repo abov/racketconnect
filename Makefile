@@ -113,7 +113,7 @@ docs:
 	$(DBT) docs generate && $(DBT) docs serve
 
 
-app-data:        ## export the venue finder to app/data/venues.json for the map (+ its uncommitted split, map.json and details.json, that the map loads)
+app-data:        ## export the venue finder to app/data/venues.json for the map (+ its uncommitted split, pins.json, map.json and details.json, that the map loads)
 	$(PY) ingestion/export_app_data.py
 	$(PY) ingestion/split_app_data.py
 

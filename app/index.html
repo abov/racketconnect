@@ -1322,7 +1322,9 @@ function createMap() {
   map.once("style.load", () => { if (map.getLayer("natural_earth")) map.removeLayer("natural_earth"); if (map.getSource("ne2_shaded")) map.removeSource("ne2_shaded"); });
   styleReady = new Promise(res => map.once("style.load", res));
 }
-let earlyPins = 0;   // venues drawn from pins.json before map.json arrived (0 = none)
+let earlyPins = 0;   // venues drawn from pins.json before map.json arrived (0 = none, or replaced since)
+// Every venue shown = the early pins already (same features): skip the setData. Each setData re-clusters 32k points in the worker (~0.6 s on a slow phone) and delays the first draw.
+function setPins(list) { if (earlyPins && list.length === earlyPins) return; earlyPins = 0; map.getSource("v").setData(geojson(list)); }
 function addPinLayers(data) {   // outlines, the "v" source and the pin layers, once: from pins.json (early pins) or from the full data, whichever is first
     map.resize();                                                  // the grid may not have settled when the map was created
     map.fitBounds(HOME_BOUNDS, {padding: 20, animate: false});
@@ -1352,12 +1354,12 @@ function addPinLayers(data) {   // outlines, the "v" source and the pin layers, 
                             "circle-color": ["case", ["==", ["get", "h"], 1], "#b45309", ["==", ["get", "h"], 2], "#6e7781", [">=", ["get", "up"], 1], "#fff", ["match", ["get", "q"], "c", "#1a7f37", "p", "#0969da", "i", "#d4a72c", "#8c959f"]]}});   // h 1 / 2 = a hitting-wall venue (orange; grey when access is restricted), one pin layer for both kinds; up 1 = confirmed but not open yet: hollow ring; up 2 = only reported by a directory: lighter, grey ring
     // Sport glyph inside the pin from zoom ~15 (polish PR 6). Pin colour still carries the status; the glyph is a second, redundant cue.
     // Dark glyph (#1f2328) on gold, grey and hollow rings, white only on green and blue: every pin colour has the glyph at >= 4.5:1 (white on grey was 3.04, dark on grey is 5.2).
-    map.addLayer({id: "pts-glyph", type: "symbol", source: "v", filter: ["!", ["has", "point_count"]],
+    map.addLayer({id: "pts-glyph", type: "symbol", source: "v", minzoom: 15.5, filter: ["!", ["has", "point_count"]],
       layout: {"icon-image": ["concat", "g-", ["get", "g"], ["case", [">=", ["get", "up"], 1], "-d", [">", ["get", "h"], 0], "-w", ["match", ["get", "q"], ["c", "p"], "-w", "-d"]]],
                "icon-size": ["interpolate", ["linear"], ["zoom"], 15.5, 0.85, 16, 1, 17, 1.1], "icon-allow-overlap": true, "icon-ignore-placement": true},   // from 15.5, 13.6 px there and 16 px at zoom 16 (was 11 / 13.6), still inside the 22-24 px pin
       paint: {"icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.5, 0, 16, 1]}});
     // The glyph shows the sport, not the status (most pins are tennis), so confirmed and guessed names also get a small tick / "?" badge: a shape cue for people who cannot tell green from blue or gold. Rings (not open yet) are already hollow.
-    map.addLayer({id: "pts-status", type: "symbol", source: "v", filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "up"], 0], ["==", ["get", "h"], 0], ["in", ["get", "q"], ["literal", ["c", "i"]]]],
+    map.addLayer({id: "pts-status", type: "symbol", source: "v", minzoom: 15.5, filter: ["all", ["!", ["has", "point_count"]], ["==", ["get", "up"], 0], ["==", ["get", "h"], 0], ["in", ["get", "q"], ["literal", ["c", "i"]]]],
       layout: {"icon-image": ["concat", "st-", ["get", "q"]], "icon-offset": [9, -9], "icon-size": ["interpolate", ["linear"], ["zoom"], 15.5, 0.8, 17, 1], "icon-allow-overlap": true, "icon-ignore-placement": true},
       paint: {"icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.5, 0, 16, 1]}});
     addPinGlyphs();
@@ -1366,7 +1368,7 @@ function initMap() {
   if (!styleReady) createMap();
   styleReady.then(() => {                                          // as soon as the style is ready (and the data), without waiting for every basemap tile
     if (!map.getSource("v")) addPinLayers(geojson(current));
-    else if (!(earlyPins && current.length === earlyPins)) map.getSource("v").setData(geojson(current));   // every venue shown = the early pins already (same features)
+    else if (!earlyPins) setPins(current);                          // early pins up: refresh() below (applyMode) sets the full list, once
     map.on("click", "clusters", e => {
       const f = map.queryRenderedFeatures(e.point, {layers: ["clusters"]})[0];
       map.getSource("v").getClusterExpansionZoom(f.properties.cluster_id).then(z => map.easeTo({center: f.geometry.coordinates, zoom: z + 0.5}));
@@ -2057,7 +2059,7 @@ function refresh() {
     renderWiz(); writeHash(); return;
   }
   current = filtered();
-  if (mapReady) map.getSource("v").setData(geojson(current));   // before that, initMap sets it (early pins from pins.json may already be there)
+  if (mapReady) setPins(current);   // before that, initMap sets it (early pins from pins.json may already be there)
   if (mapReady) setLayersFor(state.mode);
   showWallNote(); syncSolo();
   showNoPrograms();
