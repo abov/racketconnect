@@ -8,7 +8,7 @@
     "ID": {"name": "idaho", "bbox": [41.99, -117.24, 49.00, -111.04], "relation": 162116, "fips": "16", "cache": "id_border.wkt"},
     "UT": {"name": "utah", "bbox": [37.00, -114.05, 42.00, -109.04], "relation": 161993, "fips": "49", "cache": "ut_border.wkt"},
     "CO": {"name": "colorado", "bbox": [36.99, -109.06, 41.00, -102.04], "relation": 161961, "fips": "08", "cache": "co_border.wkt"},
-    "MN": {"name": "minnesota", "bbox": [43.49, -97.23, 49.39, -89.48], "relation": 165471, "fips": "27", "cache": "mn_border.wkt", "defer": true},
+    "MN": {"name": "minnesota", "bbox": [43.49, -97.23, 49.39, -89.48], "relation": 165471, "fips": "27", "cache": "mn_border.wkt"},
     "IA": {"name": "iowa", "bbox": [40.37, -96.63, 43.51, -90.14], "relation": 161650, "fips": "19", "cache": "ia_border.wkt"},
     "MO": {"name": "missouri", "bbox": [35.99, -95.77, 40.62, -89.09], "relation": 161638, "fips": "29", "cache": "mo_border.wkt", "defer": true},
     "AR": {"name": "arkansas", "bbox": [33.0, -94.62, 36.5, -89.64], "relation": null, "fips": "05", "cache": "ar_border.wkt", "defer": true},
