@@ -12,11 +12,13 @@
 --                  racquet-sport lesson/court record (not a club, resort, league or gym: those are often a different business next door,
 --                  e.g. Walnut Creek Racquet Club beside Heather Farm Park) and its name does not say another sport. Gold set, third slice.
 --   sport guard    the distance rule never joins a place whose own name says an indoor sport (table tennis, badminton, squash,
---                  racquetball: `indoor_name_sports`) to an OSM venue whose courts are tagged only with other sports and are all outdoor. Colorado gold slice:
+--                  racquetball, pickleball: `indoor_name_sports`) to an OSM venue whose courts are tagged only with other sports and are all outdoor. Colorado gold slice:
 --                  Table Tennis Connections (indoor, Boys & Girls Club, Fort Collins) had joined a school tennis court 68 m away.
 --                  Name only (an Overture category alone, "Swim & Racquet" filed as racquetball_court, is too loose), and not when the name
 --                  also names a venue sport ("Squash y Tenis TERNI") or shares the court's street address (Bintang Badminton, The Hub) or lies inside its park/community-centre parent (West Newport Park); pickleball/padel next to
---                  tennis courts stay joined (often the same courts, or OSM misses the second sport).
+--                  tennis courts stay joined (often the same courts, or OSM misses the second sport),
+--                  except a pickleball name without court(s)/cancha more than 50 m off (New York gold slice: Gotham Pickleball, 4 indoor
+--                  courts, had joined an outdoor Gantry Plaza State Park tennis court 91 m away); padel is not guarded.
 --   non-racket guard  the distance rule never joins a place whose name says a non-racket sport or activity (skate park, BMX,
 --                  baseball, soccer, hockey, ...: `non_racket_words`) and names no racket sport or court: Detroit Lakes Skate Park Association,
 --                  an Overture tennis_court, had joined a pickleball court 70 m away (MN gold slice). "Levelland Skate Park and Tennis Courts" stays joined.
@@ -29,7 +31,8 @@
 {% set inside_max_area = var('place_inside_max_bbox_deg2') %}
 {% set not_inside_words = ['club','resort','country','association','society','league','federation','table','ping','badminton','squash','racquetball','handball'] %}
 {% set inside_categories = ['tennis_court','fitness_trainer','sports_and_recreation','sport_or_recreation_club','pickleball_court','park'] %}
-{% set indoor_name_sports = ['Table Tennis','Badminton','Squash','Racquetball'] %}
+{% set indoor_name_sports = ['Table Tennis','Badminton','Squash','Racquetball','Pickleball'] %}
+{% set pickleball_guard_min_m = 50 %}
 {% set non_racket_words = ['skate','bmx','baseball','softball','soccer','football','hockey','lacrosse','rugby'] %}
 {% set racket_words = ['tennis','tenis','pickle','padel','pádel','paddle','racquet','racket','badminton','squash','ping pong','court','cancha'] %}
 {% set cell = name_radius / 80000.0 %}
@@ -79,13 +82,17 @@ venue_all_outdoor as (
     having bool_and(c.setting in ('outdoor', 'likely_outdoor'))
 ),
 
--- indoor sports a place's own name says (distinctive search term, whatever its Overture category), and the name with that term cut out
+-- indoor sports a place's own name says (distinctive search term, whatever its Overture category), and the name with that term cut out.
+-- Pickleball is mostly played outdoors on (or beside) tennis courts that OSM tags tennis only, so it counts only for a name that does not
+-- say court(s)/cancha ("Pickleball Courts" at a park stays joined) and only beyond `pickleball_guard_min_m` (guard_min_m).
 place_name_sports as (
-    select p.place_id, s.sport_id, replace(p.name_norm, ' ' || t.term || ' ', ' ') as rest_norm
+    select p.place_id, s.sport_id, replace(p.name_norm, ' ' || t.term || ' ', ' ') as rest_norm,
+           case when trim(t.sport) = 'Pickleball' then {{ pickleball_guard_min_m }} else 0 end as guard_min_m
     from {{ ref('stg_overture_places') }} p
     join {{ ref('sport_search_terms') }} t on p.name_norm like '% ' || t.term || ' %' and t.reliability = 'distinctive'
     join {{ ref('dim_sport') }} s on s.sport_name = trim(t.sport)
     where trim(t.sport) in ({% for x in indoor_name_sports %}'{{ x }}'{{ ',' if not loop.last }}{% endfor %})
+      and not (trim(t.sport) = 'Pickleball' and (p.name_norm like '% court%' or p.name_norm like '% cancha%'))
 ),
 
 -- the place does not conflict with the venue when its name also names one of the venue's sports ("Squash y Tenis TERNI",
@@ -144,7 +151,7 @@ ruled as (
            case when distance_m <= {{ radius }}
                      and candidates.place_id not in (select place_id from non_racket_places)
                      -- sport guard: the place's name says an indoor sport the venue's tagged courts do not carry
-                     and (same_address or inside_park or not (exists (select 1 from place_name_sports n where n.place_id = candidates.place_id)
+                     and (same_address or inside_park or not (exists (select 1 from place_name_sports n where n.place_id = candidates.place_id and candidates.distance_m > n.guard_min_m)
                               and exists (select 1 from venue_sports v where v.venue_id = candidates.venue_id)
                               and candidates.venue_id in (select venue_id from venue_all_outdoor)
                               and not exists (select 1 from place_venue_sport_ok o

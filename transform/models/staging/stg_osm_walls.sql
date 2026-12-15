@@ -5,7 +5,37 @@
 -- or official source in manual_walls.csv, or an imagery read in osm_wall_overrides.csv (`inferred`, evidence + date). Backboard stays
 -- 'backboard' when the name or tags say so.
 -- Blank lit / fee means unknown (never read as no). The pin is the mapped feature, so the location is exact.
-with base as (
+-- The sports-centre outline check is grid-bucketed (macros/grid.sql): each centre probes its own and the 8 neighbouring
+-- 0.001 deg cells (the cell covers the 0.00045 / 0.00055 deg box on both axes).
+{% set cell = 0.001 %}
+with pitches as (
+    select lat, lon, {{ grid_cell('lat', cell) }} as cy, {{ grid_cell('lon', cell) }} as cx
+    from {{ source('raw', 'osm_walls') }}
+    where leisure = 'pitch'
+),
+
+centre_probes as (
+    select w.osm_type, w.osm_id, w.lat, w.lon,
+           {{ grid_cell('w.lat', cell) }} + dy.d as ny,
+           {{ grid_cell('w.lon', cell) }} + dx.d as nx
+    from {{ source('raw', 'osm_walls') }} w
+    cross join {{ grid_offsets() }} dy
+    cross join {{ grid_offsets() }} dx
+    where w.leisure = 'sports_centre'
+),
+
+-- (osm_type, osm_id) is unique in raw.osm_walls, so it names the centre row
+outline_centres as (
+    select distinct c.osm_type, c.osm_id
+    from centre_probes c
+    join pitches p
+        on p.cy = c.ny
+       and p.cx = c.nx
+       and abs(p.lat - c.lat) < 0.00045
+       and abs(p.lon - c.lon) < 0.00055
+),
+
+base as (
 select
     'osm-' || osm_type || '-' || cast(cast(osm_id as bigint) as varchar)                      as wall_key,
     md5('wall/osm-' || osm_type || '-' || cast(cast(osm_id as bigint) as varchar))            as wall_id,
@@ -46,9 +76,7 @@ select
     {{ region_code('region') }}                                                               as region
 from {{ source('raw', 'osm_walls') }} w
 -- A sports-centre area with wall pitches mapped inside it (about 50 m) is their outline, not another wall. An area with none stays.
-where not (coalesce(w.leisure, '') = 'sports_centre' and exists (
-    select 1 from {{ source('raw', 'osm_walls') }} p
-    where p.leisure = 'pitch' and abs(p.lat - w.lat) < 0.00045 and abs(p.lon - w.lon) < 0.00055))
+where not exists (select 1 from outline_centres x where x.osm_type = w.osm_type and x.osm_id = w.osm_id)
 )
 
 select

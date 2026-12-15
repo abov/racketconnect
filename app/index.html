@@ -306,6 +306,8 @@ try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("c
   .st.covered { color: var(--ok); border-color: var(--ok); } .st.sparse { color: var(--warn); border-color: var(--warn); }
   .st.tagged_none_found, .st.not_found, .st.possible_only { color: var(--bad); border-color: var(--bad); }
   #loading { position: fixed; inset: 0; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; text-align: center; padding: 0 24px; background: var(--bg); z-index: 5; color: var(--muted); }
+  #loading.early { inset: auto auto 16px 50%; transform: translateX(-50%); flex-direction: row; gap: 8px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; box-shadow: var(--shadow); font-size: 13px; pointer-events: none; white-space: nowrap; }   /* pins already drawn from pins.json: a small note, the map stays usable */
+  #loading.early .spin { width: 14px; height: 14px; border-width: 2px; }
   .spin { width: 28px; height: 28px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent); animation: spin .8s linear infinite; }
   @keyframes spin { to { transform: rotate(360deg); } }
   #list li.empty { padding: 20px 16px; text-align: center; color: var(--muted); border-bottom: 0; }
@@ -404,6 +406,8 @@ try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("c
 <script>
 // Start the pin data download now, alongside the map library, not after it. map.json holds what pins, list, search and filters need;
 // details.json (addresses, links, notes) follows once the map shows (ingestion/split_app_data.py). null = not there: fall back to venues.json.
+// pins.json (2026-12-15) is the small first file: on an unfiltered map (#all, what Skip opens) the pins draw from it before map.json arrives.
+window.CC_PINS = fetch("data/pins.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null);
 window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null);
 // "Popular on RacketConnect" (ADR 0048): city / sport-in-city venue-open counts over the last 30 days, written by ingestion/popular_views.py with only the
 // entries at or above its threshold, rounded down. Empty or missing = no tag anywhere. Views of a place, not play and not "busy".
@@ -1295,8 +1299,13 @@ function wallNode(v) {
 
 // ---------- map ----------
 let map, popup, current = [], mapReady = false, viewEv = [], viewSoc = [], viewTrips = [], shownVenue = null;   // shownVenue: the pin whose popup is open (the ask box answers "this place" from it)
+// One pin rule for the early pins (pins.json, before map.json) and the full ones: up 1 = not open yet, 2 = directory-only; g = sport family; h = hitting wall (2 = restricted access)
+const pinFeature = (k, q, x, y, up, ul, g, wallAc) => ({type: "Feature", id: k, properties: {k, q, up: up ? (ul ? 2 : 1) : 0, g, h: wallAc === undefined ? 0 : wallAccess({ac: wallAc}) === "restricted" ? 2 : 1}, geometry: {type: "Point", coordinates: [x, y]}});
 function geojson(list) {
-  return {type: "FeatureCollection", features: list.map(v => ({type: "Feature", id: v.k, properties: {k: v.k, q: v.q, up: v.up ? (v.ul ? 2 : 1) : 0, g: pinFamily(v), h: isWall(v) ? (wallAccess(v.hw) === "restricted" ? 2 : 1) : 0}, geometry: {type: "Point", coordinates: [v.x, v.y]}}))};
+  return {type: "FeatureCollection", features: list.map(v => pinFeature(v.k, v.q, v.x, v.y, v.up, v.ul, pinFamily(v), isWall(v) ? v.hw.ac : undefined))};
+}
+function earlyGeojson(e) {   // pins.json (VenueData.decodePins): s = main sport, the same rule as pinFamily (ci/test_split_data.js checks it)
+  return {type: "FeatureCollection", features: e.list.map(v => pinFeature(v.k, v.q, v.x, v.y, v.up, v.ul, v.ha !== undefined ? "wall" : v.s >= 0 ? familyOf(e.sn[v.s]) : "other", v.ha))};
 }
 let styleReady = null;   // the basemap's style.load; the map is made before the venue data arrives, so the two download side by side
 function createMap() {
@@ -1313,9 +1322,8 @@ function createMap() {
   map.once("style.load", () => { if (map.getLayer("natural_earth")) map.removeLayer("natural_earth"); if (map.getSource("ne2_shaded")) map.removeSource("ne2_shaded"); });
   styleReady = new Promise(res => map.once("style.load", res));
 }
-function initMap() {
-  if (!styleReady) createMap();
-  styleReady.then(() => {                                          // as soon as the style is ready (and the data), without waiting for every basemap tile
+let earlyPins = 0;   // venues drawn from pins.json before map.json arrived (0 = none)
+function addPinLayers(data) {   // outlines, the "v" source and the pin layers, once: from pins.json (early pins) or from the full data, whichever is first
     map.resize();                                                  // the grid may not have settled when the map was created
     map.fitBounds(HOME_BOUNDS, {padding: 20, animate: false});
     map.addSource("state-outline", {type: "geojson", data: "data/state_outline.json"});   // covered-state lines (US Census, simplified); drawn under the pins
@@ -1330,7 +1338,7 @@ function initMap() {
     map.addSource("is-gl-outline", {type: "geojson", data: "data/is_gl_outline.json"});   // Iceland's 8 regions and Greenland's 5 municipalities (Overture divisions, simplified); outline only, no pins; same light line
     map.addLayer({id: "is-gl-outline-line", type: "line", source: "is-gl-outline",
                   paint: {"line-color": "#2f6f5e", "line-width": 0.5, "line-opacity": 0.35}});
-    map.addSource("v", {type: "geojson", data: geojson(current), cluster: true, clusterRadius: 38, clusterMaxZoom: 13});
+    map.addSource("v", {type: "geojson", data, cluster: true, clusterRadius: 38, clusterMaxZoom: 13});
     map.addLayer({id: "clusters", type: "circle", source: "v", filter: ["has", "point_count"],
       paint: {"circle-color": "#cfe0f1", "circle-opacity": 0.78, "circle-stroke-color": "#6f95bd", "circle-stroke-width": 1.5, "circle-stroke-opacity": 0.9,
               "circle-radius": ["step", ["get", "point_count"], 14, 25, 18, 150, 23, 600, 29]}});
@@ -1353,6 +1361,12 @@ function initMap() {
       layout: {"icon-image": ["concat", "st-", ["get", "q"]], "icon-offset": [9, -9], "icon-size": ["interpolate", ["linear"], ["zoom"], 15.5, 0.8, 17, 1], "icon-allow-overlap": true, "icon-ignore-placement": true},
       paint: {"icon-opacity": ["interpolate", ["linear"], ["zoom"], 15.5, 0, 16, 1]}});
     addPinGlyphs();
+}
+function initMap() {
+  if (!styleReady) createMap();
+  styleReady.then(() => {                                          // as soon as the style is ready (and the data), without waiting for every basemap tile
+    if (!map.getSource("v")) addPinLayers(geojson(current));
+    else if (!(earlyPins && current.length === earlyPins)) map.getSource("v").setData(geojson(current));   // every venue shown = the early pins already (same features)
     map.on("click", "clusters", e => {
       const f = map.queryRenderedFeatures(e.point, {layers: ["clusters"]})[0];
       map.getSource("v").getClusterExpansionZoom(f.properties.cluster_id).then(z => map.easeTo({center: f.geometry.coordinates, zoom: z + 0.5}));
@@ -2043,7 +2057,7 @@ function refresh() {
     renderWiz(); writeHash(); return;
   }
   current = filtered();
-  if (map.getSource("v")) map.getSource("v").setData(geojson(current));
+  if (mapReady) map.getSource("v").setData(geojson(current));   // before that, initMap sets it (early pins from pins.json may already be there)
   if (mapReady) setLayersFor(state.mode);
   showWallNote(); syncSolo();
   showNoPrograms();
@@ -2868,13 +2882,24 @@ function loadDetails() {
 }
 // map.json (started in <head>) when the split files are there: the live site, or locally after make app-data. Otherwise the full venues.json, which has everything.
 function loadVenueData() {
-  return (window.CC_CORE || Promise.resolve(null)).then(core => {
-    if (core && core.vc && window.VenueData) return VenueData.decodeCore(core);
+  return Promise.all([window.CC_CORE, window.CC_PINS]).then(([core, pins]) => {
+    if (core && core.vc && window.VenueData && (core.vc.dy || pins)) return VenueData.decodeCore(core, pins);
     detailsDone = true; detailsP = Promise.resolve();
     return fetch("data/venues.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
   });
 }
 try { createMap(); } catch (e) { /* the map library did not load; initMap() tries again and the error shows on the loading screen */ }
+// Early pins: on an unfiltered map (#all, what Skip opens, or no link and no saved search) every venue is a pin, so pins.json alone can draw them
+// before map.json arrives. Any filter, search, shared place or saved search waits for the full data, so a pin a filter would hide never shows.
+{ const h = location.hash.slice(1);
+  if ((h === "all" || (!h && store.get("hash", "") === "")) && styleReady && window.CC_PINS && window.VenueData)
+    Promise.all([window.CC_PINS, styleReady]).then(([p]) => {
+      if (!p || map.getSource("v") || !$("loading")) return;
+      const e = VenueData.decodePins(p);
+      addPinLayers(earlyGeojson(e)); earlyPins = e.list.length;
+      $("loading").classList.add("early"); $("loadmsg").textContent = "Loading the list and filters..."; $("panel").inert = true;   // the map is usable; the panel waits for map.json
+    }).catch(() => {});
+}
 loadVenueData().then(async d => {
   DATA = d; sports = d.sports; venues = d.venues; HAS_UNLIT = venues.some(v => v.f & 16); HAS_PAID = venues.some(v => v.f & 32); events = d.events || []; socials = d.social || []; platforms = d.platforms || []; gear = d.gear || []; /* d.hours stays in DATA */
   linkLeagueSeries();
@@ -2902,8 +2927,8 @@ loadVenueData().then(async d => {
   const askParam = new URLSearchParams(location.search).get("ask");   // ?ask opens the box (the old Ask the data page sends visitors here); ?ask=<question> asks it
   if (askBox && askParam !== null) { if (askParam.trim()) askBox.ask(askParam.slice(0, 200)); else askBox.open(); }
   if (state.mode === "watch") renderWatchList();
-  $("loading").remove();
-}).catch(err => { document.querySelector("#loading .spin")?.remove(); $("loadmsg").textContent = "Could not load the venue data (" + err.message + "). If you opened this file directly, serve the folder with a web server."; });
+  $("loading").remove(); $("panel").inert = false;
+}).catch(err => { $("loading").classList.remove("early"); document.querySelector("#loading .spin")?.remove(); $("loadmsg").textContent = "Could not load the venue data (" + err.message + "). If you opened this file directly, serve the folder with a web server."; });
 </script>
 </body>
 </html>

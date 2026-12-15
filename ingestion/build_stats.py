@@ -91,15 +91,15 @@ def overture_numbers() -> dict:
 
 
 def load_numbers() -> dict:
-    """What a phone downloads before the map shows pins (data/map.json, ingestion/split_app_data.py) vs the whole export, gzipped as
+    """What a phone downloads before the map shows pins (data/pins.json, ingestion/split_app_data.py) vs the whole export, gzipped as
     GitHub Pages serves it, and the time saved at Lighthouse's mobile test speed (1.6 Mbps). An estimate, not a field measurement."""
     import gzip
     from split_app_data import j, split
 
     full = VENUES.read_bytes()
-    core, det = split(json.loads(full))
+    core, det, pins = split(json.loads(full))
     gz = lambda b: len(gzip.compress(b, 6))
-    whole, first = gz(full), gz(j(core).encode("utf-8"))
+    whole, first = gz(full), gz(j(pins).encode("utf-8"))
     return {"export_gz_kb": round(whole / 1000), "first_gz_kb": round(first / 1000), "details_gz_kb": round(gz(j(det).encode("utf-8")) / 1000),
             "saved_s_slow4g": round((whole - first) * 8 / 1638400, 1)}
 

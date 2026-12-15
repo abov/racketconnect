@@ -1,4 +1,4 @@
-"""Split app/data/venues.json into the two files the map loads: data/map.json first, data/details.json after.
+"""Split app/data/venues.json into the three files the map loads: data/pins.json first, data/map.json, then data/details.json.
 
 Why (2026-11-25): phones downloaded and parsed the whole 6 MB venues.json before the map showed anything. The map needs
 only what draws pins, the list, search and filters; addresses, website links, notes and ids wait until a popup opens.
@@ -10,10 +10,14 @@ only what draws pins, the list, search and filters; addresses, website links, no
   few shapes; cut map.json 3.9 -> 2.5 MB raw, 568 -> 525 KB gzip at 32k venues), and every other field as a sparse
   {index: value} map (a missing key means "not known", so it stays missing). A field not listed
   in DETAIL goes here, so a new export field is never lost.
+- pins.json (2026-12-15): what the first pins draw from, so an unfiltered map shows pins before map.json arrives: `len`,
+  `dy`/`dx`/`q` (moved here from map.json, not copied), `s` = each venue's main sport (index into `sn`, the sport names; the
+  first sport with the most courts, the map's pin glyph rule; -1 none), `up`/`ul` = indexes of not-yet-open / directory-only
+  venues, `ha` = {index: wall access} for hitting-wall venues (kd "w"; "" = not known).
 - details.json: the DETAIL fields the same way (`i` ids, `a`, `w` website URLs, `s`, ... ).
-app/venue-data.js turns both back into venue objects; ci/test_split_data.js checks the round trip equals venues.json exactly.
+app/venue-data.js turns them back into venue objects; ci/test_split_data.js checks the round trip equals venues.json exactly.
 
-Neither file is committed (.gitignore): venues.json stays the one source. `make app-data` and the Pages workflow run this.
+None of them is committed (.gitignore): venues.json stays the one source. `make app-data` and the Pages workflow run this.
 Usage: python ingestion/split_app_data.py [--src app/data/venues.json] [--out app/data]
 """
 import argparse
@@ -37,7 +41,16 @@ def to_int(v: float) -> int:
     return n
 
 
-def split(doc: dict) -> tuple[dict, dict]:
+def main_sport(p: list) -> int:
+    """The first sport with the most courts (missing = 0): index.html's pinFamily, a stable sort by courts, descending."""
+    best, most = -1, None
+    for row in p:
+        if most is None or (row[1] or 0) > most:
+            best, most = row[0], row[1] or 0
+    return best
+
+
+def split(doc: dict) -> tuple[dict, dict, dict]:
     venues = doc["venues"]
     vc: dict = {"len": len(venues)}
     for k in DENSE:
@@ -49,7 +62,10 @@ def split(doc: dict) -> tuple[dict, dict]:
     for v in venues:
         y, x = to_int(v["y"]), to_int(v["x"])
         dy.append(y - py); dx.append(x - px); py, px = y, x
-    vc["dy"], vc["dx"] = dy, dx
+    pins = {"len": len(venues), "dy": dy, "dx": dx, "q": vc.pop("q"), "s": [main_sport(v["p"]) for v in venues],
+            "sn": [sp["n"] for sp in doc["sports"]],
+            "up": [n for n, v in enumerate(venues) if v.get("up")], "ul": [n for n, v in enumerate(venues) if v.get("ul")],
+            "ha": {n: (v.get("hw") or {}).get("ac") or "" for n, v in enumerate(venues) if v.get("kd") == "w"}}
     vc["w"] = [n for n, v in enumerate(venues) if v.get("w")]
     shapes: dict[str, int] = {}
     vc["pp"], vc["p"] = [], []
@@ -71,7 +87,7 @@ def split(doc: dict) -> tuple[dict, dict]:
             dest[k] = {n: v[k] for n, v in enumerate(venues) if k in v}   # absent means "not known", so keep it absent
     core = {k: val for k, val in doc.items() if k != "venues"}
     core["vc"] = vc
-    return core, det
+    return core, det, pins
 
 
 def main() -> None:
@@ -80,11 +96,12 @@ def main() -> None:
     ap.add_argument("--out", default=str(ROOT / "app" / "data"))
     a = ap.parse_args()
     doc = json.loads(Path(a.src).read_text(encoding="utf-8"))
-    core, det = split(doc)
+    core, det, pins = split(doc)
     out = Path(a.out)
+    (out / "pins.json").write_text(j(pins), encoding="utf-8")
     (out / "map.json").write_text(j(core), encoding="utf-8")
     (out / "details.json").write_text(j(det), encoding="utf-8")
-    print(f"map.json {(out / 'map.json').stat().st_size:,} bytes, details.json {(out / 'details.json').stat().st_size:,} bytes "
+    print(f"pins.json {(out / 'pins.json').stat().st_size:,} bytes, map.json {(out / 'map.json').stat().st_size:,} bytes, details.json {(out / 'details.json').stat().st_size:,} bytes "
           f"({len(doc['venues']):,} venues; from {Path(a.src).name}, {Path(a.src).stat().st_size:,} bytes)")
 
 
