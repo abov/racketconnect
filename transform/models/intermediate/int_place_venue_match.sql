@@ -15,7 +15,7 @@
 --                  racquetball: `indoor_name_sports`) to an OSM venue whose courts are tagged only with other sports and are all outdoor. Colorado gold slice:
 --                  Table Tennis Connections (indoor, Boys & Girls Club, Fort Collins) had joined a school tennis court 68 m away.
 --                  Name only (an Overture category alone, "Swim & Racquet" filed as racquetball_court, is too loose), and not when the name
---                  also names a venue sport ("Squash y Tenis TERNI") or shares the court's street address (Bintang Badminton, The Hub); pickleball/padel next to
+--                  also names a venue sport ("Squash y Tenis TERNI") or shares the court's street address (Bintang Badminton, The Hub) or lies inside its park/community-centre parent (West Newport Park); pickleball/padel next to
 --                  tennis courts stay joined (often the same courts, or OSM misses the second sport).
 --   seed_link      a hand-checked place -> court group link (place_venue_link.csv) for a place no radius reaches; beats every rule above.
 -- Same grid-bucket trick as int_court_pairs, so it scales statewide.
@@ -46,6 +46,7 @@ courts as (
            case when cp.parent_kind <> 'resort_or_other' then {{ facility_key(normalize_name('cp.parent_name')) }} end as parent_key,
            {{ address_key('c.address_line') }} as court_addr_key,
            {{ address_key('pr.address_line') }} as parent_addr_key,
+           case when cp.parent_kind in ('park', 'community') then pr.minlat end as park_minlat, pr.maxlat as park_maxlat, pr.minlon as park_minlon, pr.maxlon as park_maxlon,
            cast(floor(c.lat / {{ cell }}) as bigint) as cy,
            cast(floor(c.lon / {{ cell }}) as bigint) as cx
     from {{ ref('stg_osm_courts') }} c
@@ -114,6 +115,9 @@ candidates as (
          and (p.fac_key like '%' || c.parent_key || '%' or c.parent_key like '%' || p.fac_key || '%')) as facility_name,
         (p.addr_key is not null and length(p.addr_key) > 8
          and (p.addr_key = c.court_addr_key or p.addr_key = c.parent_addr_key)) as same_address,
+        -- the place lies inside the bounding box of the court's park / community-centre parent (West Newport Park, James Kenney Park:
+        -- gold sport_guard_split 'same'); a sports-centre parent does not count (Concord Table Tennis Club pin in a pickleball building: 'different')
+        coalesce(p.lat between c.park_minlat and c.park_maxlat and p.lon between c.park_minlon and c.park_maxlon, false) as inside_park,
         sqrt(power((p.lat - c.lat) * 110540, 2)
            + power((p.lon - c.lon) * cos(radians(p.lat)) * 111320, 2)) as distance_m
     from places p
@@ -126,7 +130,7 @@ ruled as (
     select place_id, venue_id, distance_m,
            case when distance_m <= {{ radius }}
                      -- sport guard: the place's name says an indoor sport the venue's tagged courts do not carry
-                     and (same_address or not (exists (select 1 from place_name_sports n where n.place_id = candidates.place_id)
+                     and (same_address or inside_park or not (exists (select 1 from place_name_sports n where n.place_id = candidates.place_id)
                               and exists (select 1 from venue_sports v where v.venue_id = candidates.venue_id)
                               and candidates.venue_id in (select venue_id from venue_all_outdoor)
                               and not exists (select 1 from place_venue_sport_ok o
