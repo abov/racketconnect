@@ -10,14 +10,14 @@ RAW = $(shell $(PY) ingestion/rawdir.py)   # shared raw-CSV folder: the main che
 setup:            ## one-time: create venv and install deps
 	$(PY) -m venv .venv && .venv/bin/pip install -r requirements.txt || .venv/Scripts/pip install -r requirements.txt
 
-extract-osm:      ## one section of the extract: OSM courts + parents for ONE state (AREA=texas; RESUME=1 continues a dropped run from its tile checkpoint; a file extracted under 7 days ago is skipped, FORCE=1 re-extracts); `make extract` loops this over every state
-	$(PY) ingestion/extract_osm_courts.py --area $(AREA) $(if $(RESUME),--resume) $(if $(FORCE),--force) && $(PY) ingestion/extract_osm_parents.py --area $(AREA) $(if $(RESUME),--resume) $(if $(FORCE),--force)
+extract-osm:      ## one section of the extract: OSM courts + parents for ONE state (AREA=texas) from its Geofabrik PBF (data/raw/pbf/, re-downloaded after 7 days), filtered locally; a file extracted under 7 days ago is skipped, FORCE=1 re-extracts; `make extract` loops this over every state
+	$(PY) ingestion/extract_osm_courts.py --area $(AREA) $(if $(FORCE),--force) && $(PY) ingestion/extract_osm_parents.py --area $(AREA) $(if $(FORCE),--force)
 
-extract-court-buildings: ## untagged pitches inside a mapped building (indoor INFERRED; not yet in `make extract`): AREA=oregon for one state, else every state; RESUME=1 continues
+extract-court-buildings: ## untagged pitches inside a mapped building (indoor INFERRED; not yet in `make extract`; still Overpass, small ad-hoc use): AREA=oregon for one state, else every state; RESUME=1 continues
 	for a in $(or $(AREA),$(STATES)); do $(PY) ingestion/extract_osm_court_buildings.py --area $$a $(if $(RESUME),--resume) || exit 1; done
 
-extract:          ## pull ALL courts for every state in regions.json + named parent features from OpenStreetMap, then places from Overture; skips states extracted in the last 7 days and an Overture file already at the newest release (seconds when nothing is due); FORCE=1 re-extracts everything
-	for a in $(STATES); do $(MAKE) extract-osm AREA=$$a RESUME=$(RESUME) FORCE=$(FORCE) || exit 1; done   # California -> osm_courts.csv, other states -> osm_courts_<code>.csv
+extract:          ## pull ALL courts for every state in regions.json + named parent features from OpenStreetMap (Geofabrik PBFs, no Overpass), then places from Overture; skips states extracted in the last 7 days and an Overture file already at the newest release (seconds when nothing is due); FORCE=1 re-extracts everything
+	for a in $(STATES); do $(MAKE) extract-osm AREA=$$a FORCE=$(FORCE) || exit 1; done   # California -> osm_courts.csv, other states -> osm_courts_<code>.csv
 	$(PY) ingestion/extract_overture_places.py $(if $(FORCE),--force)
 	$(PY) ingestion/extract_overture_addresses.py $(if $(FORCE),--force)
 
@@ -54,8 +54,8 @@ extract-places:   ## pull racket-related places from Overture Maps (reads S3 dir
 search-terms:     ## rebuild the sport name-keyword list (used to find places by business name)
 	$(PY) ingestion/build_search_terms.py
 
-extract-walls:    ## hitting walls (1-wall backboards, 3-wall handball) for every covered state, or ONE with AREA=texas; RESUME=1 continues a dropped run (owner 2026-11-02; NOT part of make extract; ~10-20 min per big state)
-	for a in $(or $(AREA),$(STATES)); do $(PY) ingestion/extract_osm_walls.py --area $$a $(if $(RESUME),--resume) || exit 1; done
+extract-walls:    ## hitting walls (1-wall backboards, 3-wall handball) for every covered state, or ONE with AREA=texas, from the Geofabrik PBFs (owner 2026-11-02; NOT part of make extract; seconds per state once the PBF is cached)
+	for a in $(or $(AREA),$(STATES)); do $(PY) ingestion/extract_osm_walls.py --area $$a || exit 1; done
 
 extract-la:       ## quick version: Los Angeles only
 	$(PY) ingestion/extract_osm_courts.py --area la

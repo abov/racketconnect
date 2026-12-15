@@ -17,7 +17,7 @@ import requests
 from shapely.geometry import LineString
 from shapely.ops import linemerge, polygonize, unary_union
 
-from overpass import REGIONS
+from overpass import REGIONS, _gap_closers
 from rawdir import raw_dir
 from useragent import HEADERS
 
@@ -33,7 +33,10 @@ def border(relation: int):
     def rings(role: str):
         ls = [LineString(ways[m.get("ref")]) for m in rel.iter("member")
               if m.get("type") == "way" and m.get("role") == role and m.get("ref") in ways]
-        return unary_union(list(polygonize(linemerge(ls)))) if ls else None
+        if not ls:
+            return None
+        merged = linemerge(ls)
+        return unary_union(list(polygonize(unary_union([merged, *_gap_closers(merged)]))))   # Mexico's 17 m gap near the Rio Grande
 
     g, inner = rings("outer"), rings("inner")
     if g is None or g.is_empty:
