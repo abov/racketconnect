@@ -399,3 +399,10 @@ Last run: 2026-12-15. Added 0 events; re-dated 25 upcoming rows (same dates at s
 - Social handles for new venues: not read (no browser; Instagram blocked). No player-group links added from bios.
 - Player-group recheck: paused until 2027-01-15.
 - Not yet processed: all ~66 provider=instagram accounts.
+
+### Pass 12-15 (cycle 2026-12-15), Part 4b
+- Recheck pause (until 2027-01-15): social-series recheck (step 1) and per-state "find your people" recheck: paused until 2027-01-15. New-area search: no US area left in the list (skipped).
+- Social-series discovery, 14 venues read (own site only): added 5 series (Foundry Padel winter league; Ogden indoor pickleball leagues; Randolph Center badminton and pickleball open gym; Black Desert Resort open play, guests/members only). Read, no listed schedule so no row: P1 Padel Las Vegas, The Pad Tucson (open play, socials, leagues named, no times), Playground Padel Reno ($35/$25/$20 open play, no times), Padel Club EP, Forked Lightning RC, Rally Pickleball Club (intro clinics Wed/Sat/Sun slots, no price; lead), Padel Den (drop-in $10, times on PlayByPoint, not read), Life Time South Jordan (times in app), PSU ASRC (drop-in times listed, eligibility for non-students not stated; lead), Gene Fullmer (no schedule).
+- Social-series rotation: last venue covered: Gene Fullmer Recreation Center (Utah/NM/OR/WA/AZ/NV padel and pickleball venues without a row; California venues not yet started).
+- Not built: cloud bootstrap failed (raw-data release not available), so no dbt build or export; `ci/check_seed_evidence.py` passed. Run the full build before merge.
+- Last run: 2026-12-15
