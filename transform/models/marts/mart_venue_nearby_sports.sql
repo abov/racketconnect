@@ -4,8 +4,8 @@
 select
     p.venue_id,
     p.sport_name,
-    count(distinct p.other_venue_id)                                       as venues_within_15mi,
-    count(distinct case when p.dist_mi <= 5 then p.other_venue_id end)     as venues_within_5mi,
+    count(*)                                                               as venues_within_15mi,   -- pairs are unique (assert_venue_pairs_unique)
+    count(*) filter (where p.dist_mi <= 5)                                 as venues_within_5mi,
     round(min(p.dist_mi), 2)                                               as nearest_mi,
     'inferred'                                                             as confirmation
 from {{ ref('int_venue_pairs_15mi') }} p
