@@ -42,7 +42,7 @@ def covered() -> set[str]:
     out = set()
     for code, cfg in REGIONS.items():
         country = cfg.get("country", "US")
-        if code != "MX":
+        if country in ("US", "CA"):
             out.add(f"{country}-{code}")
     return out
 

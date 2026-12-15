@@ -159,6 +159,15 @@ POINTS = [
     (40.46, -109.53, "UT"),       # Vernal, Utah, near the Colorado and Wyoming lines
     (36.80, -114.07, "NV"),       # Mesquite, Nevada, on the Arizona line
     (34.85, -114.61, "CA"),       # Needles, California, across the river from Arizona
+    (64.1814, -51.6941, "GL"),    # Nuuk
+    (66.9395, -53.6735, "GL"),    # Sisimiut
+    (69.2198, -51.0986, "GL"),    # Ilulissat
+    (60.7167, -46.0333, "GL"),    # Qaqortoq
+    (68.7098, -52.8699, "GL"),    # Aasiaat
+    (77.4670, -69.2270, "GL"),    # Qaanaaq, the far north-west (Avannaata)
+    (64.1466, -21.9426, None),    # Reykjavik, Iceland, inside Greenland's box but across the strait
+    (82.5018, -62.3481, None),    # Alert, Nunavut, inside Greenland's box across Nares Strait
+    (63.7467, -68.5170, None),    # Iqaluit, Nunavut
     (32.5150, -117.0382, "MX"),   # Tijuana
     (32.5350, -117.0290, "MX"),   # Tijuana, just south of the San Ysidro crossing
     (32.5560, -117.0460, "CA"),   # San Ysidro, San Diego
@@ -231,7 +240,7 @@ def check_us_ca_outline() -> int:
     hold exactly those 64 minus the covered ones, so a new region fails CI until `python ingestion/build_us_ca_outline.py` is rerun."""
     fc = json.loads((Path(__file__).resolve().parent.parent / "app" / "data" / "us_ca_outline.json").read_text(encoding="utf-8"))
     have = sorted(f["properties"]["code"] for f in fc["features"])
-    covered = {f"{cfg['country']}-{code}" for code, cfg in overpass.REGIONS.items() if code != "MX"}
+    covered = {f"{cfg['country']}-{code}" for code, cfg in overpass.REGIONS.items() if cfg["country"] in ("US", "CA")}
     bad = sorted(c for c in have if c in covered)
     ok = len(have) == len(set(have)) == 64 - len(covered) and not bad
     print(f"{'ok  ' if ok else 'FAIL'} us_ca_outline.json has {len(have)} lines: every US state, DC and Canadian province left out of regions.json (want {64 - len(covered)})")
@@ -242,12 +251,14 @@ def check_us_ca_outline() -> int:
 
 def check_is_gl_outline() -> int:
     """app/data/is_gl_outline.json draws Iceland's 8 regions (IS-1 to IS-8) and Greenland's 5 municipalities (GL-AV, GL-KU, GL-QE, GL-QT,
-    GL-SM), 13 in all (docs/greenland_iceland_plan.md). Rebuild with `python ingestion/build_is_gl_outline.py`."""
+    GL-SM; dropped once the country is a covered region), 13 in all (docs/greenland_iceland_plan.md). Rebuild with `python ingestion/build_is_gl_outline.py`."""
     fc = json.loads((Path(__file__).resolve().parent.parent / "app" / "data" / "is_gl_outline.json").read_text(encoding="utf-8"))
     have = sorted(f["properties"]["code"] for f in fc["features"])
     want = sorted([f"IS-{i}" for i in range(1, 9)] + ["GL-AV", "GL-KU", "GL-QE", "GL-QT", "GL-SM"])
+    covered = {cfg["country"] for cfg in overpass.REGIONS.values()}   # GL joined regions.json 2026-12-15 (ADR 0054): its country line is in state_outline.json, so its 5 municipality lines go
+    want = [c for c in want if c[:2] not in covered]
     ok = have == want
-    print(f"{'ok  ' if ok else 'FAIL'} is_gl_outline.json has {len(have)} lines (want {len(want)}: 8 Iceland regions + 5 Greenland municipalities)")
+    print(f"{'ok  ' if ok else 'FAIL'} is_gl_outline.json has {len(have)} lines (want {len(want)}: 8 Iceland regions, plus Greenland's 5 municipalities while GL is not a region)")
     if not ok:
         print(f"  missing: {sorted(set(want) - set(have))}; unexpected: {sorted(set(have) - set(want))}; rerun python ingestion/build_is_gl_outline.py and commit app/data/is_gl_outline.json")
     return not ok
