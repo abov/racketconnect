@@ -1,8 +1,11 @@
 name: add-region-raw
-# One-off, by hand: add ONE region's Overture places + addresses (+ a Census border when the OSM one is missing) to the `raw-data`
-# release, from the current release, so export-venues can build it. For when the extract was not pushed from a local checkout
-# (cloud sessions cannot upload release assets; Actions can). OSM courts/parents/walls still need Overpass (`make extract-osm`).
-# Uses the built-in token, no secrets. Never shrinks the release by >10% per file (push_data_bundle guard).
+# By hand: refresh ONE region's raw data in the `raw-data` release, from the current release, so export-venues can build it:
+# Overture places + addresses, a Census border when the OSM one is missing, and the OSM courts, parents and walls (Overpass;
+# overpass.openstreetmap.fr is first in ingestion/overpass.py). For when the extract was not pushed from a local checkout
+# (cloud sessions cannot upload release assets; Actions can). Then (geocode) builds the warehouse and reverse-geocodes the
+# region's blank pins (Nominatim, 1 req/s, cached in transform/seeds/nominatim_addresses.csv) and opens or updates ONE PR per
+# region (branch raw/geocode-<code>; a rerun adds to it). Uses the built-in token (or EXPORT_PR_TOKEN for the PR, as export-venues).
+# Never shrinks the release by >10% per file (push_data_bundle guard).
 on:
   workflow_dispatch:
     inputs:
@@ -10,8 +13,22 @@ on:
         description: Region code from ingestion/regions.json, e.g. CO
         required: true
         default: CO
+      overture:
+        description: Re-extract Overture places + addresses
+        type: boolean
+        default: true
+      osm:
+        description: Extract OSM courts, parents and walls (Overpass)
+        type: boolean
+        default: true
+      geocode:
+        description: Build, reverse-geocode blank pins, open/update the geocode PR
+        type: boolean
+        default: true
 permissions:
   contents: write
+  pull-requests: write
+  actions: write
 concurrency:
   group: export-venues   # same group as the export, so the two never read and write the release at once
   cancel-in-progress: false
@@ -19,7 +36,7 @@ jobs:
   add:
     if: github.repository == 'abov/racketconnect'
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 350   # Actions' cap is 360; the geocode step stops itself at 200 min
     env:
       GH_TOKEN: ${{ github.token }}
       REGION: ${{ inputs.region }}
@@ -48,8 +65,61 @@ jobs:
           out.write_text(g.wkt, encoding="utf-8"); print("wrote", out, g.bounds)
           PY
       - name: Overture places and addresses for the region
+        if: inputs.overture
         run: |
           python ingestion/extract_overture_places.py --region "$REGION"
           python ingestion/extract_overture_addresses.py --region "$REGION"
+      - name: OSM courts, parents and walls for the region
+        if: inputs.osm
+        timeout-minutes: 90
+        run: |
+          area=$(python -c "import json,os; print(json.load(open('ingestion/regions.json'))['regions'][os.environ['REGION']]['name'])")
+          python ingestion/extract_osm_courts.py --area "$area"
+          python ingestion/extract_osm_parents.py --area "$area"
+          python ingestion/extract_osm_walls.py --area "$area"   # merges into the shared osm_walls.csv; other states' rows stay
       - name: Push the changed files to the raw-data release
-        run: python ingestion/push_data_bundle.py --push
+        run: python ingestion/push_data_bundle.py --push   # refuses a >10% shrink per file
+      - name: Build and reverse-geocode the region's blank pins
+        if: inputs.geocode
+        run: |
+          seed=transform/seeds/nominatim_addresses.csv
+          branch="raw/geocode-$REGION"
+          # A rerun continues the open PR: add its cached rows that main lacks (main's rows win), so nothing is queried twice.
+          if git fetch --no-tags origin "$branch" 2>/dev/null; then
+            git show "FETCH_HEAD:$seed" > "$RUNNER_TEMP/prev.csv"
+            python - "$seed" "$RUNNER_TEMP/prev.csv" <<'PY'
+          import csv, sys
+          seed, prev = sys.argv[1:]
+          rows = {r["venue_id"]: r for r in csv.DictReader(open(prev, newline="", encoding="utf-8"))}
+          with open(seed, newline="", encoding="utf-8") as f:
+              rd = csv.DictReader(f); fields = rd.fieldnames; rows.update({r["venue_id"]: r for r in rd})
+          with open(seed, "w", newline="", encoding="utf-8") as f:
+              w = csv.DictWriter(f, fieldnames=fields); w.writeheader(); [w.writerow(rows[k]) for k in sorted(rows)]
+          PY
+          fi
+          python ingestion/fresh_db.py
+          # Saves after every pin, so stopping at the time limit loses nothing; a rerun continues.
+          timeout 200m python ingestion/reverse_geocode_blanks.py --region "$REGION" || echo "::warning::reverse-geocode stopped (time limit or error); rerun to continue"
+      - name: Open or update the geocode pull request
+        if: inputs.geocode
+        env:
+          PR_TOKEN: ${{ secrets.EXPORT_PR_TOKEN }}
+        run: |
+          seed=transform/seeds/nominatim_addresses.csv
+          if git diff --quiet -- "$seed"; then echo "No new geocode rows; no PR."; exit 0; fi
+          branch="raw/geocode-$REGION"
+          git config user.name "courtconnect-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git checkout -B "$branch"
+          git add "$seed"
+          git commit -m "$REGION: reverse-geocode blank pins (add-region-raw run $GITHUB_RUN_ID)"
+          remote=origin
+          [ -n "$PR_TOKEN" ] && remote="https://x-access-token:${PR_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git push --force "$remote" "$branch"   # bot-only branch; it already holds the previous run's rows (merged above)
+          if [ -z "$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --head "$branch" --json number --jq '.[].number')" ]; then
+            printf -- '- %s\n' "Reverse-geocoded $REGION blank pins (Nominatim, cached in \`nominatim_addresses.csv\`) after its OSM/Overture raw data was refreshed in the \`raw-data\` release." \
+              "Generated by \`.github/workflows/add-region-raw.yml\` (run $GITHUB_RUN_ID); a rerun updates this PR. Merge once \`dbt-build\` is green." > body.md
+            GH_TOKEN="${PR_TOKEN:-$GH_TOKEN}" gh pr create --title "$REGION: reverse-geocode blank pins" --head "$branch" --base main --body-file body.md
+          fi
+          # A push with GITHUB_TOKEN starts no ci: dispatch it so the required dbt-build check reports.
+          [ -n "$PR_TOKEN" ] || gh workflow run ci.yml --ref "$branch"
