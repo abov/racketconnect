@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 import threading
 import time
@@ -17,6 +18,10 @@ URLS = [  # ordered by observed reliability; the first healthy one wins
     "https://overpass-api.de/api/interpreter",
     "https://z.overpass-api.de/api/interpreter",
 ]
+if os.environ.get("GITHUB_ACTIONS") == "true":
+    # overpass-api.de is blocked only in the cloud sandbox; from Actions the .fr mirror gave Errno 101/429 and mail.ru 504
+    # (runs 49626215328, 49651819355, 2026-12-15), so Actions asks the main instances first.
+    URLS = URLS[2:] + URLS[:2]
 
 # The covered area lives in regions.json (docs/fork_guide.md). REGIONS: code -> bbox (south, west, north, east),
 # OSM border relation (the real filter; the bbox only bounds the tiles) and border cache file.
