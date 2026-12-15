@@ -7,6 +7,8 @@
 --                  Added after the gold set found 17 of 19 checked unmatched places were such misses (docs/gold_set_plan.md).
 --                  A bare city name inside a longer parent name ("Atascadero Pickleball Club" vs "Atascadero Unified School District") never counts (an equal name, "Tustin Sports Park", still does):
 --                  radius 300 m (was 200) after the third gold slice, which showed this guard is needed there.
+--                  also when the place's address line starts with a feature name ("Fenway Park, 5530 206th St N") equal to the court's or
+--                  its park's name (Minnesota gold slice: Forest Lake Area Pickleball, 183 m from the OSM Fenway Park courts).
 --   inside_facility  a place the three rules above leave unmatched joins a court's park/school/centre when its pin lies inside that
 --                  feature's (small) bounding box, the nearest of that feature's courts is within `place_inside_match_radius_m`, the place is a
 --                  racquet-sport lesson/court record (not a club, resort, league or gym: those are often a different business next door,
@@ -42,6 +44,9 @@ with places as (
            trim({{ normalize_name('city') }}) as city_key,
            case when address_line is not null and substr(trim(address_line), 1, 1) between '0' and '9'
                 then {{ address_key('address_line') }} end as addr_key,
+           -- a feature name before the street ("Fenway Park, 5530 206th St N"); null when the line starts with a number
+           case when address_line like '%,%' and not substr(trim(address_line), 1, 1) between '0' and '9'
+                then {{ facility_key(normalize_name("split_part(address_line, ',', 1)")) }} end as addr_fac_key,
            lat, lon,
            cast(floor(lat / {{ cell }}) as bigint) as cy,
            cast(floor(lon / {{ cell }}) as bigint) as cx
@@ -52,6 +57,7 @@ courts as (
     select c.court_id, lower(c.court_name) as name_key, c.lat, c.lon, md5(k.cluster_label) as venue_id, cp.parent_id, cp.parent_kind,
            -- golf courses / hotels have big irregular bounding boxes that swallow neighbours' courts (int_court_parent), so their names never count
            case when cp.parent_kind <> 'resort_or_other' then {{ facility_key(normalize_name('cp.parent_name')) }} end as parent_key,
+           {{ facility_key(normalize_name('c.court_name')) }} as court_fac_key,
            {{ address_key('c.address_line') }} as court_addr_key,
            {{ address_key('pr.address_line') }} as parent_addr_key,
            case when cp.parent_kind in ('park', 'community') then pr.minlat end as park_minlat, pr.maxlat as park_maxlat, pr.minlon as park_minlon, pr.maxlon as park_maxlon,
@@ -135,6 +141,9 @@ candidates as (
          and (p.fac_key like '%' || c.parent_key || '%' or c.parent_key like '%' || p.fac_key || '%')) as facility_name,
         (p.addr_key is not null and length(p.addr_key) > 8
          and (p.addr_key = c.court_addr_key or p.addr_key = c.parent_addr_key)) as same_address,
+        -- the address line's feature name is the court's or its park's name (5+ characters, not the bare city name)
+        coalesce(length(trim(p.addr_fac_key)) >= 5 and trim(p.addr_fac_key) <> p.city_key
+                 and (p.addr_fac_key = c.parent_key or p.addr_fac_key = c.court_fac_key), false) as address_feature,
         -- the place lies inside the bounding box of the court's park / community-centre parent (West Newport Park, James Kenney Park:
         -- gold sport_guard_split 'same'); a sports-centre parent does not count (Concord Table Tennis Club pin in a pickleball building: 'different')
         coalesce(p.lat between c.park_minlat and c.park_maxlat and p.lon between c.park_minlon and c.park_maxlon, false) as inside_park,
@@ -158,7 +167,7 @@ ruled as (
                                               where o.place_id = candidates.place_id and o.venue_id = candidates.venue_id)))
                 then 'distance'
                 when same_name and distance_m <= {{ name_radius }} then 'same_name'
-                when (facility_name or same_address) and distance_m <= {{ facility_radius }} then 'facility_name'
+                when (facility_name or same_address or address_feature) and distance_m <= {{ facility_radius }} then 'facility_name'
            end as match_rule
     from candidates
 ),
