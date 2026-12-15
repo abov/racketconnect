@@ -81,8 +81,9 @@ probe as (
     cross join offsets dx
 ),
 
+-- coordinates only: the address text is looked up for the ~1 winner per pin (nearest), not built for every row in the scan
 address_cells as (
-    select address_id, address_line, city, lat, lon,
+    select address_id, lat, lon,
            cast(floor(lat / {{ cell }}) as bigint) as cy,
            cast(floor(lon / {{ cell }}) as bigint) as cx
     from {{ ref('stg_overture_addresses') }}
@@ -90,7 +91,7 @@ address_cells as (
 
 candidates as (
     select
-        p.venue_id, b.address_id, b.address_line, b.city,
+        p.venue_id, b.address_id,
         sqrt(
               power((p.lat - b.lat) * 110540, 2)
             + power((p.lon - b.lon) * cos(radians(p.lat)) * 111320, 2)
@@ -101,14 +102,18 @@ candidates as (
        and b.cx = p.nx
 ),
 
+-- min_by on (distance, address_id) = the row_number() pick, without sorting every candidate
 nearest as (
-    select venue_id, address_line, city, distance_m
+    select x.venue_id, a.address_line, a.city, x.distance_m
     from (
-        select *, row_number() over (partition by venue_id order by distance_m, address_id) as rn
+        select venue_id,
+               min_by(address_id, {'d': distance_m, 'id': address_id}) as address_id,
+               min(distance_m) as distance_m
         from candidates
         where distance_m <= {{ radius }}
+        group by venue_id
     ) x
-    where rn = 1
+    join {{ ref('stg_overture_addresses') }} a on a.address_id = x.address_id
 ),
 
 -- tier 1b: the address mapped on the smallest enclosing feature (same pick as dim_venue's best_parent), only for venues named after it
@@ -143,34 +148,6 @@ manual_city as (
     from {{ ref('stg_manual_venues') }} m
     join {{ ref('int_manual_venue_match') }} mm on mm.venue_key = m.venue_key
     group by 1
-),
-
-city_probe as (
-    select venue_id, lat, lon,
-           cast(floor(lat / {{ city_cell }}) as bigint) + dy.d as ny,
-           cast(floor(lon / {{ city_cell }}) as bigint) + dx.d as nx
-    from v
-    cross join offsets dy
-    cross join offsets dx
-    where city is null and lat is not null and lon is not null
-),
-
-city_points as (
-    select city, lat, lon,
-           cast(floor(lat / {{ city_cell }}) as bigint) as cy,
-           cast(floor(lon / {{ city_cell }}) as bigint) as cx
-    from {{ ref('stg_overture_addresses') }}
-    where city is not null and city <> ''
-),
-
--- min_by, not row_number(): the window sorted ~43M probe x address candidates (the slowest step of the whole build)
-nearby_city as (
-    select p.venue_id,
-           min_by(b.city, {'d2': power((p.lat - b.lat) * 110540, 2) + power((p.lon - b.lon) * cos(radians(p.lat)) * 111320, 2), 'city': b.city}) as city
-    from city_probe p
-    join city_points b on b.cy = p.ny and b.cx = p.nx
-    group by p.venue_id
-    having min(power((p.lat - b.lat) * 110540, 2) + power((p.lon - b.lon) * cos(radians(p.lat)) * 111320, 2)) <= {{ city_radius }} * {{ city_radius }}
 ),
 
 -- a person-checked city from the venue's own or a listing page (seeds/venue_city_official.csv); counts only while the pin is where it was checked
@@ -210,6 +187,44 @@ nominatim_city as (
       and abs(v.lat - cast(m.lat as double)) < 0.0003 and abs(v.lon - cast(m.lon as double)) < 0.0003
 ),
 
+-- only pins that every source ranked above this fallback leaves cityless (in the final coalesce and in still_cityless):
+-- about 1 in 6 of the cityless pins, so the 1 km join builds a sixth of the candidate pairs. The address scan itself is not
+-- pre-filtered by cell: the extract keeps only addresses near a pin, so >95% of rows sit in some venue's 3x3 block (docs/scale.md).
+city_probe as (
+    select v.venue_id, v.lat, v.lon,
+           cast(floor(v.lat / {{ city_cell }}) as bigint) + dy.d as ny,
+           cast(floor(v.lon / {{ city_cell }}) as bigint) + dx.d as nx
+    from v
+    left join nearest n on n.venue_id = v.venue_id
+    left join nominatim nm on nm.venue_id = v.venue_id
+    left join nominatim_city nc on nc.venue_id = v.venue_id
+    left join manual_city mc on mc.venue_id = v.venue_id
+    left join parent_pick pp on pp.venue_id = v.venue_id
+    left join official_city oc on oc.venue_id = v.venue_id
+    cross join offsets dy
+    cross join offsets dx
+    where v.city is null and v.lat is not null and v.lon is not null
+      and coalesce(n.city, nm.city, nc.city, mc.city, pp.addr_city, oc.city) is null
+),
+
+city_points as (
+    select city, lat, lon,
+           cast(floor(lat / {{ city_cell }}) as bigint) as cy,
+           cast(floor(lon / {{ city_cell }}) as bigint) as cx
+    from {{ ref('stg_overture_addresses') }}
+    where city is not null and city <> ''
+),
+
+-- min_by, not row_number(): the window sorted ~43M probe x address candidates (the slowest step of the whole build)
+nearby_city as (
+    select p.venue_id,
+           min_by(b.city, {'d2': power((p.lat - b.lat) * 110540, 2) + power((p.lon - b.lon) * cos(radians(p.lat)) * 111320, 2), 'city': b.city}) as city
+    from city_probe p
+    join city_points b on b.cy = p.ny and b.cx = p.nx
+    group by p.venue_id
+    having min(power((p.lat - b.lat) * 110540, 2) + power((p.lon - b.lon) * cos(radians(p.lat)) * 111320, 2)) <= {{ city_radius }} * {{ city_radius }}
+),
+
 -- pins every source above leaves cityless
 still_cityless as (
     select v.venue_id, v.lat, v.lon
@@ -242,17 +257,14 @@ wide_points as (
     where city is not null and city <> ''
 ),
 
+-- min_by on (distance, city) = the nearest point, ties to the first city by name, without sorting every candidate pair
 wide_city as (
-    select venue_id, city
-    from (
-        select p.venue_id, b.city,
-               row_number() over (partition by p.venue_id order by
-                   power((p.lat - b.lat) * 110540, 2) + power((p.lon - b.lon) * cos(radians(p.lat)) * 111320, 2), b.city) as rn,
-               power((p.lat - b.lat) * 110540, 2) + power((p.lon - b.lon) * cos(radians(p.lat)) * 111320, 2) as d2
-        from wide_probe p
-        join wide_points b on b.cy = p.ny and b.cx = p.nx
-    ) x
-    where rn = 1 and d2 <= {{ wide_city_radius }} * {{ wide_city_radius }}
+    select p.venue_id,
+           min_by(b.city, {'d2': power((p.lat - b.lat) * 110540, 2) + power((p.lon - b.lon) * cos(radians(p.lat)) * 111320, 2), 'city': b.city}) as city
+    from wide_probe p
+    join wide_points b on b.cy = p.ny and b.cx = p.nx
+    group by p.venue_id
+    having min(power((p.lat - b.lat) * 110540, 2) + power((p.lon - b.lon) * cos(radians(p.lat)) * 111320, 2)) <= {{ wide_city_radius }} * {{ wide_city_radius }}
 ),
 
 -- the Census place (city or census-designated place) whose boundary contains the pin, else the county: the final fallback, for pins no address
