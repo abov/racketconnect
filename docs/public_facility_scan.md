@@ -276,3 +276,6 @@ All 84 sports in `all_racquet.csv`, plus ones missing from it. One or grouped st
 ### New Mexico leads recheck (2026-12-08)
 - Public pages only. Roswell Racquet Club: site still fails (502 / no DNS), search finds only Roswell GA; stays a lead. Picklr Albuquerque West: club site fails TLS, thepicklr.com unreachable, directories disagree on counts (12/14/16); not pinned.
 - Rio Grande Winery (page read 2026-12-08): access is Wine Club or a paid $30/month pickleball membership (10 h/month), plus a free Tournament Member tier for a monthly round robin; no court count, and the winery is in neither Overture nor OSM here, so no pin. Resort leads left for the owner.
+
+## Greenland (2026-12-15, ADR 0054)
+Municipality sports pages (sermersooq.gl, qeqqata.gl, avannaata.gl) load but were not read yet. Public halls found in OSM: Inussivik and Godthåbhallen (Nuuk), Sisimiut hal, Ilulissat hallen, Qaqortoq hal. Walls: none found (see `ci/parity_logged_empty.csv`). Open: read the municipal facility lists for outdoor tennis, wall and table-tennis tables.
