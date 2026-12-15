@@ -121,6 +121,9 @@ def run(query: str, label: str = "", attempts: int = 4, urls: list[str] | None =
                 read_to = min(330, max(5, DEADLINE - time.time())) if DEADLINE else 330
                 r = requests.post(url, data={"data": query}, timeout=(min(15, read_to), read_to),
                                   headers=HEADERS)
+                if r.status_code == 429:   # mirror's slots full: wait once for a free slot before moving on
+                    time.sleep(20)
+                    r = requests.post(url, data={"data": query}, timeout=(min(15, read_to), read_to), headers=HEADERS)
                 r.raise_for_status()
                 els = r.json()["elements"]
                 _note(url, True)

@@ -71,12 +71,15 @@ jobs:
           python ingestion/extract_overture_addresses.py --region "$REGION"
       - name: OSM courts, parents and walls for the region
         if: inputs.osm
-        timeout-minutes: 90
+        timeout-minutes: 120
         run: |
           area=$(python -c "import json,os; print(json.load(open('ingestion/regions.json'))['regions'][os.environ['REGION']]['name'])")
-          python ingestion/extract_osm_courts.py --area "$area"
-          python ingestion/extract_osm_parents.py --area "$area"
-          python ingestion/extract_osm_walls.py --area "$area"   # merges into the shared osm_walls.csv; other states' rows stay
+          # public Overpass mirrors drop tiles (429/504); failed tiles are not checkpointed, so --resume retries only those
+          extract() { python "ingestion/$1" --area "$area" && return 0
+            for n in 1 2 3; do sleep 180; python "ingestion/$1" --area "$area" --resume && return 0; done; return 1; }
+          extract extract_osm_courts.py
+          extract extract_osm_parents.py
+          extract extract_osm_walls.py   # merges into the shared osm_walls.csv; other states' rows stay
       - name: Push the changed files to the raw-data release
         run: python ingestion/push_data_bundle.py --push   # refuses a >10% shrink per file
       - name: Build and reverse-geocode the region's blank pins
