@@ -2063,8 +2063,9 @@ models:
 
   - name: int_court_clusters
     description: >
-      Groups courts into facilities: connected components of the court-pairs graph, found in plain SQL by 8 label-propagation passes (each court
-      adopts the smallest label among its neighbours). assert_clusters_converged proves 8 passes were enough.
+      Groups courts into facilities: connected components of the court-pairs graph, found in plain SQL by hook-and-contract passes (each node
+      hooks onto the smallest id among itself and its neighbours, jumps once, and the edge list is rewritten onto the new labels). Every court
+      ends with the smallest court_id in its group, as plain label propagation would give. assert_clusters_converged proves no edge is left.
 
   - name: int_court_parent
     description: >
