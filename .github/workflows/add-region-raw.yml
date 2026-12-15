@@ -79,13 +79,18 @@ jobs:
           area=$(python -c "import json,os; print(json.load(open('ingestion/regions.json'))['regions'][os.environ['REGION']]['name'])")
           code=$(echo "$REGION" | tr '[:upper:]' '[:lower:]')
           incomplete=""
+          # Shared budget of 105 of the step's 120 min: each try is killed at the budget, so the step ends cleanly and the push
+          # below still uploads what finished (run 49626215328 hit the step timeout and lost the finished Overture files).
+          end=$(( $(date +%s) + 105*60 ))
           # Each extract on its own: up to 3 tries, each --resume (only failed tiles are fetched again) after a 5-min cooldown,
           # so one busy mirror no longer throws away the files that did finish.
           for kind in courts parents walls; do
             ok=""
             for try in 1 2 3; do
-              if python ingestion/extract_osm_$kind.py --area "$area" --resume; then ok=1; break; fi
-              [ "$try" -lt 3 ] && { echo "::warning::osm $kind try $try incomplete; retrying failed tiles in 5 min"; sleep 300; }
+              left=$(( end - $(date +%s) ))
+              [ "$left" -gt 60 ] || { echo "::warning::osm time budget spent before $kind try $try"; break; }
+              if timeout "$left" python ingestion/extract_osm_$kind.py --area "$area" --resume; then ok=1; break; fi
+              [ "$try" -lt 3 ] && [ $(( end - $(date +%s) )) -gt 360 ] && { echo "::warning::osm $kind try $try incomplete; retrying failed tiles in 5 min"; sleep 300; }
             done
             if [ -z "$ok" ]; then
               incomplete="$incomplete $kind"
@@ -96,6 +101,7 @@ jobs:
           echo "incomplete=${incomplete# }" >> "$GITHUB_OUTPUT"
           [ -z "$incomplete" ] || echo "::warning::OSM extracts left incomplete:$incomplete (not pushed; rerun with overture off)"
       - name: Push the changed files to the raw-data release
+        if: ${{ !cancelled() }}   # also after an OSM step failure: the extracts write their file only when complete
         run: python ingestion/push_data_bundle.py --push   # refuses a >10% shrink per file; incomplete OSM files were removed above
       - name: Build and reverse-geocode the region's blank pins
         if: inputs.geocode && steps.osm.outputs.incomplete == ''
