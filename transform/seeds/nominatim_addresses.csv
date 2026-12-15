@@ -272,6 +272,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 110be1dc3600aa8a2c9164070a287958,25.652556,-100.336469,street_only,Avenida Lázaro Cárdenas,,,way/803034741,2026-11-10
 1117a5cf33352fb9f29b28726eca641c,49.131736,-122.709202,street_only,72 Avenue,Surrey,,way/1082749999,2026-12-07
 11194d45963eb2c3c990f016f67400aa,29.934268,-95.761036,street_only,Hale Hollow Creek Drive,,,way/765402656,2026-11-12
+1141ca046fec171a572e1aacaa9be1d8,64.142119,-21.958634,street_only,Neshagi,Reykjavíkurborg,,way/834187380,2026-12-15
 1143dbbc9cbb5828b0ecfc8225040435,44.93471,-92.948669,street_only,Tamberwood Trail,Woodbury,,way/1299332343,2026-12-15
 1144f94bf455106622ca4efce14fba66,49.486275,-119.575599,street_only,Municipal Avenue,Penticton,,way/1528554939,2026-12-07
 1148f43aaa3ba1fc5850a02297da5c51,53.915432,-122.79761,street_only,South Ospika Boulevard,Prince George,,way/1006338514,2026-12-07
@@ -1064,6 +1065,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 418fc3cb327f54eece7ee9876efb8c2a,39.534648,-107.324484,street_only,Hyland Park Drive,Glenwood Springs,,way/469220050,2026-12-15
 41949db9fe7ed8e5b791a0d33d67a9ee,47.886719,-96.274844,street_only,Bottineau Avenue Northwest,Red Lake Falls,,way/308103925,2026-12-15
 419a00ff0ba501d38db62fe6d6363a98,39.482371,-119.818631,street_only,Manzanita Lane,Reno,,way/915651978,2026-10-16
+41a566806ed9e1709af8d67338a1521a,64.146721,-21.936508,street_only,Lækjargata,Reykjavíkurborg,,node/11162103990,2026-12-15
 41aaf4d9a19ffcfbcb9843140c929f0e,25.732411,-100.207125,street_only,Paseo De San Juan,Guadalupe,,way/117741272,2026-11-12
 41be083928e4d994100a4561262e5b4c,45.67715,-122.6669,address,7601 Northeast 5th Avenue,Vancouver,79,way/397313542,2026-11-05
 41be73298b835f89b4773cbf693e127d,47.35653,-122.111823,address,27245 172nd Avenue Southeast,Covington,0,way/379770380,2026-11-05

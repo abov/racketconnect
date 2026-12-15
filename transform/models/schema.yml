@@ -477,11 +477,17 @@ seeds:
       - name: subregion
         tests:
           - not_null
-          - relationships:
-              arguments: {to: ref('mx_entities'), field: subregion}
       - name: source
         tests: [not_null]
       - name: checked_on
+        tests: [not_null]
+
+  - name: is_entities
+    description: Iceland's 8 regions (landshlutar, statistical regions), keyed by ISO 3166-2 code (IS-1 to IS-8; ADR 0055).
+    columns:
+      - name: subregion
+        tests: [unique, not_null]
+      - name: entity_name
         tests: [not_null]
 
   - name: mx_entities
@@ -1128,10 +1134,7 @@ models:
       - name: venue_id
         tests: [unique, not_null]
       - name: subregion
-        description: Mexican federal entity (ISO 3166-2, e.g. MX-BCN) for an MX pin; null elsewhere (seeds/venue_subregion.csv).
-        tests:
-          - relationships:
-              arguments: {to: ref('mx_entities'), field: subregion}
+        description: ISO 3166-2 subregion for an MX pin (Mexican federal entity, e.g. MX-BCN) or an IS pin (Icelandic region, IS-1 to IS-8); null elsewhere (seeds/venue_subregion.csv). Checked by assert_subregion_known.
       - name: venue_kind
         description: courts = a court facility; hitting_wall = a wall pin that stands at no listed venue (ADR 0032).
         tests:

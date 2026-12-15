@@ -97,6 +97,7 @@ venue_id,lat,lon,subregion,source,checked_on
 08046383544054af232f25c7db81ee7b,19.349257,-99.18755,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 0804d7cbdb1b78d937b84b8cd652ff5f,25.568237,-100.255951,MX-NLE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 082b4c0b33c86cb7b814a6287fe5a050,21.059815,-89.647968,MX-YUC,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
+084951d6ce4081b38db8071d91306358,64.142588,-21.876079,IS-1,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 08564e0a04fe3aab04b8a62e90506210,19.423151,-99.265989,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 0856dba01f4af5f5002f221b26fda9d7,20.827325,-86.896829,MX-ROO,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 0858a20a2af537ff2a95da15a97a96e1,25.45002,-100.843109,MX-COA,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
@@ -219,6 +220,7 @@ venue_id,lat,lon,subregion,source,checked_on
 10e6f8306952638dae15a919e6ec0f75,19.406753,-99.69024,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 10e8abcf72ef94cad2f549ef0b69c8bd,20.767304,-103.395847,MX-JAL,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 110be1dc3600aa8a2c9164070a287958,25.652556,-100.336469,MX-NLE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
+1141ca046fec171a572e1aacaa9be1d8,64.142119,-21.958634,IS-1,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 114382015f6de61888dc54e013c4bb66,19.630146,-99.109291,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 1144ec9ad81be57cf8ab9ae80c23a45e,29.110935,-110.940274,MX-SON,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 114765f76d241803771c4e1315d217e0,26.050841,-98.297895,MX-TAM,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
@@ -363,6 +365,7 @@ venue_id,lat,lon,subregion,source,checked_on
 1b684da1c9b5b833380e33881800e006,19.391878,-99.073387,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 1b815728720c69d37b51b2f2eeea254d,20.710063,-103.370606,MX-JAL,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 1b857c2813028fcdaa9e227847dbd1bb,32.454197,-114.728989,MX-SON,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
+1b9190db9a442c770191b2820636c078,64.135224,-21.867006,IS-1,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 1b91ad8460ee2162679c900158da85d5,25.798522,-109.032448,MX-SIN,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 1bb1fb8a96fb4b6bb095b4c28fce222e,19.037795,-98.213391,MX-PUE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 1bb3c51cc50e47a46f43ab87f38de89f,25.189287,-99.845025,MX-NLE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
@@ -412,6 +415,7 @@ venue_id,lat,lon,subregion,source,checked_on
 1e844b62bd97a9775d03bfb84ce61351,18.852545,-97.085923,MX-VER,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 1e866de02fa7ee5edd33ff2c9e9ff0bd,19.204403,-100.134961,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 1ec4e204a714c92ea90ac49abf5f9434,18.500236,-88.310082,MX-ROO,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
+1f0828207923d8c5a232106ce667e3ca,64.117251,-21.856766,IS-1,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 1f097acaeeb26d284ad65ce8e5606999,32.64559,-115.39397,MX-BCN,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 1f0bd2cd14182383914c6578c6ac1837,19.500326,-99.236603,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 1f146a7e683233b38725322da0a280fb,19.375253,-99.132731,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
@@ -459,6 +463,7 @@ venue_id,lat,lon,subregion,source,checked_on
 21f67f07cb98da4c0aa559541d2689a4,19.270395,-99.521636,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 222abcec87497904b11cb563cb365946,19.509439,-99.272881,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 222e22d8a191f2dca134d62acaa12e11,19.276075,-99.13163,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
+22528031537d95d2eb427582cbcd244f,64.137338,-21.786257,IS-1,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 2267d8759749502700eb8e7fbd0e3b23,27.959873,-110.983772,MX-SON,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 2283ec4d5e2790043e3d9e9b1b940a91,19.373531,-99.113075,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 22845faf99d81b1f74862fe3d712e270,20.370674,-87.020779,MX-ROO,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
@@ -639,6 +644,7 @@ venue_id,lat,lon,subregion,source,checked_on
 2ea5a6ee0b97e36f77eec8892b1c0249,21.131235,-86.759886,MX-ROO,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 2ec224e19d475d454b608b27c7e9d4a0,24.849836,-107.388412,MX-SIN,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 2ec352b39a30eddd2385e8a24d0fc706,20.621247,-100.392968,MX-QUE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
+2ef1c669d39cca824bb67ec62bdf9363,64.105127,-21.894652,IS-1,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 2f0c0abe13728635c88a3479ff18a0db,19.492729,-99.201462,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 2f20cb32c6bbc1598f16e8d7ca5a2d88,28.661846,-106.135124,MX-CHH,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 2f3f3b1838977a49ea4f5c3a79bad324,31.687662,-106.406929,MX-CHH,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
@@ -857,6 +863,7 @@ venue_id,lat,lon,subregion,source,checked_on
 3fcdbded9e4cc657048d530f440460a1,19.353821,-99.275652,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 3fd88573cbc42450503463bde1295a0b,21.036695,-89.63661,MX-YUC,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 3fed1cd463b215cf8b4e66a88248d49e,19.155253,-100.054722,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
+4005d660d6bcf92c5826880ec64aab2f,65.736611,-19.63619,IS-5,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 400918587245c4eb564b37791faa46c6,18.979992,-99.068529,MX-MOR,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 401358a94c24b677b47bf7c5ceb54670,19.242979,-99.563881,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 40307f9420a61adaf2d0ff1333eb1fa5,18.154331,-94.422943,MX-VER,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
@@ -875,6 +882,7 @@ venue_id,lat,lon,subregion,source,checked_on
 419c85f353f6b9f8146efdd7cf8287b5,21.032589,-86.780119,MX-ROO,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 41a03d20eeaa1a3f413b39963ad8b8c5,19.236483,-98.999298,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 41a03feb3247ab052ccaed60b199d705,21.044266,-89.557014,MX-YUC,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
+41a566806ed9e1709af8d67338a1521a,64.146721,-21.936508,IS-1,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 41aaf4d9a19ffcfbcb9843140c929f0e,25.732411,-100.207125,MX-NLE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 41c5155a83e6d01453313f39903c4a3c,19.527115,-99.212921,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 41c78f564cd47ffa5bfc66f928244e9c,19.264912,-99.138699,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
@@ -1060,6 +1068,7 @@ venue_id,lat,lon,subregion,source,checked_on
 4f8b648168d1e1e4b53b1324b237903f,19.298596,-99.139517,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 4f91a7cd285e2874fe5be650ceaed99e,25.620285,-103.40824,MX-COA,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 4fa1526e142c26e25c2d1519361ba8f5,21.175869,-86.809808,MX-ROO,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
+4fa4bebd7a69cc0e352c2252792308ce,64.074652,-21.961493,IS-1,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 4fabe97055466bb7a602ce2a0d273e8c,20.526365,-100.827858,MX-GUA,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 4fc5beded033f46f30fe73fd41cce02d,20.676197,-101.366333,MX-GUA,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 4fc9c67fe7df37b8e7138d87aacc059f,20.705164,-100.476761,MX-QUE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
@@ -1310,6 +1319,7 @@ venue_id,lat,lon,subregion,source,checked_on
 65a7cd90fe28858c8a1c4f5f47bc5e8b,19.071472,-98.250053,MX-PUE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 65b01722394a546352f0b3f5ccd18e0e,20.667122,-100.111889,MX-QUE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 65ba10ed084ac11b7e50aa3f402132aa,19.373427,-99.166095,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
+65e9674a8e74de79ea392c74fe1671d7,65.880495,-23.492619,IS-4,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 662a9894144866afb529ef68f435632f,17.064694,-96.7394,MX-OAX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 663ad9e6964cd9505831ab4c74fd72a8,22.113591,-101.044753,MX-SLP,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 66426863c3f6d61c4e2b660e504b24c4,25.800709,-109.025986,MX-SIN,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
@@ -1458,6 +1468,7 @@ venue_id,lat,lon,subregion,source,checked_on
 7229a03b89a07b9baafc3116c96871d5,20.75025,-105.308723,MX-NAY,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 7235b846a6e06701f7fa354a406f398a,21.191557,-86.869011,MX-ROO,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 723d845d75e0fe17d8aeadef5dc67301,18.999759,-98.200416,MX-PUE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
+725674145892c7c0d981ef11c62dd44b,65.644193,-18.08828,IS-6,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 7262809aaaf33f10fa2a251ef2c97157,19.731152,-101.194275,MX-MIC,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 727f11fe342071e967eed9b0bf6eaaab,21.948055,-98.992203,MX-SLP,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 729770a4a2fe5e7832001e9bce494c32,16.775895,-99.791338,MX-GRO,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
@@ -1566,6 +1577,7 @@ venue_id,lat,lon,subregion,source,checked_on
 7a2691e7eacd47e07023694a292ff3e7,25.491499,-100.964149,MX-COA,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 7a37c87003aee84954f9964801abe856,25.650962,-100.371102,MX-NLE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 7a470e6c9b30a2ec5ab2abea76af8f7a,19.788174,-90.617325,MX-CAM,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
+7a580ee23272419eaca764df168580fb,64.105233,-21.89186,IS-1,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 7a7ca35c0a577b790b2dc7498fa017c2,19.411094,-99.104023,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 7a8750a122f58cb49df323d4a166ae44,31.700345,-106.391696,MX-CHH,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 7a9f7093fb9d9a593ae9edc5ae6aab08,19.537601,-99.397575,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
@@ -1653,6 +1665,7 @@ venue_id,lat,lon,subregion,source,checked_on
 827bf0baabca8b71d962fe477ac8c1b0,19.378193,-99.01136,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 828ff29054b00a50386655d318dafa95,19.307505,-98.208626,MX-TLA,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 82cb2eba71e89910c83cd89f2d639cc6,20.664894,-103.446182,MX-JAL,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
+82d000b009f34c9d87187d4c40462ea7,64.14209,-21.87845,IS-1,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 82ecc37240d78615bd85f9db6b12c939,19.093958,-104.315309,MX-COL,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 8343c733cedd1685aba3a578058a5a94,16.857719,-99.855042,MX-GRO,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 834ee9d2e2349c15eb6d02d24acb741f,22.7766,-102.57,MX-ZAC,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
@@ -1991,6 +2004,7 @@ venue_id,lat,lon,subregion,source,checked_on
 9e8bbbf71bde65ad6f888eb8d763e2ca,25.68932,-100.265479,MX-NLE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 9ec80c23361f5b5a05f566b1fd3e9ef7,23.653384,-109.689314,MX-BCS,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 9ed0a771a7ca4e747b38db0b4f8e4da6,20.680715,-103.388196,MX-JAL,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
+9edaadda03d90899a59a0bf04b6fb1a6,64.01195,-20.762206,IS-8,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 9ef318e6ff61683d741e3bca8b51fd1d,19.447906,-99.222188,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 9f467bebd8763101c86a80cb32ad4aff,19.45484,-96.957848,MX-VER,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 9f7de9491eb84573bdef55941b07d422,18.397647,-93.210402,MX-TAB,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
@@ -2306,6 +2320,7 @@ b98ab541a5349907996016a2c1cc119c,20.729739,-103.317632,MX-JAL,Overture Maps divi
 b99172bc2fbf1797e0143ee254b6e5a0,20.663134,-105.252999,MX-JAL,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 b9a47d030b14cbb0da9ac2455af1c90b,19.269449,-99.596802,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 b9b386bf9ffc92fafb469e60b45346c9,16.754116,-93.142638,MX-CHP,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
+b9b41b684fed62e4bd31c261936ef5ac,64.146272,-21.945452,IS-1,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 b9b86b8d041245debc9eb32260ba4149,19.286263,-99.154756,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 b9d081e8950c3deb118d71984c3f3328,19.399001,-99.240055,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 b9f084e51ecf80d214154cd44fca6d62,20.609342,-87.093086,MX-ROO,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
@@ -2866,6 +2881,7 @@ e769e345281dcd2deee1d0f6a03622c9,22.933405,-109.816032,MX-BCS,Overture Maps divi
 e7719065bb6a1ac7ef700dfea6278978,19.264618,-99.611954,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 e77a0a7a665af8bb64a7471499618945,20.532887,-100.849582,MX-GUA,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 e77ed8dd3bd00334021abd4c2b4ae60e,31.325887,-113.586411,MX-SON,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
+e7a674030f5bb9d9535089997e5b74cf,64.120597,-21.902715,IS-1,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-15
 e7a83ea98959ccec1c24587682bd775f,17.972895,-102.206352,MX-MIC,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 e7b05db0eed903a6631361b390fcae5a,24.01502,-104.685364,MX-DUR,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 e7ce858535acb52cd77cda08b1bf4343,24.739764,-107.39996,MX-SIN,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02

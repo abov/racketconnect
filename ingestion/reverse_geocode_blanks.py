@@ -141,7 +141,7 @@ def main() -> None:
             d = distance_m(lat, lon, float(res["lat"]), float(res["lon"]))
             row.update(status="address" if d <= MAX_DISTANCE_M else "too_far", distance_m=round(d))
             if row["status"] == "address":
-                row["address_line"] = f"{road} {number}" if region == "MX" else f"{number} {road}"   # Mexico: street then number (ADR 0034)
+                row["address_line"] = f"{road} {number}" if region in ("MX", "IS") else f"{number} {road}"   # Mexico and Iceland: street then number (ADR 0034, 0055)
         elif road:
             row["status"] = "street_only"
             row["address_line"] = road

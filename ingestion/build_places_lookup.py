@@ -55,6 +55,23 @@ def mx_places() -> list:
     return out
 
 
+def is_places() -> list:
+    """Iceland (ADR 0055): every Overture `locality` division as [name, "IS", lat, lon] (the division's own point; needs network, ~20 s, same S3 access as the places extract)."""
+    import duckdb
+    from extract_overture_places import BUCKET, latest_release, overture_connection
+    con = overture_connection()
+    con.execute("load spatial")
+    rows = con.execute(f"""select names.primary, round(st_y(geometry), 3), round(st_x(geometry), 3)
+        from read_parquet('s3://{BUCKET}/release/{latest_release()}/theme=divisions/type=division/*', hive_partitioning=1)
+        where country = 'IS' and subtype = 'locality' and names.primary is not null order by population desc nulls last, 1""").fetchall()
+    seen, out = set(), []
+    for name, lat, lon in rows:
+        if name not in seen:   # one row per name (the most populous wins)
+            seen.add(name)
+            out.append([name, "IS", lat, lon])
+    return out
+
+
 def bc_places() -> list:
     """British Columbia (ADR 0042): every Overture locality in census_boundaries_ca.csv as [name, "BC", lat, lon], the point being inside the polygon (offline, spatial extension)."""
     import duckdb
@@ -95,6 +112,9 @@ def main() -> None:
     if "--mx" in sys.argv:
         write([p for p in old if p[1] != "MX"] + mx_places())
         return
+    if "--is" in sys.argv:   # Iceland (ADR 0055): Overture localities; a plain run keeps these rows
+        write([p for p in old if p[1] != "IS"] + is_places())
+        return
     if "--ca" in sys.argv:   # British Columbia (offline, from the Overture localities); a plain run keeps these rows
         write([p for p in old if p[1] != "BC"] + bc_places())
         return
@@ -115,7 +135,7 @@ def main() -> None:
         rank = (not row[ix["NAME"]].strip().endswith("CDP"), float(row[ix["ALAND"]] or 0))
         if key not in out or (key not in KEEP_FIRST and rank > out[key][0]):
             out[key] = (rank, [nm, row[ix["USPS"]], round(float(row[ix["INTPTLAT"]]), 3), round(float(row[ix["INTPTLONG"]]), 3)])
-    write([v[1] for v in out.values()] + [p for p in old if p[1] in ("MX", "BC")])
+    write([v[1] for v in out.values()] + [p for p in old if p[1] in ("MX", "BC", "IS")])
 
 
 if __name__ == "__main__":
