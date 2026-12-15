@@ -101,6 +101,6 @@ Owner ask (2026-12-15): find padel in US areas not searched yet, during the rech
 - **Leads (not pins):**
   - Conquer Padel Club, Tempe AZ: official site says "Now Open", no street address on the pages read.
   - Camelback Padel Club, Phoenix: directory address only; Playtomic page blocked (403); listed as private.
-  - Cascadia Padel, Kirkland WA: directory says opening soon, status unknown.
+  - Cascadia Padel, Kirkland WA: directory says opening soon, status unknown (already a lead from an earlier pass; not re-added).
 - **Also seen, not added:** Conquer Padel "Coming soon" for Seattle, Los Angeles and Reno (no addresses). Jam Padel (Bellevue) already pinned. Mesa Padel Club and Padel Pals (Mesa, AZ) appear in directories only.
 - **Not searched yet:** Minneapolis, Colorado Springs, Tucson, Eugene and other mid-size metros.
