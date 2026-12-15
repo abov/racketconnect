@@ -12,7 +12,7 @@
 --                  racquet-sport lesson/court record (not a club, resort, league or gym: those are often a different business next door,
 --                  e.g. Walnut Creek Racquet Club beside Heather Farm Park) and its name does not say another sport. Gold set, third slice.
 --   sport guard    the distance rule never joins a place whose own name says an indoor sport (table tennis, badminton, squash,
---                  racquetball: `indoor_name_sports`) to an OSM venue whose courts are tagged only with other sports. Colorado gold slice:
+--                  racquetball: `indoor_name_sports`) to an OSM venue whose courts are tagged only with other sports and are all outdoor. Colorado gold slice:
 --                  Table Tennis Connections (indoor, Boys & Girls Club, Fort Collins) had joined a school tennis court 68 m away.
 --                  Name only (an Overture category alone, "Swim & Racquet" filed as racquetball_court, is too loose), and not when the name
 --                  also names a venue sport ("Squash y Tenis TERNI") or shares the court's street address (Bintang Badminton, The Hub); pickleball/padel next to
@@ -61,6 +61,16 @@ venue_sports as (
     join {{ ref('int_court_clusters') }} k on k.court_id = c.court_id
     join {{ ref('osm_sport_map') }} m on c.sport_tag_delimited like '%;' || m.osm_sport_key || ';%'
     join {{ ref('dim_sport') }} s on s.sport_name = m.sport
+),
+
+-- venues whose courts are all outdoor (tagged or likely): an indoor-sport club is never one of them. A venue of unknown setting
+-- (The Hub, 600 E Hamilton Ave, Campbell: gold 'same' with Bintang Badminton; the address forms differ) is not guarded.
+venue_all_outdoor as (
+    select md5(k.cluster_label) as venue_id
+    from {{ ref('stg_osm_courts') }} c
+    join {{ ref('int_court_clusters') }} k on k.court_id = c.court_id
+    group by 1
+    having bool_and(c.setting in ('outdoor', 'likely_outdoor'))
 ),
 
 -- indoor sports a place's own name says (distinctive search term, whatever its Overture category), and the name with that term cut out
@@ -118,6 +128,7 @@ ruled as (
                      -- sport guard: the place's name says an indoor sport the venue's tagged courts do not carry
                      and (same_address or not (exists (select 1 from place_name_sports n where n.place_id = candidates.place_id)
                               and exists (select 1 from venue_sports v where v.venue_id = candidates.venue_id)
+                              and candidates.venue_id in (select venue_id from venue_all_outdoor)
                               and not exists (select 1 from place_venue_sport_ok o
                                               where o.place_id = candidates.place_id and o.venue_id = candidates.venue_id)))
                 then 'distance'
