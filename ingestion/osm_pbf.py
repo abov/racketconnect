@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import threading
 import time
 from pathlib import Path
 
@@ -21,6 +22,7 @@ from useragent import HEADERS
 BASE = "https://download.geofabrik.de/"
 CACHE = Path(__file__).resolve().parent.parent / "data" / "osm_pbf"
 _ELEMENTS: dict = {}   # (region code, match function) -> list of Overpass-shaped elements
+_LOCK = threading.Lock()   # the scripts fetch tiles in threads: parse the pbf once, not once per thread
 
 
 def pbf_path(code: str) -> str:
@@ -78,9 +80,14 @@ def _shape(osm_type: str, osm_id: int, tags: dict, box: dict | None, point=None)
 def load(code: str, match) -> list[dict]:
     """Every node, way and relation of the region's pbf that passes match(tags, osm_type), Overpass-shaped.
     Two passes: matched nodes and ways (way box from its node locations), then the member ways of matched relations."""
-    key = (code, match)
-    if key in _ELEMENTS:
+    with _LOCK:
+        key = (code, match)
+        if key not in _ELEMENTS:
+            _ELEMENTS[key] = _read(code, match)
         return _ELEMENTS[key]
+
+
+def _read(code: str, match) -> list[dict]:
     import osmium
     path = str(download(code))
     t0 = time.time()
@@ -116,7 +123,6 @@ def load(code: str, match) -> list[dict]:
                     "minlat": min(b["minlat"] for b in bs), "minlon": min(b["minlon"] for b in bs),
                     "maxlat": max(b["maxlat"] for b in bs), "maxlon": max(b["maxlon"] for b in bs)}))
     print(f"{code} pbf: {len(out):,} matching elements ({len(rels)} relations) in {time.time() - t0:,.0f} s", flush=True)
-    _ELEMENTS[key] = out
     return out
 
 

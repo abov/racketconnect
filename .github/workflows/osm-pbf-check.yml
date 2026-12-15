@@ -20,12 +20,13 @@ jobs:
       - run: python ingestion/cloud_bootstrap.py --no-build
       - name: UT and ID both ways
         run: |
+          set +e
           for a in utah:ut:UT idaho:id:ID; do
             area=${a%%:*}; rest=${a#*:}; code=${rest%%:*}; R=${rest#*:}
             cp data/raw/osm_walls.csv /tmp/w_$code.csv
-            /usr/bin/time -v python ingestion/extract_osm_courts.py --area $area --out /tmp/c_$code.csv --force 2>&1 | grep -E 'pbf:|downloaded|Wrote|Maximum resident|Elapsed'
-            python ingestion/extract_osm_parents.py --area $area --out /tmp/p_$code.csv --force | grep -E 'pbf:|Wrote'
-            python ingestion/extract_osm_walls.py --area $area --out /tmp/w_$code.csv | grep -E 'pbf:|Wrote'
+            /usr/bin/time -v python ingestion/extract_osm_courts.py --area $area --out /tmp/c_$code.csv --force 2>&1 | grep -v -E '^tile ' | tail -25
+            python ingestion/extract_osm_parents.py --area $area --out /tmp/p_$code.csv --force 2>&1 | grep -v -E '^tile ' | tail -15
+            python ingestion/extract_osm_walls.py --area $area --out /tmp/w_$code.csv 2>&1 | grep -v -E '^tile ' | tail -15
             python ci/osm_pbf_compare.py data/raw/osm_courts_$code.csv /tmp/c_$code.csv
             python ci/osm_pbf_compare.py data/raw/osm_parents_$code.csv /tmp/p_$code.csv
             python ci/osm_pbf_compare.py data/raw/osm_walls.csv /tmp/w_$code.csv $R
