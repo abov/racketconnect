@@ -15,6 +15,7 @@
 --   filter or is merged into another record, so a person checks (ADR 0019).
 {% set radius = var('place_name_match_radius_m') %}
 {% set osm_radius = var('osm_gone_match_radius_m') %}
+{% set osm_cell = '(' ~ osm_radius ~ ' / 60000.0)' %}   {# >= both prefilter widths (lat radius/100000, lon radius/60000) #}
 with gone_places as (
     select
         g.place_id,
@@ -93,9 +94,15 @@ osm_candidates as (
         g.gone_in_extract,
         g.gone_on,
         sqrt(power((v.lat - g.lat) * 110540, 2) + power((v.lon - g.lon) * cos(radians(g.lat)) * 111320, 2)) as distance_m
-    from gone_osm g
-    join {{ ref('dim_venue') }} v
-      on v.venue_kind = 'courts'
+    from (select *, {{ grid_cell('lat', osm_cell) }} as cy, {{ grid_cell('lon', osm_cell) }} as cx from gone_osm) g
+    join (
+        select *, {{ grid_cell('lat', osm_cell) }} + dy.d as ny, {{ grid_cell('lon', osm_cell) }} + dx.d as nx
+        from {{ ref('dim_venue') }}
+        cross join {{ grid_offsets() }} dy
+        cross join {{ grid_offsets() }} dx
+        where venue_kind = 'courts'
+    ) v
+      on v.ny = g.cy and v.nx = g.cx   -- grid cells as wide as the lon prefilter, 3x3 block (macros/grid.sql): an equi-join instead of a range join
      and abs(v.lat - g.lat) < {{ osm_radius }} / 100000.0 and abs(v.lon - g.lon) < {{ osm_radius }} / 60000.0   -- degrees, wider than the radius; the exact test is below
     join {{ ref('bridge_venue_sport') }} b on b.venue_id = v.venue_id and b.sport_id = g.sport_id
     left join live_sources ls on ls.venue_id = v.venue_id
