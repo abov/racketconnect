@@ -17,11 +17,15 @@ URLS = [  # ordered by observed reliability; the first healthy one wins
     "https://maps.mail.ru/osm/tools/overpass/api/interpreter",   # reachable when the others time out or 403 (2026-11-29); 504 from the cloud 2026-12-14
     "https://overpass-api.de/api/interpreter",
     "https://z.overpass-api.de/api/interpreter",
-]
+]   # not added (2026-12-15): overpass.private.coffee and overpass.kumi.systems answer 200 with an HTML "runtime error: open64 ... osm3s_osm_base" page
 if os.environ.get("GITHUB_ACTIONS") == "true":
     # overpass-api.de is blocked only in the cloud sandbox; from Actions the .fr mirror gave Errno 101/429 and mail.ru 504
     # (runs 49626215328, 49651819355, 2026-12-15), so Actions asks the main instances first.
     URLS = URLS[2:] + URLS[:2]
+if os.environ.get("OVERPASS_URL"):
+    # pick the healthy server for this run (comma-separated, tried in order); the built-in list stays as the fallback
+    _pick = [u.strip() for u in os.environ["OVERPASS_URL"].split(",") if u.strip()]
+    URLS = _pick + [u for u in URLS if u not in _pick]
 
 # The covered area lives in regions.json (docs/fork_guide.md). REGIONS: code -> bbox (south, west, north, east),
 # OSM border relation (the real filter; the bbox only bounds the tiles) and border cache file.
@@ -115,6 +119,7 @@ def keep(lat, lon, area: str) -> bool:
 _HEALTH: dict = {}   # url -> [consecutive failures, time of last failure]
 _HEALTH_LOCK = threading.Lock()
 DEAD_AFTER, COOLDOWN = 3, 300   # skip an endpoint for 5 minutes after 3 failures in a row (2026-12-01: 403/504 mirrors cost ~8 s per tile)
+DEAD_NOW = (502, 503, 504)   # these mark the endpoint dead at once (2026-12-15: mail.ru 504 on every tile)
 
 
 def _alive(url: str) -> bool:
@@ -158,6 +163,14 @@ def run(query: str, label: str = "", attempts: int = 4, urls: list[str] | None =
             except Exception as err:  # noqa: BLE001 - retry on any transport/parse error
                 last = err
                 _note(url, False)
+                status = getattr(getattr(err, "response", None), "status_code", None)
+                # connect timeout, gateway error or a 200 HTML error page (no JSON); a slow READ keeps the normal retries,
+                # since a big tile can time out on a healthy server and fetch_adaptive then splits it
+                if isinstance(err, (requests.ConnectTimeout, ValueError)) or status in DEAD_NOW:
+                    with _HEALTH_LOCK:   # down or overloaded: skip it for COOLDOWN and go straight to the next endpoint
+                        _HEALTH[url] = [DEAD_AFTER, time.time()]
+                    print(f"  {label} {url.split('/')[2]} failed ({err}); skipping it for {COOLDOWN // 60} min", file=sys.stderr, flush=True)
+                    break
                 wait = 8 * (attempt + 1) if attempt + 1 < attempts else 0   # no pause before moving on to the next endpoint
                 print(f"  {label} {url.split('/')[2]} attempt {attempt + 1} failed ({err})" + (f"; retry in {wait}s" if wait else ""),
                       file=sys.stderr, flush=True)
