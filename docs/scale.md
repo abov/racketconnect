@@ -57,6 +57,8 @@ Script: `ingestion/oneoff/overture_scale_benchmark.py` (outside `make`; reads on
 
 All changes on main (#1536, #1540, #1551, #1556, #1559, #1564, #1568), 10x rerun 2026-12-15, same container and command: **2.2 min** (was 158 min), 10.6 GB peak, 1.45 M mart venues; slowest `int_venue_pairs_15mi` 29 s, `int_venue_address` 25 s, `int_court_clusters` 14 s. The 3.0 min run above predates #1551 and #1559 on its branch.
 
+`int_wall_venue_link` check (2026-12-15): already gridded (#1551); on a kept 10x DB the model alone takes 0.15 s (1.4k links from 5.4k wall pins and 295k venues), 0.18 s in the dbt run, so its earlier 45 s readings were time spent alongside other models, not its own join. Nothing to change. That 10x run (main at #1574) took 9.6 min because `int_place_venue_match` took 476 s (1x 1.3 s); the 2.2 min run above has the same place-match code, so this is a single unexplained run, not a confirmed regression: watch it in the next bench.
+
 ## 3. Map payload (measured 2026-12-15, 32,175 venues)
 
 GitHub Pages already serves JSON gzipped (no brotli). The map downloads `pins.json` (positions, pin status, main sport) and `map.json` (list, search, filters) together, then `details.json` once pins show. An unfiltered map (`#all`, what Skip opens) draws its pins from `pins.json` before `map.json` arrives; a filtered or shared link waits for both, so no pin a filter would hide ever shows.
