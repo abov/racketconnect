@@ -9,7 +9,7 @@ Date: 2026-12-15. Status: accepted (owner, 2026-12-15: add New York and Massachu
 
 ## Built
 - New York stage 1 (2026-12-15): OSM relation 61320 verified on Overpass; data layer and automatic pins (see the PR).
-- Massachusetts stage 1: own session, same day; it amends this ADR's "Built" list when it lands.
+- Massachusetts stage 1 (2026-12-15, own session): OSM relation 61315 verified on Overpass; data layer (bbox covers Cape Cod, Martha's Vineyard and Nantucket; border points for Boston, Providence RI and the NH, CT, VT and NY edges) and automatic pins (see the PR).
 
 ## Open
 - Stage 2 for both states; stage 2 order is the owner's call.

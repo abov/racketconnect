@@ -607,6 +607,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
     <p class="meta" id="aboutWY">Wyoming: automatic pins only, research not done; pins load after the next extract.</p>
     <p class="meta" id="aboutLA">Louisiana: automatic pins only (OpenStreetMap and Overture, labelled inferred), research not done.</p>
     <p class="meta" id="aboutNY">New York: automatic pins only (OpenStreetMap and Overture, labelled inferred), research not done.</p>
+    <p class="meta" id="aboutMA">Massachusetts: automatic pins only (OpenStreetMap and Overture, labelled inferred), research not done.</p>
     <h3>For players</h3>
     <p>Find a court, see what is on to watch, and find groups to play with. <button class="link" id="aboutUse" type="button">Use the map</button></p>
     <h3>For clubs and facilities</h3>
@@ -817,13 +818,13 @@ let sharedVenue = "";   // map id from a #venue= link, opened once the map is re
 let userPos = null, askNear = false;   // {lat, lng} after a successful "Near me"
 // Picking a country or state from the search box only zooms the map (it never filters pins); the page still opens on HOME_BOUNDS. Rough state boxes, [west, south], [east, north].
 const STATE_NAMES = {AZ: "Arizona", NM: "New Mexico", CA: "California", HI: "Hawaii", NV: "Nevada", OR: "Oregon", TX: "Texas", WA: "Washington", ID: "Idaho", UT: "Utah", CO: "Colorado",
-  MN: "Minnesota", IA: "Iowa", MO: "Missouri", AR: "Arkansas", KS: "Kansas", NE: "Nebraska", OK: "Oklahoma", SD: "South Dakota", ND: "North Dakota", MT: "Montana", WY: "Wyoming", LA: "Louisiana", NY: "New York"};
+  MN: "Minnesota", IA: "Iowa", MO: "Missouri", AR: "Arkansas", KS: "Kansas", NE: "Nebraska", OK: "Oklahoma", SD: "South Dakota", ND: "North Dakota", MT: "Montana", WY: "Wyoming", LA: "Louisiana", NY: "New York", MA: "Massachusetts"};
 // Stage 1 states (ADR 0050): in the region config and the search, automatic pins only, research not done (the About card says so). Reachable in the state picker even before any pin loads.
-const STAGE1 = new Set(["MN", "IA", "MO", "AR", "KS", "NE", "OK", "SD", "ND", "MT", "WY", "LA", "NY"]);
+const STAGE1 = new Set(["MN", "IA", "MO", "AR", "KS", "NE", "OK", "SD", "ND", "MT", "WY", "LA", "NY", "MA"]);
 const STATE_BOUNDS = {AZ: [[-114.9, 31.3], [-109.0, 37.0]], NM: [[-109.1, 31.3], [-103.0, 37.0]], CA: [[-124.5, 32.5], [-114.1, 42.0]], HI: [[-160.3, 18.9], [-154.8, 22.3]],
   NV: [[-120.0, 35.0], [-114.0, 42.0]], OR: [[-124.6, 42.0], [-116.4, 46.3]], TX: [[-106.7, 25.8], [-93.5, 36.6]], WA: [[-124.8, 45.5], [-116.9, 49.0]],
   ID: [[-117.3, 41.9], [-111.0, 49.1]], UT: [[-114.1, 36.9], [-109.0, 42.1]], CO: [[-109.1, 36.9], [-102.0, 41.1]],
-  MN: [[-97.3, 43.4], [-89.4, 49.5]], IA: [[-96.7, 40.3], [-90.1, 43.6]], MO: [[-95.8, 35.9], [-89.0, 40.7]], AR: [[-94.7, 32.9], [-89.6, 36.6]], KS: [[-102.1, 36.9], [-94.5, 40.1]], NE: [[-104.1, 39.9], [-95.2, 43.1]], OK: [[-103.1, 33.5], [-94.4, 37.1]], SD: [[-104.1, 42.4], [-96.4, 46.0]], ND: [[-104.1, 45.9], [-96.5, 49.1]], MT: [[-116.1, 44.3], [-104.0, 49.1]], WY: [[-111.1, 40.9], [-104.0, 45.1]], LA: [[-94.1, 28.8], [-88.7, 33.1]], NY: [[-79.8, 40.4], [-71.7, 45.1]]};
+  MN: [[-97.3, 43.4], [-89.4, 49.5]], IA: [[-96.7, 40.3], [-90.1, 43.6]], MO: [[-95.8, 35.9], [-89.0, 40.7]], AR: [[-94.7, 32.9], [-89.6, 36.6]], KS: [[-102.1, 36.9], [-94.5, 40.1]], NE: [[-104.1, 39.9], [-95.2, 43.1]], OK: [[-103.1, 33.5], [-94.4, 37.1]], SD: [[-104.1, 42.4], [-96.4, 46.0]], ND: [[-104.1, 45.9], [-96.5, 49.1]], MT: [[-116.1, 44.3], [-104.0, 49.1]], WY: [[-111.1, 40.9], [-104.0, 45.1]], LA: [[-94.1, 28.8], [-88.7, 33.1]], NY: [[-79.8, 40.4], [-71.7, 45.1]], MA: [[-73.6, 41.1], [-69.8, 42.9]]};
 const HOME_BOUNDS = [[-170.0, 14.0], [-52.0, 62.0]];   // the map's starting view and the "show everything" view: every U.S. state (Alaska and Hawaii included), all of Canada's south and all of Mexico (owner 2026-12-11: always open on the whole US + Canada + Mexico; before that -160.6..-85, which cut off the eastern states and Canada north of 49.3). Places to play and Events frame the same area
 const US_BOUNDS = [[-160.6, 18.5], [-108.4, 49.3]];   // the "United States" country pick: every state we cover
 let textOff = false, searchCentre = null, zips = null, places = null, hasMx = false, hasCa = false, hasGl = false, hasIs = false;   // search: textOff = the typed text is a ZIP or matched nothing, so pins follow the other filters only

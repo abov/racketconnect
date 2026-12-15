@@ -181,6 +181,43 @@ POINTS = [
     (45.0213, -74.7307, None),    # Cornwall, Ontario, across the St. Lawrence from Massena
     (45.5017, -73.5673, None),    # Montreal, Quebec
     (41.1710, -71.5775, None),    # Block Island, Rhode Island, off Montauk
+    # Massachusetts stage 1 (ADR 0050, ADR 0056). OSM relation 61315 verified on Overpass 2026-12-15. Border points are on the right side of each line; neighbours are None while Rhode Island, Connecticut, New Hampshire and Vermont are not covered.
+    (42.3601, -71.0589, "MA"),           # Boston
+    (42.3736, -71.1097, "MA"),           # Cambridge, across the Charles from Boston
+    (42.2626, -71.8023, "MA"),           # Worcester
+    (42.1015, -72.5898, "MA"),           # Springfield
+    (42.6334, -71.3162, "MA"),           # Lowell
+    (42.4501, -73.2454, "MA"),           # Pittsfield, in the Berkshires
+    (42.0584, -70.1786, "MA"),           # Provincetown, the tip of Cape Cod
+    (41.6531, -70.2822, "MA"),           # Hyannis, Cape Cod
+    (41.6821, -69.9597, "MA"),           # Chatham, the elbow of Cape Cod
+    (41.5515, -70.6148, "MA"),           # Falmouth, the Cape's south-west corner
+    (41.2835, -70.0995, "MA"),           # Nantucket island
+    (41.389, -70.513, "MA"),             # Edgartown, Martha's Vineyard
+    (41.6362, -70.9342, "MA"),           # New Bedford
+    (41.7015, -71.155, "MA"),            # Fall River, on the Rhode Island line
+    (41.9445, -71.2856, "MA"),           # Attleboro, near Pawtucket
+    (42.707, -71.1631, "MA"),            # Lawrence, near New Hampshire
+    (42.7762, -71.0773, "MA"),           # Haverhill, on the New Hampshire line
+    (42.8126, -70.8773, "MA"),           # Newburyport
+    (42.6159, -70.662, "MA"),            # Gloucester, Cape Ann
+    (42.7001, -73.1087, "MA"),           # North Adams, near Vermont and New York
+    (42.1959, -73.3629, "MA"),           # Great Barrington, near New York and Connecticut
+    (42.0501, -72.5828, "MA"),           # Longmeadow, on the Connecticut line
+    (42.5875, -72.5995, "MA"),           # Greenfield, near Vermont and New Hampshire
+    (42.3251, -72.6412, "MA"),           # Northampton
+    (41.824, -71.4128, None),            # Providence, Rhode Island
+    (41.8787, -71.3826, None),           # Pawtucket, Rhode Island, across the line from Attleboro
+    (41.4901, -71.3128, None),           # Newport, Rhode Island
+    (42.7654, -71.4676, None),           # Nashua, New Hampshire
+    (42.8365, -71.095, None),            # Plaistow, New Hampshire, across the line from Haverhill
+    (42.9337, -72.2781, None),           # Keene, New Hampshire
+    (41.7658, -72.6734, None),           # Hartford, Connecticut
+    (41.9959, -72.5917, None),           # Enfield, Connecticut, across the line from Longmeadow
+    (41.9151, -71.9084, None),           # Putnam, Connecticut
+    (42.8509, -72.5579, None),           # Brattleboro, Vermont
+    (42.1773, -73.5235, "NY"),           # Hillsdale, New York, across the line from Great Barrington
+    (42.6526, -73.7562, "NY"),           # Albany, New York, west of the Berkshires
     (37.69, -97.34, "KS"),        # Wichita
     (39.05, -95.68, "KS"),        # Topeka
     (37.75, -100.02, "KS"),       # Dodge City
