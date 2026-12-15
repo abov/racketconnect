@@ -408,6 +408,9 @@ window.CC_POPULAR = null;
 fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).then(j => { window.CC_POPULAR = j; }).catch(() => null);
 </script>
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
+<!-- Basemap speed (2026-12-15, docs/scale.md part 3): fetch the map library and the basemap style while the page and map.json download, not after the body is parsed -->
+<link rel="modulepreload" href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs" integrity="sha384-WjYP49XXainFWgjVvmNPQTymOSyf+IjkeoWzDZrDDU6YMJBCcKfn6nwpRILu29/I" crossorigin="anonymous">
+<link rel="preload" href="https://tiles.openfreemap.org/styles/liberty" as="fetch" crossorigin="anonymous">
 </head>
 <body>
 <div id="loading" role="status"><div class="spin" aria-hidden="true"></div><div id="loadmsg">Finding courts in the western, central and northeastern US, British Columbia and parts of Mexico...</div></div>
@@ -675,7 +678,6 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 <script src="ask.js"></script>
 <script src="ask-widget.js"></script>
 <script type="importmap">{"imports":{"maplibre-gl":"https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs"},"integrity":{"https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs":"sha384-WjYP49XXainFWgjVvmNPQTymOSyf+IjkeoWzDZrDDU6YMJBCcKfn6nwpRILu29/I"}}</script>
-<link rel="modulepreload" href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs" integrity="sha384-WjYP49XXainFWgjVvmNPQTymOSyf+IjkeoWzDZrDDU6YMJBCcKfn6nwpRILu29/I" crossorigin="anonymous">
 <script type="module">
 import * as maplibregl from "maplibre-gl";
 // ---------- anonymous usage counts (ADR 0013) ----------
@@ -1301,6 +1303,9 @@ function createMap() {
   credit.classList.remove("maplibregl-compact-show"); credit.removeAttribute("open");
   popup = new maplibregl.Popup({closeButton: true, maxWidth: "300px", offset: 12, anchor: "bottom"});
   popup.on("close", () => { shownVenue = null; });
+  // Drop the style's shaded-relief raster (natural_earth, zoom 0-6, faint): ~1 MB of PNGs that raced map.json before the first pins.
+  // style.load fires before any tile is requested, so its tiles are never fetched.
+  map.once("style.load", () => { if (map.getLayer("natural_earth")) map.removeLayer("natural_earth"); if (map.getSource("ne2_shaded")) map.removeSource("ne2_shaded"); });
   styleReady = new Promise(res => map.once("style.load", res));
 }
 function initMap() {
