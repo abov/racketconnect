@@ -590,6 +590,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 2591212e4ba9b1ef8c9b09e55a7f2594,44.899476,-93.09796,street_only,Runge Lane,West Saint Paul,,way/1238920278,2026-12-15
 2593c96d195fb1fd0129c1ff7c8bf336,19.651021,-98.544638,street_only,Avenida Abasolo,Emiliano Zapata,,way/703847725,2026-11-10
 25a30a8767c938b40bef71a59c4c237e,35.99504,-114.831355,street_only,Ville Drive,Boulder City,,way/158249760,2026-10-16
+25a38da90a2e1293c334b8d8fb940fca,44.894813,-92.897911,street_only,Raleigh Road,Woodbury,,way/1293950357,2026-12-15
 25aea1b8d9a2d10747afff935edd9b69,20.441577,-87.287808,street_only,Carretera Reforma Agraria - Puerto Juárez,Tulum,,way/85459374,2026-11-10
 25b0ed77543d75eb27e72812f89419a6,26.94734,-101.429415,street_only,Calle Andrés Olvera,Monclova,,way/445400745,2026-11-10
 25b221b2f108ad1ce29e730f9b91be99,36.07643,-115.034177,street_only,Wellness Place,Henderson,,node/12121161128,2026-10-16
@@ -3736,6 +3737,7 @@ f1b758787f828cd95653aae4699a8bb4,25.674487,-100.375485,street_only,Boulevard Rog
 f1ba626f08020414e53f0efee2f677c3,44.929987,-92.981405,street_only,Parkwood Drive,Woodbury,,way/881200836,2026-12-15
 f1c385f8f32acf2d0d6c5a4b408cb136,38.677865,-120.836765,city_only,,,,,2026-10-17
 f1cf4d0d8d4c4123a68c922e0aee4eff,40.170936,-122.222748,city_only,,Red Bluff,,,2026-10-17
+f1d8bd18ac36053fe7aa7a685ba3e0fe,43.63473,-94.451035,street_only,Cardinal Street,Fairmont,,way/1221205488,2026-12-15
 f24effeaaa44dba705a5b333fcd70da3,49.20321,-122.954233,street_only,London Street,New Westminster,,way/83005519,2026-11-26
 f2610c2f7def1807045e8a1f763adfec,36.088335,-115.238176,street_only,Redwood Street,Spring Valley,,way/484062639,2026-10-16
 f262420463cfe3f20f93ca16df108c40,22.97537,-109.784909,street_only,Carretera Cabo San Lucas - La Paz,San José del Cabo,,way/1415169347,2026-11-13
