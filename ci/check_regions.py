@@ -140,6 +140,47 @@ POINTS = [
     (30.2241, -92.0198, "LA"),    # Lafayette
     (29.5958, -90.7195, "LA"),    # Houma
     (31.3113, -92.4451, "LA"),    # Alexandria
+    # New York stage 1 (ADR 0050, ADR 0056). OSM relation 61320 verified on Overpass 2026-12-15; border points are on the right side of each line (checked against the relation's polygon). Neighbour points are None only while that state or province is not covered.
+    (40.7580, -73.9855, "NY"),    # New York City (Manhattan)
+    (40.6782, -73.9442, "NY"),    # Brooklyn
+    (40.5795, -74.1502, "NY"),    # Staten Island
+    (40.9312, -73.8988, "NY"),    # Yonkers
+    (40.8677, -73.9212, "NY"),    # Inwood, Manhattan, across the Harlem River from the Bronx and the Hudson from Fort Lee
+    (42.8864, -78.8784, "NY"),    # Buffalo
+    (43.1566, -77.6088, "NY"),    # Rochester
+    (43.0481, -76.1474, "NY"),    # Syracuse
+    (42.6526, -73.7562, "NY"),    # Albany
+    (42.7284, -73.6918, "NY"),    # Troy
+    (43.0831, -73.7846, "NY"),    # Saratoga Springs
+    (42.0987, -75.9180, "NY"),    # Binghamton
+    (44.6995, -73.4529, "NY"),    # Plattsburgh, across Lake Champlain from Vermont
+    (41.0359, -71.9545, "NY"),    # Montauk, the east end of Long Island
+    (43.9748, -75.9108, "NY"),    # Watertown
+    (42.0970, -79.2353, "NY"),    # Jamestown, near the Pennsylvania line
+    (41.0018, -73.6657, "NY"),    # Port Chester, on the Connecticut line
+    (42.9009, -73.3490, "NY"),    # Hoosick Falls, near the Vermont line
+    (41.3751, -74.6935, "NY"),    # Port Jervis, where New York, New Jersey and Pennsylvania meet
+    (42.0073, -76.5047, "NY"),    # Waverly, on the Pennsylvania line
+    (43.0962, -79.0377, "NY"),    # Niagara Falls, New York
+    (44.9298, -74.8947, "NY"),    # Massena, on the St. Lawrence
+    (40.7178, -74.0431, None),    # Jersey City, New Jersey, across the Hudson from Manhattan
+    (40.7440, -74.0324, None),    # Hoboken, New Jersey
+    (40.7357, -74.1724, None),    # Newark, New Jersey
+    (40.8509, -73.9701, None),    # Fort Lee, New Jersey, across the Hudson from Manhattan
+    (41.0262, -73.6282, None),    # Greenwich, Connecticut, across the Byram River from Port Chester
+    (41.0534, -73.5387, None),    # Stamford, Connecticut
+    (42.8781, -73.1968, None),    # Bennington, Vermont, east of Hoosick Falls
+    (44.4759, -73.2121, None),    # Burlington, Vermont, across Lake Champlain
+    (41.4090, -75.6624, None),    # Scranton, Pennsylvania
+    (42.1292, -80.0851, None),    # Erie, Pennsylvania
+    (41.3687, -74.7010, None),    # Matamoras, Pennsylvania, across the Delaware from Port Jervis
+    (41.9784, -76.5155, None),    # Sayre, Pennsylvania, across the line from Waverly
+    (43.6532, -79.3832, None),    # Toronto, Ontario
+    (43.0896, -79.0849, None),    # Niagara Falls, Ontario, across the Niagara River
+    (45.4215, -75.6972, None),    # Ottawa, Ontario
+    (45.0213, -74.7307, None),    # Cornwall, Ontario, across the St. Lawrence from Massena
+    (45.5017, -73.5673, None),    # Montreal, Quebec
+    (41.1710, -71.5775, None),    # Block Island, Rhode Island, off Montauk
     (37.69, -97.34, "KS"),        # Wichita
     (39.05, -95.68, "KS"),        # Topeka
     (37.75, -100.02, "KS"),       # Dodge City
