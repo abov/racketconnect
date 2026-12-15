@@ -57,3 +57,6 @@ Life Time, 24 Hour Fitness and LA Fitness were not searched for New Mexico in th
 
 ## British Columbia (2026-12-07, ADR 0042, note only, no scan run)
 - No chain-by-chain scan (YMCA BC, GoodLife, Fit4Less, community-college gyms) has been run; independent racquet clubs came in with the research passes.
+
+## Greenland (2026-12-15, ADR 0054)
+No racket-court gym chain found; fitness centres in Nuuk not scanned for courts. Nothing pinned.

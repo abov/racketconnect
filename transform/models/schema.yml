@@ -485,7 +485,7 @@ seeds:
         tests: [not_null]
 
   - name: mx_entities
-    description: Mexico's 32 federal entities (31 states and Mexico City), keyed by ISO 3166-2 code (docs/mexico_states_outline.md).
+    description: Mexico's 32 federal entities (31 states and Mexico City) plus Greenland's 5 municipalities (ADR 0054), keyed by ISO 3166-2 code (docs/mexico_states_outline.md).
     columns:
       - name: subregion
         tests: [unique, not_null]
@@ -494,7 +494,7 @@ seeds:
       - name: entity_type
         tests:
           - accepted_values:
-              arguments: {values: [state, autonomous entity]}
+              arguments: {values: [state, autonomous entity, municipality]}
 
   - name: website_overrides
     description: Websites a person found to be parked, hijacked or the wrong business; DNS cannot see these. They win over the automatic check.
