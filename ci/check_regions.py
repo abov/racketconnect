@@ -240,8 +240,22 @@ def check_us_ca_outline() -> int:
     return not ok
 
 
+def check_is_gl_outline() -> int:
+    """app/data/is_gl_outline.json draws Iceland's 8 regions (IS-1..8) and Greenland's 5 municipalities (GL-AV, KU, QE, QT, SM), minus a country
+    that has its own region in regions.json (GL, IS). Rerun `python ingestion/build_is_gl_outline.py` when one joins."""
+    fc = json.loads((Path(__file__).resolve().parent.parent / "app" / "data" / "is_gl_outline.json").read_text(encoding="utf-8"))
+    have = sorted(f["properties"]["code"] for f in fc["features"])
+    want = 13 - sum(n for c, n in (("IS", 8), ("GL", 5)) if c in overpass.REGIONS)
+    bad = sorted(c for c in have if c[:2] in overpass.REGIONS)
+    ok = len(have) == len(set(have)) == want and not bad
+    print(f"{'ok  ' if ok else 'FAIL'} is_gl_outline.json has {len(have)} lines: Iceland's regions and Greenland's municipalities left out of regions.json (want {want})")
+    if not ok:
+        print(f"  also covered (should be dropped): {bad}; rerun python ingestion/build_is_gl_outline.py and commit app/data/is_gl_outline.json")
+    return not ok
+
+
 def main() -> int:
-    bad = check_dbt_var() + check_outlines() + check_us_ca_outline()
+    bad = check_dbt_var() + check_outlines() + check_us_ca_outline() + check_is_gl_outline()
     if "--config-only" in sys.argv:
         return 1 if bad else 0
     for lat, lon, want in POINTS:
