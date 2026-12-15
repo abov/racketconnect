@@ -206,6 +206,18 @@ def main() -> None:
         L += [f"Stale or undated venues (first {len(stale_rows)}):", "", "| Venue | Source | Last seen |", "|---|---|---|"]
         L += [f"| {n} | {src} | {d} |" for n, src, d in stale_rows]
         L += [""]
+    try:   # per-region pin accuracy (ci/pin_accuracy.py: rule checks on the public export, warn only, inferred)
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ci"))
+        import pin_accuracy
+        acc, absent = pin_accuracy.run(pin_accuracy.DATA / "venues.json", pin_accuracy.DATA / "changes.json", None, 0, "scorecard")
+        L += ["## Pin accuracy per region (inferred, warn only)", "",
+              "Share of automatic pins each rule flags (`make pin-accuracy` for the sample to spot-check; checks in `ci/pin_accuracy.py`). A flag is a lead, not proof.", "",
+              "| Region | Auto pins | " + " | ".join(pin_accuracy.CHECKS) + " | Warn |", "|---|---:|" + "---:|" * len(pin_accuracy.CHECKS) + "---|"]
+        L += [f"| {c} | {r['automatic']} | " + " | ".join(pin_accuracy.pct(r["counts"][k], r["automatic"]) for k in pin_accuracy.CHECKS)
+              + f" | {', '.join(r['warn']) or '-'} |" for c, r in acc.items()]
+        L += ["", f"Not in the export yet: {', '.join(absent) or 'none'}.", ""]
+    except Exception as e:   # noqa: BLE001  never let the side table break the scorecard
+        L += ["## Pin accuracy per region", "", f"Not computed: {type(e).__name__}: {e}", ""]
     L += [
           "## Open leads", "", "| Status | Leads |", "|---|---|"]
     L += [f"| {k} | {v} |" for k, v in sorted(leads.items(), key=lambda kv: -kv[1])]

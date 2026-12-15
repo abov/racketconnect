@@ -87,6 +87,8 @@ jobs:
       - if: steps.changes.outputs.code == 'true'
         run: python ci/test_weekly_audit.py  # weekly audit digest and chain alert (ADR 0019), synthetic PRs, offline
       - if: steps.changes.outputs.code == 'true'
+        run: python ci/test_pin_accuracy.py  # per-region pin accuracy checks and fixed-seed sample, synthetic export, offline
+      - if: steps.changes.outputs.code == 'true'
         run: python ci/test_feedback_log.py  # feedback ledger sync, offline
       - if: steps.changes.outputs.code == 'true'
         run: python ci/test_ask_feedback.py  # ask-box feedback extract: scrubbing and merging, offline

@@ -205,6 +205,15 @@ def main():
         bad = {c: [i for i in items if not m[c][i]] for c in codes}
         for c in codes:
             print(f"{c}: stage 1 data layer misses: {bad[c] or 'none'}")
+        sys.path.insert(0, str(ROOT / "ci"))
+        import pin_accuracy   # warn only: never changes the exit code (no owner ruling to block on accuracy)
+        acc, absent = pin_accuracy.run(APP / "data" / "venues.json", APP / "data" / "changes.json", codes, 0, "stage1")
+        for c in codes:
+            if c in acc:
+                print(f"{c}: pin accuracy (warn only, inferred): " + ", ".join(f"{k} {pin_accuracy.pct(n, acc[c]['automatic'])}" for k, n in acc[c]["counts"].items())
+                      + (f"; WARN {', '.join(acc[c]['warn'])}" if acc[c]["warn"] else ""))
+            else:
+                print(f"{c}: pin accuracy: no pins in the export yet (run `make app-data`, then `python ci/pin_accuracy.py --region {c} --venues app/data/venues.json`)")
         print("\nStage 1 only: this is not 'done'. Parity needs `--region XX --strict` (ADR 0050). Real OSM borders and relation IDs are checked elsewhere.")
         sys.exit(1 if any(bad.values()) else 0)
     m = audit()
