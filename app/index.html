@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+// First visit (ADR 0045): #first tells start.html to count it as a first-visit start (phase 4). No link, no ?query and nothing saved yet -> the "Find my court" questions (start.html). Returning visitors (cc.hash), any #link and crawlers skip them.
+// Kept first in <head>, before any stylesheet (an inline script waits for pending stylesheets), so a first visit leaves at once; start.html links back to ./ (same cache entry as this load).
+try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("cc.hash") === null && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) location.replace("start.html#first"); } catch (e) { /* storage blocked: show the map */ }
+</script>
 <title>RacketConnect</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
@@ -397,8 +402,6 @@
   }
 </style>
 <script>
-// First visit (ADR 0045): #first tells start.html to count it as a first-visit start (phase 4). No link, no ?query and nothing saved yet -> the "Find my court" questions (start.html). Returning visitors (cc.hash), any #link and crawlers skip them.
-try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("cc.hash") === null && !/bot|crawl|spider|slurp|preview/i.test(navigator.userAgent)) location.replace("start.html#first"); } catch (e) { /* storage blocked: show the map */ }
 // Start the pin data download now, alongside the map library, not after it. map.json holds what pins, list, search and filters need;
 // details.json (addresses, links, notes) follows once the map shows (ingestion/split_app_data.py). null = not there: fall back to venues.json.
 window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null);
