@@ -1,0 +1,41 @@
+# By hand: build one region's border from its OSM relation (regions.json `relation`, OSM REST API) and add it to the `raw-data`
+# release, for regions with no Census FIPS (Greenland, Iceland) so add-region-raw finds <code>_border.wkt and skips its Census step.
+# Cloud sessions cannot upload release assets; Actions can. Pushes ONLY that one file (push_data_bundle from a folder holding just it).
+# Own concurrency group (not export-venues: a pending run there would cancel a pending add-region-raw); it waits instead until no
+# add-region-raw or export-venues run is in progress, so the release manifest is never written by two runs at once.
+name: add-border
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: Region code from ingestion/regions.json with an OSM relation, e.g. GL
+        required: true
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: add-border
+  cancel-in-progress: false
+jobs:
+  border:
+    if: github.repository == 'abov/racketconnect'
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REGION: ${{ inputs.region }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: requirements.txt}
+      - run: pip install -r requirements.txt
+      - name: Build the border from OSM
+        run: python ingestion/osm_border.py --region "$REGION" --out-dir border
+      - name: Wait until no add-region-raw / export-venues run is in progress
+        run: |
+          busy() { for wf in add-region-raw.yml export-venues.yml; do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/runs?status=in_progress&per_page=1" --jq .total_count)
+            [ "$n" != "0" ] && return 0; done; return 1; }
+          while busy; do echo "release busy; waiting"; sleep 60; done
+      - name: Push only the border file to the raw-data release
+        run: RACKETCONNECT_DATA_DIR=border python ingestion/push_data_bundle.py --push
