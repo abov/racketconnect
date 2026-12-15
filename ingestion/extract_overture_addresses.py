@@ -49,6 +49,8 @@ def main() -> None:
     for f in src:
         # --region: only that region's pins (every pin source has a region column; manual venues may leave it blank)
         where = f"and region = '{args.region}'" if args.region else ""
+        if args.region and not Path(f).exists():   # e.g. no California osm_courts.csv in a fresh clone: other states' pins are filtered out anyway
+            continue
         con.execute(f"insert into pins select lat, lon from read_csv_auto('{f}') where lat is not null and lon is not null {where}")
     con.execute(f"""create table cells as
         select distinct cx + dx as cx, cy + dy as cy
