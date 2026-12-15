@@ -29,7 +29,7 @@ Decisions are in `docs/decisions/` (numbered ADRs, one file each, status in its 
 
 ## Working practices (full text and reasons: `docs/working_practices.md`)
 - Build: `.venv/Scripts/dbt build --project-dir transform --profiles-dir transform`. New worktree: `python ingestion/fresh_db.py` (~1 min), never copy a DB. Seed column changes need `--full-refresh`.
-- Before a task: `git fetch`, `git log origin/main --since=1.day --oneline`, `gh pr list` (don't redo landed work).
+- Before a task: `git fetch`, rebase the working branch onto `origin/main` (or branch fresh from it) before the first edit, `git log origin/main --since=1.day --oneline`, `gh pr list` (don't redo landed work).
 - Before EVERY push: fetch, rebase onto `origin/main`, run build + `check_export_fresh` + `check_docs_hub` (docs-only diff, `*.md` in `docs/` or root: just the hub check; CI and pre-push skip the rest), fix, then push. Once per clone: `python ingestion/setup_git.py`. `venues.json` conflict: take main's copy, rebuild, `make app-data`, commit (`docs/merge_conflicts.md`).
 - One PR per theme, not per region or follow-up (#1232/#1235/#1239; #1244/#1246).
 - After extract / OSM refresh: reverse-geocode and parents scripts, `make eval-match` (`docs/working_practices.md`). Home-like pins never get an inferred street.
