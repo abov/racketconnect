@@ -7,7 +7,7 @@ The owner wants RacketConnect to lean social: besides finding a court or an even
 - **Recurring games** (`social_events`, 170 series): kinds `open_play`, `social_night`, `mixer`, `club_night`, `match_play`, `meetup`. No `league` kind. 99 state weekdays (`dw`), 82 a clear time (`hs`).
 - **Leagues** appear only as a link kind on venues (`venue_actions.kind = league`), with no days, season or level.
 - **Player groups** (`player_groups`, 58) and apps (`player_platforms`, 10): no days.
-- **Venue hours**: 204 rows of about 29,800 venues; events 179 of 181 dated.
+- **Venue hours**: 44 `venue_hours` seed rows, 158 of about 32,000 venues with any hours text (2026-12-14); events 179 of 181 dated.
 - **Popularity data**: GoatCounter counts venue opens and link-outs (usage dashboard), and `search_interest.csv` has Google Trends interest by metro. Both measure interest, not play (`docs/court_usage_plan.md`).
 
 ## Decision (proposed)

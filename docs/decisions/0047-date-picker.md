@@ -6,7 +6,7 @@ Date: 2026-12-09. Status: built and closed out (slice 2 landed 2026-12-11: "Noth
 ADR 0046 puts "where" on the first page and moves "when" out. Visitors travelling need to ask "what is open on these dates at this place", for every path: Play, Watch, Racket vacation, Find people, Practice and the group court. Today the map has only "Open now" and "Open at a time" (ADR 0043), with no date.
 
 What the data can support today (`app/data-dictionary.md`):
-- **Venues**: posted weekly hours in `hours` (ADR 0043, `venue_hours`), 204 rows, with a time zone per row. Most venues have no hours listed.
+- **Venues**: posted weekly hours in `hours` (ADR 0043, `venue_hours`): 44 seed rows from venue pages plus OSM hours, 158 venues with hours text in all (2026-12-14), with a time zone per row. Most venues have no hours listed.
 - **Events** (181): start and end dates `s`/`e` and a date status `d`. Some have no dates.
 - **Social series** (170): recurring; weekdays `dw` and clear start-end times `hs` only where the wording states them.
 - **Vacations** (14): no date field at all (ADR 0036). A trip cannot be filtered by date.
@@ -43,7 +43,7 @@ Racket vacations carry no dates in our data, and we do not add any (no new seed,
 This is the honest answer and costs no data work. A later ADR can revisit it if a traveller need shows up often enough to justify verified rows.
 
 ## Consequences
-- The picker works for Play, Watch and the group court with data that already exists. Coverage is thin where posted hours are thin (204 hours rows; most venues have none), so the page says so and counts the gap.
+- The picker works for Play, Watch and the group court with data that already exists. Coverage is thin where posted hours are thin (44 `venue_hours` rows, 158 venues with any hours text; most venues have none), so the page says so and counts the gap.
 - Camps carry the session dates their own page states (owner 2026-12-10); resorts and undated camps carry none, and the organiser stays the source for availability.
 - Nothing new is stored or sent. Dates stay on the device and in the link.
 
