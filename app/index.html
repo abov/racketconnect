@@ -1324,7 +1324,7 @@ function createMap() {
 }
 let earlyPins = 0;   // venues drawn from pins.json before map.json arrived (0 = none, or replaced since)
 // Every venue shown = the early pins already (same features): skip the setData. Each setData re-clusters 32k points in the worker (~0.6 s on a slow phone) and delays the first draw.
-function setPins(list) { if (earlyPins && list.length === earlyPins) return; earlyPins = 0; map.getSource("v").setData(geojson(list)); }
+function setPins(list) { if (earlyPins && list.length === earlyPins) { earlyPins = 0; return; } earlyPins = 0; map.getSource("v").setData(geojson(list)); }
 function addPinLayers(data) {   // outlines, the "v" source and the pin layers, once: from pins.json (early pins) or from the full data, whichever is first
     map.resize();                                                  // the grid may not have settled when the map was created
     map.fitBounds(HOME_BOUNDS, {padding: 20, animate: false});
@@ -1367,8 +1367,10 @@ function addPinLayers(data) {   // outlines, the "v" source and the pin layers, 
 function initMap() {
   if (!styleReady) createMap();
   styleReady.then(() => {                                          // as soon as the style is ready (and the data), without waiting for every basemap tile
-    if (!map.getSource("v")) addPinLayers(geojson(current));
+    if (!map.getSource("v")) { current = filtered(); addPinLayers(geojson(current)); earlyPins = current.length; }   // the pins now, not an empty source refilled after the list (a second copy to the worker and a second clustering)
     else if (!earlyPins) setPins(current);                          // early pins up: refresh() below (applyMode) sets the full list, once
+    return state.mode === "play" ? pinsDrawn() : null;
+  }).then(() => {
     map.on("click", "clusters", e => {
       const f = map.queryRenderedFeatures(e.point, {layers: ["clusters"]})[0];
       map.getSource("v").getClusterExpansionZoom(f.properties.cluster_id).then(z => map.easeTo({center: f.geometry.coordinates, zoom: z + 0.5}));
@@ -1415,6 +1417,18 @@ function initMap() {
     if (id) loadDetails().then(() => { const shared = venues.find(v => v.i === id); if (shared) showVenue(shared, true); }, () => {});   // ids come with the details; an unknown id (venue removed since) is ignored
     map.once("idle", () => loadDetails().catch(() => {}));   // first view drawn: fetch the details now, so a popup opens at once
     setTimeout(() => loadDetails().catch(() => {}), 6000);    // or a little later, if the basemap tiles are still loading
+    if ($("loading")?.dataset.wait) { $("loading").remove(); $("panel").inert = false; }   // the list waited for the pins (below)
+  });
+}
+// Pins first (2026-12-15): the list, counts and the other layers (~0.3-0.5 s of main thread at 4x CPU slowdown) wait until the pin source is
+// clustered and drawn, so they do not hold up the worker's first pin tiles (docs/scale.md part 3). At most 3 s; Play mode only (other modes hide the pins).
+function pinsDrawn() {
+  return new Promise(res => {
+    let t;
+    const done = () => { map.off("sourcedata", check); clearTimeout(t); res(); };
+    const check = () => { if (map.isSourceLoaded("v")) { map.off("sourcedata", check); map.once("render", () => setTimeout(done)); } };
+    t = setTimeout(done, 3000);
+    map.on("sourcedata", check); check();
   });
 }
 function debounce(fn, ms) { let t; const f = (...a) => { clearTimeout(t); t = setTimeout(() => fn(...a), ms); }; f.cancel = () => clearTimeout(t); return f; }
@@ -2929,7 +2943,8 @@ loadVenueData().then(async d => {
   const askParam = new URLSearchParams(location.search).get("ask");   // ?ask opens the box (the old Ask the data page sends visitors here); ?ask=<question> asks it
   if (askBox && askParam !== null) { if (askParam.trim()) askBox.ask(askParam.slice(0, 200)); else askBox.open(); }
   if (state.mode === "watch") renderWatchList();
-  $("loading").remove(); $("panel").inert = false;
+  if (mapReady) { $("loading").remove(); $("panel").inert = false; }
+  else { $("loading").dataset.wait = "1"; $("loading").classList.add("early"); $("loadmsg").textContent = "Loading the list and filters..."; $("panel").inert = true; }   // initMap removes it once the pins are drawn
 }).catch(err => { $("loading").classList.remove("early"); document.querySelector("#loading .spin")?.remove(); $("loadmsg").textContent = "Could not load the venue data (" + err.message + "). If you opened this file directly, serve the folder with a web server."; });
 </script>
 </body>
