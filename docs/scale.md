@@ -49,7 +49,9 @@ Script: `ingestion/oneoff/overture_scale_benchmark.py` (outside `make`; reads on
 | 1x | 12.0 M | 0.8 min | 0.7 min | 3.0 GB | `int_venue_address` 5 s |
 | 3x | 36.1 M | 2.2 min | 1.3 min | 8.4 GB | `int_venue_address` 16 s |
 
-3x data now takes under 2x the time (`stg_osm_courts` 39 s to under 1 s at 3x). 10x was not rerun here (memory would pass this container's 15 GB). Follow-up (2026-12-15): `int_venue_pairs_15mi` had a fixed 0.30 deg longitude cap, which is under 15 miles north of ~44N; each venue now probes as many longitude cells as its own 15-mile width spans (+23.7k pairs in BC, WA, OR, ID; checked against a brute-force join). Still not grid-bucketed because their inputs are small: `int_wall_clusters`, `int_wall_venue_link`, `dim_wall`, `mart_venue_closure_signal`.
+3x data now takes under 2x the time (`stg_osm_courts` 39 s to under 1 s at 3x). Follow-up (2026-12-15): `int_venue_pairs_15mi` had a fixed 0.30 deg longitude cap, which is under 15 miles north of ~44N; each venue now probes as many longitude cells as its own 15-mile width spans (+23.7k pairs in BC, WA, OR, ID; checked against a brute-force join). Still not grid-bucketed because their inputs are small: `int_wall_clusters`, `int_wall_venue_link`, `dim_wall`, `mart_venue_closure_signal`.
+
+10x, same container, `python ingestion/bench_scale.py 10 --memory-limit 10GB` (DuckDB capped, spills to disk; includes the latitude fix): 120.3 M address rows, **3.8 min** (was 158 min on the 32 GB laptop), 10.6 GB peak for the dbt process, 1.37 M mart venues. Slowest: `int_wall_venue_link` 46 s, `int_venue_address` 44 s, `mart_venue_neighbors` 44 s. 1x to 10x is now about 5x the time. Next candidate: `int_wall_venue_link`, a range join that is cheap at 1x but grows with the square of the wall count.
 
 ## 3. Map payload (measured 2026-12-15, 32,175 venues)
 

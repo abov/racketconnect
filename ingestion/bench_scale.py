@@ -2,6 +2,7 @@
 
     python ingestion/bench_scale.py 1 3 10            # scales to try (multiples of today's CA + NV raw data)
     python ingestion/bench_scale.py 10 --keep         # keep the scratch database afterwards
+    python ingestion/bench_scale.py 10 --memory-limit 10GB   # cap DuckDB memory (spills to disk) on a small machine
 
 For each scale it copies racketconnect.duckdb to a scratch folder, replicates the OSM and Overture raw tables N times
 (replica k is shifted on a lat/lon grid so replicas never overlap, ids get a per-replica offset), runs `dbt run` against
@@ -37,9 +38,11 @@ REPLICATE = {
 }
 
 
-def replicate(db: Path, scale: int) -> dict[str, int]:
+def replicate(db: Path, scale: int, memory_limit: str | None = None) -> dict[str, int]:
     """Grow each raw table to `scale` copies in place; return row counts."""
     con = duckdb.connect(str(db))
+    if memory_limit:
+        con.execute(f"set memory_limit = '{memory_limit}'")
     counts = {}
     for table, (idc, kind, coords) in REPLICATE.items():
         base = con.execute(f"select count(*) from raw.{table}").fetchone()[0]
@@ -62,12 +65,13 @@ def replicate(db: Path, scale: int) -> dict[str, int]:
     return counts
 
 
-def run_dbt(work: Path, db: Path) -> tuple[float, list[tuple[str, float]], float]:
+def run_dbt(work: Path, db: Path, memory_limit: str | None = None) -> tuple[float, list[tuple[str, float]], float]:
     """dbt run against the scratch db; returns (seconds, slowest models, peak working set in MB)."""
     prof = work / "profiles"
     prof.mkdir(exist_ok=True)
     (prof / "profiles.yml").write_text(
-        f"racketconnect:\n  target: duckdb\n  outputs:\n    duckdb:\n      type: duckdb\n      path: {db.as_posix()}\n      threads: 4\n")
+        f"racketconnect:\n  target: duckdb\n  outputs:\n    duckdb:\n      type: duckdb\n      path: {db.as_posix()}\n      threads: 4\n"
+        + (f"      settings:\n        memory_limit: '{memory_limit}'\n" if memory_limit else ""))
     exe = Path(sys.executable).parent / ("dbt.exe" if sys.platform == "win32" else "dbt")
     cmd = [str(exe), "run", "--project-dir", "transform", "--profiles-dir", str(prof), "--target-path", str(work / "target")]
     t0 = time.perf_counter()
@@ -94,9 +98,9 @@ def run_dbt(work: Path, db: Path) -> tuple[float, list[tuple[str, float]], float
     return secs, slow, peak
 
 
-def export_size(db: Path) -> tuple[int, float]:
+def export_size(db: Path, memory_limit: str | None = None) -> tuple[int, float]:
     """Venue count and the approximate JSON size the map would load (compact rows, same shape as the real export)."""
-    con = duckdb.connect(str(db), read_only=True)
+    con = duckdb.connect(str(db), read_only=True, config={"memory_limit": memory_limit} if memory_limit else {})
     n = con.execute("select count(*) from marts.mart_venue_finder").fetchone()[0]
     rows = con.execute("select * from marts.mart_venue_finder").fetchall()
     con.close()
@@ -107,6 +111,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("scales", nargs="+", type=int)
     ap.add_argument("--keep", action="store_true")
+    ap.add_argument("--memory-limit", help="cap DuckDB memory, e.g. 10GB (it spills the rest to disk); for machines that cannot hold 10x")
     args = ap.parse_args()
     print("| scale | raw rows (addresses) | dbt run | peak memory | venues | venue payload | slowest models |")
     print("|---|---|---|---|---|---|---|")
@@ -114,9 +119,9 @@ def main() -> None:
         work = Path(tempfile.mkdtemp(prefix=f"bench{scale}x_"))
         db = work / "bench.duckdb"
         shutil.copy(SRC_DB, db)
-        counts = replicate(db, scale)
-        secs, slow, peak = run_dbt(work, db)
-        n, mb = export_size(db)
+        counts = replicate(db, scale, args.memory_limit)
+        secs, slow, peak = run_dbt(work, db, args.memory_limit)
+        n, mb = export_size(db, args.memory_limit)
         slow_s = ", ".join(f"{m} {t:.0f}s" for m, t in slow[:3])
         print(f"| {scale}x | {counts['overture_addresses']:,} | {secs / 60:.1f} min | {peak / 1000:.1f} GB | {n:,} | {mb:.1f} MB | {slow_s} |", flush=True)
         if not args.keep:
