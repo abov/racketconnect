@@ -22,7 +22,7 @@ select
       * (cast(maxlon as double) - cast(minlon as double))     as bbox_area_deg2,
     -- the address mapped on the feature itself (addr:housenumber + addr:street), when someone tagged one
     case when nullif(trim(addr_housenumber), '') is not null and nullif(trim(addr_street), '') is not null
-         then case when region = 'MX' then trim(addr_street) || ' ' || trim(addr_housenumber)   -- Mexico writes street then number (ADR 0034)
+         then case when region in ('MX', 'IS') then trim(addr_street) || ' ' || trim(addr_housenumber)   -- Mexico writes street then number (ADR 0034)
                    else trim(addr_housenumber) || ' ' || trim(addr_street) end end   as address_line,
     nullif(trim(addr_city), '')                               as addr_city
 from {{ source('raw', 'osm_parents') }}

@@ -12,3 +12,6 @@ Date: 2026-12-15. Status: in progress (data layer and outline only; research, ex
 
 ## Open
 Scoped extract (`--area iceland`, Overture `--region IS`: the owner's go first), research passes, subregions, ZIP/postcode and places, region sentence, `region_parity.py --region IS --strict`. See the PR.
+
+## Raw data and the padel guard (2026-12-15)
+The Iceland raw files (`osm_courts_is.csv`, `osm_parents_is.csv`, the 5 Overture places) are loaded locally but not yet in the `raw-data` release CI reads (`make push-data ARGS=--push`, the owner's step after an extract). Until they are, CI sees only the hand-added IS rows. Once they are pushed, add this row to `place_sport_overrides.csv` (the padel guard needs it; CI rejects an override whose place it cannot see, so it cannot go in earlier): `09bd9b7f-e006-40c3-a5c8-30078005dd51,Padel,reject,<Overture name-only record Padel Iceland, Köllunarklettsvegur 1; only a SimplyBook booking page, no courts named; lead is-padel-iceland>,2026-12-15`.
