@@ -31,4 +31,10 @@ if (process.argv.includes("--measure")) {
   for (const [name, r] of [["before: venues.json", before], ["after:  map.json", after]])
     console.log(name + "  " + kb(r.gz) + " gzip, download ~" + s(RTT + r.gz / BPS) + ", parse ~" + s(r.ms * CPU / 1000) + " (phone estimate)");
   console.log("later:  details.json " + kb(gz(detText)) + " gzip, fetched after the map shows or when a place is opened");
+  // Budget (docs/scale.md "Map payload"): every pin, the list, search and the filters run on the whole map.json in the browser.
+  // Past WARN it is time to plan vector tiles (PMTiles) or per-region files; past FAIL phones wait too long, so CI stops.
+  const WARN = 1.5e6, FAIL = 3e6, perK = after.gz / doc.venues.length * 1000;
+  const msg = "map.json is " + kb(after.gz) + " gzip for " + doc.venues.length + " venues (~" + kb(perK) + " per 1k venues; warn " + kb(WARN) + ", fail " + kb(FAIL) + "): see docs/scale.md, Map payload";
+  if (after.gz > FAIL) { console.log("::error::" + msg); process.exit(1); }
+  if (after.gz > WARN) console.log("::warning::" + msg); else console.log("budget: " + msg);
 }

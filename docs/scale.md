@@ -1,6 +1,6 @@
 # Scale: what the pipeline reads and how it grows
 
-Two measured checks in one place. Part 1 is how little of a planet-scale source the extracts read. Part 2 is how the build time grows when the data does. (Merged 2026-11-12 from `scale.md`, `scale.md` and `scale.md`.)
+Three measured checks in one place. Part 1 is how little of a planet-scale source the extracts read. Part 2 is how the build time grows when the data does. Part 3 is what the map downloads. (Merged 2026-11-12 from `scale.md`, `scale.md` and `scale.md`.)
 
 ## 1. Planet-scale read: Overture benchmark
 
@@ -38,11 +38,21 @@ Script: `ingestion/oneoff/overture_scale_benchmark.py` (outside `make`; reads on
 - **It runs at 10x on one laptop, no Spark needed.** The build finished with 13 GB peak (DuckDB spills to disk), but it took 2.6 hours.
 - **Time grows about quadratically**: 3x data = 7x time, 10x data = 72x time. `int_court_parent` went 31 s to 3,302 s (106x), `int_venue_address` 34 s to 2,078 s (61x). Replicas sit far apart, so a join that pruned by location would stay linear. This points to nearby-point joins that compare every pair (inference: the model SQL was not read for this note).
 - **Likely fix** (not done): bucket points by grid cell or region before joining, so cost is per cell. Worth trying before any new engine.
-- **Browser payload**: the real `app/data/venues.json` is about 2.2 MB for about 10k venues, so it grows roughly 0.2 MB per 1k venues. Around 50 k venues (5 states) is about 10 MB, where vector tiles or PMTiles start to pay off.
+- **Browser payload** (superseded by part 3): `venues.json` was about 2.2 MB for about 10k venues. The map now loads a columnar, gzipped `map.json` (~16 KB per 1k venues), so 50k venues is not the tiles threshold any more.
 - **Caveat**: "Mart venues" counts every `mart_venue_finder` row, not the exported subset; the old payload column measured that table and is not `venues.json`.
 
 ### Next
 Profile `int_court_parent` and `int_venue_address` and add grid bucketing, then rerun at 3x. Compare against a PySpark version only if it is still slow.
+
+## 3. Map payload (measured 2026-12-15, 32,175 venues)
+
+GitHub Pages already serves JSON gzipped (no brotli). The map downloads `map.json` first (pins, list, search, filters), then `details.json` once pins show.
+
+- **Sizes:** `venues.json` 7.95 MB raw / 1.42 MB gzip (fallback only). `map.json` 3.90 -> 2.55 MB raw, 568 -> 525 KB gzip after `p` became an index into `pp` (distinct shapes, 2026-12-15). `details.json` 2.03 MB / 596 KB gzip, lazy.
+- **Live time to first pins** (Playwright, headless, 4x CPU slowdown, "Skip" on the welcome step, before the `pp` change): fast 4G (9 Mbps, 40 ms) map.json in 2.9 s, pins 6.5 s; slow 4G (1.6 Mbps, 150 ms) map.json 12.8 s, pins 24 s. Parsing map.json takes 83 ms at 4x CPU, so the gap after the download is mostly the basemap (style, sprites, tiles), not the pins.
+- **Projection** (~16 KB gzip per 1k venues): 50k venues ~0.8 MB, 100k ~1.6 MB, 200k ~3.3 MB gzip (~16 MB raw). Budget in `ci/test_split_data.js --measure`: warning past 1.5 MB (~90k venues), CI fails past 3 MB (~180k).
+- **Why not PMTiles yet:** pins, clusters, the list, search, "In view", Near me and every filter (sport, Open now, Play/Watch) run on the whole venue list in the browser. Tiles would save download only if those move too: precomputed tile clusters would show wrong counts once a filter is on, and search and the list would still need every venue. At today's size that rewrite buys under a second on fast 4G.
+- **When the warning fires:** first try per-region `map.json` files (search index stays global, regions load by viewport), then PMTiles (tippecanoe or a Python writer in `pages.yml`, `pmtiles` protocol in MapLibre, filter expressions on tile properties, unclustered at low zoom or clusters per sport), keeping the JSON path behind a flag until the live check passes.
 
 ## Not built (ideas, no work planned)
 - OSM minutely replication diffs filtered to CA/NV racket tags, written to `app/data/changes.json` (ADR 0025 step 1; needs its own ADR first, see ADR 0026).

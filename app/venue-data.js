@@ -3,7 +3,7 @@
 // Browser: window.VenueData; Node: require("../app/venue-data.js").
 (function (root) {
   const SCALE = 100000;   // same as split_app_data.py
-  const RESERVED = new Set(["len", "q", "dy", "dx", "w"]);
+  const RESERVED = new Set(["len", "q", "dy", "dx", "w", "pp", "p"]);
 
   function fill(out, cols, skip) {   // dense columns are lists, the rest {index: value}; a missing key stays missing
     for (const [k, col] of Object.entries(cols)) {
@@ -22,6 +22,7 @@
       venues[k] = {q: c.q[k], y: y / SCALE, x: x / SCALE};
     }
     fill(venues, c, RESERVED);
+    for (let k = 0; k < n; k++) venues[k].p = c.pp ? c.pp[c.p[k]] : c.p[k];   // p = index into the distinct shapes (shared, read-only); older files: the value itself
     for (const k of c.w) venues[k].w = 1;
     const doc = {};
     for (const [k, v] of Object.entries(core)) if (k !== "vc") doc[k] = v;
