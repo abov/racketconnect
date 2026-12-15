@@ -11,6 +11,12 @@
 --                  feature's (small) bounding box, the nearest of that feature's courts is within `place_inside_match_radius_m`, the place is a
 --                  racquet-sport lesson/court record (not a club, resort, league or gym: those are often a different business next door,
 --                  e.g. Walnut Creek Racquet Club beside Heather Farm Park) and its name does not say another sport. Gold set, third slice.
+--   sport guard    the plain distance rule skips an OSM facility whose sports clash with the place's: every strong (Overture category or
+--                  distinctive name word) sport of the place is in `guard_place_sports` (table tennis, badminton: indoor halls), every tagged sport
+--                  of the facility's courts is in `guard_court_sports` (tennis, pickleball), all its courts are outdoor (tagged or likely), and they
+--                  share no sport (an indoor hall of unknown setting, e.g. The Hub in Campbell, still matches its badminton place). Gold set 2026-12-15: Table Tennis
+--                  Connections (plays in a Boys & Girls Club) was merged with a school's outdoor tennis court 68 m away. Name, address, footprint and
+--                  seed evidence still win, so a table tennis club named after the park or centre that holds the courts keeps matching.
 --   seed_link      a hand-checked place -> court group link (place_venue_link.csv) for a place no radius reaches; beats every rule above.
 -- Same grid-bucket trick as int_court_pairs, so it scales statewide.
 {% set radius = var('place_match_radius_m') %}
@@ -20,6 +26,8 @@
 {% set inside_max_area = var('place_inside_max_bbox_deg2') %}
 {% set not_inside_words = ['club','resort','country','association','society','league','federation','table','ping','badminton','squash','racquetball','handball'] %}
 {% set inside_categories = ['tennis_court','fitness_trainer','sports_and_recreation','sport_or_recreation_club','pickleball_court','park'] %}
+{% set guard_place_sports = ['Table Tennis', 'Badminton'] %}
+{% set guard_court_sports = ['Tennis', 'Pickleball'] %}
 {% set cell = name_radius / 80000.0 %}
 
 with places as (
@@ -47,6 +55,35 @@ courts as (
     left join {{ ref('stg_osm_parents') }} pr on pr.parent_id = cp.parent_id
 ),
 
+-- sport guard inputs (see header): the place's own strong sports, and the sports tagged on each facility's courts
+place_sports as (
+    select b.place_id, list(distinct s.sport_name) as sports,
+           bool_and(s.sport_name in ({% for x in guard_place_sports %}'{{ x }}'{{ ',' if not loop.last }}{% endfor %})) as all_guarded
+    from {{ ref('bridge_place_sport') }} b
+    join {{ ref('dim_sport') }} s on s.sport_id = b.sport_id
+    where b.evidence = 'strong' and b.match_type <> 'also_played'
+    group by b.place_id
+),
+
+venue_sports as (
+    -- a sport the court only gets through sport_also_played.csv (Frescotennis on tennis courts) is not a tagged sport, so it is left out
+    select c.venue_id, list(distinct s.sport_name) as sports,
+           bool_and(s.sport_name in ({% for x in guard_court_sports %}'{{ x }}'{{ ',' if not loop.last }}{% endfor %})) as all_guarded,
+           bool_and(oc.setting in ('outdoor', 'likely_outdoor')) as all_outdoor
+    from courts c
+    join {{ ref('stg_osm_courts') }} oc on oc.court_id = c.court_id
+    join {{ ref('bridge_court_sport') }} b on b.court_id = c.court_id
+    join {{ ref('dim_sport') }} s on s.sport_id = b.sport_id
+    where s.sport_name not in (select trim(also_sport) from {{ ref('sport_also_played') }})
+    group by c.venue_id
+),
+
+sport_clash as (
+    select ps.place_id, vs.venue_id
+    from place_sports ps
+    join venue_sports vs on ps.all_guarded and vs.all_guarded and vs.all_outdoor and len(list_intersect(ps.sports, vs.sports)) = 0
+),
+
 offsets as (
     select -1 as d union all select 0 union all select 1
 ),
@@ -54,6 +91,7 @@ offsets as (
 candidates as (
     select
         p.place_id, c.venue_id, (p.name_key = c.name_key) as same_name,
+        exists (select 1 from sport_clash x where x.place_id = p.place_id and x.venue_id = c.venue_id) as sport_clash,
         -- the distinctive part of the place name is, or contains, the park/school/centre name (or the reverse); 5+ characters so a stub never matches
         (length(trim(p.fac_key)) >= 5 and length(trim(c.parent_key)) >= 5 and not (trim(p.fac_key) = p.city_key and trim(c.parent_key) <> trim(p.fac_key))
          and (p.fac_key like '%' || c.parent_key || '%' or c.parent_key like '%' || p.fac_key || '%')) as facility_name,
@@ -69,7 +107,7 @@ candidates as (
 
 ruled as (
     select place_id, venue_id, distance_m,
-           case when distance_m <= {{ radius }} then 'distance'
+           case when distance_m <= {{ radius }} and not sport_clash then 'distance'
                 when same_name and distance_m <= {{ name_radius }} then 'same_name'
                 when (facility_name or same_address) and distance_m <= {{ facility_radius }} then 'facility_name'
            end as match_rule

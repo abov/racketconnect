@@ -424,6 +424,7 @@ venue_id,lat,lon,subregion,source,checked_on
 1f252d154509025fdc85fa1e5fc5cba6,19.495747,-99.123146,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 1f2b751fb26d560c7ced66e45a8229bb,19.503073,-99.226341,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 1f32ebbf879bfd30cc114e44a51c6b99,18.506963,-88.312873,MX-ROO,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
+1f56938d3dfee0e656049aaf5d5e907a,19.506702,-99.249588,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-15
 1f6a6a20a76841b071a7d770bb96b5d7,20.765117,-102.905032,MX-JAL,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 1f6de6e294ab7e310a9919929e6e0bc5,26.820594,-109.627254,MX-SON,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 1f72a603670d33602506d1b2a24a40d5,19.254513,-99.544701,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
@@ -586,6 +587,7 @@ venue_id,lat,lon,subregion,source,checked_on
 2a1e765b2f51f7d22a7bdd2a1b364952,19.196067,-104.683103,MX-JAL,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 2a25e4a9f24a47f203e94d22904c94e8,19.538561,-96.949699,MX-VER,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 2a3a384eb85711b70675d1df4672bc08,23.034359,-109.718502,MX-BCS,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
+2a3b58b9dcdc961c4d26d0ef9d51d250,66.9388975,-53.6625214,GL-QE,"Overture Maps divisions municipality boundary position (Nuuk, Sisimiut, Ilulissat, Qaqortoq by town; ISO 3166-2)",2026-12-15
 2a40c242babb284f684998065b4f5617,20.659603,-98.697522,MX-HID,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 2a46e99a247376103b607ca033dd48e6,19.156545,-100.123104,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 2a48cd135f40256053328bfb4571b28f,19.298623,-99.144826,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
@@ -1133,6 +1135,7 @@ venue_id,lat,lon,subregion,source,checked_on
 56149853ebbd14f0bdebd6e369d6b766,20.616462,-100.442632,MX-QUE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 561b2ab5dfe0fcf6847784210c6e092b,21.089473,-86.771448,MX-ROO,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 561d89e468792b80024264c2764be415,19.213539,-97.779681,MX-PUE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
+561da0346b2e1210c52e5a8f4e8b13a9,60.7252578,-46.0414849,GL-KU,"Overture Maps divisions municipality boundary position (Nuuk, Sisimiut, Ilulissat, Qaqortoq by town; ISO 3166-2)",2026-12-15
 5634cc73e86635fbc6025a08390d6b38,16.768555,-93.123093,MX-CHP,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 56354bea9523d375f435e0c828abd618,19.405477,-99.251665,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 5651ad7f6dded27c89ece075c9c4fa45,25.864315,-97.483693,MX-TAM,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
@@ -1622,6 +1625,7 @@ venue_id,lat,lon,subregion,source,checked_on
 7de26ef7f9efeacf379f3b93b8e7dc7d,20.651039,-103.325401,MX-JAL,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 7de6c92016f25d9aa14f285e4116976f,24.712767,-107.381338,MX-SIN,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 7e386783c5e94a0dcfff181dcbbe8316,19.476786,-99.052467,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
+7e9709be159b720e103f1515209f945b,21.150927,-86.832451,MX-ROO,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-15
 7ea3078c1439c54de1334a76523b561f,19.467915,-99.247856,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 7ea53fd4f0b4b8992be3053b0f81c5e7,21.014999,-89.571243,MX-YUC,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 7ed35837095fa7b1457b45ef0f8c2ced,19.272751,-99.681989,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
@@ -2149,6 +2153,7 @@ ab80dacc293160f1c1e7fce48d0af41e,19.061961,-98.26139,MX-PUE,Overture Maps divisi
 ab8620729654ec5a4aa5063d466ec5c5,19.181543,-99.492054,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 ab90724896e6dd8b01b0e2bf15784bb9,19.40197,-99.166527,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 ab911c0f11530926c53a1a49bbb0e241,19.015156,-98.258614,MX-PUE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
+ab916e5e92f023f686ffeef0ae756b25,69.216315,-51.1029935,GL-AV,"Overture Maps divisions municipality boundary position (Nuuk, Sisimiut, Ilulissat, Qaqortoq by town; ISO 3166-2)",2026-12-15
 ab97bba6ab4292206cf92b7260c18933,19.063202,-98.327742,MX-PUE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 ab9c1a68c26290a49c403d415b8f7d25,32.658482,-115.451012,MX-BCN,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 abb8e024bb9d0590314ca239dc2d6c3e,20.45187,-100.394882,MX-QUE,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
@@ -2554,6 +2559,7 @@ cdbfb757a06dd4e1cf22bb2068b3b294,21.917848,-102.327967,MX-AGU,Overture Maps divi
 cdd98306c9efe9256d96b1579a9d7c54,21.520836,-104.932816,MX-NAY,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 cde29d892ef431877a8f9f8f952562bc,19.356048,-99.146198,MX-CMX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 ce12a0e64b85aefc5edf1cde39450338,20.376469,-87.019305,MX-ROO,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
+ce598992edea99e14dacfbf3f8768210,64.1811245,-51.7308529,GL-SM,"Overture Maps divisions municipality boundary position (Nuuk, Sisimiut, Ilulissat, Qaqortoq by town; ISO 3166-2)",2026-12-15
 ce5ddf9d6862640f7db940bdb2498a10,25.524146,-103.412196,MX-COA,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 ce7007a652d9fcb12e84738221125429,19.185659,-99.410283,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 ce744383ed55c02cba4ac39b169a8d1e,23.925388,-106.884448,MX-SIN,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
@@ -3172,7 +3178,3 @@ ffbef2f6c94d004985a9b76b810fbf3d,25.657143,-100.394066,MX-NLE,Overture Maps divi
 ffd1c75618f87d4b4402e316b5576c9b,19.507332,-99.255684,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 ffec01134be8cda1f79d073bee45d20e,23.26382,-106.374581,MX-SIN,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 fffb807d1e4f3c450a791b934e74aeee,19.520567,-99.277177,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
-ce598992edea99e14dacfbf3f8768210,64.1811245,-51.7308529,GL-SM,"Overture Maps divisions municipality boundary position (Nuuk, Sisimiut, Ilulissat, Qaqortoq by town; ISO 3166-2)",2026-12-15
-2a3b58b9dcdc961c4d26d0ef9d51d250,66.9388975,-53.6625214,GL-QE,"Overture Maps divisions municipality boundary position (Nuuk, Sisimiut, Ilulissat, Qaqortoq by town; ISO 3166-2)",2026-12-15
-ab916e5e92f023f686ffeef0ae756b25,69.216315,-51.1029935,GL-AV,"Overture Maps divisions municipality boundary position (Nuuk, Sisimiut, Ilulissat, Qaqortoq by town; ISO 3166-2)",2026-12-15
-561da0346b2e1210c52e5a8f4e8b13a9,60.7252578,-46.0414849,GL-KU,"Overture Maps divisions municipality boundary position (Nuuk, Sisimiut, Ilulissat, Qaqortoq by town; ISO 3166-2)",2026-12-15
