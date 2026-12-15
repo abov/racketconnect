@@ -87,7 +87,7 @@ def home_view_fits(cfg, margin=0.25):
 
 
 # Stage 1 (ADR 0050): the files that carry the region sentence. Each must use REGION_PHRASE and must not go back to listing every state.
-REGION_PHRASE = "the western and central US"
+REGION_PHRASE = "the western, central and northeastern US"
 REGION_FILES = ["app/index.html", "app/llms.txt", "app/manifest.webmanifest", "app/ask.js", "chatbot/run.py", "README.md", ".github/ISSUE_TEMPLATE/report-an-event.yml",
                 "transform/models/schema.yml", "transform/models/overview.md", "transform/models/exposures.yml"]
 
