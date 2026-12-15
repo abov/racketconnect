@@ -246,6 +246,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 0fcf96b96b8eff1f8a4e2f0eec4d3108,33.868631,-118.297482,address,1301 West 182nd Street,Gardena,123,way/879110675,2026-10-16
 0fd0185774c9fbe09f4cc24a9d7b2aad,49.214594,-122.576487,address,23241 117 Avenue,Maple Ridge,24,way/1093649002,2026-12-07
 0fe080f8057bd1936047c6e5631d10de,28.411257,-100.773193,street_only,Cuauhtémoc,Nava,,way/162446014,2026-11-18
+0fecbc66a01697d5b1cd81e1aa66017e,45.104073,-93.500296,street_only,82nd Avenue North,Maple Grove,,way/1221219889,2026-12-15
 0ff806d796034d958acf535a4aa6b8cb,49.297073,-122.838598,street_only,David Avenue,Port Moody,,way/840361298,2026-12-07
 10006c4140c1c3585818a68092d2d9c0,39.607041,-104.769912,street_only,South Biscay Way,Piney Creek Ranches,,way/1487301522,2026-12-15
 101043e00791d833089c7e62053e49ed,48.696657,-116.318361,street_only,Riverside Street,Bonners Ferry,,way/1454297920,2026-11-25
