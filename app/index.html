@@ -414,6 +414,8 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 <!-- Basemap speed (2026-12-15, docs/scale.md part 3): fetch the map library and the basemap style while the page and map.json download, not after the body is parsed -->
 <link rel="modulepreload" href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs" integrity="sha384-WjYP49XXainFWgjVvmNPQTymOSyf+IjkeoWzDZrDDU6YMJBCcKfn6nwpRILu29/I" crossorigin="anonymous">
 <link rel="preload" href="https://tiles.openfreemap.org/styles/liberty" as="fetch" crossorigin="anonymous">
+<!-- The cluster numbers' font (0-255 = digits): pins wait for it (their layer has text), and fetched by MapLibre it queued behind the basemap tiles: ~18 s -> ~10.5 s to first pins on slow 4G (docs/scale.md part 3). Same URL MapLibre requests. -->
+<link rel="preload" href="https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/0-255.pbf" as="fetch" crossorigin="anonymous">
 </head>
 <body>
 <div id="loading" role="status"><div class="spin" aria-hidden="true"></div><div id="loadmsg">Finding courts in the western, central and northeastern US, British Columbia and parts of Mexico...</div></div>
