@@ -49,9 +49,9 @@
   {{ ns.expr }}
 {%- endmacro %}
 
-{# Street address as a comparable key: normalize_name plus common suffixes shortened ('4000 Middlefield Road' = '4000 Middlefield Rd'). #}
+{# Street address as a comparable key: normalize_name plus common suffixes and compass directions shortened ('4000 Middlefield Road' = '4000 Middlefield Rd', '600 East Hamilton Avenue' = '600 E Hamilton Ave'). #}
 {% macro address_key(col) -%}
-  {%- set pairs = [['road','rd'],['street','st'],['drive','dr'],['avenue','ave'],['boulevard','blvd'],['lane','ln'],['highway','hwy'],['parkway','pkwy']] -%}
+  {%- set pairs = [['road','rd'],['street','st'],['drive','dr'],['avenue','ave'],['boulevard','blvd'],['lane','ln'],['highway','hwy'],['parkway','pkwy'],['north','n'],['south','s'],['east','e'],['west','w']] -%}
   {%- set ns = namespace(expr=normalize_name(col)) -%}
   {%- for pair in pairs -%}{%- set ns.expr = "replace(" ~ ns.expr ~ ", ' " ~ pair[0] ~ " ', ' " ~ pair[1] ~ " ')" -%}{%- endfor -%}
   {{ ns.expr }}
