@@ -406,6 +406,21 @@ Searched: the club site (southbaytt.com) and its activity calendar, which is an 
 - **Watch events:** unchanged from the 2026-12-04 pass (Canadian Doubles squash).
 - **Recheck:** Tennis BC, Pickleball BC and Squash BC calendars in January 2027; Meetup groups.
 
+## British Columbia: Fraser Valley (Abbotsford, Chilliwack) (2026-12-15, first pass)
+Picked because earlier BC passes covered Fraser Valley venues only (2026-11-26) and never its events or groups. Searches (shared 11-search budget with Prince George): Abbotsford pickleball, Chilliwack pickleball, Abbotsford/Chilliwack tennis, Abbotsford table tennis/badminton, Fraser Valley 2027 pickleball tournaments, Chilliwack badminton/tennis. Read: APA and Chilliwack Pickleball Club pages on secure.pickleballcanada.org (home, session descriptions, play formats), abbotsford.ca/gymnasium.
+- **Added:** pins Ag-Rec Centre (APA, 12 indoor pickleball; lead `bc-abbotsford-ag-rec-indoor-pickleball` resolved), Abbotsford Recreation Centre (city drop-in pickleball, badminton, 2 table tennis tables), Chilliwack Landing Sports Centre (Chilliwack Pickleball Club, 14 indoor). Groups: Abbotsford Pickleball Association, Chilliwack Pickleball Club.
+- **No social series:** ARC drop-in times are on the City's PerfectMind schedule (not read); club session times sit behind sign-up hubs; the club page's Cheam Leisure Centre drop-in (Jan 7 - Mar 17) gives no year.
+- **Leads:** `bc-chilliwack-badminton-club` (Rosedale school gym, undated press), `bc-chilliwack-school-pickleball-dropins` (Rosedale and Promontory gyms).
+- **Not posted yet / past:** Abbotsford Spring Classic (2026 was Apr 10-12 at Ag-Rec), Fraser Valley Open (Surrey, Jul 31 - Aug 2 2026), Chilliwack Fall Tournament (Oct 2-4 2026); no 2027 dates. UFV drop-ins listed only for winter 2026. Chilliwack Tennis Society article 404.
+- **Recheck next cycle:** abbotsford.ca drop-in schedule (PerfectMind) for ARC times, APA AgRec schedule page, chillpb.com calendar (Cheam year), pickleballtournaments.com Abbotsford Spring Classic 2027.
+
+## British Columbia: Prince George (2026-12-15, first pass)
+Picked because the Northern BC venue pass (2026-11-26) logged venues and leads only. Searches: PG pickleball, PG badminton, PG squash/table tennis/racquetball, PG indoor winter pickleball, PG Racket Sports Society. Read: the PG Tennis and Pickleball Club page on secure.pickleballcanada.org.
+- **Added:** group Prince George Tennis and Pickleball Club (pgtennis.ca; season April to October).
+- **Leads:** `bc-pg-racket-sports-society` (badminton, squash, table tennis at the Northern Sport Centre; only 2023-24 schedules found).
+- **Empty:** no 2027 tournament; city winter community-association guide (2026/27 edition not found); no racquetball club (courts lost with the Triad centre, per press).
+- **Recheck next cycle:** princegeorge.ca winter recreation guide 2026/27, Engage Sport North racket programs, pgtennis.ca events (spring 2027).
+
 ## Mexico: events and leads recheck (2026-12-15, ADR 0034, no extract/load)
 Eight standard web searches (Spanish and English) plus direct reads of the wtatennis.com/tournaments/1145 and premierpadel.com/en/calendar URLs (both returned 404 from a cloud checkout; atptour.com blocked automated reads). **No 2027 event confirmed, so `watch_events.csv` is unchanged.**
 - **Querétaro Open (WTA 125, Club Campestre de Querétaro):** 2026 was Oct 26-Nov 1; no 2027 dates published. Recheck wtatennis.com in spring 2027.
