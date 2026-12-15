@@ -110,7 +110,36 @@ POINTS = [
     (33.43, -94.00, "AR"),        # Texarkana, Arkansas, across State Line Avenue
     (35.15, -90.18, "AR"),        # West Memphis, Arkansas
     (35.15, -90.00, None),        # Memphis, Tennessee, across the Mississippi
-    (32.51, -92.12, None),        # Monroe, Louisiana, south of the Arkansas line
+    # Louisiana stage 1 (ADR 0050; ADR 0049: the whole state, so both banks of the Mississippi). OSM relation 224922 verified on Overpass 2026-12-15.
+    (32.51, -92.12, "LA"),        # Monroe, Louisiana, south of the Arkansas line (was None before LA)
+    (32.5160, -93.7321, "LA"),    # Bossier City, across the Red River from Shreveport
+    (32.5449, -94.3674, "TX"),    # Marshall, Texas, west of the Shreveport-Bossier metro
+    (32.4793, -94.0690, "TX"),    # Waskom, Texas, just west of the Louisiana line
+    (33.2673, -93.2393, "AR"),    # Magnolia, Arkansas, north of Haynesville, Louisiana
+    (32.9604, -93.1346, "LA"),    # Haynesville, Louisiana, just south of the Arkansas line
+    (33.2076, -92.6663, "AR"),    # El Dorado, Arkansas
+    (30.2266, -93.2174, "LA"),    # Lake Charles
+    (30.0802, -94.1266, "TX"),    # Beaumont, Texas, across the Sabine from Louisiana
+    (31.1435, -93.2610, "LA"),    # Leesville, Louisiana, near the Texas line
+    (30.9202, -93.9966, "TX"),    # Jasper, Texas, across the Sabine
+    (29.9511, -90.0715, "LA"),    # New Orleans, east bank of the Mississippi
+    (29.9146, -90.0540, "LA"),    # Gretna, west bank across the river
+    (30.4515, -91.1871, "LA"),    # Baton Rouge, east bank
+    (30.4524, -91.2093, "LA"),    # Port Allen, west bank across the river
+    (30.2752, -89.7812, "LA"),    # Slidell, east of Lake Pontchartrain (Florida parishes)
+    (30.4755, -90.1001, "LA"),    # Covington, north shore of Lake Pontchartrain
+    (30.5044, -90.4612, "LA"),    # Hammond
+    (30.7799, -91.3762, "LA"),    # St. Francisville, east bank, near the Mississippi line
+    (31.1043, -91.2993, None),    # Woodville, Mississippi, just north of it
+    (30.5255, -89.6784, None),    # Picayune, Mississippi, east of the Pearl River line
+    (30.3674, -89.0928, None),    # Gulfport, Mississippi, inside Louisiana's bounding box
+    (31.5568, -91.4251, "LA"),    # Vidalia, Louisiana, west bank
+    (31.5604, -91.4032, None),    # Natchez, Mississippi, across the river
+    (32.4082, -91.1869, "LA"),    # Tallulah, Louisiana
+    (32.3526, -90.8779, None),    # Vicksburg, Mississippi, across the river
+    (30.2241, -92.0198, "LA"),    # Lafayette
+    (29.5958, -90.7195, "LA"),    # Houma
+    (31.3113, -92.4451, "LA"),    # Alexandria
     (37.69, -97.34, "KS"),        # Wichita
     (39.05, -95.68, "KS"),        # Topeka
     (37.75, -100.02, "KS"),       # Dodge City
@@ -189,7 +218,7 @@ POINTS = [
     (27.4800, -99.5160, "MX"),    # Nuevo Laredo
     (32.7357, -97.1081, "TX"),    # Arlington (DFW)
     (30.0, -94.0, "TX"),          # Beaumont area, near the Louisiana line
-    (32.5007, -93.7502, None),    # Shreveport, Louisiana
+    (32.5007, -93.7502, "LA"),    # Shreveport, Louisiana (was None before LA)
     (35.4676, -97.5164, "OK"),    # Oklahoma City, Oklahoma (was None before OK)
     (31.6900, -106.4250, "MX"),   # Ciudad Juarez
     (21.1619, -86.8515, "MX"),    # Cancun
