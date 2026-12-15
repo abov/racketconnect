@@ -1,4 +1,4 @@
-"""Build app/data/is_gl_outline.json: a light line around each of Iceland's 8 regions and Greenland's 5 municipalities (13 features).
+"""Build app/data/is_gl_outline.json: a light line around each of Iceland's 8 regions and Greenland's 5 municipalities (13 features; Greenland's 5 are dropped once `GL` is in regions.json, which draws its own country line, ADR 0054).
 
     python ingestion/build_is_gl_outline.py                  # newest Overture release
     python ingestion/build_is_gl_outline.py --release 2026-11-18.0
@@ -22,12 +22,14 @@ from shapely import wkt
 from shapely.geometry import MultiPolygon, mapping
 
 from extract_overture_places import BUCKET, latest_release, overture_connection
+from overpass import REGIONS
 
 OUT = Path(__file__).resolve().parent.parent / "app" / "data" / "is_gl_outline.json"
 IS_SIMPLIFY_DEG = 0.02    # about 2 km; no islands dropped (Westman Islands, Grimsey stay)
 GL_SIMPLIFY_DEG = 0.1     # like Nunavut: Greenland alone would pass 50 KB at the finer tolerance
 GL_MIN_AREA_DEG2 = 0.3    # drops Greenland's small islands; a light line does not need them
-EXPECT = {"IS": 8, "GL": 5}
+COVERED = {cfg["country"] for cfg in REGIONS.values()}   # a country that joined regions.json (GL, 2026-12-15) has its own line in state_outline.json: its municipality lines are dropped here
+EXPECT = {c: n for c, n in {"IS": 8, "GL": 5}.items() if c not in COVERED}
 
 
 def rnd(c):
@@ -39,6 +41,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--release", default=None)
     args = ap.parse_args()
+    if not EXPECT:
+        sys.exit("both Iceland and Greenland are covered regions: no outline file is needed")
     release = args.release or latest_release()
     con = overture_connection()
     try:
@@ -50,7 +54,7 @@ def main() -> None:
     rows = con.execute(f"""
         select country, region, names.primary, st_astext(geometry)
         from read_parquet('{path}', hive_partitioning=1)
-        where country in ('IS', 'GL') and subtype = 'region' and class = 'land'
+        where country in ({', '.join(repr(c) for c in EXPECT)}) and subtype = 'region' and class = 'land'
           and region is not null   -- Pituffik (US base) has no ISO code: dropped
         order by country, region""").fetchall()
     feats = []

@@ -473,6 +473,7 @@ vars:
     TX: {south: 25.83, west: -106.65, north: 36.51, east: -93.50}
     MX: {south: 14.3, west: -118.7, north: 32.8, east: -86.4}
     BC: {south: 48.22, west: -139.07, north: 60.01, east: -114.05}
+    GL: {south: 59.4, west: -74.2, north: 83.9, east: -10.0}
   hide_unverified_regions: []   # off by default (owner 2026-11-12: one rule for every region, automatic pins show labelled inferred). List a region code here to show only seed-backed pins there (mart_venue_finder; docs/mexico_metro_trial.md)
   expected_racket_sports: 84  # the sheet should list 84 racket sports (no sport is excluded by the sync script now); a warn-level test flags any gap
   manual_match_radius_m: 150   # a hand-added venue within this distance of a known court/place is merged into it

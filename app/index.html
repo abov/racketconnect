@@ -824,7 +824,7 @@ const STATE_BOUNDS = {AZ: [[-114.9, 31.3], [-109.0, 37.0]], NM: [[-109.1, 31.3],
   MN: [[-97.3, 43.4], [-89.4, 49.5]], IA: [[-96.7, 40.3], [-90.1, 43.6]], MO: [[-95.8, 35.9], [-89.0, 40.7]], AR: [[-94.7, 32.9], [-89.6, 36.6]], KS: [[-102.1, 36.9], [-94.5, 40.1]], NE: [[-104.1, 39.9], [-95.2, 43.1]], OK: [[-103.1, 33.5], [-94.4, 37.1]], SD: [[-104.1, 42.4], [-96.4, 46.0]], ND: [[-104.1, 45.9], [-96.5, 49.1]], MT: [[-116.1, 44.3], [-104.0, 49.1]], WY: [[-111.1, 40.9], [-104.0, 45.1]]};
 const HOME_BOUNDS = [[-170.0, 14.0], [-52.0, 62.0]];   // the map's starting view and the "show everything" view: every U.S. state (Alaska and Hawaii included), all of Canada's south and all of Mexico (owner 2026-12-11: always open on the whole US + Canada + Mexico; before that -160.6..-85, which cut off the eastern states and Canada north of 49.3). Places to play and Events frame the same area
 const US_BOUNDS = [[-160.6, 18.5], [-108.4, 49.3]];   // the "United States" country pick: every state we cover
-let textOff = false, searchCentre = null, zips = null, places = null, hasMx = false, hasCa = false;   // search: textOff = the typed text is a ZIP or matched nothing, so pins follow the other filters only
+let textOff = false, searchCentre = null, zips = null, places = null, hasMx = false, hasCa = false, hasGl = false;   // search: textOff = the typed text is a ZIP or matched nothing, so pins follow the other filters only
 
 function el(tag, props, ...kids) {
   const e = document.createElement(tag);
@@ -1732,18 +1732,18 @@ function fitTo(pts, maxZoom) {
 }
 // Zoom helpers: place picks only move the map (the pins are never filtered), and the page starts on HOME_BOUNDS (every venue, Mexico included).
 function zoomTo(b) { if (!mapReady) return; popup.remove(); map.fitBounds(b, {padding: 20, duration: 600}); }
-function zipNote() { const o = [hasCa && "Canada", hasMx && "Mexico"].filter(Boolean); return o.length ? " Only US ZIP codes are searchable; for " + o.join(" or ") + ", search the city." : ""; }   // Canadian postal codes and Mexican codes are not searched
+function zipNote() { const o = [hasCa && "Canada", hasMx && "Mexico", hasGl && "Greenland"].filter(Boolean); return o.length ? " Only US ZIP codes are searchable; for " + o.join(" or ") + ", search the city." : ""; }   // Canadian postal codes and Mexican codes are not searched
 function zoomHome() { zoomTo(HOME_BOUNDS); }
 // Search suggestions also list the countries and states below (placeList); picking one runs placeGo, which zooms the map directly.
 let placeList = [], placeGo = null;
-function initPlace(mx, ca) {
+function initPlace(mx, ca, gl) {
   const have = new Set(venues.map(v => v.r)), pts = l => l.map(v => ({x: v.x, y: v.y}));
-  placeList = [{code: "US", name: "United States", what: "Country"}, ...(ca.length ? [{code: "CA", name: "Canada", what: "Country"}] : []), ...(mx.length ? [{code: "MX", name: "Mexico", what: "Country"}] : []),
+  placeList = [{code: "US", name: "United States", what: "Country"}, ...(ca.length ? [{code: "CA", name: "Canada", what: "Country"}] : []), ...(mx.length ? [{code: "MX", name: "Mexico", what: "Country"}] : []), ...(gl.length ? [{code: "GL", name: "Greenland", what: "Country"}] : []),
     ...Object.entries(STATE_NAMES).filter(([k]) => have.has(k) || STAGE1.has(k)).sort((x, y) => x[1].localeCompare(y[1])).map(([k, n]) => ({code: k, name: n, what: "State"}))];
   placeGo = (code, isState) => {   // "CA" is both Canada and California, so the kind is passed in
     trackD("place-pick", code);
     if (isState) { if (mapReady) { popup.remove(); map.fitBounds(STATE_BOUNDS[code], {padding: 20, duration: 600}); } }
-    else if (code === "MX") fitTo(pts(mx), 8); else if (code === "CA") fitTo(pts(ca), 4); else zoomTo(US_BOUNDS);   // "United States" frames every state we cover
+    else if (code === "MX") fitTo(pts(mx), 8); else if (code === "GL") fitTo(pts(gl), 6); else if (code === "CA") fitTo(pts(ca), 4); else zoomTo(US_BOUNDS);   // "United States" frames every state we cover
   };
 }
 async function zipPoint(q) {
@@ -2817,8 +2817,9 @@ function initCoverage() {
   $("closeCoverage").addEventListener("click", () => $("coverage").close());
   const mx = DATA.venues.filter(v => v.r === "MX");   // Mexican pins add the Mexico country pick; the home view frames them too
   const ca = DATA.venues.filter(v => v.r === "BC");   // Canadian pins add the Canada country pick (British Columbia; ADR 0042)
-  hasMx = mx.length > 0; hasCa = ca.length > 0;
-  initPlace(mx, ca);
+  const gl = DATA.venues.filter(v => v.r === "GL");   // Greenland pins add the Greenland country pick (ADR 0054)
+  hasMx = mx.length > 0; hasCa = ca.length > 0; hasGl = gl.length > 0;
+  initPlace(mx, ca, gl);
   $("aboutClub").href = REPORT_FORM;
   $("aboutEvent").href = REPORT_FORM;
   $("openAbout").addEventListener("click", () => $("about").showModal());
