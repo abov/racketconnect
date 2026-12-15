@@ -88,3 +88,19 @@ Added as pins from the club's own or Playtomic page (Playtomic club pages carry 
 ## British Columbia (summary, 2026-12-07)
 - Padel pins come from the research passes (logs in `public_facility_scan.md`: pass 1 Vancouver, Okanagan, Victoria). Weekly nights found for Lake Country Padel only.
 - **Open:** owner ruling on the padel guard (BC is exempt from `assert_padel_has_supporting_signal`, like Mexico).
+
+## US padel discovery (2026-12-15)
+Owner ask (2026-12-15): find padel in US areas not searched yet, during the recheck pause. No rechecks of existing pins or leads. Public pages only; each club's own site read as text.
+
+- **Gaps picked** (covered states, big metros with no padel pin): Las Vegas (NV had Reno only), Phoenix (AZ had none), Denver (CO had none), Seattle (WA had Bellevue only, Jam Padel already pinned).
+- **Searches used:** 8 standard searches: padel Las Vegas club courts; padel Denver club courts; padel Phoenix Arizona club courts; padel Seattle club courts; P1 Padel Las Vegas official site; Padel Haus Denver official website; Camelback Padel Club Phoenix official website; Jam Padel Bellevue official website.
+- **Adds (official club page, pins):**
+  - Padel Haus Denver: 5 indoor courts, 2501 Welton St (padel.haus/denver).
+  - P1 Padel Las Vegas: 8 courts, 1876 S Buffalo Dr, reservation only (p1padel.com).
+  - ACE Padel Denver (RiNo): "opening early December" on acepadel.com/denver, now past; hollow pin with "Opening soon" row, re-check next pass.
+- **Leads (not pins):**
+  - Conquer Padel Club, Tempe AZ: official site says "Now Open", no street address on the pages read.
+  - Camelback Padel Club, Phoenix: directory address only; Playtomic page blocked (403); listed as private.
+  - Cascadia Padel, Kirkland WA: directory says opening soon, status unknown (already a lead from an earlier pass; not re-added).
+- **Also seen, not added:** Conquer Padel "Coming soon" for Seattle, Los Angeles and Reno (no addresses). Jam Padel (Bellevue) already pinned. Mesa Padel Club and Padel Pals (Mesa, AZ) appear in directories only.
+- **Not searched yet:** Minneapolis, Colorado Springs, Tucson, Eugene and other mid-size metros.
