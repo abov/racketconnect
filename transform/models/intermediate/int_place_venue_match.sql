@@ -101,26 +101,6 @@ place_name_sports as (
       and not (trim(t.sport) = 'Pickleball' and (p.name_norm like '% court%' or p.name_norm like '% cancha%'))
 ),
 
--- the place does not conflict with the venue when its name also names one of the venue's sports ("Squash y Tenis TERNI",
--- "Vancouver Lawn Tennis and Badminton Club") or one of its indoor sports is on the venue's courts
-place_venue_sport_ok as (
-    select distinct n.place_id, v.venue_id
-    from place_name_sports n
-    join venue_sports v on v.sport_id = n.sport_id
-    union
-    select distinct n.place_id, v.venue_id
-    from place_name_sports n
-    join {{ ref('sport_search_terms') }} t on n.rest_norm like '% ' || t.term || ' %'
-    join {{ ref('dim_sport') }} s on s.sport_name = trim(t.sport)
-    join venue_sports v on v.sport_id = s.sport_id
-    union
-    select distinct n.place_id, v.venue_id
-    from place_name_sports n
-    join venue_sports v on true
-    join {{ ref('dim_sport') }} s on s.sport_id = v.sport_id and s.sport_name = 'Tennis'
-    where n.rest_norm like '% tenis %' or n.rest_norm like '% tennis %'
-),
-
 -- places whose name says a non-racket sport and no racket sport or court (an organisation Overture filed under a court category)
 non_racket_places as (
     select place_id
@@ -153,6 +133,36 @@ candidates as (
     cross join offsets dy
     cross join offsets dx
     join courts c on c.cy = p.cy + dy.d and c.cx = p.cx + dx.d
+),
+
+-- the place does not conflict with the venue when its name also names one of the venue's sports ("Squash y Tenis TERNI",
+-- "Vancouver Lawn Tennis and Badminton Club") or one of its indoor sports is on the venue's courts
+-- Only the guarded pairs the distance rule can see (without that, every such place x every venue of the sport: 3M rows at 1x, quadratic).
+guard_pairs as (
+    select distinct c.place_id, c.venue_id
+    from candidates c
+    where c.distance_m <= {{ radius }} and c.place_id in (select place_id from place_name_sports)
+),
+
+place_venue_sport_ok as (
+    select distinct n.place_id, v.venue_id
+    from guard_pairs g
+    join place_name_sports n on n.place_id = g.place_id
+    join venue_sports v on v.venue_id = g.venue_id and v.sport_id = n.sport_id
+    union
+    select distinct n.place_id, v.venue_id
+    from guard_pairs g
+    join place_name_sports n on n.place_id = g.place_id
+    join {{ ref('sport_search_terms') }} t on n.rest_norm like '% ' || t.term || ' %'
+    join {{ ref('dim_sport') }} s on s.sport_name = trim(t.sport)
+    join venue_sports v on v.venue_id = g.venue_id and v.sport_id = s.sport_id
+    union
+    select distinct n.place_id, v.venue_id
+    from guard_pairs g
+    join place_name_sports n on n.place_id = g.place_id
+    join venue_sports v on v.venue_id = g.venue_id
+    join {{ ref('dim_sport') }} s on s.sport_id = v.sport_id and s.sport_name = 'Tennis'
+    where n.rest_norm like '% tenis %' or n.rest_norm like '% tennis %'
 ),
 
 ruled as (
