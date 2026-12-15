@@ -76,7 +76,7 @@ jobs:
         run: |
           git fetch --no-tags origin main
           python ci/check_venue_drop.py --base-ref origin/main
-          python ci/check_export_fresh.py
+          python ci/check_export_fresh.py --strict
           python ingestion/build_changes.py --check --base-ref origin/main
       # P0 dual-write (docs/export_workflow.md, "Export release"): also publish the pair to the `export` release (+ an immutable dated copy), so
       # consumers can stop reading the committed files later. Runs only after every guard passed, so a failed run leaves the last good release.
