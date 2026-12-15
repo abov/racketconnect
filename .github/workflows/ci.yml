@@ -34,6 +34,8 @@ jobs:
           echo "code=$code" >> "$GITHUB_OUTPUT"
           echo "changed files: $(printf '%s' "$files" | wc -l); heavy steps run: $code"
       - run: python ci/test_docs_only.py  # the rule above, offline
+      - run: python ci/test_check_theme_runs.py  # same-theme PR warning (pre-push, ship-pr), offline
+      - run: python ci/test_check_export_fresh.py  # watch editions + export-pending grace, offline
       # 2026-11-30: a dashboard/package.json change without a matching lockfile passed CI and broke the Pages deploy (npm ci) for 3 runs; same Node as pages.yml.
       - if: steps.changes.outputs.code == 'true'
         uses: actions/setup-node@v7

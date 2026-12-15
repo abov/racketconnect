@@ -9,6 +9,7 @@ if [ "$behind" -gt 0 ]; then
 fi
 PY=python
 [ -x .venv/Scripts/python.exe ] && PY=.venv/Scripts/python.exe
+$PY ci/check_theme_runs.py || true   # warns only: same-theme open/same-day PRs, push there instead of opening another
 $PY ci/check_docs_hub.py || exit 1
 git diff --name-only origin/main...HEAD | $PY ci/docs_only.py && exit 0
 $PY ci/check_export_fresh.py || exit 1
