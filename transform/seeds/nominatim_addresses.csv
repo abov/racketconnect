@@ -299,6 +299,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 12977080cc11c0457373cad257a4a0dc,31.766124,-106.405896,address,6700 Sambrano Avenue,El Paso,0,way/17316465,2026-11-18
 12e3e821213b79d2ed83dfc25e0542ee,49.1085,-121.952134,street_only,Thomas Road,Chilliwack,,way/1086223014,2026-12-07
 12e552d5a3000f9c7e6411fd0f487a8e,21.289322,-157.706279,street_only,Hawai’i Kai Drive,East Honolulu,,way/367338276,2026-11-02
+12e5e7745968f4e77141cd1a03248dd0,46.478161,-93.973862,street_only,3rd Street,Ironton,,way/1531440002,2026-12-15
 12ec98e4099e389817194a40d726225c,49.317787,-117.661808,street_only,9th Avenue,Castlegar,,way/917864417,2026-12-07
 13009d94b8e32aa4693cfe7a39a9ecf8,35.652857,-117.647106,city_only,,Ridgecrest,,,2026-10-17
 1304ff58df39ce165e941bbf8eac5adb,32.570539,-116.62084,street_only,Calle Carmen Serdán,Tecate,,way/968895113,2026-11-05
