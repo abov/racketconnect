@@ -25,7 +25,7 @@ from pathlib import Path
 import duckdb
 
 import overpass
-from extract_overture_places import BUCKET, latest_release, overture_connection
+from extract_overture_places import BUCKET, current_release, latest_release, overture_connection
 from rawdir import raw_path
 
 CELLS_PER_DEGREE = 250   # 0.004 deg cells
@@ -38,13 +38,21 @@ def main() -> None:
     ap.add_argument("--out", default=raw_path("overture_addresses.csv"))
     ap.add_argument("--region", default=None, choices=sorted(overpass.REGIONS),
                     help="only the pins of this region; replace those cells in the existing file (default: all, rewrite)")
+    ap.add_argument("--force", action="store_true", help="re-extract even when the file already has the newest release")
     args = ap.parse_args()
     release = args.release or latest_release()
     print(f"Overture release {release}")
-
-    con = overture_connection()
     src = [raw_path("osm_courts.csv"), raw_path("overture_places.csv"), "transform/seeds/manual_venues.csv"]
     src += [p.as_posix() for p in sorted(Path(raw_path("")).glob("osm_courts_??.csv"))]   # one file per extra state (overpass.out_name)
+    out = Path(args.out)
+    # skip only when the release is the same AND no pin file changed since (new pins need their nearby addresses)
+    newer_pins = [Path(f).name for f in src if out.exists() and Path(f).exists() and Path(f).stat().st_mtime > out.stat().st_mtime]
+    if newer_pins and not args.force:
+        print(f"pin file(s) newer than {out.name}: {', '.join(newer_pins)}; extracting")
+    elif not (args.region or args.release) and current_release(out, release, args.force):
+        return
+
+    con = overture_connection()
     con.execute("create table pins (lat double, lon double)")
     for f in src:
         # --region: only that region's pins (every pin source has a region column; manual venues may leave it blank)

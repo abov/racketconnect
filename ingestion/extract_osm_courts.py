@@ -88,10 +88,15 @@ def main() -> None:
     ap.add_argument("--resume", action="store_true", help="continue from <out>.progress.jsonl (tiles already fetched are skipped)")
     ap.add_argument("--finalize", action="store_true", help="write <out> from the progress file only, no fetching (partial extract; tiles not done are listed)")
     ap.add_argument("--max-minutes", type=float, default=None, help="stop starting new tiles after this many minutes, keep the checkpoint, write nothing; rerun with --resume until it finishes")
+    ap.add_argument("--max-age-days", type=float, default=7, help="skip a state whose file was extracted fewer days ago (default 7; 0 = always extract)")
+    ap.add_argument("--force", action="store_true", help="extract even when the file is fresh")
     args = ap.parse_args()
     deadline = time.time() + args.max_minutes * 60 if args.max_minutes else None
     overpass.DEADLINE = deadline
     args.out = args.out or raw_path(overpass.out_name("osm_courts", args.area))
+    if (args.area in overpass.STATE_AREAS and not (args.force or args.resume or args.finalize)
+            and overpass.is_fresh(args.out, args.max_age_days)):
+        return
 
     tiles = overpass.area_tiles(args.area)
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")

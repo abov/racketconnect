@@ -100,6 +100,19 @@ def fetch_places(release: str, region: str | None = None) -> list[tuple]:
     return keep
 
 
+def current_release(path: Path, release: str, force: bool = False) -> bool:
+    """True when every row of the existing file already carries this release: nothing new to fetch (seconds, not minutes).
+    Overture publishes about monthly, so most extract runs stop here. force: never skip."""
+    if force or not path.exists():
+        return False
+    have = {r[0] for r in duckdb.sql(f"select distinct release from read_csv('{path.as_posix()}', all_varchar=true)").fetchall()}
+    if have == {release}:
+        print(f"{path.name} already at release {release}, skipping (--force to re-extract)")
+        return True
+    print(f"{path.name} has release(s) {', '.join(sorted(r or '' for r in have)) or 'none'}; extracting {release}")
+    return False
+
+
 def merge_rows(path: Path, region: str, keep: list[tuple]) -> list[tuple]:
     """Rows to write for a one-region run: the existing file's other regions untouched, then the new rows."""
     if not path.exists():
@@ -121,9 +134,12 @@ def main() -> None:
     ap.add_argument("--out", default=raw_path("overture_places.csv"))
     ap.add_argument("--region", default=None, choices=sorted(overpass.REGIONS),
                     help="fetch only this region's rows and replace them in the existing file (default: all regions, rewrite)")
+    ap.add_argument("--force", action="store_true", help="re-extract even when the file already has the newest release")
     args = ap.parse_args()
     release = args.release or latest_release()
     print(f"Overture release {release}")
+    if not (args.region or args.release) and current_release(Path(args.out), release, args.force):
+        return
 
     keep = fetch_places(release, args.region)
 
