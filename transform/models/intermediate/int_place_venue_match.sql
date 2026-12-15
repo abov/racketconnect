@@ -20,7 +20,8 @@
 --                  also names a venue sport ("Squash y Tenis TERNI") or shares the court's street address (Bintang Badminton, The Hub) or lies inside its park/community-centre parent (West Newport Park); pickleball/padel next to
 --                  tennis courts stay joined (often the same courts, or OSM misses the second sport),
 --                  except a pickleball name without court(s)/cancha more than 50 m off (New York gold slice: Gotham Pickleball, 4 indoor
---                  courts, had joined an outdoor Gantry Plaza State Park tennis court 91 m away); padel is not guarded.
+--                  courts, had joined an outdoor Gantry Plaza State Park tennis court 91 m away), even when some of the venue's outdoor courts are tagged
+--                  pickleball too (Gantry Plaza's are), unless the name also says tennis ("Ideta Tennis and Pickleball"); padel is not guarded.
 --   non-racket guard  the distance rule never joins a place whose name says a non-racket sport or activity (skate park, BMX,
 --                  baseball, soccer, hockey, ...: `non_racket_words`) and names no racket sport or court: Detroit Lakes Skate Park Association,
 --                  an Overture tennis_court, had joined a pickleball court 70 m away (MN gold slice). "Levelland Skate Park and Tennis Courts" stays joined.
@@ -163,8 +164,11 @@ ruled as (
                      and (same_address or inside_park or not (exists (select 1 from place_name_sports n where n.place_id = candidates.place_id and candidates.distance_m > n.guard_min_m)
                               and exists (select 1 from venue_sports v where v.venue_id = candidates.venue_id)
                               and candidates.venue_id in (select venue_id from venue_all_outdoor)
-                              and not exists (select 1 from place_venue_sport_ok o
-                                              where o.place_id = candidates.place_id and o.venue_id = candidates.venue_id)))
+                              and (not exists (select 1 from place_venue_sport_ok o
+                                              where o.place_id = candidates.place_id and o.venue_id = candidates.venue_id)
+                                   or exists (select 1 from place_name_sports n2 where n2.place_id = candidates.place_id
+                                              and n2.guard_min_m > 0 and candidates.distance_m > n2.guard_min_m
+                                              and n2.rest_norm not like '% tennis %' and n2.rest_norm not like '% tenis %'))))
                 then 'distance'
                 when same_name and distance_m <= {{ name_radius }} then 'same_name'
                 when (facility_name or same_address or address_feature) and distance_m <= {{ facility_radius }} then 'facility_name'
