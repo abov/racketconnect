@@ -137,6 +137,21 @@ def merged_prs(now):
     return list(prs.values())
 
 
+def pin_accuracy_section():
+    """Per-region pin accuracy scorecard (ci/pin_accuracy.py, warn only). A failure here never hides the digest or the chain alert."""
+    try:
+        import io
+        from contextlib import redirect_stdout
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import pin_accuracy
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            pin_accuracy.main(["--markdown"])
+        return buf.getvalue().strip()
+    except Exception as e:   # noqa: BLE001
+        return f"### Pin accuracy per region\n\nNot computed this week: {type(e).__name__}: {e}"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--post", action="store_true", help="open a GitHub issue with the digest (needs issues: write)")
@@ -149,6 +164,7 @@ def main():
         chain += json.loads(run_gh(["pr", "list", "--state", "all", "--limit", "50", "--search", query,
                                     "--json", "createdAt,headRefName"]))
     text, alert = build_digest(merged, chain, now)
+    text += "\n\n" + pin_accuracy_section()
     print(text)
     if args.post:
         title = ("ALERT: scheduled chain stalled. " if alert else "") + text.splitlines()[0].lstrip("# ")

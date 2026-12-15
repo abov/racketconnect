@@ -25,7 +25,7 @@ Rows that assert a fact keep `evidence` (quoted from the page) and `verified_on`
 
 ## Standing rules after data work
 - Street addresses: after every extract run `ingestion/reverse_geocode_blanks.py` (+ build, `make app-data`); run `extract_osm_parents.py` after each OSM refresh. Home-like pins never get an inferred street.
-- Match gold set: re-run `make eval-match` after each OSM refresh.
+- Match gold set: re-run `make eval-match` after each OSM refresh (per-region table; regions with no labels are listed). Per-region pin rule checks: `make pin-accuracy` (also in the weekly-audit issue).
 - Padel lead rechecks run in Part 3 of the cloud routines (`docs/cloud_routines.md`); facility scans and coverage leads are in `docs/status.md`.
 - New states and countries get full CA parity (walls, handball, events, social, leads): follow `docs/new_region_checklist.md` and do not call a region done until `python ci/region_parity.py --region XX --strict` passes (owner 2026-11-03; Arizona shipped as data layer only). Research passes: one region (or one sport in one region) per session.
 

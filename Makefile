@@ -5,7 +5,7 @@ STATES = $(shell $(PY) -c "import sys; sys.path.insert(0, 'ingestion'); import o
 RAW = $(shell $(PY) ingestion/rawdir.py)   # shared raw-CSV folder: the main checkout's data/raw, even from a worktree
 
 # Without this, `make app` and `make docs` see the app/ and docs/ directories and report "up to date".
-.PHONY: setting-recheck setting-trend extract-court-buildings rank-rechecks check-pages reconfirm find-websites setup extract fetch-data fetch-export push-data fresh-db extract-boundaries extract-boundaries-mx extract-boundaries-ca city-boundaries extract-addresses reverse-geocode extract-places search-terms extract-osm extract-walls extract-la sport-map sync-sports check-websites load deps build build-changed observability ops-metrics agent-activity demo refresh docs app-data changes app report check-links rank-review eval-match quality dashboard-data stats hub usage interest interest-refresh market-snapshot sync-reports setting-reports issues feedback ask-feedback exception-queue
+.PHONY: setting-recheck setting-trend extract-court-buildings rank-rechecks check-pages reconfirm find-websites setup extract fetch-data fetch-export push-data fresh-db extract-boundaries extract-boundaries-mx extract-boundaries-ca city-boundaries extract-addresses reverse-geocode extract-places search-terms extract-osm extract-walls extract-la sport-map sync-sports check-websites load deps build build-changed observability ops-metrics agent-activity demo refresh docs app-data changes app report check-links rank-review eval-match pin-accuracy quality dashboard-data stats hub usage interest interest-refresh market-snapshot sync-reports setting-reports issues feedback ask-feedback exception-queue
 
 setup:            ## one-time: create venv and install deps
 	$(PY) -m venv .venv && .venv/bin/pip install -r requirements.txt || .venv/Scripts/pip install -r requirements.txt
@@ -157,6 +157,9 @@ rank-review:      ## order the sport review queue, clear-cut cases first -> docs
 
 eval-match:      ## score the Overture place -> OSM match against ci/gold/place_osm_pairs.csv (report only; docs/gold_set_plan.md)
 	$(PY) ingestion/eval_match_gold.py
+
+pin-accuracy:     ## per-region pin accuracy: rule checks on every automatic pin + a fixed-seed sample to spot-check (ci/pin_accuracy.py; warn only)
+	$(PY) ci/pin_accuracy.py
 
 quality:          ## regenerate docs/data_quality.md and append to the trend CSV
 	$(PY) ingestion/export_quality_scorecard.py
