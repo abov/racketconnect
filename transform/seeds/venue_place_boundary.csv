@@ -780,6 +780,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 45611177d7118b835c8361279ab44cee,20.599581,-100.381766,Santiago de Querétaro,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 4561f87b3eb15d67c43eda242f6ca892,32.424945,-117.085592,Tijuana,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-04
 4575489fb7a1600502e33d23bf09e4ec,19.246094,-103.700527,Colima,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+4587e530f41d37f1141c3a32d90c3144,41.992388,-92.645335,Tama County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-15
 45ba34a86dae34b03f06bc7be499aff8,48.570932,-123.481229,Juan de Fuca Electoral Area,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 45bce07803180735490ccd4d297334e1,16.916681,-99.831763,Acapulco de Juárez,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 45d3944546f53369eacb2333a25bc52c,19.273157,-98.852415,Chalco,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
