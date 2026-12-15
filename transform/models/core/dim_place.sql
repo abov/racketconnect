@@ -15,7 +15,8 @@ addr as (
     select
         p.place_id,
         trim(regexp_replace(regexp_replace(replace(replace(lower(p.address_line), ',', ' '), '  ', ' '), ' (ste|suite|unit|apt|cabana|bldg|building)[ .#].*$', ''), ' #.*$', '')) as street_key,
-        lower(trim(p.city)) as city_key
+        lower(trim(p.city)) as city_key,
+        lower(trim(p.place_name)) as name_key, p.lat, p.lon
     from {{ ref('stg_overture_places') }} p
     left join {{ ref('int_place_venue_match') }} m on m.place_id = p.place_id
     join strong s on s.place_id = p.place_id
@@ -23,11 +24,23 @@ addr as (
       and p.place_id not in (select place_id from {{ ref('place_no_group') }})  -- separate businesses at one address stay separate pins
 ),
 
+-- Also one facility: the same name within ~50 m, whatever the address spelling (Court 16 Downtown Brooklyn: "445 Albee Sq" and
+-- "445 Albee Square W", two Overture listings of one club).
+same_name as (
+    select a.place_id, min(b.place_id) as name_group_place_id
+    from addr a
+    join addr b on b.name_key = a.name_key and abs(b.lat - a.lat) < 0.00045 and abs(b.lon - a.lon) < 0.0006
+    group by 1
+),
+
 place_group as (
-    select place_id,
-           min(place_id) over (partition by street_key, city_key) as group_place_id
-    from addr
-    where street_key between '0' and '9z' and city_key is not null
+    select a.place_id,
+           least(n.name_group_place_id,
+                 case when a.street_key between '0' and '9z' and a.city_key is not null
+                      then min(a.place_id) over (partition by a.street_key, a.city_key, a.street_key between '0' and '9z' and a.city_key is not null)
+                      else a.place_id end) as group_place_id
+    from addr a
+    join same_name n on n.place_id = a.place_id
 )
 
 select
