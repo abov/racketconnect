@@ -51,6 +51,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 035e25b8c24990643d0f1a482ff8ec91,49.49302,-119.625012,street_only,Vedette Drive,Area F (Trout Creek Valley),,way/1067024314,2026-12-07
 0363bbb82568e321392d48837f80dd00,44.884926,-93.515918,street_only,Dell Road,Eden Prairie,,way/550967786,2026-12-15
 036fa62aed6e7802b3f8fa30dfc22d14,36.971138,-121.567582,address,5055 Santa Teresa Boulevard,Gilroy,77,node/412568308,2026-10-16
+0371a6fac7b7ff69400f5a6cb836b092,43.859034,-92.502335,street_only,Bear Cave Park Access Road,Stewartville,,way/138511701,2026-12-15
 037d53b4b9073c8b51504ecc6fb03563,20.252192,-99.193375,street_only,Privada Poniente,Progreso,,way/856115491,2026-11-18
 03802a925e4bf9f0ee3015f108b70748,37.535998,-122.332612,street_only,Athletic Loop Road,San Mateo,,way/24370762,2026-10-16
 038b30a0605e0ee2d844bb3183d74e53,40.430057,-104.903711,street_only,Sublime Drive,Windsor,,way/1482748857,2026-12-15
@@ -343,6 +344,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 153f5e50444cf9097dd69f983b6eda2e,33.87054,-117.81714,street_only,Lakeview Avenue,Yorba Linda,,way/1455088803,2026-10-22
 155637218437d4e3c1e9fe3eaa434cbe,39.241076,-119.950908,city_only,,Incline Village,,,2026-10-17
 155b4b8bffdb16fdffd33dbfb7db3a36,39.275024,-111.63861,street_only,200 West,Manti,,way/224427148,2026-11-25
+15648e38ba5262f1d0734f53fbf7f572,43.641263,-93.391508,street_only,US 69,Albert Lea,,way/1223115383,2026-12-15
 1571933c1b4601401a2e825dd98b1d5c,34.147593,-117.568389,street_only,Chaffey College Transit Center,Rancho Cucamonga,,way/844057257,2026-10-16
 1576af4509d766a3510a972aa904ee2f,36.991542,-122.064278,address,311 Rachel Carson College Quad,Santa Cruz,0,node/2364340669,2026-10-16
 158417033e977ba3b18652cac9763f26,39.587734,-105.101318,street_only,South Garrison Street,,,way/136954163,2026-12-15
@@ -1784,6 +1786,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 72747da9ac03363dfcfc56b4d6d61173,37.924994,-104.928087,street_only,CO 165,Colorado City,,way/668504523,2026-12-15
 729721b2a509cda3a0db2e861fb4aa2b,49.264051,-123.095352,street_only,East 7th Avenue,Vancouver,,way/953585221,2026-12-07
 72a774c8bc8bb3d79e4c2706596b66e0,44.841111,-92.980707,street_only,Dayton Avenue,Saint Paul Park,,way/1299092478,2026-12-15
+72ac974112b1746daebaa704cc3088ae,44.925061,-93.093067,street_only,Bellows Street,Saint Paul,,way/1293947808,2026-12-15
 72ae28a230d8f56b841cca61a2c83759,38.834368,-121.286311,street_only,Wildcat Boulevard,Rocklin,,node/9683225863,2026-10-16
 72b1d33c6c16718f5b4b7a0c62239ccd,32.511124,-116.999372,street_only,Avenida Hipódromo,Tijuana,,way/52117243,2026-11-05
 72b44cd22a68618cef4512c5e39c04d0,30.212203,-97.862759,street_only,Dick Nichols Loop Trail,Austin,,way/871768447,2026-12-11
