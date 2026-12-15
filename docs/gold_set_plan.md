@@ -125,3 +125,4 @@ Next: the three remaining misses need either the resort/hotel parents (La Costa)
 
 
 - 2026-11-28: re-run unchanged (0 wrong, 4 missed); retired 2 stale rows (Gerrish Swim and Tennis Club, USTA Northern California), file now 127 pairs.
+- 2026-12-15: region seed slice, 56 pairs in 11 regions that had none (AZ, BC, HI, IA, ID, MX, NM, OR, TX, UT, WA), drawn with `draw_gold_sample.py --region XX` (seeds 20261018 and 20261215; strata `region_seed_matched` and `region_seed_100_300m`). Labelled only where OSM names, parents or addresses decide it (about half the draw was skipped); 0 wrong merges, 0 misses. The matched stratum is biased toward easy cases, so read it as a smoke test per region, not a rate. Still unlabelled: CO (no OSM courts in the raw data yet) and the stage-1 regions (no Overture places loaded).

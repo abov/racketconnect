@@ -1,6 +1,6 @@
 """Draw a seeded random sample of Overture places for the match gold set (docs/gold_set_plan.md, "Third slice").
 
-    python ingestion/draw_gold_sample.py [--seed 20261018] [--close 12] [--mid 14] [--far 20]
+    python ingestion/draw_gold_sample.py [--seed 20261018] [--close 12] [--mid 14] [--far 20] [--region WA]
 
 Population: every Overture place in core.dim_place that is not already in ci/gold/place_osm_pairs.csv. Each place is paired with
 its NEAREST OSM court (any distance up to 1000 m), then split by what the pipeline did and how far that court is:
@@ -26,7 +26,7 @@ DB = db_path()
 
 SQL = """
 with pl as (
-    select p.place_id, p.place_name, p.category, p.lat, p.lon, p.address_line, p.city, p.website, m.venue_id as matched_venue, m.match_rule
+    select p.place_id, p.region, p.place_name, p.category, p.lat, p.lon, p.address_line, p.city, p.website, m.venue_id as matched_venue, m.match_rule
     from core.dim_place p
     left join intermediate.int_place_venue_match m on m.place_id = p.place_id
 ),
@@ -55,13 +55,14 @@ def main() -> None:
     ap.add_argument("--close", type=int, default=12)
     ap.add_argument("--mid", type=int, default=14)
     ap.add_argument("--far", type=int, default=20)
+    ap.add_argument("--region", help="only places in this region (dim_place.region), e.g. to give an unlabelled region its first pairs")
     a = ap.parse_args()
     with GOLD.open(newline="", encoding="utf-8") as f:
         have = {r["place_id"] for r in csv.DictReader(f)}
     con = duckdb.connect(str(DB), read_only=True)
     cur = con.execute(SQL)
     cols = [d[0] for d in cur.description]
-    rows = [dict(zip(cols, r)) for r in cur.fetchall() if r[0] not in have]
+    rows = [dict(zip(cols, r)) for r in cur.fetchall() if r[0] not in have and (not a.region or r[1] == a.region)]
     buckets: dict[str, list[dict]] = {"close": [], "mid": [], "far": []}
     for r in rows:
         if r["matched_venue"]:
@@ -71,7 +72,7 @@ def main() -> None:
         else:
             buckets["far"].append(r)
     rng = random.Random(a.seed)
-    print(f"seed {a.seed}; population (not yet in gold, nearest court <= 1000 m): " + ", ".join(f"{k} {len(v)}" for k, v in buckets.items()))
+    print(f"seed {a.seed}{' region ' + a.region if a.region else ''}; population (not yet in gold, nearest court <= 1000 m): " + ", ".join(f"{k} {len(v)}" for k, v in buckets.items()))
     for key, n in (("close", a.close), ("mid", a.mid), ("far", a.far)):
         for r in rng.sample(buckets[key], min(n, len(buckets[key]))):
             print(f"\n[{key}] {r['place_id']} | {r['place_name']} | {r['category']} | {r['address_line']}, {r['city']} | {r['website']}"

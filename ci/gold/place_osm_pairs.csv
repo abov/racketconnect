@@ -126,3 +126,59 @@ e6976ab7-1496-4003-aedf-016a2f4c09ec,way/255407988,same,inside_rule_new,"Marinwo
 b373c2f0-f53f-42a4-90e7-10f4885ca9b0,way/1422564541,same,inside_rule_new,"Foothill College Tennis Courts: named for the college whose address it carries (12345 S El Monte Rd); a lesson/court record inside that facility's footprint, 307 m from its nearest court",2026-10-18
 dabdd894-5ed0-4f9e-b48d-bf3760e6a33e,way/1419332438,same,inside_rule_new,"Glendale community college tennis courts: named for the college whose address it carries (1500 N Verdugo Rd); a lesson/court record inside that facility's footprint, 341 m from its nearest court",2026-10-18
 e72ad82e-a186-45fb-addc-b16298e612de,way/844080115,same,inside_rule_new,"Murrieta Tennis: address 42200 Nighthawk Way is Murrieta Valley High School's address; a lesson/court record inside that facility's footprint, 309 m from its nearest court",2026-10-18
+4ae397ce-c29a-4453-a532-386dec5c942a,way/941663778,same,region_seed_matched,"OSM court and its parent are both named Padel Club Monterrey, the place name",2026-12-15
+76866d8a-7e30-4136-8ca2-4ff3e92ef605,way/1359210760,same,region_seed_matched,"OSM court is named Go Padel, the place name",2026-12-15
+bd4cb7f0-b991-469e-a856-191bd05b49b0,way/443100598,same,region_seed_matched,OSM court is named Club de Tenis Tepepan with address Prol. I. Aldama 200; the place is Club de tenis Tepepan at Prolongación Aldama 220,2026-12-15
+f73ed5f8-e973-4679-a2b6-f6f5e25766c1,node/11715649147,same,region_seed_matched,"OSM court is named Pádel Hub Centro Sur, the place name",2026-12-15
+d6cf2949-9879-4792-9ad0-0777472dd282,way/595300921,same,region_seed_matched,OSM parent is Texas A&M University; the place is the Mitchell Tennis Center (its website is the A&M athletics facilities page),2026-12-15
+5a6c97df-90a6-470a-be89-7ae35edd5ddf,way/238914321,same,region_seed_matched,"OSM parent is The Dominion Tennis Center; the place is a camp at The Dominion (3 Dominion Dr, website the-dominion.com)",2026-12-15
+62891cda-30b1-4bff-9aeb-3b434db72039,way/1164871073,same,region_seed_matched,"OSM court and parent are both named Austin Tennis Center, the place name",2026-12-15
+283df2a0-3780-4f36-94e9-3b429b494d07,way/849976308,same,region_seed_matched,"OSM parent is Cochran Park, the place name",2026-12-15
+8230ad8f-f387-44d5-b775-92154fc2e30b,way/900220315,same,region_seed_matched,OSM parent is Towne Square Park; the place is Towne Square Tennis Courts,2026-12-15
+4563baf0-5d94-4a27-9a43-a35faa94d3be,way/1264652840,same,region_seed_matched,"OSM parent Green Lake Park has address 7201 East Green Lake Drive North, the place's address",2026-12-15
+812c25d2-8ee2-4044-bda5-fdd8582eef7a,way/687280693,same,region_seed_matched,"OSM court and parent are named Jupiter Tennis Center at 2112 Meridian Avenue East, the place's name and address",2026-12-15
+1242fe26-8f59-4e10-9d5b-08ad2a5297ba,way/1119498270,same,region_seed_matched,OSM parent is Rogers Playground; the place's website is the Seattle Parks Rogers Playground page,2026-12-15
+a9f8d7bf-3a40-4e6c-b832-be6112c20be3,way/710362929,same,region_seed_matched,"OSM parent is Marine Hills Swim and Tennis Club at 600 South 302nd Street, the place's name and address",2026-12-15
+270f722f-8760-46c7-9016-45b967922674,node/3339242278,different,region_seed_100_300m,"OSM element is Seattle Badminton Club at 10858 117th Pl NE; the place is Eastside Tennis Center at 10822, another business",2026-12-15
+a8f920bf-2c8f-46c7-aa27-a3bce66f0778,way/1333665769,different,region_seed_100_300m,OSM court is in Peter Kirk Memorial Park (city park); the place is Lake Washington High School's tennis court,2026-12-15
+4cde7950-956b-4455-b0de-f0001cd1b45e,way/451072869,same,region_seed_matched,OSM parent is Aviano Neighborhood Park; the place is Aviano Tennis Courts,2026-12-15
+80805f14-cb96-4c72-9536-f4ede02c28d6,way/1567686555,same,region_seed_matched,"OSM parent Gene Autrey Park has address 4125 East McKellips Road, the place's address",2026-12-15
+102b1765-b62e-4056-8507-c11b8ba68021,way/913221949,same,region_seed_matched,OSM parent is Northern Arizona University; the place is the NAU Tennis Center (Aquatic and Tennis Complex),2026-12-15
+b6d06417-66a8-495c-aa03-d18dd190c0b0,way/1563663877,same,region_seed_matched,OSM parent is Green Valley Recreation East Center; the place is GVR (Green Valley Recreation) pickleball courts,2026-12-15
+450ef948-5f47-4258-aff9-0d555b9fa101,way/952524010,same,region_seed_matched,OSM parent is Kitsilano Beach Park; the place is Kitsilano Beach Tennis Courts,2026-12-15
+6c593ccc-04f2-47e1-8a70-0c2c6811822f,node/13508522926,same,region_seed_matched,"OSM element is Mas Pow Pickleball Club at 3239 Number 6 Road, the place's name and address",2026-12-15
+232b8146-ecb2-4406-a0f2-e9f74b24e2c2,node/12098198485,same,region_seed_matched,"OSM element is named Stage 18 Badminton Centre, the place name",2026-12-15
+ac3e0125-2845-405f-a27b-f72bf6ae928f,way/1097397298,same,region_seed_matched,OSM parent is Blair Pond Park; the place is Blair Pond Park Tennis Court,2026-12-15
+b90ab94e-7783-4440-8aea-6b9b788004a0,way/949886901,different,region_seed_100_300m,OSM court is at Sir Charles Tupper Secondary School (419 E 24th Ave); the place is Vancouver Table Tennis Club at 3925 Fraser St,2026-12-15
+e03c5bff-fef6-4692-b440-8bade54d0a4b,node/12873989951,different,region_seed_100_300m,"OSM element is The Home Court at 4451 Number 3 Road; the place is Drive Badminton Centre at 4551, another business",2026-12-15
+2ab8910f-cae8-4ceb-bbf5-12abb67a67df,way/1080095512,different,region_seed_100_300m,OSM court is Mahon Sport Court (outdoor pickleball); the place is North Shore Table Tennis Club at 1555 Forbes Ave,2026-12-15
+17c9e3b0-4283-4f15-a917-d804fa93ee54,way/495024695,same,region_seed_matched,"OSM court is named Gresham High School Tennis Courts, the place name",2026-12-15
+b1c51831-1b95-40d3-b9ad-56a2c61baebc,way/922237127,same,region_seed_matched,OSM parent is Cedar Park Tennis Courts; the place is Cedar Park Tennis Court,2026-12-15
+bfee7aaf-e024-450e-96fd-36a6f10ed356,way/1022090764,same,region_seed_matched,"OSM parent is Babette Horenstein Tennis Center at 15707 SW Walker Road, the place's name and address",2026-12-15
+76a53c6c-e14f-4bca-b19c-448f4004575c,way/91648542,same,region_seed_matched,"OSM court is Pickleball Kingdom at 16800 SW 72nd Avenue, the place's name and address",2026-12-15
+c59e1cad-4b70-4438-8aa4-69c8e858fe01,way/1468085024,same,region_seed_matched,"OSM parent is Albany Tennis Club, the place name",2026-12-15
+c83d651c-890b-4813-9183-ca03a763a7e5,way/38378630,same,region_seed_matched,OSM parent is Willamette Park; the place is Willamette Park Tennis Courts,2026-12-15
+c93934af-8149-482e-8e60-a49d63016564,way/222238297,same,region_seed_matched,OSM court and parent are named Tennis Pavillion; the place is the Indoor Tennis Pavilion,2026-12-15
+79224a64-f97e-4233-984b-715dbba9252b,way/1562089393,same,region_seed_matched,"OSM parent Stoker Park has address 1150 West 1575 South, the place's name and address",2026-12-15
+a92731d6-c51a-41b5-9fbb-4425701ab108,way/155353905,same,region_seed_matched,OSM element is J L Sorenson Recreation Center (racquetball among its sports); the place's website is that center's county page,2026-12-15
+30245a1b-a748-4926-b58d-39450e2183de,way/1469009023,same,region_seed_matched,OSM parent is Mount Ogden Park; the place is Mt. Ogden Pickleball Courts,2026-12-15
+aa69238c-8164-494e-9e9d-c0fb7b5cdba2,way/83861534,same,region_seed_matched,OSM court is named BYU outdoor tennis courts; the place is Outdoor Tennis Courts with a BYU website,2026-12-15
+dbc007a8-853b-47a5-9e63-158d725e1d2a,way/1253362289,same,region_seed_matched,OSM parent is Liberty Park Tennis Center; the place is Liberty Park Tennis,2026-12-15
+9903e351-eac7-4a7e-93d8-c722e3f33682,way/661038935,same,region_seed_matched,OSM parent is The Fields at Little Valley; the place is the pickleball courts at the Fields at Little Valley,2026-12-15
+e7014283-9475-4def-b963-57e6e836e5c9,way/661038938,same,region_seed_matched,OSM parent is The Fields at Little Valley; the place is Little Valley Pickleball Complex,2026-12-15
+6023b712-8be3-4ecd-8fbe-f5eb4b0d0c44,way/838019051,same,region_seed_matched,"OSM parent is Old Kona Airport State Recreation Area, which holds Kailua Park; the place is Kailua Park Tennis Courts",2026-12-15
+78ca258c-5d3d-4188-aea6-8f383d5653f1,way/1073274411,same,region_seed_matched,OSM parent is ʻĀina Haina Community Park; the place is Aina Haina Tennis Courts,2026-12-15
+c7af600e-4176-4e4b-aba3-80a7b05d6416,way/508134083,same,region_seed_matched,"OSM court is Diamond Head Tennis Center at 3908 Paki Avenue, the place's address",2026-12-15
+6c4abc28-b656-46fd-841c-8dd5a350fe8e,way/1113756030,same,region_seed_matched,"OSM parent 'Alohilani Resort has address 2490 Kalākaua Avenue, the place's address",2026-12-15
+bc59146a-a485-4110-b5ef-37e817dcf39a,way/646538589,same,region_seed_matched,OSM parent is The Whaler on Ka‘anapali Beach; the place is Tennis Courts at The Whaler,2026-12-15
+dc27e615-c57a-4971-95f9-354d47017821,way/264917635,same,region_seed_matched,"OSM parent is Forker Tennis Courts, the place name",2026-12-15
+7b330d0c-8baf-4dcb-b4a3-4db3618f1924,way/584006800,same,region_seed_matched,"OSM parent is Bowman Woods Swim & Racquet Club, the place name",2026-12-15
+96149cbb-1b60-4cf8-870b-616695bdc1dc,way/836947490,same,region_seed_matched,"OSM parent is Hawkeye Tennis and Recreation Complex, the place name",2026-12-15
+239cd0e7-b2ed-4d37-b0c4-0bb246221adb,way/777347571,same,region_seed_matched,"OSM court is Idaho Tennis Association at 1076 North Cole Road, the place's name and address",2026-12-15
+0cf6a419-bdf9-4267-90d3-dbd06d73e3ec,way/1373004231,same,region_seed_matched,OSM parent is Cherry Hill Park; the place is Cherry Hill Pickleball Courts,2026-12-15
+d2a88867-ee1b-4ca4-8429-99cc68bbfa7e,way/1437034524,same,region_seed_matched,OSM parent is Brigham Young University - Idaho; the place is BYU-Idaho Tennis Courts,2026-12-15
+e32046fd-0f08-4b78-a9b7-d1156682894e,way/1468622602,different,region_seed_100_300m,"OSM court is in Terry Day Park (1225 S Federal Way, city park); the place is the Boise State Indoor Tennis Center at 1507 S Oakland Ave",2026-12-15
+f34030ce-3800-4a2f-9cb8-efcf40dfdb67,way/814459236,same,region_seed_matched,"OSM parent is Quail Ridge at 88 NM 150 (Ski Valley Road); the place is Taos Tennis at Quail Ridge, 88 Ski Valley Rd",2026-12-15
+4ba7302e-bae9-4381-b7b8-a8854e436fc1,way/474211484,same,region_seed_matched,"OSM parent is Santa Fe Tennis and Swim Club at 1755 Camino Corrales, the place's name and address",2026-12-15
+5a66cfd0-466d-4a09-a601-761b9097054b,way/534717321,same,region_seed_matched,OSM parent is University of New Mexico South Campus; the place is UNM's McKinnon Family Tennis Stadium,2026-12-15
+5625d004-6e69-4b9d-a1a5-dacc979f7232,way/739448860,different,region_seed_100_300m,"OSM court is in Villella Park; the place is Tennis Ace, a shop in a suite at 3300 San Mateo Blvd NE",2026-12-15
