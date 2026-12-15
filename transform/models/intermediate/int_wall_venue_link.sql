@@ -24,9 +24,15 @@ candidates as (
               power((w.lat - v.lat) * 110540, 2)
             + power((w.lon - v.lon) * cos(radians(w.lat)) * 111320, 2)
         ) as distance_m
-    from {{ ref('mart_wall_pins') }} w
-    join venues v
-        on abs(v.lat - w.lat) < 0.01
+    from (
+        select *, {{ grid_cell('lat', 0.01) }} + dy.d as ny, {{ grid_cell('lon', 0.01) }} + dx.d as nx
+        from {{ ref('mart_wall_pins') }}
+        cross join {{ grid_offsets() }} dy
+        cross join {{ grid_offsets() }} dx
+    ) w
+    join (select *, {{ grid_cell('lat', 0.01) }} as cy, {{ grid_cell('lon', 0.01) }} as cx from venues) v
+        on v.cy = w.ny and v.cx = w.nx   -- 0.01 deg grid cells, 3x3 block (macros/grid.sql): an equi-join instead of a range join
+       and abs(v.lat - w.lat) < 0.01
        and abs(v.lon - w.lon) < 0.01
 ),
 
