@@ -370,3 +370,12 @@ Last run: 2026-12-02 (cycle 2026-12-01 already merged). Added 0 events, 1 pin (P
 
 ## British Columbia: Kootenays (2026-12-15)
 - Pickleball Canada club pages (Invermere 1057, Kimberley 1039); pickleballfernie.org; Cranbrook Rally in the Rockies (Aug 29 2026, past); Nelson Pickleball Club blog (2017-2022 posts only, not current); Nelson Squash Club news; Tennis BC community leagues (province-wide); Tourism Fernie; Bounce and Pickleheads listings (aggregators, leads only).
+
+## Pass 17 (2026-12-15)
+
+### Part 1 (tennis, pickleball, ITF)
+Last run: 2026-12-15. Added 1 event (USA Pickleball Nationals 2027, San Diego, Oct 16-24); re-dated 10 PPA rows.
+- **Read:** ppatour.com/schedule (32 events; all CA/AZ/TX/WA rows match seeds; Texas Open Mar 8-14 McKinney, Greater Zion Cup and Black Desert Challenger UT not seeded, UT pass pending; PPA Sacramento Challenger (Jun 18-20) is not on the PPA list, kept as seeded from pickleballtournaments.com, not re-dated). usapickleball.org Golden Ticket and tournaments pages (banner only: 2027 Nationals Oct 16-24, Barnes Tennis Center; no event list in the server HTML). USTA NorCal sheet (content is the 2026 calendar; last row Dec 12-13 Livermore, past; no 2027 dates yet).
+- **ITF / USTA Pro Circuit:** two standard searches. No 2027 CA/NV ITF event; the USTA 2027 Pro Circuit bid document lists only West Coast slots (M25 Jan 18, Feb 15, Mar 8; W35 Jan 25, Mar 1; ATP75 Jan 18; ATP100 Feb 22), no hosts. ITF 2027 beach tennis provisional calendar: no CA/NV event.
+- **Browser-only, skipped in cloud:** USTA SoCal playtennis search, itftennis.com fact sheets.
+- **Environment:** raw-data release not downloadable (cloud_bootstrap.py failed), so no dbt build or export ran; `ci/check_seed_evidence.py` passed. The CI `dbt-build` and export check decide.
