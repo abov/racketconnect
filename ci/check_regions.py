@@ -194,7 +194,12 @@ POINTS = [
     (60.7167, -46.0333, "GL"),    # Qaqortoq
     (68.7098, -52.8699, "GL"),    # Aasiaat
     (77.4670, -69.2270, "GL"),    # Qaanaaq, the far north-west (Avannaata)
-    (64.1466, -21.9426, None),    # Reykjavik, Iceland, inside Greenland's box but across the strait
+    (64.1466, -21.9426, "IS"),    # Reykjavik, inside Greenland's box but its own region (ADR 0055)
+    (65.6835, -18.1105, "IS"),    # Akureyri
+    (65.2669, -14.3948, "IS"),    # Egilsstadir, the east
+    (66.0749, -23.1350, "IS"),    # Isafjordur, the Westfjords
+    (63.4427, -20.2734, "IS"),    # Vestmannaeyjar (Westman Islands)
+    (62.0100, -6.7700, None),     # Torshavn, Faroe Islands, outside both
     (82.5018, -62.3481, None),    # Alert, Nunavut, inside Greenland's box across Nares Strait
     (63.7467, -68.5170, None),    # Iqaluit, Nunavut
     (32.5150, -117.0382, "MX"),   # Tijuana
