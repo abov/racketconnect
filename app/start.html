@@ -12,6 +12,10 @@
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10151c" media="(prefers-color-scheme: dark)">
 <!-- Start pages (ADR 0051, built on ADR 0045/0046): Welcome, then Play or Spectate, then one dropdown and only the filters that fit. They only build a link: the map (index.html) does all the filtering. The counts here are a preview from the same data. -->
+<!-- Warm the map (2026-12-15, docs/scale.md part 3): while the visitor answers, fetch the MapLibre module and CSS into the HTTP cache (same URLs and integrity as index.html); and the map page itself (./, the same URL and cache entry as the first visit; the first-visit redirect often leaves before it finishes downloading). -->
+<link rel="prefetch" href="./">
+<link rel="prefetch" href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs" integrity="sha384-WjYP49XXainFWgjVvmNPQTymOSyf+IjkeoWzDZrDDU6YMJBCcKfn6nwpRILu29/I" crossorigin="anonymous">
+<link rel="prefetch" href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.css" integrity="sha384-S+OnE5M4U3Qc2nR0RgljGrVs06xqfRg8L7uFk/pOF5+sRuSDG4oKkqKZmFrx7w09" crossorigin="anonymous">
 <script>window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null);</script>
 <style>
   @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/plus-jakarta-sans-latin.woff2) format("woff2"); }
@@ -131,8 +135,8 @@
 <body>
 <div class="wrap">
   <header>
-    <a class="brand" href="index.html#all"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1F5FA8"/><circle cx="12" cy="12" r="4" fill="#F2B134"/></svg>RacketConnect</a>
-    <a class="skip" id="skip" href="index.html#all">Skip, show me everything</a>
+    <a class="brand" href="./#all"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1F5FA8"/><circle cx="12" cy="12" r="4" fill="#F2B134"/></svg>RacketConnect</a>
+    <a class="skip" id="skip" href="./#all">Skip, show me everything</a>
   </header>
   <ol class="stepper" id="stepper" aria-label="Steps"></ol>
   <main>
@@ -239,7 +243,7 @@
     <aside class="side" id="aside" aria-label="Side note" hidden></aside>
   </main>
   <footer>
-    <a class="btn gold" id="now" href="index.html#all"><span id="nowTxt">Show everything on the map</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn gold" id="now" href="./#all"><span id="nowTxt">Show everything on the map</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     <div class="meta"><span id="stepTxt"></span><span class="count" id="count" aria-live="polite">Counting…</span></div>
     <div class="btns"><button type="button" class="btn prev" id="prev" hidden>Back</button></div>
   </footer>
@@ -343,9 +347,9 @@ function link() {
   if (has("lit") && A.lit) on.push("lit");
   if (has("free") && A.fr) on.push("free");
   if (on.length) p.set("on", on.join(","));
-  if (!p.toString()) return "index.html#all";   // always a hash, so index.html never sends the visitor back here
+  if (!p.toString()) return "./#all";   // always a hash, so index.html never sends the visitor back here
   p.set("from", "start");   // the map opens its simpler results view (ADR 0045 phase 3); the map never writes this key back, so shared links look as before
-  return "index.html#" + p;
+  return "./#" + p;
 }
 
 // ---------- live count: a preview from the same data; the map applies the real filters (it does not preview surface) ----------
@@ -719,7 +723,7 @@ async function openClosest(name) {   // no place yet: ask for one; else open the
   if (!v.i) await loadDetails();   // map.json has no ids: they come with details.json, as on the map
   if (!v.i) { say("Couldn't load the venue list. Try again, or open the map."); return; }
   trackEnd("closest-venue", "closest-venue");
-  location.href = "index.html#" + new URLSearchParams({sport: name, venue: v.i, from: "start"});
+  location.href = "./#" + new URLSearchParams({sport: name, venue: v.i, from: "start"});
 }
 let listFor = null;
 function renderSports2() {   // every sport of the map data, each with its own blurb; built once the data is in
@@ -730,7 +734,7 @@ function renderSports2() {   // every sport of the map data, each with its own b
     const url = s.u && /^https:\/\//.test(s.u.l || "") ? s.u.l : "", learn = document.createElement(url ? "a" : "button");   // the About this sport link-out; no link of its own: the map's About panel
     learn.textContent = "Learn more";
     if (url) { learn.href = url; learn.target = "_blank"; learn.rel = "noopener noreferrer"; }
-    else { learn.type = "button"; learn.addEventListener("click", () => { trackEnd("learn-more", "all-sports"); location.href = "index.html#" + new URLSearchParams({sport: s.n, from: "start"}); }); }
+    else { learn.type = "button"; learn.addEventListener("click", () => { trackEnd("learn-more", "all-sports"); location.href = "./#" + new URLSearchParams({sport: s.n, from: "start"}); }); }
     a.append(learn);
     if (s.v > 0) { const c = document.createElement("button"); c.type = "button"; c.textContent = "Closest venue"; c.addEventListener("click", () => openClosest(s.n)); a.append(c); }
     else { const m = document.createElement("span"); m.className = "none"; m.textContent = "No venue listed yet"; a.append(m); }
