@@ -215,3 +215,12 @@ f8b069f8-afbc-47ff-9460-d28ed7d15d35,node/2629371851,different,region_seed_100_3
 a76605d8-1378-49a4-8e25-6b5000a1824d,way/1063355167,different,region_seed_100_300m,"OSM element is an unnamed public table-tennis table; the place is HEAD Tennis at 157 W 35th St, a tennis business",2026-12-15
 c05693f7-02f8-4684-849b-bd54d9fcefd9,way/842765803,different,region_seed_100_300m,"OSM element is an outdoor artificial-turf tennis court; the place is New York City Table Tennis Academy, indoors at 351 E 74th St",2026-12-15
 2d46cba3-c04b-4937-aa0e-e9abdf3b7d66,way/723629959,different,region_seed_100_300m,"OSM court's parent is P.S. 452 at 210 West 61st Street (school); the place is New York City Table Tennis Academy at 300 W 61st St",2026-12-15
+f839355e-d8c5-461a-95e9-24724d516a7f,way/1084102607,same,region_seed_matched,OSM parent is Bristol Community College; the place is Bristol Community College Pickleball and Tennis Courts,2026-12-15
+472b63db-923a-4881-b60a-786ba81fde91,way/1187688791,same,region_seed_matched,OSM court is named Reade Court; the place is Reade Tennis Courts,2026-12-15
+90cd8ec3-38f6-4bbb-872b-15ed2509013e,way/1039902961,same,region_seed_matched,OSM parent is Curry College; the place is Curry College Tennis Courts,2026-12-15
+a2c86e08-a932-49bd-bf9e-a8ae1b3718a8,way/212055404,same,region_seed_matched,"OSM court and parent are named Bass River Tennis Club at 31 Tozer Road, the place's name and address",2026-12-15
+aa50ab20-36ea-421e-87b5-e256b7d6caa6,way/818624651,same,region_seed_matched,OSM parent is Deborah Sampson Park; the place is Deborah Sampson Park Tennis Courts,2026-12-15
+c75339fb-b1b1-4dda-97f1-472623c09ea6,way/307445142,same,region_seed_matched,"OSM court is a platform-tennis court in Pine Manor College (now Messina College); the club's site footer reads The Brookline Platform Tennis Club at Messina College",2026-12-15
+9b273985-3af6-4f7a-9aa4-8e5efa73ca99,way/642896600,same,region_seed_matched,OSM court is in Peter Igo Park; the club's site says it helps maintain facilities at Peter Igo Park,2026-12-15
+5b7fd47c-81c1-44a4-a92b-c01b1fabd3a0,way/1274038082,same,region_seed_100_300m,OSM court's parent is Indian Ridge Golf Club; the place is Indian Ridge CC Tennis,2026-12-15
+817df165-0472-4a18-bee5-b94fcaf89ac6,way/1090470131,different,region_seed_100_300m,OSM court's parent is Tabor Academy at 232 Front Street (school); the place is Marion Indoor Tennis Club at 26 Luce Ave,2026-12-15
