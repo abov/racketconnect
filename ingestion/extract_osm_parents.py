@@ -12,6 +12,7 @@ from __future__ import annotations
 import argparse
 import csv
 import os
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -41,6 +42,11 @@ def build_query(bbox) -> str:
     );
     out tags bb;
     """
+
+
+def match(tags: dict, osm_type: str) -> bool:
+    """build_query's filter in Python (ways and relations with a name), for OSM_SOURCE=geofabrik (osm_pbf.py)."""
+    return osm_type != "node" and "name" in tags and any(re.fullmatch(v, tags.get(k, "")) for k, v in KINDS)
 
 
 def kind_of(tags: dict) -> str:
@@ -90,10 +96,11 @@ def main() -> None:
             return i, bbox, None, []
         tfailed: list = []
         try:
-            els = overpass.fetch_adaptive(build_query, bbox, f"tile {i}/{len(tiles)}", tfailed)
+            els = overpass.fetch_adaptive(build_query, bbox, f"tile {i}/{len(tiles)}", tfailed, match=match, area=args.area)
         except overpass.BudgetExceeded:   # dropped mid-tile: not checkpointed, retried by --resume
             return i, bbox, None, []
-        time.sleep(1)   # be polite to the free public API
+        if overpass.SOURCE != "geofabrik":
+            time.sleep(1)   # be polite to the free public API
         return i, bbox, els, tfailed
 
     postponed = 0

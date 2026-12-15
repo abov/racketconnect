@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import re
 import time
 from datetime import datetime, timezone
 from pathlib import Path
@@ -39,6 +40,12 @@ def build_query(bbox) -> str:
     );
     out center tags;
     """
+
+
+def match(tags: dict, osm_type: str) -> bool:
+    """build_query's filter in Python, for OSM_SOURCE=geofabrik (osm_pbf.py)."""
+    return (tags.get("leisure") == "practice_wall" or tags.get("tennis") == "hitting_wall"
+            or bool(re.search("(^|;)(american_handball|wallball)($|;)", tags.get("sport", ""))))
 
 
 def to_row(el: dict, ts: str) -> dict:
@@ -91,7 +98,8 @@ def main() -> None:
         if i in ck.done:
             continue
         nfail, tile_rows = len(failed), []
-        els = overpass.fetch_adaptive(build_query, bbox, f"tile {i}/{len(tiles)}", failed)
+        els = overpass.fetch_adaptive(build_query, bbox, f"tile {i}/{len(tiles)}", failed, match=match,
+                                       area="california" if args.area == "metros" else args.area)
         for e in els:
             row = to_row(e, ts)
             if overpass.keep(row["lat"], row["lon"], "california" if args.area == "metros" else args.area):
@@ -101,7 +109,8 @@ def main() -> None:
         if len(failed) == nfail:   # only fully fetched tiles are checkpointed, so --resume retries failed ones
             ck.add(i, tile_rows)
         print(f"tile {i}/{len(tiles)} {bbox}: {len(els):>6,} elements (running unique: {len(seen):,})", flush=True)
-        time.sleep(2)
+        if overpass.SOURCE != "geofabrik":
+            time.sleep(2)
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)

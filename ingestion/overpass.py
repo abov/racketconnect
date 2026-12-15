@@ -184,9 +184,18 @@ def _quadrants(b):
     return [(s, w, ms, mw), (s, mw, ms, e), (ms, w, n, mw), (ms, mw, n, e)]
 
 
-def fetch_adaptive(build_query, bbox, label: str, failed: list, depth: int = 0, max_depth: int = 3) -> list[dict]:
+SOURCE = os.environ.get("OSM_SOURCE", "overpass")   # "geofabrik": read the region's .osm.pbf instead (osm_pbf.py; add-region-raw)
+
+
+def fetch_adaptive(build_query, bbox, label: str, failed: list, depth: int = 0, max_depth: int = 3,
+                   match=None, area: str | None = None) -> list[dict]:
     """Run build_query(bbox). If the public servers time out, retry as four smaller tiles (recursively).
-    Tiles that still fail at the smallest size are appended to `failed` so the caller can report them."""
+    Tiles that still fail at the smallest size are appended to `failed` so the caller can report them.
+    With OSM_SOURCE=geofabrik, match(tags, osm_type) (the same tag test as the query) picks the tile's elements from the
+    Geofabrik pbf of the area's region(s) instead; a metro area reads its state's file."""
+    if SOURCE == "geofabrik":
+        import osm_pbf
+        return osm_pbf.in_bbox(AREA_REGIONS[area], match, bbox)
     try:
         return run(build_query(bbox), label, attempts=1)
     except RuntimeError:

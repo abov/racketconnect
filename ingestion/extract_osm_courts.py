@@ -11,6 +11,7 @@ import argparse
 import csv
 import json
 import os
+import re
 import time
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
@@ -42,6 +43,13 @@ def keeps(tags: dict) -> bool:
     """Tag test the Overpass query below applies (also used by osm_snapshot_diff for the sport/leisure check)."""
     return (tags.get("leisure") in LEISURE.split("|") + LEISURE_EXTRA.split("|") or tags.get("club") == "sport"
             or tags.get("landuse") == "recreation_ground")
+
+def match(tags: dict, osm_type: str) -> bool:
+    """build_query's filter in Python, for the Geofabrik source (OSM_SOURCE=geofabrik, osm_pbf.py)."""
+    return bool(re.search(f"(^|;)({'|'.join(SPORT_KEYS)})($|;)", tags.get("sport", ""))) and (
+        tags.get("leisure") in LEISURE.split("|") + LEISURE_EXTRA.split("|") or tags.get("club") == "sport"
+        or tags.get("landuse") == "recreation_ground")
+
 
 FIELDS = ["osm_type", "osm_id", "lat", "lon", "name", "sport", "surface", "lit", "access", "fee", "operator",
           "courts", "leisure", "indoor", "covered", "building", "website", "phone", "opening_hours",
@@ -124,10 +132,11 @@ def main() -> None:
             return i, bbox, None, []
         tfailed: list = []
         try:
-            els = overpass.fetch_adaptive(build_query, bbox, f"tile {i}/{len(tiles)}", tfailed)
+            els = overpass.fetch_adaptive(build_query, bbox, f"tile {i}/{len(tiles)}", tfailed, match=match, area=args.area)
         except overpass.BudgetExceeded:   # dropped mid-tile: not checkpointed, retried by --resume
             return i, bbox, None, []
-        time.sleep(1)   # be polite to the free public API
+        if overpass.SOURCE != "geofabrik":
+            time.sleep(1)   # be polite to the free public API
         return i, bbox, els, tfailed
 
     postponed = 0

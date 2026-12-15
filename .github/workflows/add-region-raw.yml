@@ -1,7 +1,8 @@
 name: add-region-raw
 # By hand: refresh ONE region's raw data in the `raw-data` release, from the current release, so export-venues can build it:
-# Overture places + addresses, a Census border when the OSM one is missing, and the OSM courts, parents and walls (Overpass;
-# overpass-api.de first when GITHUB_ACTIONS, see ingestion/overpass.py). For when the extract was not pushed from a local checkout
+# Overture places + addresses, a Census border when the OSM one is missing, and the OSM courts, parents and walls (default:
+# the region's Geofabrik .osm.pbf, ingestion/osm_pbf.py, since every Overpass mirror failed from Actions on 2026-12-15; osm_source
+# overpass for the public servers). For when the extract was not pushed from a local checkout
 # (cloud sessions cannot upload release assets; Actions can). Then (geocode) builds the warehouse and reverse-geocodes the
 # region's blank pins (Nominatim, 1 req/s, cached in transform/seeds/nominatim_addresses.csv) and opens or updates ONE PR per
 # region (branch raw/geocode-<code>; a rerun adds to it). Uses the built-in token (or EXPORT_PR_TOKEN for the PR, as export-venues).
@@ -18,9 +19,14 @@ on:
         type: boolean
         default: true
       osm:
-        description: Extract OSM courts, parents and walls (Overpass)
+        description: Extract OSM courts, parents and walls
         type: boolean
         default: true
+      osm_source:
+        description: OSM source (geofabrik = the region's .osm.pbf; overpass = the public Overpass servers)
+        type: choice
+        options: [geofabrik, overpass]
+        default: geofabrik
       geocode:
         description: Build, reverse-geocode blank pins, open/update the geocode PR
         type: boolean
@@ -74,10 +80,12 @@ jobs:
         if: inputs.osm
         timeout-minutes: 120   # budget below is 105 min; timeout -k sends KILL 30 s after TERM (walls ran 15 min past TERM, run 49626215328)
         env:
+          OSM_SOURCE: ${{ inputs.osm_source || 'geofabrik' }}
           OVERPASS_WORKERS: "1"   # one tile at a time: 3 in parallel got 429s from overpass.openstreetmap.fr (run 49606785747, 2026-12-15)
         run: |
           area=$(python -c "import json,os; print(json.load(open('ingestion/regions.json'))['regions'][os.environ['REGION']]['name'])")
           code=$(echo "$REGION" | tr '[:upper:]' '[:lower:]')
+          [ "$OSM_SOURCE" != geofabrik ] || pip install -q osmium
           incomplete=""
           # Shared budget of 105 of the step's 120 min: each try is killed at the budget, so the step ends cleanly and the push
           # below still uploads what finished (run 49626215328 hit the step timeout and lost the finished Overture files).

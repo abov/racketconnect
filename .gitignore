@@ -15,6 +15,7 @@ transform/.user.yml
 !.claude/hooks/
 !.claude/settings.json
 data/reader_cache/
+data/osm_pbf/
 dist/
 .venv-edr/
 observability/
