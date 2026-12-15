@@ -2,20 +2,36 @@
 -- components of the "same wall type, within `wall_group_radius_m`" graph, labelled the same way as int_court_clusters
 -- (each wall adopts the smallest key among its neighbours on every pass). Hand-added walls are never grouped: each one
 -- was reported on its own. So is an OSM wall with its own row in osm_wall_overrides.csv: that read covers one wall, so it
--- keeps its own pin instead of lending its evidence to neighbours nobody looked at. The wall set is small (under a thousand), so a plain self-join is enough here.
+-- keeps its own pin instead of lending its evidence to neighbours nobody looked at. Pairs are grid-bucketed (macros/grid.sql):
+-- each wall probes its own and the 8 neighbouring 0.01 deg cells, so the join stays near-linear as regions are added.
 -- `changed_in_last_pass` lets assert_wall_clusters_converged prove we ran enough passes.
 {% set passes = 8 %}
+
+{% set cell = 0.01 %}
 
 with walls as (
     select wall_key, wall_type, lat, lon from {{ ref('dim_wall') }}
 ),
 
+cells as (
+    select *, {{ grid_cell('lat', cell) }} as cy, {{ grid_cell('lon', cell) }} as cx from walls
+),
+
+probes as (
+    select c.*, c.cy + dy.d as ny, c.cx + dx.d as nx
+    from cells c
+    cross join {{ grid_offsets() }} dy
+    cross join {{ grid_offsets() }} dx
+),
+
 pairs as (
     select a.wall_key as wall_a, b.wall_key as wall_b
-    from walls a
-    join walls b
-        on b.wall_key <> a.wall_key
+    from probes a
+    join cells b
+        on b.cy = a.ny
+       and b.cx = a.nx
        and b.wall_type = a.wall_type
+       and b.wall_key <> a.wall_key
        and abs(b.lat - a.lat) < 0.01
     where a.wall_key like 'osm-%' and b.wall_key like 'osm-%'
       and a.wall_key not in (select wall_key from {{ ref('osm_wall_overrides') }})
