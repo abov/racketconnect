@@ -355,5 +355,18 @@ Last run: 2026-12-02 (cycle 2026-12-01 already merged). Added 0 events, 1 pin (P
 ## British Columbia (first events pass, 2026-12-04)
 - tennisbc.org/tournaments (empty 2026-12-04), Pickleball BC calendar (pickleballbc.ca; staging copy read, nothing after Oct 2026), squash.ca championship calendar and NJC schedule (2027 BC dates, no venues for juniors), squashbc.com/facilities (club list), Club Locker tournament pages (browser only), pickleballtournaments.com (organizer pages for Okanagan and Kelowna opens, past).
 
+## British Columbia: Fraser Valley and Prince George (2026-12-15)
+- secure.pickleballcanada.org club pages (Abbotsford Pickleball Association 35137, Chilliwack Pickleball Club 1032, PG Tennis and Pickleball Club 32065): venues, session formats, orientation dates; abbotsford.ca/gymnasium (ARC drop-in sports and fees; times on PerfectMind); pickleballtournaments.com (Abbotsford Spring Classic, Chilliwack tournaments, Fraser Valley Open); princegeorge.ca winter recreation guide; Engage Sport North / PG Racket Sports Society (UNBC events pages).
+
 ## Colorado (first events pass, 2026-12-15)
 - usta.com Intermountain / Colorado tournament schedule (monthly Google Sheets) and Intermountain sectionals pages; coloradospringssports.org Rocky Mountain State Games sport pages (pickleball, badminton; 2027 from Mar 1); denverttalliance.com/tournaments (table tennis, Englewood); platformtennis.org event pages (Rocky Mountain Throwdown, Colorado Open, Arapahoe Invitational); usaracquetballevents.com/Colorado (Colorado Racquetball Association); R2 event search (DAC Open). Leads: Bounce listings for DPC and Frozen Slam pickleball, padelbrowser for Denver padel clubs.
+
+## British Columbia: Kamloops and Nanaimo (2026-12-15)
+- pickleballtournaments.com (Kamloops Open, Nanaimo Pickleball Club indoor tournament), secure.pickleballcanada.org/register/kamloops-pickleball-club/1043/, kamloopspickleballclub.ca, nanaimopickleball.org, nanaimo.ca outdoor courts and activity guide, recreation.nanaimo.ca, tennisbc.org Kamloops events, kamloops.ca pickleball page (bot check from cloud).
+
+## British Columbia: Victoria and Okanagan (2026-12-15)
+- Club pages: kelownabadminton.ca (membership and junior training dates, no drop-in times); vernonpickleball.ca (Marshall Fields complex; CourtReserve links for open play); pentictontennisclub.com (675 Marina Way; visitor pass and season dates). Pickleball Canada Victoria Regional club page returned a bot check.
+- Directories: ASRC club listing for Victoria Squash Club (phone only). Oak Bay racquet sports drop-in PDFs (Fall 2026 PDF returned 404; check the live Oak Bay recreation page instead).
+
+## British Columbia: Kootenays (2026-12-15)
+- Pickleball Canada club pages (Invermere 1057, Kimberley 1039); pickleballfernie.org; Cranbrook Rally in the Rockies (Aug 29 2026, past); Nelson Pickleball Club blog (2017-2022 posts only, not current); Nelson Squash Club news; Tennis BC community leagues (province-wide); Tourism Fernie; Bounce and Pickleheads listings (aggregators, leads only).
