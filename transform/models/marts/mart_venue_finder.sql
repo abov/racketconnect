@@ -134,6 +134,21 @@ seed_hours as (
       on starts_with(dv.venue_id, trim(o.venue_id))
      and abs(dv.lat - o.lat) < 0.0007 and abs(dv.lon - o.lon) < 0.0007
     group by 1
+),
+
+-- Days a venue's own page says it is open, no times (seeds/venue_days.csv, ADR 0053): same keying. A venue with a venue_hours row takes its days from those hours
+-- (assert_venue_days_not_in_hours fails on both); a days row WINS over OSM hours for that venue (below: the OSM text is not shown next to the page's days).
+seed_days as (
+    select
+        dv.venue_id,
+        arg_max(trim(o.days), o.verified_on)                  as days_text,
+        arg_max(trim(o.source), o.verified_on)                as days_source,
+        max(try_cast(o.verified_on as date))                  as days_verified_on
+    from {{ ref('venue_days') }} o
+    join {{ ref('dim_venue') }} dv
+      on starts_with(dv.venue_id, trim(o.venue_id))
+     and abs(dv.lat - o.lat) < 0.0007 and abs(dv.lon - o.lon) < 0.0007
+    group by 1
 )
 
 {% set surface_stated -%}
@@ -182,10 +197,14 @@ select
     v.website_status,
     case when v.website_status = 'dead' then null else v.website end   as website_usable,   -- hides links to domains that no longer exist
     v.phone,
-    coalesce(sh.hours_text, v.opening_hours)                  as opening_hours,   -- a venue_hours row (the venue's page) wins over OSM opening_hours
-    case when sh.venue_id is not null then 'venue_page' when v.opening_hours is not null then 'osm' end as hours_basis,
+    case when sh.venue_id is null and sd.venue_id is not null then null else coalesce(sh.hours_text, v.opening_hours) end as opening_hours,   -- a venue_hours row (the venue's page) wins over OSM opening_hours; a venue_days row hides OSM hours (they could contradict the page's days)
+    case when sh.venue_id is not null then 'venue_page' when sd.venue_id is null and v.opening_hours is not null then 'osm' end as hours_basis,
     sh.hours_source,                                          -- the page a venue_hours row quotes (null unless hours_basis = venue_page)
     sh.hours_verified_on,
+    sd.days_text,                                             -- days a venue_days row states (ADR 0053), no times
+    case when sd.venue_id is not null then 'venue_page' end   as days_basis,
+    sd.days_source,
+    sd.days_verified_on,
     v.google_place_id,
     -- court-level facts come from OSM; hand-curated venues carry their own surface and setting
     -- a venue_setting row (the venue's own page) wins over both
@@ -281,6 +300,7 @@ left join seed_setting ss on ss.venue_id = bvs.venue_id and ss.sport_id = bvs.sp
 left join report_setting rs on rs.venue_id = bvs.venue_id and rs.sport_id = bvs.sport_id
 left join seed_fee sfee on sfee.venue_id = bvs.venue_id
 left join seed_hours sh on sh.venue_id = bvs.venue_id
+left join seed_days sd on sd.venue_id = bvs.venue_id
 left join manual_surface ms on ms.venue_id = bvs.venue_id and ms.sport_id = bvs.sport_id
 left join seed_surface sf on sf.venue_id = bvs.venue_id and sf.sport_id = bvs.sport_id
 -- exclude_private_members = yes (Pitton on badminton courts): a members-only venue does not get the sport by inference, even when its

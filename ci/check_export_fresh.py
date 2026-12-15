@@ -71,6 +71,17 @@ def main():
         if v is not None and (v.get("oh") != " ".join(r["hours"].split()) or "hs" not in v or not v.get("hv")):
             problems.append(f"venue_hours row not exported on its pin: {r['venue_id']} ({v.get('n')})")
 
+    # venue_days rows (the venue's own page, ADR 0053) must show on the pin: dw bitmask of the days and hv label, and no oh (it would read as posted hours). Skipped for a pin not in the export (fixture data).
+    sys.path.insert(0, "ingestion")
+    from opening_hours import parse_days, days_mask
+    with open(seeds / "venue_days.csv", encoding="utf-8", newline="") as f:
+        day_rows = list(csv.DictReader(f))
+    for r in day_rows:
+        v = by_id.get(r["venue_id"][:10])
+        week = parse_days(r["days"])
+        if v is not None and week is not None and (v.get("dw") != days_mask(week) or not v.get("hv") or "oh" in v or "hs" in v):
+            problems.append(f"venue_days row not exported on its pin: {r['venue_id']} ({v.get('n')})")
+
     if problems:
         print("app/data/venues.json is stale (generated " + generated + "):\n  " + "\n  ".join(problems))
         return 1

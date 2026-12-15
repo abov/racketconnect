@@ -99,6 +99,8 @@ jobs:
       - if: steps.changes.outputs.code == 'true'
         run: python ci/check_venue_hours.py  # every seeds/venue_hours.csv row parses with the posted-hours parser and quotes its page (ADR 0043)
       - if: steps.changes.outputs.code == 'true'
+        run: python ci/check_venue_days.py  # every seeds/venue_days.csv row is a valid day selector, quotes its page and is not also in venue_hours.csv (ADR 0053)
+      - if: steps.changes.outputs.code == 'true'
         run: python ci/test_open_play.py  # open-play schedules: week tables, time zones and the browser logic, offline
       - if: steps.changes.outputs.code == 'true'
         run: python ci/test_date_pick.py  # the date picker's pure logic: weekend, ranges, links, venue/event/series matching (ADR 0047 slice 1)

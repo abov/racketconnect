@@ -7,6 +7,7 @@ Supported: `24/7`; rules joined by `;`; day lists and ranges (`Mo-Fr`, `Sa,Su`, 
 `off`; times past midnight (`22:00-02:00`, `18:00-00:00`); and `PH off` (public holidays are NOT applied: ignored, the popup says so).
 Everything else (sunrise / dawn / dusk, months, weeks, `open`, comments, `+`, a rule with no days after another rule) returns None.
 A later rule with days replaces the earlier rule for those days, as in OSM. Times are local to the venue (see `zone_for`).
+Days only (ADR 0053): parse_days reads the venue_days.csv format, days_from_osm reads the days of OSM text whose times parse() cannot evaluate; days_mask makes the export bitmask.
 Mirrored in the browser by app/opening-hours.js (which only evaluates the table this exports); ci/test_opening_hours.py checks this file.
 """
 from __future__ import annotations
@@ -107,6 +108,77 @@ def parse(text: str | None):
                 merged.append([a, b])
         out.append(merged)
     return out
+
+
+_SUN = r"(?:sunrise|sunset|dawn|dusk)"
+_TL = rf"(?:\d{{1,2}}:\d{{2}}|{_SUN})"
+_TIMES_L = rf"{_TL}\s*-\s*{_TL}(?:\s*,\s*{_TL}\s*-\s*{_TL})*"
+_RULE_L = re.compile(rf"^(?:({_DAYSEL})\s+)?(?:({_TIMES_L})|(off|closed))$")
+_ZONE_RULE = re.compile(r"^(?:PH|SH)\b(?!\s*,)")   # public / school holiday rules: ignored, as in parse()
+_DAYS_ONLY = re.compile(rf"^{_DAYSEL}$")
+
+
+def days_mask(days) -> int:
+    """[Mo..Su] booleans -> weekday bitmask, Monday = bit 0 (the series `dw` encoding in the export and app/date-pick.js)."""
+    return sum(1 << i for i, on in enumerate(days) if on)
+
+
+def days_problem(text: str | None) -> str | None:
+    """Why `text` is not a valid venue_days.csv `days` value (None = valid). The seed holds only a day selector: `Mo-Fr`, `Tu-Su`, `Mo,We,Sa`, `Fr-Mo`."""
+    s = " ".join((text or "").split())
+    if not s:
+        return "days is empty"
+    if re.search(r"\d", s):
+        return "has times or numbers: put hours in venue_hours.csv, days here are only Mo-Su names"
+    if re.search(r"\b(off|closed|PH|SH)\b", s):
+        return "has off / closed / PH: list only the days the venue is open"
+    if re.search(r"\b(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec|week|summer|winter|season)", s, re.I):
+        return "has a month or season: seasonal days are not entered"
+    if not _DAYS_ONLY.match(s.replace(", ", ",").replace(" ,", ",")):
+        return "unknown token: use Mo Tu We Th Fr Sa Su, ranges (Tu-Su, Fr-Mo) and commas (Mo,We,Sa)"
+    return None
+
+
+def parse_days(text: str | None):
+    """Strict, the venue_days.csv format: a day selector only (`Tu-Su`, `Sa,Su`, `Mo-Su`). Returns 7 booleans [Mo..Su] or None when invalid (see days_problem)."""
+    if days_problem(text) is not None:
+        return None
+    s = " ".join(text.split()).replace(", ", ",").replace(" ,", ",")
+    open_days = _days(s)
+    return [i in open_days for i in range(7)]
+
+
+def days_from_osm(text: str | None):
+    """Days an OSM `opening_hours` text says the venue is open, when its times cannot be evaluated (`sunrise-sunset`, `07:00-dusk`) or parse() refuses it for
+    another reason. Same rule shape as parse(): rules joined by `;`, day selector optional (none = every day, only as the first rule), `24/7`, `off` / `closed`, `PH` / `SH` rules
+    ignored; times may be HH:MM or sunrise / sunset / dawn / dusk. Returns 7 booleans [Mo..Su] or None for months, weeks, years, `[n]`, comments, free text or no open day: a day that cannot be read is not guessed."""
+    if not text or not text.strip():
+        return None
+    s = " ".join(text.split())
+    if s == "24/7":
+        return [True] * 7
+    open_days: set[int] = set()
+    seen_rule = False
+    for rule in (r.strip() for r in s.split(";")):
+        if not rule or _ZONE_RULE.match(rule):
+            continue
+        for piece in _SPLIT.split(rule):
+            m = _RULE_L.match(piece.strip())
+            if not m:
+                return None
+            sel, times, off = m.groups()
+            if sel is None and seen_rule:
+                return None
+            days = _days(sel) if sel else set(range(7))
+            if times:
+                for t in re.findall(r"\d{1,2}:(\d{2})", times):
+                    if int(t) > 59:
+                        return None
+                open_days |= days
+            else:
+                open_days -= days
+        seen_rule = True
+    return [i in open_days for i in range(7)] if open_days else None
 
 
 def zone_for(region: str, lat: float, lon: float) -> str:
