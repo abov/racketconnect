@@ -19,6 +19,9 @@
 --                  tennis courts stay joined (often the same courts, or OSM misses the second sport),
 --                  except a pickleball name without court(s)/cancha more than 50 m off (New York gold slice: Gotham Pickleball, 4 indoor
 --                  courts, had joined an outdoor Gantry Plaza State Park tennis court 91 m away); padel is not guarded.
+--   non-racket guard  the distance rule never joins a place whose name says a non-racket sport or activity (skate park, BMX,
+--                  baseball, soccer, hockey, ...: `non_racket_words`) and names no racket sport or court: Detroit Lakes Skate Park Association,
+--                  an Overture tennis_court, had joined a pickleball court 70 m away (MN gold slice). "Levelland Skate Park and Tennis Courts" stays joined.
 --   seed_link      a hand-checked place -> court group link (place_venue_link.csv) for a place no radius reaches; beats every rule above.
 -- Same grid-bucket trick as int_court_pairs, so it scales statewide.
 {% set radius = var('place_match_radius_m') %}
@@ -30,6 +33,8 @@
 {% set inside_categories = ['tennis_court','fitness_trainer','sports_and_recreation','sport_or_recreation_club','pickleball_court','park'] %}
 {% set indoor_name_sports = ['Table Tennis','Badminton','Squash','Racquetball','Pickleball'] %}
 {% set pickleball_guard_min_m = 50 %}
+{% set non_racket_words = ['skate','bmx','baseball','softball','soccer','football','hockey','lacrosse','rugby'] %}
+{% set racket_words = ['tennis','tenis','pickle','padel','pádel','paddle','racquet','racket','badminton','squash','ping pong','court','cancha'] %}
 {% set cell = name_radius / 80000.0 %}
 
 with places as (
@@ -110,6 +115,14 @@ place_venue_sport_ok as (
     where n.rest_norm like '% tenis %' or n.rest_norm like '% tennis %'
 ),
 
+-- places whose name says a non-racket sport and no racket sport or court (an organisation Overture filed under a court category)
+non_racket_places as (
+    select place_id
+    from places
+    where ({% for w in non_racket_words %}name_lc like '%{{ w }}%'{{ ' or ' if not loop.last }}{% endfor %})
+      and not ({% for w in racket_words %}name_lc like '%{{ w }}%'{{ ' or ' if not loop.last }}{% endfor %})
+),
+
 offsets as (
     select -1 as d union all select 0 union all select 1
 ),
@@ -136,6 +149,7 @@ candidates as (
 ruled as (
     select place_id, venue_id, distance_m,
            case when distance_m <= {{ radius }}
+                     and candidates.place_id not in (select place_id from non_racket_places)
                      -- sport guard: the place's name says an indoor sport the venue's tagged courts do not carry
                      and (same_address or inside_park or not (exists (select 1 from place_name_sports n where n.place_id = candidates.place_id and candidates.distance_m > n.guard_min_m)
                               and exists (select 1 from venue_sports v where v.venue_id = candidates.venue_id)
