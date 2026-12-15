@@ -104,3 +104,13 @@ Owner ask (2026-12-15): find padel in US areas not searched yet, during the rech
   - Cascadia Padel, Kirkland WA: directory says opening soon, status unknown (already a lead from an earlier pass; not re-added).
 - **Also seen, not added:** Conquer Padel "Coming soon" for Seattle, Los Angeles and Reno (no addresses). Jam Padel (Bellevue) already pinned. Mesa Padel Club and Padel Pals (Mesa, AZ) appear in directories only.
 - **Not searched yet:** Minneapolis, Colorado Springs, Tucson, Eugene and other mid-size metros.
+
+## US padel discovery pass 2 (2026-12-15)
+Owner ask (2026-12-15): more US cities not yet searched. Public pages only; 8 standard searches and 2 official-site reads (thepadtucson.com, heightsracquetmn.com).
+
+- **Minneapolis (Twin Cities):** found The Heights Racquet & Social Club, Mendota Heights (suburb). Lead only: official site gives the address and padel courts, court count not stated.
+- **Colorado Springs:** found Olympus Padel (directory: 3 indoor courts) and Rally for Serve (opening soon). Both leads only; no official site found for either.
+- **Tucson:** found The Pad Tucson, 7 indoor padel courts, open to the public. Pinned (official site read). Padel Alley (directory: 8 outdoor courts) is a lead only; no official site found.
+- **Eugene:** not found. Searches turned up only pickleball and tennis venues. Nearest padel is Portland (Foundry Padel) and Bend, outside this pass.
+- **Adds:** pin The Pad Tucson (300 S Toole Ave, address-level geocode). Leads: The Heights MN, Olympus Padel, Rally for Serve, Padel Alley.
+- **Not done:** Nominatim was unreachable once before a retry worked; no other geocoder used.
