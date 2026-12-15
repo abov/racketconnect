@@ -414,3 +414,11 @@ Eight standard web searches (Spanish and English) plus direct reads of the wtate
 - **Premier Padel Cancún P2:** 2026 was Mar 16-22 at the Rafa Nadal Tennis Center, Costa Mujeres; no 2027 calendar yet (mid-March is an inference only, not added).
 - **CUPRA Pádel Tour Imagen:** only 2026 stops found (Guadalajara Apr 23-26 at Padel Sport; Mexico City Aug 27-30); no 2027 calendar. **Pro Padel League:** 2026 had Playa del Carmen Sep 24-27 and Guadalajara Nov 19-22; no 2027 schedule. **FMR Monterrey Open:** 2025 was Oct 22-26 at Cumbres; nothing for 2027. **FEMEPA:** only the 1st national championship 2026 (Mérida, Épica Pádel Club); no 2027 dates. FMT/FMTM calendars: no 2027 events published beyond the 2026-11-11 read.
 - Recheck all of these in January 2027; the FIP 2027 calendar was still taking applications in October 2026.
+
+## Mexico: Mexico City recheck (2026-12-15, ADR 0034, no extract/load)
+Four standard searches (padel, pickleball, FMT/Chapultepec calendar, Go Padel Club Tecámac) plus direct reads of thepickleco.mx (/ligas, /events), pbmx.mx, cdmxpridepickleball.carrd.co and the CDMX Pride Meetup pages. **Nothing added; seeds and `venues.json` unchanged.**
+- **The Pickle Co:** /ligas shows Season 03 at week 4 of 5 and Season 04 sign-ups open (closing date and start not readable in the page text); /events is private-event packages only. `the-pickle-co-liga-azteca` stays as rechecked 2026-12-10.
+- **Meetup (cdmx-pride and cdmx-pride-social):** 0 listed events. PBMX home page unchanged (open play, no schedule).
+- **Events:** no 2027 padel, pickleball or tennis event with a CDMX venue. Mexico City Open 2026 was Apr 5-12 (Centro Deportivo Chapultepec); no 2027 dates. A CUPRA Pádel Tour Imagen stop was Aug 27-30 2026 (no venue found, not 2027). UNAM pickleball team call is 2026 and not public play. Mexican Open 2027 (Feb 20-27) is Acapulco, out of scope.
+- **Go Padel Club (Tecámac):** padeldir.com gives C. Reforma 45, San Pedro Atzompa, Ojo de Agua (one outdoor court, no site); still no map point or own page, so the lead `mx-padel-cdmx-east-north-edomex` stays.
+- Recheck: January 2027 (Mexico City Open, Pickle Co Season 04 dates, FIP 2027 calendar).
