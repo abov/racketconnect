@@ -1,6 +1,6 @@
 """Offline check of the border clip in ingestion/overpass.py (uses the cached border WKT files) and that the dbt `regions` var matches regions.json.
 
-Run: python ci/check_regions.py   (fetches a border from Overpass only if its cache file is missing)
+Run: python ci/check_regions.py   (fetches a border from the OSM REST API only if its cache file is missing)
      python ci/check_regions.py --config-only   (offline, no shapely: only the dbt var / fips checks; this one runs in CI)
 """
 import json

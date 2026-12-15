@@ -1,4 +1,7 @@
-"""Shared helpers for talking to the Overpass API (OpenStreetMap)."""
+"""Region config (regions.json), border clip and the Overpass client for SMALL ad-hoc queries.
+
+The bulk courts / parents / walls extracts read Geofabrik PBFs (osm_pbf.py), not Overpass. Still on Overpass: the court-buildings
+pass, osm_snapshot_diff's verify step and the one-off scripts."""
 from __future__ import annotations
 
 import json
@@ -19,9 +22,9 @@ URLS = [  # ordered by observed reliability; the first healthy one wins
     "https://z.overpass-api.de/api/interpreter",
 ]   # not added (2026-12-15): overpass.private.coffee and overpass.kumi.systems answer 200 with an HTML "runtime error: open64 ... osm3s_osm_base" page
 if os.environ.get("GITHUB_ACTIONS") == "true":
-    # overpass-api.de is blocked only in the cloud sandbox; from Actions the .fr mirror gave Errno 101/429 and mail.ru 504
-    # (runs 49626215328, 49651819355, 2026-12-15), so Actions asks the main instances first.
-    URLS = URLS[2:] + URLS[:2]
+    # Automated runs never ask overpass-api.de: since 2026-12-15 it answers automated use with a 502 page asking for a local
+    # instance. The bulk extracts read Geofabrik PBFs (osm_pbf.py); what still calls run() from Actions uses the mirrors.
+    URLS = [u for u in URLS if "overpass-api.de" not in u]
 if os.environ.get("OVERPASS_URL"):
     # pick the healthy server for this run (comma-separated, tried in order); the built-in list stays as the fallback
     _pick = [u.strip() for u in os.environ["OVERPASS_URL"].split(",") if u.strip()]
@@ -30,7 +33,7 @@ if os.environ.get("OVERPASS_URL"):
 # The covered area lives in regions.json (docs/fork_guide.md). REGIONS: code -> bbox (south, west, north, east),
 # OSM border relation (the real filter; the bbox only bounds the tiles) and border cache file.
 _CFG = json.loads((Path(__file__).parent / "regions.json").read_text(encoding="utf-8"))
-REGIONS = {code: {"name": c["name"], "bbox": tuple(c["bbox"]), "relation": c["relation"], "fips": c.get("fips", ""), "cache": raw_path(c["cache"]), "defer": c.get("defer", False), "country": c.get("country", "US")}
+REGIONS = {code: {"name": c["name"], "bbox": tuple(c["bbox"]), "relation": c["relation"], "fips": c.get("fips", ""), "cache": raw_path(c["cache"]), "defer": c.get("defer", False), "country": c.get("country", "US"), "geofabrik": c.get("geofabrik")}
            for code, c in _CFG["regions"].items()}
 STATE_AREAS = {c["name"]: code for code, c in _CFG["regions"].items()}  # --area value -> region code
 DEFAULT_AREAS = [c["name"] for c in _CFG["regions"].values() if not c.get("defer")]  # the --area values `make extract` loops over
@@ -232,8 +235,6 @@ def border(region: str):
     from pathlib import Path
 
     from shapely import wkt
-    from shapely.geometry import LineString
-    from shapely.ops import linemerge, polygonize, unary_union
     from shapely.prepared import prep
 
     cfg = REGIONS[region]
@@ -244,21 +245,9 @@ def border(region: str):
         if not cfg["relation"]:
             raise RuntimeError(f"{region} is a stage-1 region (ADR 0050): no OSM relation ID is recorded yet, so there is no real border. "
                                "Record the ID from the owner's Overpass session in regions.json before any extract.")
-        # A mirror can serve a stale copy of the relation (the .fr one returned 248 of Arizona's 255 border ways), so the ways
-        # leave a gap and polygonize gives nothing: never cache an empty border, ask the next mirror.
-        for url in URLS:
-            try:
-                rel = run(f"[out:json][timeout:120];rel({cfg['relation']});out geom;", f"{region} border", attempts=1, urls=[url])[0]
-            except RuntimeError:   # this mirror is down: ask the next one (run() raises after one URL)
-                continue
-            lines = [LineString([(p["lon"], p["lat"]) for p in m["geometry"]])
-                     for m in rel["members"] if m["type"] == "way" and m.get("role") == "outer" and m.get("geometry")]
-            lines += _gap_closers(linemerge(unary_union(lines)))
-            poly = unary_union(list(polygonize(unary_union(lines))))
-            if not poly.is_empty:
-                break
-        else:
-            raise RuntimeError(f"No Overpass mirror returned a closed {region} border (relation {cfg['relation']})")
+        # The OSM REST API (osm_border.py), not Overpass: bulk/automated Overpass use is no longer welcome (2026-12-15).
+        import osm_border
+        poly = osm_border.border(int(cfg["relation"]))
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(poly.wkt, encoding="utf-8")
     _BORDERS[region] = prep(poly)

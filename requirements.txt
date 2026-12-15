@@ -11,6 +11,7 @@ requests>=2.31
 pandas>=3.1.2
 python-dotenv>=1.2.4
 shapely>=2.0
+osmium>=4.0   # pyosmium: reads the Geofabrik PBFs for the OSM extracts (ingestion/osm_pbf.py; replaced public Overpass 2026-12-15)
 
 # Scale benchmark only (ingestion/bench_scale.py, peak memory)
 psutil

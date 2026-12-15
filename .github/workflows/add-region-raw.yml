@@ -1,7 +1,7 @@
 name: add-region-raw
 # By hand: refresh ONE region's raw data in the `raw-data` release, from the current release, so export-venues can build it:
-# Overture places + addresses, a Census border when the OSM one is missing, and the OSM courts, parents and walls (Overpass;
-# overpass-api.de first when GITHUB_ACTIONS, see ingestion/overpass.py). For when the extract was not pushed from a local checkout
+# Overture places + addresses, a Census border when the OSM one is missing, and the OSM courts, parents and walls (the region's
+# Geofabrik PBF filtered locally, ingestion/osm_pbf.py; no Overpass). For when the extract was not pushed from a local checkout
 # (cloud sessions cannot upload release assets; Actions can). Then (geocode) builds the warehouse and reverse-geocodes the
 # region's blank pins (Nominatim, 1 req/s, cached in transform/seeds/nominatim_addresses.csv) and opens or updates ONE PR per
 # region (branch raw/geocode-<code>; a rerun adds to it). Uses the built-in token (or EXPORT_PR_TOKEN for the PR, as export-venues).
@@ -18,7 +18,7 @@ on:
         type: boolean
         default: true
       osm:
-        description: Extract OSM courts, parents and walls (Overpass)
+        description: Extract OSM courts, parents and walls (Geofabrik PBF)
         type: boolean
         default: true
       geocode:
@@ -72,34 +72,17 @@ jobs:
       - name: OSM courts, parents and walls for the region
         id: osm
         if: inputs.osm
-        timeout-minutes: 120   # budget below is 105 min; timeout -k sends KILL 30 s after TERM (walls ran 15 min past TERM, run 49626215328)
-        env:
-          OVERPASS_WORKERS: "1"   # one tile at a time: 3 in parallel got 429s from overpass.openstreetmap.fr (run 49606785747, 2026-12-15)
+        timeout-minutes: 60   # one PBF download (Mexico ~700 MB) plus local filtering; California's takes a few minutes
         run: |
           area=$(python -c "import json,os; print(json.load(open('ingestion/regions.json'))['regions'][os.environ['REGION']]['name'])")
           code=$(echo "$REGION" | tr '[:upper:]' '[:lower:]')
           incomplete=""
-          # Shared budget of 105 of the step's 120 min: each try is killed at the budget, so the step ends cleanly and the push
-          # below still uploads what finished (run 49626215328 hit the step timeout and lost the finished Overture files).
-          end=$(( $(date +%s) + 105*60 ))
-          # Each extract on its own: up to 3 tries, each --resume (only failed tiles are fetched again) after a 5-min cooldown,
-          # so one busy mirror no longer throws away the files that did finish.
+          # Each extract on its own, 2 tries (a failed PBF download is the likely cause); files are written whole or not at all.
           for kind in courts parents walls; do
-            ok=""
-            for try in 1 2 3; do
-              left=$(( end - $(date +%s) ))
-              [ "$left" -gt 60 ] || { echo "::warning::osm time budget spent before $kind try $try"; break; }
-              if timeout -k 30 "$left" python ingestion/extract_osm_$kind.py --area "$area" --resume; then ok=1; break; fi
-              [ "$try" -lt 3 ] && [ $(( end - $(date +%s) )) -gt 360 ] && { echo "::warning::osm $kind try $try incomplete; retrying failed tiles in 5 min"; sleep 300; }
-            done
-            if [ -z "$ok" ]; then
-              incomplete="$incomplete $kind"
-              # never publish a file with missing tiles (osm_walls.csv is shared and keeps its old rows on failure, so it stays)
-              [ "$kind" = walls ] || rm -f "data/raw/osm_${kind}_${code}.csv"
-            fi
+            python ingestion/extract_osm_$kind.py --area "$area" --force || python ingestion/extract_osm_$kind.py --area "$area" --force || incomplete="$incomplete $kind"
           done
           echo "incomplete=${incomplete# }" >> "$GITHUB_OUTPUT"
-          [ -z "$incomplete" ] || echo "::warning::OSM extracts left incomplete:$incomplete (not pushed; rerun with overture off)"
+          [ -z "$incomplete" ] || echo "::warning::OSM extracts failed:$incomplete (not pushed; rerun with overture off)"
       - name: Push the changed files to the raw-data release
         if: ${{ always() }}   # also after an OSM failure or step timeout (a timeout skipped `!cancelled()`, run 49626215328): extracts write only complete files
         run: python ingestion/push_data_bundle.py --push   # refuses a >10% shrink per file; incomplete OSM files were removed above
@@ -149,4 +132,4 @@ jobs:
           [ -n "$PR_TOKEN" ] || gh workflow run ci.yml --ref "$branch"
       - name: Fail when an OSM extract stayed incomplete
         if: steps.osm.outputs.incomplete != ''
-        run: echo "::error::OSM extracts incomplete after 3 tries:${{ steps.osm.outputs.incomplete }}. Finished files were pushed; rerun with overture off." && exit 1
+        run: echo "::error::OSM extracts failed after 2 tries:${{ steps.osm.outputs.incomplete }}. Finished files were pushed; rerun with overture off." && exit 1

@@ -1,0 +1,158 @@
+"""Bulk OSM extracts from Geofabrik `.osm.pbf` files, filtered locally with pyosmium (no Overpass).
+
+Public Overpass asks automated/high-volume users to run their own instance (overpass-api.de 502 page, 2026-12-15), so the
+state-wide courts / parents / walls extracts read one Geofabrik extract per region instead:
+
+    pbf = osm_pbf.ensure("NV")                       # data/raw/pbf/nv.osm.pbf, downloaded when missing or older than 7 days
+    els = osm_pbf.elements(pbf, want, "center")      # Overpass-style dicts: type, id, tags, lat/lon or center or bounds
+
+`want(tags) -> bool` is the tag test the old Overpass query made. Geometry follows Overpass `out center` / `out bb`:
+a way's centre is the centre of its nodes' bounding box, a relation's box covers its member nodes and ways (members that
+are themselves relations are not followed). The border clip (overpass.keep / region_at) stays the real region filter.
+"""
+from __future__ import annotations
+
+import hashlib
+import os
+import sys
+import time
+from pathlib import Path
+
+import requests
+from rawdir import raw_dir
+from useragent import HEADERS
+
+BASE = os.environ.get("GEOFABRIK_URL", "https://download.geofabrik.de")
+MAX_AGE_DAYS = float(os.environ.get("PBF_MAX_AGE_DAYS", "7"))   # Geofabrik rebuilds each extract daily; a week matches `make extract`'s skip
+
+
+def geofabrik_path(code: str) -> str:
+    """Geofabrik path of a region's extract: regions.json `geofabrik` (outside the US), else north-america/us/<name>."""
+    import overpass
+    cfg = overpass.REGIONS[code]
+    return cfg.get("geofabrik") or f"north-america/us/{cfg['name'].replace('_', '-')}"
+
+
+def pbf_dir() -> Path:
+    return raw_dir() / "pbf"   # a subfolder: push_data_bundle only publishes the .csv / .wkt files at the top level
+
+
+def ensure(code: str, max_age_days: float = MAX_AGE_DAYS) -> Path:
+    """The region's PBF on disk, downloaded (md5-checked) when missing or older than max_age_days."""
+    dest = pbf_dir() / f"{code.lower()}.osm.pbf"
+    if dest.exists() and (time.time() - dest.stat().st_mtime) / 86400 < max_age_days:
+        return dest
+    url = f"{BASE}/{geofabrik_path(code)}-latest.osm.pbf"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(".part")
+    print(f"downloading {url}", flush=True)
+    md5 = hashlib.md5()
+    with requests.get(url, headers=HEADERS, stream=True, timeout=(30, 300)) as r:
+        r.raise_for_status()
+        with tmp.open("wb") as f:
+            for chunk in r.iter_content(1 << 20):
+                f.write(chunk)
+                md5.update(chunk)
+    want = requests.get(url + ".md5", headers=HEADERS, timeout=60)
+    if want.ok and want.text.split()[0] != md5.hexdigest():
+        tmp.unlink(missing_ok=True)
+        raise RuntimeError(f"{url}: md5 mismatch, download dropped")
+    tmp.replace(dest)
+    print(f"  {dest.stat().st_size / 1e6:,.0f} MB -> {dest}", flush=True)
+    return dest
+
+
+def elements(pbf: Path, want, geom: str = "center", keys: tuple[str, ...] = (), types: str = "nwr") -> list[dict]:
+    """Every element of <types> (n, w, r) whose tags pass want(tags), as Overpass JSON elements.
+
+    geom 'center': nodes get lat/lon, ways and relations 'center'; 'bounds': ways and relations get 'bounds'
+    (nodes are skipped, as with Overpass `wr ... out bb`). keys: a cheap C++ pre-filter, the element must carry one of them."""
+    import osmium
+    from osmium.osm import NODE, RELATION, WAY
+
+    bits = [b for t, b in (("n", NODE), ("w", WAY), ("r", RELATION)) if t in types]
+    mask = bits[0]
+    for b in bits[1:]:
+        mask |= b
+    fp = osmium.FileProcessor(str(pbf), mask)
+    if keys:
+        fp = fp.with_filter(osmium.filter.KeyFilter(*keys))
+    nodes, ways, rels = [], {}, {}
+    for o in fp:   # pass 1: the matching elements (tags only)
+        tags = dict(o.tags)
+        if not want(tags):
+            continue
+        if o.is_node():
+            if geom == "center":
+                nodes.append({"type": "node", "id": o.id, "lat": o.location.lat, "lon": o.location.lon, "tags": tags})
+        elif o.is_way():
+            ways[o.id] = tags
+        else:
+            rels[o.id] = tags
+
+    # pass 2: their member ways and nodes, then node locations -> way boxes -> relation boxes
+    track = osmium.IdTracker()
+    for i in ways:
+        track.add_way(i)
+    for i in rels:
+        track.add_relation(i)
+    track.complete_backward_references(str(pbf), relation_depth=1)   # 1: relations to their member ways (0 follows no relation)
+    loc: dict[int, tuple[float, float]] = {}
+    way_box: dict[int, tuple[float, float, float, float]] = {}
+    members: dict[int, list] = {}
+    for o in osmium.FileProcessor(str(pbf)).with_filter(track.id_filter()):   # sorted file: nodes, then ways, then relations
+        if o.is_node():
+            if o.location.valid():
+                loc[o.id] = (o.location.lat, o.location.lon)
+        elif o.is_way():
+            pts = [loc[n.ref] for n in o.nodes if n.ref in loc]
+            if pts:
+                way_box[o.id] = _box(pts)
+        elif o.id in rels:
+            members[o.id] = [(m.type, m.ref) for m in o.members]
+
+    out = list(nodes)
+    for i, tags in ways.items():
+        if i in way_box:
+            out.append(_el("way", i, tags, way_box[i], geom))
+    for i, tags in rels.items():
+        boxes = [way_box[ref] for t, ref in members.get(i, []) if t == "w" and ref in way_box]
+        boxes += [loc[ref] * 2 for t, ref in members.get(i, []) if t == "n" and ref in loc]
+        if boxes:
+            out.append(_el("relation", i, tags, (min(b[0] for b in boxes), min(b[1] for b in boxes),
+                                                 max(b[2] for b in boxes), max(b[3] for b in boxes)), geom))
+    print(f"  {pbf.name}: {len(out):,} matching elements", file=sys.stderr, flush=True)
+    return out
+
+
+def _box(pts) -> tuple[float, float, float, float]:
+    lats, lons = [p[0] for p in pts], [p[1] for p in pts]
+    return min(lats), min(lons), max(lats), max(lons)
+
+
+def _el(typ: str, i: int, tags: dict, b, geom: str) -> dict:
+    s, w, n, e = b
+    if geom == "center":
+        return {"type": typ, "id": i, "tags": tags, "center": {"lat": round((s + n) / 2, 7), "lon": round((w + e) / 2, 7)}}
+    return {"type": typ, "id": i, "tags": tags, "bounds": {"minlat": s, "minlon": w, "maxlat": n, "maxlon": e}}
+
+
+def area_elements(area: str, want, geom: str = "center", keys: tuple[str, ...] = (), types: str = "nwr") -> list[dict]:
+    """elements() over the PBF of every region an --area keeps rows from (a metro: its state's PBF, cut to the metro box)."""
+    import overpass
+    out: list[dict] = []
+    for code in overpass.AREA_REGIONS[area]:
+        out += elements(ensure(code), want, geom, keys, types)
+    if area in overpass.BBOXES:
+        s, w, n, e = overpass.BBOXES[area]
+        out = [el for el in out if s <= _point(el)[0] <= n and w <= _point(el)[1] <= e]
+    return out
+
+
+def _point(el: dict) -> tuple[float, float]:
+    if "lat" in el:
+        return el["lat"], el["lon"]
+    if "center" in el:
+        return el["center"]["lat"], el["center"]["lon"]
+    b = el["bounds"]
+    return (b["minlat"] + b["maxlat"]) / 2, (b["minlon"] + b["maxlon"]) / 2

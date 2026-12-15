@@ -1,22 +1,23 @@
-"""Extract hitting walls (handball courts, tennis backboards, practice walls) from OpenStreetMap (Overpass API).
+"""Extract hitting walls (handball courts, tennis backboards, practice walls) from OpenStreetMap (the region's Geofabrik PBF, filtered locally: osm_pbf.py).
 
     python ingestion/extract_osm_walls.py --area la          # quick, one metro
     python ingestion/extract_osm_walls.py --area metros      # LA, San Diego and the Bay Area (what the map currently has)
-    python ingestion/extract_osm_walls.py --area california  # whole state, in tiles (slow on the free Overpass servers)
+    python ingestion/extract_osm_walls.py --area california  # whole state
 
 Output: data/raw/osm_walls.csv (one row per OSM element). Walls are separate from courts: see transform/models/core/dim_wall.sql.
 The output file is MERGED, not overwritten: rows from this run replace the same OSM elements, rows outside the area just
 queried are kept (so `--area metros` never shrinks a statewide file), and rows inside the area that OSM no longer returns
-are dropped (deleted or retagged in OSM) unless a tile failed, in which case nothing is dropped.
+are dropped (deleted or retagged in OSM).
 """
 from __future__ import annotations
 
 import argparse
 import csv
-import time
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
+import osm_pbf
 import overpass
 from rawdir import raw_path
 
@@ -27,18 +28,13 @@ FIELDS = ["osm_type", "osm_id", "lat", "lon", "name", "sport", "surface", "lit",
           "tennis", "addr_city", "extracted_at", "region"]
 
 
-def build_query(bbox) -> str:
-    # Exact-tag clauses only: the name-regex clauses (handball + "wall|court|backboard", tennis + "practice wall") made
-    # Overpass scan every element in a tile (Iowa, 8 tiles: 799 s -> 100 s, same 2 walls).
-    return f"""
-    {overpass.header(bbox)}
-    (
-      nwr["leisure"="practice_wall"];
-      nwr["tennis"="hitting_wall"];
-      nwr["sport"~"(^|;)(american_handball|wallball)($|;)"];
-    );
-    out center tags;
-    """
+WALL_SPORT = re.compile(r"(^|;)(american_handball|wallball)($|;)")
+
+
+def wanted(tags: dict) -> bool:
+    """The tag test of the old Overpass query (exact tags; no name regex)."""
+    return (tags.get("leisure") == "practice_wall" or tags.get("tennis") == "hitting_wall"
+            or bool(WALL_SPORT.search(tags.get("sport", ""))))
 
 
 def to_row(el: dict, ts: str) -> dict:
@@ -77,43 +73,28 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--area", choices=[*overpass.BBOXES, "metros", *overpass.STATE_AREAS], default="la")
     ap.add_argument("--out", default=raw_path("osm_walls.csv"))
-    ap.add_argument("--resume", action="store_true", help="continue from <out>.progress.jsonl (tiles already fetched are skipped)")
+    ap.add_argument("--resume", action="store_true", help="no-op since the PBF switch (one local pass); kept for old callers")
+    ap.add_argument("--force", action="store_true", help="no-op: walls have no freshness skip (same flags as the courts / parents extracts)")
     args = ap.parse_args()
 
-    tiles = (METROS if args.area == "metros" else overpass.area_tiles(args.area))
+    area = "california" if args.area == "metros" else args.area
+    tiles = (METROS if args.area == "metros" else overpass.area_tiles(args.area))   # the boxes this run covers (merge_rows)
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    failed: list = []
-    ck = overpass.Checkpoint(args.out + "." + args.area, args.resume)   # per-area file: --out is shared by every state
-    seen = ck.seen
-    if ck.done:
-        print(f"resumed {len(ck.done)}/{len(tiles)} tiles, {len(seen):,} unique rows from {ck.path}")
-    for i, bbox in enumerate(tiles, 1):
-        if i in ck.done:
-            continue
-        nfail, tile_rows = len(failed), []
-        els = overpass.fetch_adaptive(build_query, bbox, f"tile {i}/{len(tiles)}", failed)
-        for e in els:
-            row = to_row(e, ts)
-            if overpass.keep(row["lat"], row["lon"], "california" if args.area == "metros" else args.area):
-                row["region"] = overpass.region_at(row["lat"], row["lon"])   # CA / NV from the border polygon (ADR 0014)
-                seen[(e["type"], e["id"])] = row
-                tile_rows.append(row)
-        if len(failed) == nfail:   # only fully fetched tiles are checkpointed, so --resume retries failed ones
-            ck.add(i, tile_rows)
-        print(f"tile {i}/{len(tiles)} {bbox}: {len(els):>6,} elements (running unique: {len(seen):,})", flush=True)
-        time.sleep(2)
+    seen: dict[tuple, dict] = {}
+    for e in osm_pbf.area_elements(area, wanted, "center", keys=("leisure", "tennis", "sport")):
+        row = to_row(e, ts)
+        if in_tile(row, tiles) and overpass.keep(row["lat"], row["lon"], area):
+            row["region"] = overpass.region_at(row["lat"], row["lon"])   # CA / NV from the border polygon (ADR 0014)
+            seen[(e["type"], e["id"])] = row
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    rows = merge_rows(read_existing(out), seen, tiles, "california" if args.area == "metros" else args.area, bool(failed))
+    rows = merge_rows(read_existing(out), seen, tiles, area, False)
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         w.writerows(rows)
     print(f"Wrote {len(rows):,} rows to {out} ({len(seen):,} from this run)")
-    if failed:
-        print(f"WARNING: {len(failed)} tile(s) failed and are MISSING from the output: {failed}")
-        raise SystemExit(2)
 
 
 if __name__ == "__main__":
