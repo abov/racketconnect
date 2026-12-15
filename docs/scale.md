@@ -37,12 +37,19 @@ Script: `ingestion/oneoff/overture_scale_benchmark.py` (outside `make`; reads on
 ### What it shows
 - **It runs at 10x on one laptop, no Spark needed.** The build finished with 13 GB peak (DuckDB spills to disk), but it took 2.6 hours.
 - **Time grows about quadratically**: 3x data = 7x time, 10x data = 72x time. `int_court_parent` went 31 s to 3,302 s (106x), `int_venue_address` 34 s to 2,078 s (61x). Replicas sit far apart, so a join that pruned by location would stay linear. This points to nearby-point joins that compare every pair (inference: the model SQL was not read for this note).
-- **Likely fix** (not done): bucket points by grid cell or region before joining, so cost is per cell. Worth trying before any new engine.
+- **Fix**: nearby-point joins now bucket points by grid cell and equi-join on the 3x3 block (`transform/macros/grid.sql`), see the rerun below.
 - **Browser payload**: the real `app/data/venues.json` is about 2.2 MB for about 10k venues, so it grows roughly 0.2 MB per 1k venues. Around 50 k venues (5 states) is about 10 MB, where vector tiles or PMTiles start to pay off.
 - **Caveat**: "Mart venues" counts every `mart_venue_finder` row, not the exported subset; the old payload column measured that table and is not `venues.json`.
 
-### Next
-Profile `int_court_parent` and `int_venue_address` and add grid bucketing, then rerun at 3x. Compare against a PySpark version only if it is still slow.
+### Rerun after grid bucketing (2026-12-15)
+`int_court_parent`, `int_wall_parent`, `int_venue_address`, `int_court_pairs` and `int_manual_venue_match` were already gridded after the first run. The remaining range joins (`stg_osm_courts` dedupe and `int_venue_pairs_15mi` on latitude bands, the `int_place_venue_match` footprint box join, the `mart_market_gaps` 100-mile prefilter) now use the shared `grid_cell` / `grid_offsets` macros. Before/after on today's data: every table identical except last-bit float noise (<1e-13 deg) in averaged venue lat/lon; gold set 0 wrong merges. Cloud container, 15 GB RAM, 4 threads, `python ingestion/bench_scale.py 1 3`:
+
+| Scale | Address rows | `dbt run` before | `dbt run` after | Peak memory after | Slowest after |
+|---|---|---|---|---|---|
+| 1x | 12.0 M | 0.8 min | 0.7 min | 3.0 GB | `int_venue_address` 5 s |
+| 3x | 36.1 M | 2.2 min | 1.3 min | 8.4 GB | `int_venue_address` 16 s |
+
+3x data now takes under 2x the time (`stg_osm_courts` 39 s to under 1 s at 3x). 10x was not rerun here (memory would pass this container's 15 GB). Still not grid-bucketed because their inputs are small: `int_wall_clusters`, `int_wall_venue_link`, `dim_wall`, `mart_venue_closure_signal`.
 
 ## Not built (ideas, no work planned)
 - OSM minutely replication diffs filtered to CA/NV racket tags, written to `app/data/changes.json` (ADR 0025 step 1; needs its own ADR first, see ADR 0026).

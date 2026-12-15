@@ -5,7 +5,8 @@
 with src as (
     select o.*,
            lower(replace(o.sport, ' ', '')) as sport_key,
-           floor(o.lat * 1000)               as lat_cell   -- 0.001 deg (~111 m) cells: lets the dedupe join prune on lat before the exact distance test
+           {{ grid_cell('o.lat', 0.001) }} as cy,   -- 0.001 deg (~80-111 m) grid cells (macros/grid.sql): the dedupe join is an equi-join on cells
+           {{ grid_cell('o.lon', 0.001) }} as cx
     from {{ source('raw', 'osm_courts') }} o
     where o.lat is not null and o.lon is not null
       and exists (
@@ -17,25 +18,34 @@ with src as (
 -- The same court is sometimes drawn twice in OSM (two pitch ways, same sport tag, same spot: leftovers of aerial
 -- tracing passes), which doubled its court count (Van Nuys Sherman Oaks Tennis Courts showed 16 instead of 8). Keep the
 -- way with the lower id. Only pitch-vs-pitch: a sports centre or stadium legitimately sits on top of its courts.
+pitch_probe as (
+    select s.osm_type, s.osm_id, s.sport_key, s.lat, s.lon, s.cy + dy.d as ny, s.cx + dx.d as nx
+    from src s
+    cross join {{ grid_offsets() }} dy
+    cross join {{ grid_offsets() }} dx
+    where s.leisure = 'pitch'
+),
+
+drawn_twice as (
+    select distinct s.osm_type, s.osm_id
+    from pitch_probe s
+    join src d
+      on d.cy = s.ny
+     and d.cx = s.nx
+     and d.sport_key = s.sport_key
+     and d.leisure = 'pitch'
+    where (d.osm_id < s.osm_id or (d.osm_id = s.osm_id and d.osm_type < s.osm_type))
+      and abs(d.lat - s.lat) < 0.0001
+      and sqrt(
+              power((d.lat - s.lat) * 110540, 2)
+            + power((d.lon - s.lon) * cos(radians(s.lat)) * 111320, 2)
+          ) <= {{ var('osm_court_duplicate_radius_m') }}
+),
+
 deduped as (
     select s.*
     from src s
-    where not (
-        s.leisure = 'pitch'
-        and exists (
-            select 1
-            from src d
-            where d.leisure = 'pitch'
-              and d.sport_key = s.sport_key
-              and d.lat_cell between s.lat_cell - 1 and s.lat_cell + 1
-              and (d.osm_id < s.osm_id or (d.osm_id = s.osm_id and d.osm_type < s.osm_type))
-              and abs(d.lat - s.lat) < 0.0001
-              and sqrt(
-                      power((d.lat - s.lat) * 110540, 2)
-                    + power((d.lon - s.lon) * cos(radians(s.lat)) * 111320, 2)
-                  ) <= {{ var('osm_court_duplicate_radius_m') }}
-        )
-    )
+    anti join drawn_twice x on x.osm_type = s.osm_type and x.osm_id = s.osm_id
 )
 
 -- the building way an UNTAGGED pitch's centre lies in (ingestion/extract_osm_court_buildings.py; empty table until that pass runs)

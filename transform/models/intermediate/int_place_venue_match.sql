@@ -76,15 +76,26 @@ ruled as (
     from candidates
 ),
 
+-- footprint boxes listed once per 0.02 deg grid cell they cover (as in int_court_parent), so the place-in-box test is an equi-join on cells
+footprint_cells as (
+    select par.parent_id, par.minlat, par.maxlat, par.minlon, par.maxlon, y.cy, x.cx
+    from {{ ref('stg_osm_parents') }} par,
+         unnest(generate_series({{ grid_cell('par.minlat', 0.02) }}, {{ grid_cell('par.maxlat', 0.02) }})) as y(cy),
+         unnest(generate_series({{ grid_cell('par.minlon', 0.02) }}, {{ grid_cell('par.maxlon', 0.02) }})) as x(cx)
+    where par.kind_group in ('school', 'park', 'community', 'sports_facility')
+      and par.bbox_area_deg2 <= {{ inside_max_area }}
+),
+
 in_footprint as (
     select p.place_id, c.venue_id,
            sqrt(power((p.lat - c.lat) * 110540, 2) + power((p.lon - c.lon) * cos(radians(p.lat)) * 111320, 2)) as distance_m
     from places p
-    join {{ ref('stg_osm_parents') }} par
-      on p.lat between par.minlat and par.maxlat and p.lon between par.minlon and par.maxlon
+    join footprint_cells par
+      on par.cy = {{ grid_cell('p.lat', 0.02) }}
+     and par.cx = {{ grid_cell('p.lon', 0.02) }}
+     and p.lat between par.minlat and par.maxlat and p.lon between par.minlon and par.maxlon
     join courts c on c.parent_id = par.parent_id
-    where par.kind_group in ('school', 'park', 'community', 'sports_facility')
-      and par.bbox_area_deg2 <= {{ inside_max_area }}
+    where true
       -- a human 'reject' in place_sport_overrides means the page names no courts or facility (ADR 0016): never place it by footprint
       and not exists (select 1 from {{ ref('place_sport_overrides') }} o where o.place_id = p.place_id and lower(trim(o.verdict)) = 'reject')
       and p.category in ({% for c in inside_categories %}'{{ c }}'{{ ',' if not loop.last }}{% endfor %})

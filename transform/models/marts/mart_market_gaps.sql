@@ -57,8 +57,13 @@ near as (
         c.region, c.city_key, v.sport_name,
         count(distinct case when {{ distance_mi('c.lat', 'c.lon', 'v.lat', 'v.lon') }} <= 15 then v.venue_id end) as venues_within_15mi,
         min({{ distance_mi('c.lat', 'c.lon', 'v.lat', 'v.lon') }})                                              as nearest_mi
-    from cities c
-    join vs v on abs(v.lat - c.lat) < 1.5 and abs(v.lon - c.lon) < 2.0   -- ~100 miles: wide prefilter so far-off nearest venues are still found
+    from (
+        select region, city_key, lat, lon, {{ grid_cell('lat', 1.5) }} + dy.d as ny, {{ grid_cell('lon', 2.0) }} + dx.d as nx
+        from cities cross join {{ grid_offsets() }} dy cross join {{ grid_offsets() }} dx
+    ) c
+    join (select *, {{ grid_cell('lat', 1.5) }} as cy, {{ grid_cell('lon', 2.0) }} as cx from vs) v
+      on v.cy = c.ny and v.cx = c.nx   -- grid cells as big as the prefilter (macros/grid.sql): an equi-join on the 3x3 block, not a range join
+     and abs(v.lat - c.lat) < 1.5 and abs(v.lon - c.lon) < 2.0   -- ~100 miles: wide prefilter so far-off nearest venues are still found
     group by 1, 2, 3
 )
 
