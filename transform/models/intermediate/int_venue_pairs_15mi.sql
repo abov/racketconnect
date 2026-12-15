@@ -15,14 +15,17 @@ venues as (
     group by 1
 ),
 
--- grid cells as big as the prefilter (0.22 deg lat, 0.30 deg lon; macros/grid.sql): each venue probes its own and the 8 neighbouring cells, an equi-join
+-- grid cells (macros/grid.sql): 0.22 deg of latitude (>= 15 miles) by 0.30 deg of longitude. 15 miles of longitude widens with
+-- latitude (0.28 deg at 40N, 0.45 at 58N in BC, 0.52 at 64N in Iceland), so each venue probes its own row and the 2 next to it, and
+-- as many longitude cells as its own 15-mile half-width `w` spans: still an equi-join, and no pair is cut off north of ~44N.
+-- `w` uses cos(a.lat), the same factor distance_mi uses, so the prefilter never drops a pair the exact test would keep.
 probe as (
-    select venue_id, lat, lon,
+    select venue_id, lat, lon, w,
            {{ grid_cell('lat', 0.22) }} + dy.d as ny,
-           {{ grid_cell('lon', 0.30) }} + dx.d as nx
-    from venues
-    cross join {{ grid_offsets() }} dy
-    cross join {{ grid_offsets() }} dx
+           x.nx
+    from (select *, 15 * 1609.344 / (111320 * cos(radians(lat))) as w from venues) v
+    cross join {{ grid_offsets() }} dy,
+    unnest(generate_series({{ grid_cell('lon - w', 0.30) }}, {{ grid_cell('lon + w', 0.30) }})) as x(nx)
 ),
 
 vs_cells as (
@@ -41,5 +44,5 @@ join vs_cells b
  and b.cx = a.nx
  and b.venue_id <> a.venue_id
 where abs(b.lat - a.lat) < 0.22      -- 15 miles is ~0.217 degrees of latitude: cheap prefilter before the exact distance
-  and abs(b.lon - a.lon) < 0.30      -- ~0.28 degrees of longitude at 40N
+  and abs(b.lon - a.lon) <= a.w      -- 15 miles of longitude at this venue's latitude
   and {{ distance_mi('a.lat', 'a.lon', 'b.lat', 'b.lon') }} <= 15
