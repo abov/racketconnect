@@ -447,3 +447,20 @@ Stage 2, events and groups only (the Colorado data layer, reverse-geocode and pu
 - **Aggregator only (leads):** Colorado Cup S1 by DPC (Englewood, Feb 5-7 2027) and The Frozen Slam 50+ (Centennial, Jan 9-10 2027) on Bounce; padel open play at Racket Social Club Denver (PlayByPoint 403), Ace Padel Denver, Arenna Denver Padel, Padel Haus (padelbrowser/Playtomic), NPL Denver league.
 - **Empty or gone:** Silly Pickles Pickleball Denver and Boulder Indoor Pickleball Meetups ("group not found"); Pikes Peak Pickleball Association voted to dissolve (a successor Pikes Peak Pickleball Alliance was forming; no page found).
 - **Recheck next cycle:** coloradospringssports.org RMSG pages after Mar 1 2027, usta.com Colorado 2027 schedule, denverttalliance.com/tournaments, platformtennis.org Colorado events, usaracquetballevents.com/Colorado, the DPC and Frozen Slam organizer pages, Racket Social Club Denver's own site, Pikes Peak Pickleball Alliance; then Colorado Springs and Fort Collins social series.
+
+## British Columbia: Kamloops (2026-12-15, first pass)
+Picked because earlier BC passes (2026-11-26) logged Kamloops venues and leads only. Searches (shared 12-search budget with Nanaimo): Kamloops pickleball tournament 2027, Kamloops club open play, Kamloops tennis/badminton/table tennis 2027, Kamloops new courts or padel, Kamloops Meetup. Read: Pickleball Canada registration page for the Kamloops Pickleball Club, kamloopspickleballclub.ca (home; calendars are member-only), tourismkamloops.com Kamloops Open page. kamloops.ca pages returned a bot check.
+- **Added:** group Kamloops Pickleball Club (2027 registration opens Jan 1, waitlist, club times members only).
+- **Leads:** `bc-kamloops-curling-racquet-complex` (City vision for a downtown curling and racquet complex, about 9 pickleball courts, not before 2029; no dates, so not an "Opening soon" pin).
+- **No social series:** the City's Riverside and McDonald Park schedules (PDFs, public play 2-5 pm per a search snippet for McDonald) were not readable; indoor drop-in at the Tournament Capital Centre "returns fall 2026" per City snippet only.
+- **Not posted yet / past:** Kamloops Open 2027 (2026 was May 29-31 at Riverside; pickleballtournaments.com page appears around April), Tennis BC junior events at the Kamloops Tennis Centre (2026 listings only), ITF J30 and Kamloops Legacy wheelchair tennis (2026 only).
+- **Empty:** no Kamloops Meetup group, badminton (Kamloops Badminton Association, no dated page), table tennis, padel.
+- **Recheck next cycle:** pickleballtournaments.com Kamloops Open 2027, tennisbc.org Kamloops 2027 events (Jan-Feb), kamloops.ca pickleball page (indoor drop-in, seasonal PDFs), kamloopspickleballclub.ca public pages.
+
+## British Columbia: Nanaimo (2026-12-15, first pass)
+Picked because earlier BC passes (2026-11-26) logged Nanaimo venues and leads only. Searches: Nanaimo pickleball tournament 2027, Beban Park open play, Nanaimo badminton/table tennis/tennis, Nanaimo padel/squash/racquetball, Nanaimo Squash Club drills, Nanaimo groups. Read: nanaimo.ca pickleball courts page, the Nanaimo Pickleball Club tournament page. nanaimopickleball.org returned an empty page; the Pickleball Canada club page looped redirects.
+- **Added:** group Nanaimo Pickleball Club; Beban Park pin updated to 10 courts, free, 6 am to 11 pm (City page, Aug 2026).
+- **Leads:** `bc-nanaimo-squash-club-drills` (third-party listing only), `bc-nanaimo-evening-pickleball-social` (City program, times not read).
+- **Not posted yet / past:** Nanaimo Pickleball Club indoor tournament (12th was Jul 11-12 2026, Oliver Woods; 2027 not posted), Pickleballooza Nanaimo (Aug 8 2026, aggregator only).
+- **Empty:** no Meetup or public Facebook group found, no padel, racquetball or table tennis page with a current schedule, no 2026-27 badminton schedule (Oliver Woods is registration only).
+- **Recheck next cycle:** nanaimopickleball.org (tournament-schedule), recreation.nanaimo.ca drop-in schedule (pickleball social, badminton), Nanaimo Squash Club page, pickleballtournaments.com for 2027.

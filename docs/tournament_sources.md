@@ -360,3 +360,6 @@ Last run: 2026-12-02 (cycle 2026-12-01 already merged). Added 0 events, 1 pin (P
 
 ## Colorado (first events pass, 2026-12-15)
 - usta.com Intermountain / Colorado tournament schedule (monthly Google Sheets) and Intermountain sectionals pages; coloradospringssports.org Rocky Mountain State Games sport pages (pickleball, badminton; 2027 from Mar 1); denverttalliance.com/tournaments (table tennis, Englewood); platformtennis.org event pages (Rocky Mountain Throwdown, Colorado Open, Arapahoe Invitational); usaracquetballevents.com/Colorado (Colorado Racquetball Association); R2 event search (DAC Open). Leads: Bounce listings for DPC and Frozen Slam pickleball, padelbrowser for Denver padel clubs.
+
+## British Columbia: Kamloops and Nanaimo (2026-12-15)
+- pickleballtournaments.com (Kamloops Open, Nanaimo Pickleball Club indoor tournament), secure.pickleballcanada.org/register/kamloops-pickleball-club/1043/, kamloopspickleballclub.ca, nanaimopickleball.org, nanaimo.ca outdoor courts and activity guide, recreation.nanaimo.ca, tennisbc.org Kamloops events, kamloops.ca pickleball page (bot check from cloud).
