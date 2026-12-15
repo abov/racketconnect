@@ -5,7 +5,7 @@
    a CTE (cy + dy.d as ny), not inside the ON clause: there DuckDB falls back to a nested-loop join (int_court_pairs). #}
 
 {% macro grid_cell(coord, cell) -%}
-    cast(floor({{ coord }} / {{ cell }}) as bigint)
+    cast(floor(({{ coord }}) / {{ cell }}) as bigint)
 {%- endmacro %}
 
 {# -1, 0, 1: cross join it twice (dy, dx) to probe the 3x3 block around a cell #}
