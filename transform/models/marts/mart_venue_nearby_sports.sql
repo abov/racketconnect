@@ -4,14 +4,13 @@
 select
     p.venue_id,
     p.sport_name,
-    count(*)                                                               as venues_within_15mi,   -- pairs are unique (assert_venue_pairs_unique)
-    count(*) filter (where p.dist_mi <= 5)                                 as venues_within_5mi,
-    round(min(p.dist_mi), 2)                                               as nearest_mi,
+    p.venues_15mi                                                          as venues_within_15mi,
+    p.venues_5mi                                                           as venues_within_5mi,
+    round(p.nearest_mi, 2)                                                 as nearest_mi,
     'inferred'                                                             as confirmation
-from {{ ref('int_venue_pairs_15mi') }} p
+from {{ ref('int_venue_sport_nearby_15mi') }} p
 where not exists (
     select 1
     from {{ ref('mart_venue_neighbors') }} n
     where n.venue_id = p.venue_id and n.sport_name = p.sport_name
 )
-group by 1, 2

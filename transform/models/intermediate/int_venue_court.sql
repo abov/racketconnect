@@ -4,6 +4,7 @@
 --   venue_source 'places_only' : a racket-sport place Overture knows about that OpenStreetMap has no court for (indoor clubs, gyms...)
 -- Name precedence: tagged on the court > operator > Overture place name (confidence >= 0.5) > enclosing park/school/club
 -- (approximate, ADR 0004) > unnamed.
+{%- set generic_court_name_re = '^( (tennis|tenis|pickleball|padel|paddle|ping|pong|table|squash|badminton|racquetball|court|courts|cancha|canchas|de|del|la|el|las|los|and|y|of|the|frontenis|basketball|basquetbol|futbol|multi|multiuso|multipurpose|sport|sports|deportiva|deportivas|deportes|public|publica|play|area|pista|pistas|[0-9]+|[a-z]))+ $' %}
 with courts as (
     select * from {{ ref('dim_court') }}
 ),
@@ -21,6 +22,16 @@ best_parent as (
                row_number() over (partition by venue_id order by parent_area asc, parent_name) as rn
         from courts
         where parent_name is not null
+          -- one or two bare courts (no name, access unknown) inside a large golf course / resort bbox are most likely home
+          -- courts between the fairways: they are not named after the club, so they stay unnamed and the home-like rule applies
+          and venue_id not in (
+              select venue_id from courts
+              group by venue_id
+              having count(*) <= 2
+                 and max(case when court_name is not null or coalesce(access_type, 'unknown') <> 'unknown' then 1 else 0 end) = 0
+                 and max(case when parent_kind = 'resort_or_other' and parent_area > {{ var('large_resort_parent_area_deg2') }} then 1 else 0 end) = 1
+                 and max(case when parent_kind is distinct from 'resort_or_other' and parent_name is not null then 1 else 0 end) = 0
+          )
     ) x
     where rn = 1
 ),
@@ -53,8 +64,14 @@ best_manual as (
 osm_venues as (
     select
         venue_id,
-        -- digit-only court names ("1", "2") are court numbers, not venue names
-        min(case when translate(court_name, '0123456789 ', '') <> '' then court_name end) as tagged_name,
+        -- digit-only court names ("1", "2") are court numbers, not venue names; a venue of several courts is also not named
+        -- after a court whose name is only sport words ("Tennis Courts", "Ping Pong", "Cancha de tenis"): it falls through to
+        -- operator / place / enclosing feature. A single court keeps its own name, generic or not.
+        case when count(*) > 1
+             then min(case when translate(court_name, '0123456789 ', '') <> ''
+                            and not regexp_matches({{ normalize_name('court_name') }}, '{{ generic_court_name_re }}') then court_name end)
+             else min(case when translate(court_name, '0123456789 ', '') <> '' then court_name end)
+        end                                                   as tagged_name,
         min(operator_name)                                    as operator_name,
         sum(case when record_kind = 'court' then 1 else 0 end)    as court_records,
         sum(case when record_kind = 'facility' then 1 else 0 end) as facility_records,

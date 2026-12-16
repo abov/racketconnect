@@ -1,42 +1,96 @@
 """Which untagged OSM racket pitches sit INSIDE a mapped building (indoor INFERRED, never confirmed).
 
 Indoor courts are often drawn as a plain pitch inside a building outline, with no indoor=* tag on the pitch, so they read as
-'likely_outdoor'. This pass finds, per tile, pitches with no indoor / covered / building tag, the building ways near them, and
-keeps a pitch when its centre lies inside a building polygon. dbt (stg_osm_courts) then calls it 'likely_indoor'.
+'likely_outdoor'. This pass reads the region's Geofabrik PBF (osm_pbf.py, cached 7 days; no Overpass): pitches with no indoor /
+covered / building tag, then every closed building way whose first node lies within ~1 km of one, and keeps a pitch when its
+centre lies inside a building polygon. dbt (stg_osm_courts) then calls it 'likely_indoor'.
 
-    python ingestion/extract_osm_court_buildings.py --area california   [--resume]
+    python ingestion/extract_osm_court_buildings.py --area california
 Output: data/raw/osm_court_buildings.csv (osm_court_buildings_<code>.csv for another state; load_raw appends them)
 
 Rules: building=roof / carport (covered, not enclosed), building=no and ruins are left out. Only closed building WAYS are tested:
 multipolygon building relations are rare around courts and skipped (a pitch inside one stays likely_outdoor). The smallest
-containing building wins. Pitches are matched by the same sport list as extract_osm_courts.py.
+containing building wins. Pitches are matched by the same sport list as extract_osm_courts.py. Node locations go to a
+disk-backed index (a temp .nodeidx file next to the PBF, 16 bytes a node, deleted afterwards) and only buildings that hold a
+pitch are kept, so RAM stays small (Nevada: peak ~0.2 GB, was ~2 GB) and California needs a few GB of free disk instead.
 """
 from __future__ import annotations
 
 import argparse
 import csv
-import time
+import os
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+import osm_pbf
 import overpass
-from extract_osm_courts import SPORT_KEYS
+from extract_osm_courts import SPORT_RE
 from rawdir import raw_path
 
-NOT_ENCLOSED = "roof|carport|no|ruins"
-SEARCH_M = 60   # building outlines within this many metres of the pitch geometry are fetched, then tested exactly
+NOT_ENCLOSED = {"roof", "carport", "no", "ruins"}
+CELL = 0.01   # degrees (~1 km): a building is tested when its first node is in a pitch's grid cell or a neighbour
 FIELDS = ["osm_type", "osm_id", "lat", "lon", "building_osm_id", "building", "building_area_m2", "extracted_at", "region"]
 
 
-def build_query(bbox) -> str:
-    sport_re = f"(^|;)({'|'.join(SPORT_KEYS)})($|;)"
-    return f"""
-    {overpass.header(bbox)}
-    nwr["leisure"="pitch"]["sport"~"{sport_re}"][!"indoor"][!"covered"][!"building"]->.p;
-    way["building"]["building"!~"^({NOT_ENCLOSED})$"](around.p:{SEARCH_M})->.b;
-    .p out center;
-    .b out geom;
-    """
+def is_pitch(tags: dict) -> bool:
+    """An untagged racket pitch: leisure=pitch with a racket sport= and no indoor / covered / building tag."""
+    return (tags.get("leisure") == "pitch" and bool(SPORT_RE.search(tags.get("sport", "")))
+            and not any(k in tags for k in ("indoor", "covered", "building")))
+
+
+def pitches(area: str) -> list[dict]:
+    """The untagged pitches of an --area, as Overpass-style elements with lat/lon or center (osm_pbf.area_elements)."""
+    return osm_pbf.area_elements(area, is_pitch, "center", keys=("leisure",))
+
+
+def _cell(lat: float, lon: float) -> tuple[int, int]:
+    return int(lat // CELL), int(lon // CELL)
+
+
+def buildings(pbf: Path, pts: list[tuple[float, float]]) -> list[dict]:
+    """Closed building ways (not roof / carport / no / ruins) whose first node is within a grid cell of a pitch and whose
+    outline holds at least one of the pitch points `pts`, as Overpass `out geom` elements (type, id, tags, geometry).
+
+    Node locations go to a disk-backed index (sparse_file_array, 16 bytes a node) in a temp file next to the PBF, not RAM.
+    The scan runs in a child process: libosmium never closes that file, and Windows deletes it only after the child exits."""
+    from concurrent.futures import ProcessPoolExecutor
+    fd, idx = tempfile.mkstemp(prefix=f"{pbf.stem}.", suffix=".nodeidx", dir=pbf.parent)
+    os.close(fd)
+    try:
+        with ProcessPoolExecutor(max_workers=1) as ex:
+            return ex.submit(_scan, str(pbf), idx, pts).result()
+    finally:
+        Path(idx).unlink(missing_ok=True)
+
+
+def _scan(pbf: str, idx: str, pts: list[tuple[float, float]]) -> list[dict]:
+    import osmium
+    from osmium.osm import NODE, WAY
+    by_cell: dict[tuple[int, int], list] = {}
+    for lat, lon in pts:
+        by_cell.setdefault(_cell(lat, lon), []).append((lat, lon))
+    near = {(cy + dy, cx + dx) for cy, cx in by_cell for dy in (-1, 0, 1) for dx in (-1, 0, 1)}
+    out = []
+    store = osmium.index.create_map("sparse_file_array," + idx)
+    fp = osmium.FileProcessor(pbf, NODE | WAY).with_locations(store).with_filter(osmium.filter.KeyFilter("building"))
+    for o in fp:
+        if not o.is_way() or o.tags.get("building") in NOT_ENCLOSED or len(o.nodes) < 4:
+            continue
+        first = o.nodes[0].location
+        if not first.valid() or _cell(first.lat, first.lon) not in near:
+            continue
+        ring = [(n.location.lat, n.location.lon) for n in o.nodes if n.location.valid()]
+        if len(ring) != len(o.nodes):
+            continue
+        y0, y1 = min(p[0] for p in ring), max(p[0] for p in ring)
+        x0, x1 = min(p[1] for p in ring), max(p[1] for p in ring)
+        (cy0, cx0), (cy1, cx1) = _cell(y0, x0), _cell(y1, x1)
+        if any(y0 <= lat <= y1 and x0 <= lon <= x1 and inside(lat, lon, ring)   # only buildings holding a pitch are kept
+               for cy in range(cy0, cy1 + 1) for cx in range(cx0, cx1 + 1) for lat, lon in by_cell.get((cy, cx), [])):
+            out.append({"type": "way", "id": o.id, "tags": {"building": o.tags.get("building")},
+                        "geometry": [{"lat": y, "lon": x} for y, x in ring]})
+    return out
 
 
 def inside(lat: float, lon: float, ring: list[tuple[float, float]]) -> bool:
@@ -76,10 +130,17 @@ def match(els: list[dict]) -> list[dict]:
             lat, lon = e.get("lat", e.get("center", {}).get("lat")), e.get("lon", e.get("center", {}).get("lon"))
             if lat is not None and lon is not None and "building" not in e.get("tags", {}):
                 pitches.append((e["type"], e["id"], lat, lon))
+    grid: dict[tuple[int, int], list] = {}   # each building under every grid cell its box touches
+    for bl in buildings:
+        b = bl[3]
+        (y0, x0), (y1, x1) = _cell(b["minlat"], b["minlon"]), _cell(b["maxlat"], b["maxlon"])
+        for cy in range(y0, y1 + 1):
+            for cx in range(x0, x1 + 1):
+                grid.setdefault((cy, cx), []).append(bl)
     out = []
     for typ, pid, lat, lon in pitches:
         best = None
-        for bid, bval, ring, b in buildings:
+        for bid, bval, ring, b in grid.get(_cell(lat, lon), []):
             if b["minlat"] <= lat <= b["maxlat"] and b["minlon"] <= lon <= b["maxlon"] and inside(lat, lon, ring):
                 a = area_m2(ring)
                 if best is None or a < best[2]:
@@ -94,43 +155,31 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--area", choices=[*overpass.BBOXES, *overpass.STATE_AREAS], default="la")
     ap.add_argument("--out", default=None, help="default: data/raw/osm_court_buildings.csv for California, osm_court_buildings_<code>.csv elsewhere")
-    ap.add_argument("--resume", action="store_true", help="continue from <out>.progress.jsonl (tiles already fetched are skipped)")
     args = ap.parse_args()
     args.out = args.out or raw_path(overpass.out_name("osm_court_buildings", args.area))
 
-    tiles = overpass.area_tiles(args.area)
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    failed: list = []
-    ck = overpass.Checkpoint(args.out, args.resume)
-    seen = ck.seen
-    if ck.done:
-        print(f"resumed {len(ck.done)}/{len(tiles)} tiles, {len(seen):,} unique rows from {ck.path}")
-    for i, bbox in enumerate(tiles, 1):
-        if i in ck.done:
-            continue
-        nfail, tile_rows = len(failed), []
-        els = overpass.fetch_adaptive(build_query, bbox, f"tile {i}/{len(tiles)}", failed)
-        for row in match(els):
-            if not overpass.keep(row["lat"], row["lon"], args.area):
-                continue
+    els = pitches(args.area)
+    pts = [(e.get("lat", e.get("center", {}).get("lat")), e.get("lon", e.get("center", {}).get("lon"))) for e in els]
+    for code in overpass.AREA_REGIONS[args.area]:
+        els += buildings(osm_pbf.ensure(code), pts)
+    seen: dict[tuple, dict] = {}
+    for row in match(els):
+        if overpass.keep(row["lat"], row["lon"], args.area):
             row |= {"extracted_at": ts, "region": overpass.region_at(row["lat"], row["lon"])}
             seen[(row["osm_type"], row["osm_id"])] = row
-            tile_rows.append(row)
-        if len(failed) == nfail:   # only fully fetched tiles are checkpointed, so --resume retries failed ones
-            ck.add(i, tile_rows)
-        print(f"tile {i}/{len(tiles)} {bbox}: {len(els):>6,} elements, {len(tile_rows)} pitches in buildings (running: {len(seen):,})", flush=True)
-        time.sleep(2)
+    print(f"{args.area}: {sum(e.get('geometry') is None for e in els):,} untagged pitches, "
+          f"{sum(e.get('geometry') is not None for e in els):,} buildings holding a pitch, {len(seen):,} pitches in buildings", flush=True)
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    with out.open("w", newline="", encoding="utf-8") as f:
+    tmp = out.with_suffix(".tmp")   # written whole, then renamed: a killed run never leaves a half file
+    with tmp.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS)
         w.writeheader()
         w.writerows(seen.values())
+    tmp.replace(out)
     print(f"Wrote {len(seen):,} rows to {out}")
-    if failed:
-        print(f"WARNING: {len(failed)} tile(s) failed and are MISSING from the output: {failed}")
-        raise SystemExit(2)
 
 
 if __name__ == "__main__":

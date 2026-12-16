@@ -2093,10 +2093,11 @@ models:
       Groups OSM walls of the same type that stand side by side (a school's row of handball courts) into one map pin, using the same
       label-propagation idea as int_court_clusters. Hand-added walls and OSM walls with their own osm_wall_overrides row are never grouped (that read covers one wall). assert_wall_clusters_converged proves enough passes ran.
 
-  - name: int_venue_pairs_15mi
+  - name: int_venue_sport_nearby_15mi
     description: >
-      Helper for the market marts: every (venue, sport at another venue) pair within 15 miles, straight-line. Only sports a venue is directly
-      listed for count, so "also played" inferences do not inflate the numbers.
+      Helper for the market marts: per (venue, sport listed at another venue within 15 miles, straight-line), how many such venues within 15
+      and 5 miles and the nearest distance. Aggregated in the join, not stored as pairs (docs/scale.md). Only sports a venue is directly listed
+      for count, so "also played" inferences do not inflate the numbers.
 
   - name: int_search_interest
     description: >

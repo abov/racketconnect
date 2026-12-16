@@ -13,8 +13,8 @@ setup:            ## one-time: create venv and install deps
 extract-osm:      ## one section of the extract: OSM courts + parents for ONE state (AREA=texas) from its Geofabrik PBF (data/raw/pbf/, re-downloaded after 7 days), filtered locally; a file extracted under 7 days ago is skipped, FORCE=1 re-extracts; `make extract` loops this over every state
 	$(PY) ingestion/extract_osm_courts.py --area $(AREA) $(if $(FORCE),--force) && $(PY) ingestion/extract_osm_parents.py --area $(AREA) $(if $(FORCE),--force)
 
-extract-court-buildings: ## untagged pitches inside a mapped building (indoor INFERRED; not yet in `make extract`; still Overpass, small ad-hoc use): AREA=oregon for one state, else every state; RESUME=1 continues
-	for a in $(or $(AREA),$(STATES)); do $(PY) ingestion/extract_osm_court_buildings.py --area $$a $(if $(RESUME),--resume) || exit 1; done
+extract-court-buildings: ## untagged pitches inside a mapped building (indoor INFERRED; not yet in `make extract`; reads the cached Geofabrik PBF, ~1 min a small state): AREA=oregon for one state, else every state
+	for a in $(or $(AREA),$(STATES)); do $(PY) ingestion/extract_osm_court_buildings.py --area $$a || exit 1; done
 
 extract:          ## pull ALL courts for every state in regions.json + named parent features from OpenStreetMap (Geofabrik PBFs, no Overpass), then places from Overture; skips states extracted in the last 7 days and an Overture file already at the newest release (seconds when nothing is due); FORCE=1 re-extracts everything
 	for a in $(STATES); do $(MAKE) extract-osm AREA=$$a FORCE=$(FORCE) || exit 1; done   # California -> osm_courts.csv, other states -> osm_courts_<code>.csv
@@ -155,7 +155,7 @@ check-links:      ## verify every link-out in venue_actions.csv still loads
 rank-review:      ## order the sport review queue, clear-cut cases first -> docs/review_priority.csv (needs requirements-ml.txt)
 	$(PY) ingestion/rank_review_queue.py
 
-eval-match:      ## score the Overture place -> OSM match against ci/gold/place_osm_pairs.csv (report only; docs/gold_set_plan.md)
+eval-match:      ## score the Overture place -> OSM match against ci/gold/place_osm_pairs.csv (report; --strict gate in eval-match.yml; docs/gold_set_plan.md)
 	$(PY) ingestion/eval_match_gold.py
 
 pin-accuracy:     ## per-region pin accuracy: rule checks on every automatic pin + a fixed-seed sample to spot-check (ci/pin_accuracy.py; warn only)

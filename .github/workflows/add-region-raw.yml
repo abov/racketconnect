@@ -5,6 +5,7 @@ name: add-region-raw
 # (cloud sessions cannot upload release assets; Actions can). Then (geocode) builds the warehouse and reverse-geocodes the
 # region's blank pins (Nominatim, 1 req/s, cached in transform/seeds/nominatim_addresses.csv) and opens or updates ONE PR per
 # region (branch raw/geocode-<code>; a rerun adds to it). Uses the built-in token (or EXPORT_PR_TOKEN for the PR, as export-venues).
+# osm_kinds picks a subset (e.g. parents) for a one-file refresh from a cloud session.
 # Never shrinks the release by >10% per file (push_data_bundle guard).
 on:
   workflow_dispatch:
@@ -21,6 +22,9 @@ on:
         description: Extract OSM courts, parents and walls (Geofabrik PBF)
         type: boolean
         default: true
+      osm_kinds:
+        description: Which OSM extracts (space-separated subset of courts parents walls), e.g. parents
+        default: courts parents walls
       geocode:
         description: Build, reverse-geocode blank pins, open/update the geocode PR
         type: boolean
@@ -73,12 +77,15 @@ jobs:
         id: osm
         if: inputs.osm
         timeout-minutes: 60   # one PBF download (Mexico ~700 MB) plus local filtering; California's takes a few minutes
+        env:
+          OSM_KINDS: ${{ inputs.osm_kinds }}
         run: |
           area=$(python -c "import json,os; print(json.load(open('ingestion/regions.json'))['regions'][os.environ['REGION']]['name'])")
           code=$(echo "$REGION" | tr '[:upper:]' '[:lower:]')
           incomplete=""
           # Each extract on its own, 2 tries (a failed PBF download is the likely cause); files are written whole or not at all.
-          for kind in courts parents walls; do
+          for kind in $OSM_KINDS; do
+            case "$kind" in courts|parents|walls) ;; *) echo "::error::unknown osm_kinds entry: $kind"; exit 1 ;; esac
             python ingestion/extract_osm_$kind.py --area "$area" --force || python ingestion/extract_osm_$kind.py --area "$area" --force || incomplete="$incomplete $kind"
           done
           echo "incomplete=${incomplete# }" >> "$GITHUB_OUTPUT"

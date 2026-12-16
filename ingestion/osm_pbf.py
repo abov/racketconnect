@@ -9,6 +9,8 @@ state-wide courts / parents / walls extracts read one Geofabrik extract per regi
 `want(tags) -> bool` is the tag test the old Overpass query made. Geometry follows Overpass `out center` / `out bb`:
 a way's centre is the centre of its nodes' bounding box, a relation's box covers its member nodes and ways (members that
 are themselves relations are not followed). The border clip (overpass.keep / region_at) stays the real region filter.
+Memory: node locations go to a temp disk index next to the PBF (see _locate), so RAM stays small for any state
+(Nevada: ~0.35 GB peak, was 1-2 GB); a large state needs a few GB of free disk while a pass runs (estimate).
 """
 from __future__ import annotations
 
@@ -78,7 +80,8 @@ def elements(pbf: Path, want, geom: str = "center", keys: tuple[str, ...] = (), 
     if keys:
         fp = fp.with_filter(osmium.filter.KeyFilter(*keys))
     nodes, ways, rels = [], {}, {}
-    for o in fp:   # pass 1: the matching elements (tags only)
+    members: dict[int, list] = {}         # relation id -> [(type, ref), ...]
+    for o in fp:   # pass 1: the matching elements (tags, relation members)
         tags = dict(o.tags)
         if not want(tags):
             continue
@@ -89,27 +92,12 @@ def elements(pbf: Path, want, geom: str = "center", keys: tuple[str, ...] = (), 
             ways[o.id] = tags
         else:
             rels[o.id] = tags
-
-    # pass 2: their member ways and nodes, then node locations -> way boxes -> relation boxes
-    track = osmium.IdTracker()
-    for i in ways:
-        track.add_way(i)
-    for i in rels:
-        track.add_relation(i)
-    track.complete_backward_references(str(pbf), relation_depth=1)   # 1: relations to their member ways (0 follows no relation)
-    loc: dict[int, tuple[float, float]] = {}
-    way_box: dict[int, tuple[float, float, float, float]] = {}
-    members: dict[int, list] = {}
-    for o in osmium.FileProcessor(str(pbf)).with_filter(track.id_filter()):   # sorted file: nodes, then ways, then relations
-        if o.is_node():
-            if o.location.valid():
-                loc[o.id] = (o.location.lat, o.location.lon)
-        elif o.is_way():
-            pts = [loc[n.ref] for n in o.nodes if n.ref in loc]
-            if pts:
-                way_box[o.id] = _box(pts)
-        elif o.id in rels:
             members[o.id] = [(m.type, m.ref) for m in o.members]
+
+    # pass 2: boxes of the matching ways and the relations' member ways, and the relations' member nodes
+    want_ways = set(ways) | {ref for ms in members.values() for t, ref in ms if t == "w"}
+    want_nodes = {ref for ms in members.values() for t, ref in ms if t == "n"}
+    way_box, loc = _locate(pbf, want_ways, want_nodes) if want_ways or want_nodes else ({}, {})
 
     out = list(nodes)
     for i, tags in ways.items():
@@ -124,6 +112,46 @@ def elements(pbf: Path, want, geom: str = "center", keys: tuple[str, ...] = (), 
     print(f"  {pbf.name}: {len(out):,} matching elements", file=sys.stderr, flush=True)
     return out
 
+
+
+def _locate(pbf: Path, want_ways: set[int], want_nodes: set[int]) -> tuple[dict, dict]:
+    """Bounding boxes of want_ways and locations of want_nodes, with node locations in a disk-backed index.
+
+    Memory: osmium.IdTracker (and IdFilter on node ids) allocate dense bitmaps over the node id range, ~1.6 GB whatever the
+    state; the default in-memory location index is ~16 bytes a node (GBs for California). Here every node location goes to a
+    temp .nodeidx file next to the PBF (sparse_file_array, deleted afterwards) and only way ids are filtered (smaller range).
+    Runs in a child process: libosmium never closes that file, and Windows deletes it only after the child exits."""
+    import tempfile
+    from concurrent.futures import ProcessPoolExecutor
+    fd, idx = tempfile.mkstemp(prefix=f"{pbf.stem}.", suffix=".nodeidx", dir=pbf.parent)
+    os.close(fd)
+    try:
+        with ProcessPoolExecutor(max_workers=1) as ex:
+            return ex.submit(_locate_child, str(pbf), idx, want_ways, want_nodes).result()
+    finally:
+        Path(idx).unlink(missing_ok=True)
+
+
+def _locate_child(pbf: str, idx: str, want_ways: set[int], want_nodes: set[int]) -> tuple[dict, dict]:
+    import osmium
+    from osmium.osm import NODE, WAY
+    store = osmium.index.create_map("sparse_file_array," + idx)
+    way_box: dict[int, tuple[float, float, float, float]] = {}
+    fp = osmium.FileProcessor(pbf, NODE | WAY).with_locations(store).with_filter(osmium.filter.IdFilter(want_ways))
+    for o in fp:   # sorted file: every node location is stored before the first way; nodes sharing a way id pass too
+        if o.is_way() and o.id in want_ways:
+            pts = [(n.location.lat, n.location.lon) for n in o.nodes if n.location.valid()]
+            if pts:
+                way_box[o.id] = _box(pts)
+    loc = {}
+    for i in want_nodes:
+        try:
+            p = store.get(i)
+        except KeyError:
+            continue
+        if p.valid():
+            loc[i] = (p.lat, p.lon)
+    return way_box, loc
 
 def _box(pts) -> tuple[float, float, float, float]:
     lats, lons = [p[0] for p in pts], [p[1] for p in pts]

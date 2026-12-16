@@ -1,34 +1,15 @@
-"""Region config (regions.json), border clip and the Overpass client for SMALL ad-hoc queries.
+"""Region config (regions.json), area tiles and the border clip (region_at / keep).
 
-The bulk courts / parents / walls extracts read Geofabrik PBFs (osm_pbf.py), not Overpass. Still on Overpass: the court-buildings
-pass, osm_snapshot_diff's verify step and the one-off scripts."""
+No Overpass client any more (2026-12-15: public Overpass asks automated users to run their own server): every OSM extract reads
+the region's Geofabrik PBF (osm_pbf.py) and borders come from the OSM REST API (osm_border.py). The module keeps its old name
+because two dozen scripts import its region helpers."""
 from __future__ import annotations
 
 import json
-import os
-import sys
-import threading
 import time
 from pathlib import Path
 
-import requests
 from rawdir import raw_path
-from useragent import HEADERS
-
-URLS = [  # ordered by observed reliability; the first healthy one wins
-    "https://overpass.openstreetmap.fr/api/interpreter",   # works from the cloud sandbox (2026-12-14)
-    "https://maps.mail.ru/osm/tools/overpass/api/interpreter",   # reachable when the others time out or 403 (2026-11-29); 504 from the cloud 2026-12-14
-    "https://overpass-api.de/api/interpreter",
-    "https://z.overpass-api.de/api/interpreter",
-]   # not added (2026-12-15): overpass.private.coffee and overpass.kumi.systems answer 200 with an HTML "runtime error: open64 ... osm3s_osm_base" page
-if os.environ.get("GITHUB_ACTIONS") == "true":
-    # Automated runs never ask overpass-api.de: since 2026-12-15 it answers automated use with a 502 page asking for a local
-    # instance. The bulk extracts read Geofabrik PBFs (osm_pbf.py); what still calls run() from Actions uses the mirrors.
-    URLS = [u for u in URLS if "overpass-api.de" not in u]
-if os.environ.get("OVERPASS_URL"):
-    # pick the healthy server for this run (comma-separated, tried in order); the built-in list stays as the fallback
-    _pick = [u.strip() for u in os.environ["OVERPASS_URL"].split(",") if u.strip()]
-    URLS = _pick + [u for u in URLS if u not in _pick]
 
 # The covered area lives in regions.json (docs/fork_guide.md). REGIONS: code -> bbox (south, west, north, east),
 # OSM border relation (the real filter; the bbox only bounds the tiles) and border cache file.
@@ -84,8 +65,8 @@ def sql_bbox(xcol: str, ycol: str, region: str | None = None) -> str:
 
 
 def tiles(region: str, lat_step: float = 1.6, lon_step: float = 2.1):
-    """Cover a region's bounding box with tiles small enough for the free Overpass servers.
-    Every query is also clipped to the real state polygon (in_region), so neighbours never leak in."""
+    """Cover a region's bounding box with tiles (extract_osm_walls.py merges its rows per tile). Rows are still clipped to
+    the real state polygon (in_region), so neighbours never leak in."""
     s0, w0, n0, e0 = REGIONS[region]["bbox"]
     out, lat = [], s0
     while lat < n0:
@@ -117,100 +98,6 @@ def tile_touches_area(bbox, area: str) -> bool:
 def keep(lat, lon, area: str) -> bool:
     """True if the point lies inside one of the states allowed for this --area."""
     return region_at(lat, lon) in AREA_REGIONS[area]
-
-
-_HEALTH: dict = {}   # url -> [consecutive failures, time of last failure]
-_HEALTH_LOCK = threading.Lock()
-DEAD_AFTER, COOLDOWN = 3, 300   # skip an endpoint for 5 minutes after 3 failures in a row (2026-12-01: 403/504 mirrors cost ~8 s per tile)
-DEAD_NOW = (502, 503, 504)   # these mark the endpoint dead at once (2026-12-15: mail.ru 504 on every tile)
-
-
-def _alive(url: str) -> bool:
-    with _HEALTH_LOCK:
-        fails, last = _HEALTH.get(url, (0, 0.0))
-    return fails < DEAD_AFTER or time.time() - last > COOLDOWN
-
-
-def _note(url: str, ok: bool) -> None:
-    with _HEALTH_LOCK:
-        _HEALTH[url] = [0, 0.0] if ok else [_HEALTH.get(url, [0, 0.0])[0] + 1, time.time()]
-
-
-DEADLINE: float | None = None   # time.time() after which no request starts or retries (set by --max-minutes)
-
-
-class BudgetExceeded(Exception):
-    """The run's time budget is spent; the tile in flight is dropped and left for the next --resume."""
-
-
-def run(query: str, label: str = "", attempts: int = 4, urls: list[str] | None = None) -> list[dict]:
-    last: Exception | None = None
-    candidates = urls or URLS
-    live = [u for u in candidates if _alive(u)] or candidates   # all marked dead: try them all anyway
-    for url in live:
-        for attempt in range(attempts):
-            if DEADLINE and time.time() >= DEADLINE:
-                raise BudgetExceeded()
-            try:
-                # strict budget: never wait on a response past the deadline (at least 5 s so a healthy answer can land)
-                read_to = min(330, max(5, DEADLINE - time.time())) if DEADLINE else 330
-                r = requests.post(url, data={"data": query}, timeout=(min(15, read_to), read_to),
-                                  headers=HEADERS)
-                if r.status_code == 429:   # mirror's slots full: wait once for a free slot before moving on
-                    time.sleep(20)
-                    r = requests.post(url, data={"data": query}, timeout=(min(15, read_to), read_to), headers=HEADERS)
-                r.raise_for_status()
-                els = r.json()["elements"]
-                _note(url, True)
-                return els
-            except Exception as err:  # noqa: BLE001 - retry on any transport/parse error
-                last = err
-                _note(url, False)
-                status = getattr(getattr(err, "response", None), "status_code", None)
-                # connect timeout, gateway error or a 200 HTML error page (no JSON); a slow READ keeps the normal retries,
-                # since a big tile can time out on a healthy server and fetch_adaptive then splits it
-                if isinstance(err, (requests.ConnectTimeout, ValueError)) or status in DEAD_NOW:
-                    with _HEALTH_LOCK:   # down or overloaded: skip it for COOLDOWN and go straight to the next endpoint
-                        _HEALTH[url] = [DEAD_AFTER, time.time()]
-                    print(f"  {label} {url.split('/')[2]} failed ({err}); skipping it for {COOLDOWN // 60} min", file=sys.stderr, flush=True)
-                    break
-                wait = 8 * (attempt + 1) if attempt + 1 < attempts else 0   # no pause before moving on to the next endpoint
-                print(f"  {label} {url.split('/')[2]} attempt {attempt + 1} failed ({err})" + (f"; retry in {wait}s" if wait else ""),
-                      file=sys.stderr, flush=True)
-                time.sleep(wait)
-    raise RuntimeError(f"All Overpass endpoints failed for {label}: {last}")
-
-
-def _quadrants(b):
-    s, w, n, e = b
-    ms, mw = round((s + n) / 2, 4), round((w + e) / 2, 4)
-    return [(s, w, ms, mw), (s, mw, ms, e), (ms, w, n, mw), (ms, mw, n, e)]
-
-
-def fetch_adaptive(build_query, bbox, label: str, failed: list, depth: int = 0, max_depth: int = 3) -> list[dict]:
-    """Run build_query(bbox). If the public servers time out, retry as four smaller tiles (recursively).
-    Tiles that still fail at the smallest size are appended to `failed` so the caller can report them."""
-    try:
-        return run(build_query(bbox), label, attempts=1)
-    except RuntimeError:
-        if depth >= max_depth:
-            failed.append(bbox)
-            print(f"  GIVING UP on {bbox} after splitting {depth}x", file=sys.stderr, flush=True)
-            return []
-        print(f"  {label}: splitting {bbox} into 4", file=sys.stderr, flush=True)
-        out: list[dict] = []
-        for i, q in enumerate(_quadrants(bbox), 1):
-            out += fetch_adaptive(build_query, q, f"{label}.{i}", failed, depth + 1, max_depth)
-            time.sleep(1)
-        return out
-
-
-def header(bbox: tuple[float, float, float, float], timeout: int = 300) -> str:
-    """Overpass settings line restricting the whole query to a bounding box (south, west, north, east).
-    NOTE: we deliberately do NOT use Overpass `area` filters. Some public mirrors silently return zero
-    elements for them. We fetch by bbox and clip to the real state border locally (in_region)."""
-    s, w, n, e = bbox
-    return f"[out:json][timeout:{timeout}][bbox:{s},{w},{n},{e}];"
 
 
 _BORDERS: dict = {}
@@ -270,29 +157,3 @@ def region_at(lat, lon):
         if s <= lat <= n and w <= lon <= e and in_region(lat, lon, code):
             return code
     return None
-
-
-class Checkpoint:
-    """Per-tile progress file (<out>.progress.jsonl) so a dropped connection or killed run loses at most one tile.
-
-    One JSON line per fully fetched tile. `resume` keeps and reuses the file, `finalize` only reads it, otherwise it starts empty.
-    Rows must carry osm_type + osm_id (they are the dedupe key)."""
-
-    def __init__(self, out: str, resume: bool = False, finalize: bool = False):
-        self.path = Path(out + ".progress.jsonl")
-        self.done: set[int] = set()
-        self.seen: dict[tuple, dict] = {}
-        if (resume or finalize) and self.path.exists():
-            for line in self.path.read_text(encoding="utf-8").splitlines():
-                rec = json.loads(line)
-                self.done.add(rec["tile"])
-                for row in rec["rows"]:
-                    self.seen[(row["osm_type"], row["osm_id"])] = row
-        elif not finalize:
-            self.path.parent.mkdir(parents=True, exist_ok=True)
-            self.path.write_text("", encoding="utf-8")
-
-    def add(self, tile: int, rows: list[dict]) -> None:
-        self.done.add(tile)
-        with self.path.open("a", encoding="utf-8") as pf:
-            pf.write(json.dumps({"tile": tile, "rows": rows}) + "\n")
