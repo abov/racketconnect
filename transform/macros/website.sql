@@ -18,3 +18,10 @@
     else {{ status_col }}
   end
 {%- endmacro %}
+
+{# Trim a website and drop invisible zero-width characters (U+200B-U+200D, U+2060, U+FEFF) that some sources paste into links
+   (Overture: 'http://www.\u200bfoxmeadowtennisclub.\u200bcom'); they make a look-alike host and fail ci/check_new_links.py.
+   Plain replace() only, so it runs on any engine. Empty -> null. #}
+{% macro clean_website(col) -%}
+  nullif(trim(replace(replace(replace(replace(replace({{ col }}, chr(8203), ''), chr(8204), ''), chr(8205), ''), chr(8288), ''), chr(65279), '')), '')
+{%- endmacro %}

@@ -33,8 +33,13 @@ FIELDS = ["domain", "status", "resolved_host", "checked_at"]
 _DEFINITIVE = {getattr(socket, "EAI_NONAME", -2), getattr(socket, "EAI_NODATA", -5), 11001, 11004}
 
 
+ZERO_WIDTH = dict.fromkeys(map(ord, "\u200b\u200c\u200d\u2060\ufeff"))
+
+
 def domain_of(url: str | None) -> str | None:
     """Normalise a website to its bare domain. MUST match the dbt macro website_domain() (macros/website.sql)."""
+    if url:   # same zero-width characters the dbt macro clean_website() drops (staging websites)
+        url = url.translate(ZERO_WIDTH)
     if not url or not url.strip():
         return None
     u = url.strip()

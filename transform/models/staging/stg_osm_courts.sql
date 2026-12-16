@@ -113,7 +113,7 @@ select
     nullif(trim(operator), '')                                as operator_name,
     nullif(cast(courts as varchar), '')                       as courts_count_raw,
     leisure                                                   as osm_leisure_type,
-    nullif(trim(website), '')                                 as website,
+    {{ clean_website('website') }}                            as website,
     nullif(trim(phone), '')                                   as phone,
     nullif(trim(opening_hours), '')                           as opening_hours,
     nullif(trim(case when region in ('MX', 'IS') then concat_ws(' ', addr_street, addr_housenumber) else concat_ws(' ', addr_housenumber, addr_street) end), '') as address_line,   -- Mexico writes street then number (ADR 0034)
