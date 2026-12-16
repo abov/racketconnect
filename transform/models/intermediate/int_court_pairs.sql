@@ -1,6 +1,6 @@
 -- Every pair of courts within `venue_radius_m` metres of each other (both directions), plus pairs of courts inside the
 -- same named school/park/club/golf club that are within `parent_merge_radius_m` (a school's courts a few hundred
--- metres apart are one facility, not several). Matched on the lower-cased name, not the OSM id, because one school
+-- metres apart are one facility, not several; large golf courses / resorts use a shorter radius, below). Matched on the lower-cased name, not the OSM id, because one school
 -- or club is often mapped as several polygons.
 -- Scales to a whole state: courts are bucketed into a grid whose cell is about one radius wide, and each court
 -- is only compared with courts in its own and the 8 neighbouring cells (an equi-join, not a cross join).
@@ -55,7 +55,12 @@ join {{ ref('stg_osm_courts') }} b on b.court_id = pb.court_id
 where sqrt(
           power((a.lat - b.lat) * 110540, 2)
         + power((a.lon - b.lon) * cos(radians(a.lat)) * 111320, 2)
-      ) <= {{ var('parent_merge_radius_m') }}
+      ) <= case when (pa.parent_kind = 'resort_or_other' and pa.parent_area > {{ var('large_resort_parent_area_deg2') }})
+                  or (pb.parent_kind = 'resort_or_other' and pb.parent_area > {{ var('large_resort_parent_area_deg2') }})
+                then {{ var('large_resort_parent_merge_radius_m') }}
+                else {{ var('parent_merge_radius_m') }} end
+  -- a golf course or resort over ~0.3 km2 wraps separate condo/HOA/hotel court sites (Hard Rock Golf Club Riviera Maya chained
+  -- 17 courts over 1.9 km at 400 m, Camelback Golf Club 155 over 4.5 km): there only courts within 150 m share it
   -- a park whose courts belong to different facilities is listed in seeds/parent_merge_block.csv: only the 75 m rule links its courts (ADR 0030)
   and lower(pa.parent_name) not in (select lower(parent_name) from {{ ref('parent_merge_block') }})
 

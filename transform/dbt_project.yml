@@ -499,6 +499,8 @@ vars:
   venue_radius_m: 75   # courts closer than this are treated as the same facility
   address_fill_radius_m: 150   # nearest Overture address point within this distance fills a pin that has no address (inferred)
   parent_merge_radius_m: 400   # courts inside the same named school/park/club closer than this are one facility
+  large_resort_parent_area_deg2: 0.00003   # golf course / resort / hotel bbox bigger than this (~0.3 km2) groups courts only within the radius below
+  large_resort_parent_merge_radius_m: 150
   wall_group_radius_m: 50   # OSM walls of the same type closer than this (a row of handball courts) share one map pin
   wall_venue_link_radius_m: 150   # a wall pin links to the nearest listed venue within this distance (int_wall_venue_link)
   wall_venue_link_name_radius_m: 300   # ...or to the venue named in its near_venue_name within this distance
