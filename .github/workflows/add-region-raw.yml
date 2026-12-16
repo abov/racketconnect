@@ -1,4 +1,5 @@
 name: add-region-raw
+run-name: add-region-raw ${{ inputs.region }}   # ci/region_queue.py matches runs to queue entries by this title
 # By hand: refresh ONE region's raw data in the `raw-data` release, from the current release, so export-venues can build it:
 # Overture places + addresses, a Census border when the OSM one is missing, and the OSM courts, parents and walls (the region's
 # Geofabrik PBF filtered locally, ingestion/osm_pbf.py; no Overpass). For when the extract was not pushed from a local checkout

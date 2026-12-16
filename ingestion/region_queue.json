@@ -1,0 +1,11 @@
+{
+  "_doc": "Regions for .github/workflows/region-queue.yml to run through add-region-raw, one at a time, in order (docs/region_queue.md). An entry is done once an add-region-raw run for it succeeds on or after `since`; after max_tries failures it is skipped and the queue issue says so. Edit on main: add an entry (new `since` to rerun one), remove finished ones whenever.",
+  "max_tries": 2,
+  "queue": [
+    {"region": "WY", "since": "2026-12-16", "overture": false, "osm": false, "geocode": true},
+    {"region": "NY", "since": "2026-12-16", "overture": false, "osm": true, "geocode": true},
+    {"region": "MT", "since": "2026-12-16", "overture": true, "osm": true, "geocode": true},
+    {"region": "SD", "since": "2026-12-16", "overture": true, "osm": true, "geocode": true},
+    {"region": "ND", "since": "2026-12-16", "overture": true, "osm": true, "geocode": true}
+  ]
+}
