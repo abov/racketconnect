@@ -442,3 +442,38 @@ thenationalgolfclub.com  # The National Golf Club, Parkville MO (private club, I
 tiacademies.com  # Tennis Innovators Academy
 towergrovepark.org  # Tower Grove Park (Henry Shaw Tennis Center)
 vettasports.com  # Vetta Sports
+
+# Owner review 2026-12-16 (export PR #1650 list): approved, not covered by #1657/#1658/#1660/#1664
+abcmoralestennis.com
+buckskilltennis.com
+cstclub.com
+evolutiontennisacademy.com
+fscamps.com
+hopkintontennisandswim.net
+hptabr.org
+kingstoncityschools.org
+leecta.com
+lexingtontennisclub.com
+marionindoortennis.com
+mcneese.edu
+nprc.clubexpress.com
+nycgovparks.org
+nyttf.org
+publicindoortennis.com
+quincytennisclub.com
+sippicantennisclub.com
+squashgalaxy.com
+squashoc.com
+synergytennis.com
+tennisatthebarn.com
+tigerbadminton.com
+torview.com
+usopen.org
+uspaddleballassociation.org
+villageofeasthills.org
+wbtclub.org
+westchestertennis.gotennissource.com
+westfordswimandtennis.com
+winnetu.com
+wtawinchester.com
+youthandtennis.org
