@@ -129,6 +129,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 05523c8e4b9b00e9cb71b0bfa3a1b9f5,40.032473,-105.279671,street_only,Farmer's Ditch Path,Boulder,,way/236803063,2026-12-15
 056174571eaf576356351103974fee05,39.731867,-94.242186,street_only,Carol Lane,Cameron,,way/890911065,2026-12-16
 056951b92f694da5edab7b7b1c5ec76d,42.623383,-77.384366,street_only,Pump Track,,,way/1296030113,2026-12-16
+056b59a29dc8ec9bf785a71b1a4020fd,36.393488,-94.198012,street_only,NE Heights Lane,Bentonville,,way/1427022020,2026-12-16
 056f8e654b2d320a3b2daad3c0070965,39.530764,-119.914468,street_only,Shalestone Way,Reno,,way/1449490384,2026-10-16
 05723a6daac2608cf7473f283eee1ada,25.718325,-111.23321,address,Carretera Cd. Insurgentes - Loreto 2,Ligüí,1,way/455637817,2026-11-13
 05760cd1be8edff255129402f1495095,29.07079,-110.999686,street_only,Huapango,Hermosillo,,relation/3963430,2026-11-05
@@ -238,6 +239,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 096da06a1d08fb2d04fa4a9b875c5936,42.292839,-71.816321,street_only,Grove Street,Worcester,,way/88969986,2026-12-16
 096e4951ce5e136c25925949a2719ac3,39.632993,-104.920791,street_only,South Dasa Drive,Cherry Hills Village,,way/207637647,2026-12-15
 097b33b64f421903d4e09cd9c149b6ab,44.772215,-93.340632,street_only,128th Street,Savage,,way/1221219640,2026-12-15
+0995bdf4bd90de85a344ca33115932fe,35.916511,-89.933719,street_only,West McHaney Drive,Blytheville,,way/977737499,2026-12-16
 0999f815615e5a7e1d01081270af096d,49.846311,-119.487824,street_only,Lakeshore Road Recreation Corridor,Kelowna,,way/222892221,2026-12-07
 099b784589a2e2a9811e105add0518a7,48.687672,-123.552254,street_only,Country Club Drive,Area C (Cobble Hill),,node/13164576871,2026-12-07
 099dcc8bb5e878abd47d2d021f5cfccc,39.203909,-94.557319,street_only,Northeast 60th Terrace,Gladstone,,way/516414416,2026-12-16
@@ -252,6 +254,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 09e7a430c736be0015ec1f8cb33e3513,40.869625,-73.791768,street_only,Orchard Beach Boardwalk,New York,,way/1535701779,2026-12-16
 09f34dfa0beb6abf9fd3ed87c9e1fbac,42.046475,-70.683781,street_only,Alden Street,Duxbury,,way/1553942739,2026-12-16
 0a0d5766a7851443d7a42829fdd08216,41.350831,-73.974798,address,21 Morgan Road,Village of Highland Falls,81,node/8788836779,2026-12-16
+0a24bb1ebae6a0017cd875b04661c147,34.734111,-92.284488,street_only,South Chester Street,Little Rock,,way/1462244384,2026-12-16
 0a381f55ae60ac3ab1e505ffd76dd3f6,45.492555,-93.25393,street_only,5th Avenue Northwest,Isanti,,way/1356568403,2026-12-15
 0a3a7ecde481dd83d07307ffee541e25,25.722422,-100.392306,street_only,Venecia,Monterrey,,way/753358796,2026-11-10
 0a46f4396c09c5782c12c6b25c42edbb,40.660022,-73.50399,street_only,Byron Place,Seaford,,way/1524548449,2026-12-16
@@ -268,6 +271,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 0acfccf34d48fedcae78d15e2e8b7ccb,38.799195,-90.526792,street_only,McNair Park Trail,Saint Charles,,way/1206490654,2026-12-16
 0ae538d7b67429bb72b386f713accc46,36.030647,-114.994603,street_only,Union Pacific Railroad Trail,Henderson,,way/164959725,2026-10-16
 0af568f881c33821f86f95ff6222abfe,39.43558,-119.724244,city_only,,Reno,,,2026-10-17
+0b04b2d1bef33d6fa5c0545b76c6eeb2,34.763137,-92.384673,street_only,Butler Park Walking Trail,Little Rock,,way/583565754,2026-12-16
 0b1264ec56c4cdbf78af2130bdee4f1e,39.616205,-105.037523,street_only,Morning Glory Lane,Littleton,,way/775145896,2026-12-15
 0b2b45994543bb121777d7fd95c4abf2,47.145539,-122.075872,street_only,Foothills Trail,,,way/270477364,2026-11-02
 0b521dd1b7fbde9fea4d49eba930e330,42.199904,-121.735021,street_only,A Canal Trail,Klamath Falls,,way/271675074,2026-11-18
@@ -359,6 +363,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 0e20d839d146587fbe31e4fc450c6827,45.521533,-92.980493,street_only,Cougar Trail,North Branch,,way/1296511661,2026-12-15
 0e2640219d4acf871fe12f1f2893a227,20.017732,-98.636779,street_only,Calle Santos Degollado,Epazoyucan,,way/704169332,2026-11-10
 0e2c763baf6f70c02ef8c2c1e221d3dd,40.805364,-105.579052,street_only,Fox Acres Country Club Boundary,Red Feather Lakes,,way/453281847,2026-12-15
+0e4098cff50ec8d2bb7be80bdf118afc,34.382378,-92.824949,street_only,Division Street,Malvern,,way/1219652616,2026-12-16
 0e420583b04a9e39bd928eadb1905b3b,36.277871,-115.159829,street_only,Silent Sunset Avenue,North Las Vegas,,way/545928451,2026-10-16
 0e540466248249f426174d92b78eefa1,42.553871,-79.14566,street_only,Beach Avenue,Sunset Bay,,way/1206678562,2026-12-16
 0e552eb648d5fc3adf59d9f9245c4111,36.134138,-115.196588,too_far,,Las Vegas,160,way/130676186,2026-10-16
@@ -396,6 +401,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 0fa855a4cffe5bea3eb7ea5ea509a22a,33.017093,-117.142118,street_only,Christopher Ridge Terrace,San Diego,,way/964704644,2026-10-16
 0faa3ca13ab8bd3bbd18513693fae7b7,42.905044,-78.837039,street_only,Martin Luther King Jr. Tribute Plaza,Buffalo,,way/139778072,2026-12-16
 0fb03b67ead8d55a8300fdd01a2ec682,19.426499,-99.1581,address,Calle Dinamarca 62,Ciudad de México,16,node/8412548917,2026-11-10
+0fc45425dc3260df1aa8af5751e99ea5,35.838415,-90.682445,street_only,Red Wolf Trail,Jonesboro,,way/1462495519,2026-12-16
 0fcf96b96b8eff1f8a4e2f0eec4d3108,33.868631,-118.297482,address,1301 West 182nd Street,Gardena,123,way/879110675,2026-10-16
 0fd0185774c9fbe09f4cc24a9d7b2aad,49.214594,-122.576487,address,23241 117 Avenue,Maple Ridge,24,way/1093649002,2026-12-07
 0fd975f3b87e0206e53ff25774206ffb,42.760579,-71.044608,street_only,Nettleton Avenue,Haverhill,,way/199130500,2026-12-16
@@ -433,6 +439,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 1092b6efaeaa71ab9dc81820cb86311a,44.344682,-106.704066,street_only,Peloux Bridge,Buffalo,,way/785633971,2026-12-16
 10a5d21fdcb95ac536f1f29e55dcbbf3,33.54649,-112.17594,street_only,West Orangewood Avenue,Glendale,,way/1161243328,2026-11-10
 10b42adf71a9169fd2749950192725bd,19.395111,-99.289527,address,Avenida Jesús del Monte 44,Jesús del Monte,16,node/7917208983,2026-11-10
+10b8b854a2ac9ac3097f35b5aa65fd46,34.779452,-92.380488,street_only,Charter Oak Drive,Little Rock,,way/999216512,2026-12-16
 10bcb21bbb3c21b0d0b980e5b1377ccb,19.120821,-98.804335,street_only,Jaime Nunó,Ayapango,,way/681958588,2026-11-10
 10cad53e31a5d09b652f61d406bae249,19.510924,-99.208371,street_only,Calle Herreros,Ciudad de México,,way/1472728810,2026-11-10
 10e8abcf72ef94cad2f549ef0b69c8bd,20.767304,-103.395847,street_only,Avenida Río Blanco,Zapopan,,way/155025047,2026-11-10
@@ -534,6 +541,8 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 145b0e85cf3514e29ac8f8cba1364ea0,39.737512,-105.13884,street_only,Wide Acres Road,Applewood,,way/802057854,2026-12-15
 145f3927087b712d5ccda0994c3c28e1,42.101245,-76.084357,street_only,West Wendell Street,,,way/1510533914,2026-12-16
 146169592f72dbd4ffc45646f1551ec2,42.546012,-71.300213,street_only,Cobblestone Way,Billerica,,way/607183358,2026-12-16
+1464de7db05e75bdd533d54f6610b9d8,34.765711,-92.381992,street_only,Old Forge Drive,Little Rock,,way/673661676,2026-12-16
+147ab899425dcf7295eab703c9a7f85a,36.192786,-94.55973,street_only,West Valley Drive,Siloam Springs,,way/1219649332,2026-12-16
 14862dfaec28caa060b42b92b228910a,30.520162,-90.401013,street_only,Oakcrest Lane,Tallow Wood,,way/366029890,2026-12-16
 148912959bdb0095238b02cebc1c0eda,41.033119,-73.673385,street_only,Arbor Drive,Village of Rye Brook,,way/1502934514,2026-12-16
 149bf9d7ccbe78b79e6bc667f8dfc40b,41.65267,-73.697617,street_only,Tymor Park Road,,,way/469768375,2026-12-16
@@ -721,6 +730,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 1beb4e792e6bb25af3ad88982f801458,38.521639,-90.397865,street_only,Birdhaven Lane,Sunset Hills,,way/250880312,2026-12-16
 1beda220f91f339cab0c0ee8e6fbb638,45.230278,-92.761769,street_only,197th Street North,Scandia,,way/1449798369,2026-12-15
 1bedf0bcd06cc58abd0454c24ec1aca4,35.313976,-120.850085,street_only,Rosina Drive,Cuesta-by-the-Sea,,way/315972338,2026-11-11
+1befa7e033830ea20d13e8f35181bdf9,36.409482,-90.591269,street_only,West 9th Street,Corning,,way/1221598048,2026-12-16
 1bf406e675c8d2d8a26e6285f126f52c,53.850405,-122.765316,street_only,Malaspina Avenue,Prince George,,way/1052133982,2026-12-07
 1c02b3468a854d1ca6381c0cb401eff4,19.248186,-103.700784,street_only,Calle del Estudiante,Colima,,way/1188737844,2026-11-10
 1c1f6cde9e969de615607c19c3200335,46.730316,-93.963208,street_only,County Road 1,Emily,,way/1167792748,2026-12-15
@@ -732,6 +742,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 1c54e9b8524f09bdd0dfba45b97fd643,49.106607,-121.980662,street_only,Janis Street,Chilliwack,,way/1432210182,2026-11-26
 1c66055b127f782c9441ae18a231850b,42.815022,-73.909258,street_only,The Plaza,City of Schenectady,,way/71902156,2026-12-16
 1c6b6cce05c2b23271d471d8765f2fab,36.032757,-115.144167,street_only,Auburn Leaf Street,Enterprise,,way/1560289248,2026-10-16
+1c74f9772dfc391d9cc99f0c0d416984,36.101995,-94.158214,street_only,West Augusta Drive,Fayetteville,,way/507865874,2026-12-16
 1c821e7099f97bbb06e4d0fe9d33dba8,49.894281,-119.496427,street_only,Rhapsody Plaza,Kelowna,,way/223159432,2026-12-07
 1c910f96a94d715405cc182a91410799,32.648857,-115.403308,street_only,Boulevard San José,Mexicali,,way/1569285480,2026-11-13
 1c9259caa9e2490d117ba73cffb9e79b,19.629288,-99.328696,street_only,Circuito Potrero,Ciudad Nicolás Romero,,way/710725069,2026-12-11
@@ -783,6 +794,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 1e02c86ea0c6a89336a8d7f775d17e0a,32.486815,-116.983743,street_only,Boulevard Salvador Rosas Magallón,Tijuana,,way/708941265,2026-11-05
 1e2351ef723ec5492dfb9eb38e6c2673,19.296954,-99.193604,no_match,,Ciudad de México,,way/885735724,2026-11-10
 1e27fabe75260da2ae39276025ca90b7,42.957946,-74.368342,street_only,Fonda Fultonville School,Village of Fonda,,way/859924746,2026-12-16
+1e382a463b10fe2649bd76b34e03b61e,35.069473,-92.46719,street_only,Crosspoint Road,Conway,,way/1300784100,2026-12-16
 1e3d107e07e69a3172a23c516426e425,42.782988,-74.015198,street_only,Sabre Drive,Town of Rotterdam,,way/137877187,2026-12-16
 1e3dd1f1854f5ce6ea7c710597a9cc73,34.434505,-118.519442,street_only,Bouquet Canyon Road,Santa Clarita,,node/13422190034,2026-10-16
 1e3ee2b13c1428467fb55b8fc7a11da5,40.661758,-73.744461,street_only,232nd Street,New York,,way/1226789506,2026-12-16
@@ -838,6 +850,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 202b4e3060fb50760cafea61be8877b7,45.013026,-93.344601,street_only,Lowry Terrace,Golden Valley,,way/662144742,2026-12-15
 20300f9c19ce5565e49c8ed8b813bafe,40.933358,-73.863354,street_only,Cross County Parkway,City of Yonkers,,way/830101952,2026-12-16
 20322a06bb3f7c561c583b949c9d1a47,47.66878,-117.16573,street_only,East Boone Avenue,Spokane Valley,,way/371608259,2026-11-18
+204d72dc2154c88ba437cf16ffda889e,34.728097,-92.347647,street_only,Lakeshore Drive,Little Rock,,way/683916842,2026-12-16
 2050fbd10af5c1c97f1810b2dc7a7e57,49.028388,-116.46218,street_only,16th Street,Area B (Goat River Valley),,way/1430710812,2026-12-07
 205d215dce69fbc556f92f7bbfac2cae,41.145352,-104.821149,street_only,Warren Avenue,Cheyenne,,way/537273636,2026-12-16
 207782a6d6dd8686c8bebfd10c62bcc7,48.439856,-123.512219,address,3024 Jacklin Road,Langford,0,node/8677738325,2026-12-07
@@ -874,6 +887,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 21a334a4dad5185f8515c85aa64701c1,34.013178,-117.353472,street_only,Garner Road,Riverside,,way/664055442,2026-10-16
 21a36b8ac23613fabd81d6de352775e9,34.071562,-118.445373,street_only,Bruin Plaza,Los Angeles,,way/422876578,2026-10-17
 21a4acf4f77ae7c0351871f127e0ae92,44.908776,-123.111859,street_only,Country Club Drive South,,,way/296591775,2026-11-18
+21a9100d18af8b8c829db21e2378a019,34.776123,-92.381067,street_only,Charter Oak Drive,Little Rock,,way/626048723,2026-12-16
 21a961dad15fe5b03c97baf5ba7ebc75,49.18421,-122.872894,street_only,100 Avenue,Surrey,,way/1526219934,2026-12-07
 21b43cecd1bdd7a05a9d85b09d4fa68a,26.927956,-101.42346,street_only,Avenida de la Salle,Monclova,,way/547744535,2026-12-11
 21b770cb1229de27dd72ab4e323c6adc,19.477514,-99.104349,street_only,Calle Pelícano,Ciudad de México,,way/32999412,2026-11-10
@@ -891,19 +905,24 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 225689afe5e4b0dc66e5efe25620cb12,41.337645,-73.685024,street_only,East Hill Drive,Heritage Hills,,way/1300792755,2026-12-16
 22585550ee924165dcd7739fb09f2f2a,42.259112,-70.984406,street_only,Barbour Terrace,Quincy,,way/587769528,2026-12-16
 225ea96507cdf9a0a8777e62dd52dcee,37.275189,-107.884333,street_only,Animas River Trail System,Durango,,way/1516684555,2026-12-15
+226aaa880527cc7f3950546d819abe53,33.571301,-92.821597,street_only,Sanders Street Southeast,Camden,,way/1433892680,2026-12-16
 226c9e260f84fb97032553cd9f99f58c,20.64602,-103.43281,address,Calle Volcán Barú 1200,Santa Ana Tepetitlán,5,node/7711202530,2026-11-10
 227179fc7ec37eacfcca988e27c9a198,42.85374,-73.724347,street_only,Harris Road,Town of Halfmoon,,way/143476366,2026-12-15
+22979ae4d8b6089f8662e46c3fb2bb79,35.163388,-90.197869,street_only,Balfour Road,West Memphis,,way/670508902,2026-12-16
 229d1feb47cb5d90d92da4569d7159dc,42.594429,-72.588612,street_only,Stevens Street,Greenfield,,way/901645761,2026-12-16
 22a034b74c58f1ff09dcd36556912fb6,16.766238,-99.773745,street_only,Boulevard Barra Vieja,Acapulco,,way/981355481,2026-12-11
 22a2b98d4b4478076e4de6c374a55bec,38.213174,-90.39607,street_only,South Mill Street,Festus,,way/1474900114,2026-12-16
+22a3a68c0fb589aef9092c4ccbe38d67,36.366014,-94.193015,street_only,North Micromobility Promenade,Bentonville,,way/1248632773,2026-12-16
 22af4d603cd8c1151004d5a14e5fd0cf,33.593155,-117.202586,street_only,Saint Raphael Drive,Murrieta,,way/1251828384,2026-11-11
 22b492d31d1e003622650266a9119259,45.39851,-122.68733,address,17525 Stafford Road,Lake Oswego,0,way/1409834170,2026-11-10
 22b84f62e5f39b883574029c9e3b4a25,39.115861,-93.170869,street_only,East Vest Street,Marshall,,way/1144257731,2026-12-16
 22c9e34c1513004cd7c0c1e37f1e579a,43.098795,-79.015167,street_only,Packard Court,City of Niagara Falls,,way/518118494,2026-12-16
 22cdf9f5785ff356bad98e4aeba9c1c2,39.788809,-104.894057,street_only,East 50th Avenue,Denver,,node/5191165842,2026-12-15
+22d0a7bbcec2a9b9b57ad0eaf25d1733,34.774746,-92.396162,street_only,Shenandoah Valley Drive,Little Rock,,way/1236295744,2026-12-16
 22d2a1f2978f95b77c67f009fe63d9dd,36.058757,-115.055781,street_only,Grimsby Avenue,Henderson,,way/483991277,2026-10-16
 22dd8123befcec634d7278de598dcbf3,39.983022,-104.829536,street_only,Miller Avenue,Brighton,,way/85775749,2026-12-15
 22e5b66148518ec81b5a5ab0cab21fe0,45.532612,-94.190186,street_only,23rd Street South,Saint Cloud,,way/1223115599,2026-12-15
+22ebda44e3e79c6ed7769e2dd3547fd7,36.334776,-94.236567,street_only,Southwest Bright Road,Bentonville,,way/1546869014,2026-12-16
 22ef3ebaa4424eb286ab6e1d92aa7d45,45.528991,-122.578299,address,8219 Northeast Glisan Street,Portland,0,way/368543075,2026-11-02
 22f15e3e37b8e155d1e7b180f29f4434,40.608377,-74.159487,street_only,Leona Street,New York,,way/285982134,2026-12-16
 22f89297b8e7cb339eba8a8fd17e568a,21.381038,-157.784955,street_only,Kamehameha Highway,East Honolulu,,way/547414729,2026-11-02
@@ -933,6 +952,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 238ab48c68a1a9ded6907587378633e5,20.602675,-87.094578,street_only,Teatro,Playa del Carmen,,relation/21892938,2026-11-10
 23a30d1588127b9087c89302e54da18f,21.283873,-157.823122,street_only,Laʻau Place,East Honolulu,,relation/16277506,2026-11-04
 23a42eb532ec457397d21a94942eee35,47.299705,-122.404945,address,4818 Nassau Avenue Northeast,Tacoma,0,node/5857019724,2026-11-04
+23aed546d612469a285e41863052a4e2,33.67288,-94.144616,street_only,Gordon Drive,Ashdown,,way/1472127158,2026-12-16
 23bb18c211bd1359c5a1be47cc35839b,44.684529,-73.478001,street_only,Cornelia Street,City of Plattsburgh,,relation/13528693,2026-12-16
 23c3a20283e019569fab6b47bb761717,44.144585,-93.998573,street_only,Bunting Lane,Mankato,,way/510968150,2026-12-15
 23e5593a25d4f66c81fadb4e70d852bd,38.771761,-121.381798,street_only,Summerfaire Drive,Roseville,,node/9366155145,2026-11-10
@@ -1016,6 +1036,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 25e401cfff1c48691e32e48fb1dce218,45.113322,-93.394284,street_only,6th Avenue Southeast,Osseo,,way/1298682992,2026-12-15
 25ebdfbfe0f11c1c1ff684e1d081533a,42.806127,-112.37263,street_only,Veterans Memorial Highway,Pocatello,,way/541454847,2026-11-25
 25f338fca14510c3bae4725de44d5fb2,37.238998,-93.319958,street_only,North Park Avenue,Springfield,,way/1432347905,2026-12-16
+25f731c5d8f1f4e4085e3885f80da260,34.904265,-91.204154,street_only,West 6th Street,Brinkley,,way/134265665,2026-12-16
 2606af4c973106e600f4be654c9a01c7,38.931608,-94.495561,street_only,Skiles Avenue,Kansas City,,way/1471507681,2026-12-16
 26081256a59aa7f6773c101a8c6c6bf8,44.06368,-93.200771,street_only,Bixby Road,Owatonna Township,,way/1192423099,2026-12-15
 260da60d745f1d86e3516071409494c6,19.493373,-99.128569,street_only,Pista de Atletismo Deportivo Miguel Alemán,Ciudad de México,,way/397900552,2026-11-10
@@ -1040,6 +1061,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 26b7a0b7f02cf2dae2c12121c617224d,42.372572,-71.181621,street_only,Marion Road,Watertown,,way/1000679303,2026-12-16
 26b7a83481681847838fd2af960f6d5d,42.984572,-74.295059,street_only,North Loop Road,,,way/1507931410,2026-12-16
 26bb68cc6ae0863c045afdcc5a617326,47.337287,-93.798217,street_only,6th Avenue Northwest,Deer River,,way/1296672004,2026-12-15
+26da9a9a1c45a49a6709d39d2f94e67f,35.299972,-93.139065,too_far,,Russellville,616,way/951989507,2026-12-16
 26e781e78b7189116e8f7e70a9241d7d,38.662979,-120.980438,city_only,,Cameron Park,,,2026-10-17
 26f6c365cbbfe41f1eed6e6b3c179b44,39.569965,-105.1073,street_only,West Chatfield Avenue,Ken Caryl,,way/137070278,2026-12-15
 26fbb503ee1c4f87911bda54bb8f34d3,45.044235,-93.775434,street_only,State Corridor Refuge Trail - Wilkie Unit,Delano,,way/1475665269,2026-12-15
@@ -1077,6 +1099,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 284c0c795ab7fbdbd7b69be64c4cefe5,34.918096,-117.936722,street_only,Doolittle Parkway,Wherry Housing,,way/546452138,2026-10-16
 284c31cfb6fa2be13bccca1db2d98a74,19.514425,-96.914612,street_only,Prolongación Adolfo Ruiz Cortines,Xalapa,,node/4492663575,2026-11-10
 28547b9464108e9b786a1e5c5bde3480,29.879422,-90.110616,street_only,Belle Terre Road,Marrero,,way/1443733147,2026-12-16
+2859c4ab4dbaf136c30215385954d5c1,33.565052,-92.827473,street_only,Carnes Park Drive Southeast,Camden,,way/1472815659,2026-12-16
 287bd7860ba62b8d49828ddbb7b54823,35.327362,-120.738884,street_only,Access Road,,,node/12207694913,2026-10-16
 287d4b9ff39186e9fa233e1bff13719a,42.412406,-72.092693,street_only,Old Coldbrook Road,Barre,,way/1115259507,2026-12-16
 2887c9111095e15ab45ce5bda7d94f8b,21.105288,-86.839612,street_only,Ciclovía Av. Colosio,Cancún,,way/899551404,2026-11-10
@@ -1111,6 +1134,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 29b122fe88ea4ea98e27a86c34ac7edc,44.947329,-93.342379,street_only,Minnetonka Boulevard,Saint Louis Park,,way/1223118591,2026-12-15
 29b3cfc4ce7dc2c38755321eafa46aad,39.564152,-119.77029,address,3530 Sullivan Lane,Reno,72,way/1081564358,2026-10-16
 29b5cb353bf184d6c9166d2b9e3be1c6,34.125968,-117.73841,street_only,Webb Cross Country Course,Claremont,,way/1125276311,2026-10-16
+29b82020f45d38f7353bea5c7b34808b,36.332394,-94.224461,street_only,Citizens Park Trail,Bentonville,,way/751973526,2026-12-16
 29c33c47da129522c693a4fde0a1ebcd,36.182814,-115.290109,street_only,Trophy Hills Drive,Las Vegas,,way/1307551080,2026-10-16
 29d12b1065e7cf32951f288937974e81,40.55385,-74.199214,street_only,Lombard Court,New York,,way/1128379662,2026-12-16
 29d2a6efa935900d3be0053d2b77dbea,45.049328,-93.13892,street_only,West County Road E,Shoreview,,way/1221223003,2026-12-15
@@ -1161,6 +1185,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 2b304d7ea295145b8e54e55c80a64380,41.358388,-74.272636,street_only,Vadala Road,East Chester,,way/141646202,2026-12-16
 2b42f851042845a80e031904505dccfd,42.93024,-112.461167,street_only,Calloway Drive,Chubbuck,,way/1528913348,2026-11-25
 2b50510c075b6a83046965e05e9c524f,44.988494,-93.187657,street_only,West Hoyt Avenue,Falcon Heights,,way/1221445675,2026-12-15
+2b577e204d601c21db74f8a8278c6789,34.484073,-93.101231,street_only,Family Park Road,Hot Springs,,way/1313595544,2026-12-16
 2b5e41b2c1713cc3f892311b7f4c73b3,38.088315,-122.161793,street_only,Benicia Community Park Loop,Benicia,,way/179780222,2026-10-16
 2b602a6ce5d9112779091bb354208f24,43.278262,-73.65619,street_only,Beechwood Drive,Fernwood,,way/469270197,2026-12-16
 2b7105f7130c1648c5244b75d94d6fc3,32.756095,-97.420558,street_only,Westworth Boulevard,Westworth Village,,way/28320368,2026-11-12
@@ -1274,6 +1299,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 2f55631578062caaaeed1c3e0272ff72,19.939849,-155.869959,street_only,South Kaniku Drive,,,way/239841712,2026-11-02
 2f5819163e9711ec3889330b165d209c,33.749882,-117.904642,street_only,South Fairview Street,Santa Ana,,way/1415673310,2026-11-11
 2f59b67d58a2bad1ed7d1779ddd65b8e,43.96439,-75.877675,street_only,Shippee Drive,City of Watertown,,way/1528426731,2026-12-16
+2f64c4f860aed1180171dc590a0b8baa,36.047166,-94.236937,street_only,North Broyles Street,Farmington,,way/1094005375,2026-12-16
 2f69c90d1adc9566a3d0da22206aa43e,41.107296,-104.821332,street_only,Carol Ann Way,Cheyenne,,way/1346902066,2026-12-16
 2f6b4e5029d63031a7b7883d18c5e19c,34.083206,-117.19719,too_far,,Redlands,283,way/242902709,2026-10-16
 2f6b4eb4a356799df242bf224589374b,19.373889,-99.163212,address,Avenida Universidad 767,Ciudad de México,3,node/4067931781,2026-11-10
@@ -1299,6 +1325,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 300d6b8cf83889fd518416f6fe762a98,44.947387,-93.007184,street_only,Burns Avenue,Saint Paul,,way/1544711064,2026-12-15
 3012d0d685c707d3984083936cf6add1,18.849632,-99.220932,street_only,Privada Bugambilias,Temixco,,way/515089835,2026-11-18
 30170fae9e1c17856e3c835a1d2019d4,42.619711,-71.806789,street_only,Kyle Road,Fitchburg,,way/1041586439,2026-12-16
+30233011658646c30c5bb1765567f278,36.187572,-94.54779,street_only,West Benton Street,Siloam Springs,,way/1472111085,2026-12-16
 3024b188fbb6fc88825ccc5519353cb6,32.836785,-96.801028,street_only,Mockingbird Lane,Highland Park,,way/1442515137,2026-11-12
 3025cbbcd74e7c26c1dfb86b5ba83afd,40.904882,-73.402781,street_only,Beach Drive,Village of Huntington Bay,,way/1449874595,2026-12-16
 302865732e34fb21782dd62f826422c0,44.993936,-93.385854,street_only,Wisconsin Avenue North,Golden Valley,,way/1223119472,2026-12-15
@@ -1315,6 +1342,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 308218da54ac05a3f4db08d8ee25c768,44.732238,-93.266596,street_only,Oakland Avenue,Burnsville,,way/201706343,2026-12-15
 3090bad624de526f7cf0b0eea218da62,45.073152,-93.16807,street_only,North Snelling Avenue,Arden Hills,,way/285098495,2026-12-15
 30925d8e117097b8c073af0ad0698c69,21.276258,-157.790964,street_only,21st Avenue,East Honolulu,,way/842894569,2026-11-04
+30a3d183f5ad231f7e70085488270f9c,35.914827,-92.657086,street_only,Civic Center Drive,Marshall,,way/1306225202,2026-12-16
 30a83903a2d20ef8bc0c8d1fa9580e7f,44.902468,-93.362558,street_only,Warden Avenue,Edina,,way/295176941,2026-12-15
 30ab6e08dec282a43055999a935585a5,45.00024,-93.149585,street_only,Ryan Avenue West,Roseville,,way/1279781383,2026-12-15
 30acf810b2d90c814ea84df415f9271e,19.401896,-99.208965,address,Avenida Constituyentes 583,Ciudad de México,57,node/7914150514,2026-11-10
@@ -1325,6 +1353,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 30bc9a281f14962843ddfbdc58398664,49.344605,-123.150155,street_only,Chartwell Drive,West Vancouver,,node/311909821,2026-12-07
 30cfd0b1e122687aa591fe8792df59c8,38.563398,-90.501966,street_only,Golden Oak Court,Twin Oaks,,way/326840703,2026-12-16
 30dc5122e90da5e9df46de5ecc0877dd,42.813061,-77.807407,street_only,Avon Road,Village of Geneseo,,way/140540270,2026-12-16
+30e53adaecd9cb0c105199d1407a1925,36.04871,-94.159086,street_only,Walker Park Trail,Fayetteville,,way/1472110201,2026-12-16
 30e5eb483d90f87c52bb47d443a6f5e6,32.624539,-115.452262,street_only,Boulevard Lázaro Cárdenas,Mexicali,,way/193740400,2026-11-05
 30eb77a3e4c0370ea33ff553d7b57587,39.533509,-119.823486,street_only,University Terrace,Reno,,way/1449566796,2026-10-16
 30fcd5238bfab7565c49e073d6210a44,19.707351,-101.182406,street_only,Calle Antonio Chávez Sámano,Morelia,,way/1322338533,2026-11-10
@@ -1339,6 +1368,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 3158519ff6c921bfba229a26ff70dde3,39.71928,-105.074794,street_only,O'Kane Park Trail,Lakewood,,way/1549788492,2026-12-15
 315ff220bc25eb77d92075cfb5aa9562,39.168487,-119.758773,city_only,,Carson City,,,2026-10-17
 316c39fb11e62a62a08d1706340180dc,23.06705,-109.696294,street_only,Avenida Centenario,San José del Cabo,,node/9489628950,2026-11-13
+317009ad1b7eb90880b04e288d9c32c6,35.451147,-94.344205,street_only,City Park Road,Van Buren,,way/624291529,2026-12-16
 317ba131bb378ca4d72887fd7ae7319c,39.222021,-106.925558,street_only,Club House Drive,Snowmass Village,,way/232175410,2026-12-15
 317f55fb3d7385911c1098868b39534b,44.866843,-93.461248,street_only,Fairway Drive,Eden Prairie,,way/810850536,2026-12-15
 317fcd27b39ac6681b12f16147b59845,40.897578,-73.817617,street_only,Imperia Drive,Village of Pelham Manor,,way/1516367266,2026-12-16
@@ -1419,7 +1449,9 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 3457fc779c95e134ffc7bfc9d473ea43,42.335453,-77.661723,street_only,Adsit Street,City of Hornell,,way/1206033834,2026-12-16
 34582205810842079c14d1ec327db64c,43.042694,-76.615466,street_only,Blauvel Drive,,,way/1299877433,2026-12-16
 345a27c77ffdecf3c3d712d0a4bb4d5c,37.644342,-122.108309,street_only,Stone Court,Hayward,,node/12994599561,2026-10-16
+34671902aed41da26a93395f274a4f89,36.159766,-92.994698,street_only,Peach Street,Valley Springs,,way/1475087829,2026-12-16
 3467541034be856801c555fe4a8dbd92,38.605344,-90.357619,street_only,Bell Avenue,Webster Groves,,way/995061993,2026-12-16
+346bda254733d56d1833eaf5a51e7ea4,35.279443,-93.124032,street_only,Born Learning Trail,Russellville,,way/778937094,2026-12-16
 34774abbcdcc1daadd38bf5f5ceac805,31.267477,-92.488924,street_only,Discovery Circle,Alexandria,,way/1469238180,2026-12-16
 347843c0aa99b4fa9f554fe3f1990f44,41.452563,-70.559483,street_only,Wamsutta Avenue,Oak Bluffs,,way/1485893917,2026-12-16
 347e907c9737f1b2ef212532f23d8b1f,41.77725,-70.044171,address,3057 Main Street,Brewster,9,way/212192925,2026-12-16
@@ -1464,6 +1496,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 35c181320b6702367686a96340d877cb,20.633785,-87.067238,street_only,5 Avenida Norte,Playa del Carmen,,node/14304837373,2026-11-18
 35cf09b090363509463810ac0394d97e,19.620956,-99.244316,street_only,Circuito Bosques de Bolognia,Cuautitlán Izcalli,,way/220554397,2026-11-10
 35d6dd68ac30468961d6d898444ee22b,40.389073,-105.100976,street_only,South Tyler Avenue,Loveland,,way/1580279001,2026-12-15
+35da625178c72bedf67ba863035eedbb,35.311919,-94.290167,street_only,4th Avenue,Fort Smith,,way/1525889830,2026-12-16
 35fce1fbce763b0f6e2379f2d801b993,36.288904,-115.262046,street_only,Elkhorn Road,Las Vegas,,way/1240812597,2026-10-16
 360900027399d5330b13bf0a0cb54b97,25.71513,-100.315714,street_only,Avenida Don Luis Garza Sada,Monterrey,,way/124656603,2026-11-10
 36287377af8a98be56f41561c96fbbbe,21.09666,-86.84458,street_only,Avenida de los Colegios,Cancún,,way/167542138,2026-11-10
@@ -1504,6 +1537,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 37a1834e71979662f2ec497cf0499764,41.397296,-73.611963,street_only,Stone Ridge Road,Village of Brewster,,way/1248256845,2026-12-16
 37b24c12b8a31ce0dfdb75b83fd15f32,43.060986,-77.516462,street_only,Mendon Road,,,way/456447991,2026-12-16
 37bc9519a1ec03587418c81edd938100,41.850265,-74.13233,street_only,Traffic Circle,Stone Ridge,,way/138976925,2026-12-16
+37d21d6274962df905921e5fe784408f,35.353637,-94.349841,street_only,Rogers Avenue,Fort Smith,,way/592512693,2026-12-16
 37d711253c12c97d0a636babe5263a94,39.635799,-106.40702,street_only,Gore Valley Trail,Vail,,way/224258665,2026-12-15
 37d7beffc99e1a4a4eba6aa48ef3fb3f,37.316778,-121.811257,street_only,Meadowfair Park Pathway,San Jose,,way/360785975,2026-10-16
 37dd472747e4b5c3a20d20ba2d71ff3d,19.276387,-99.004093,street_only,Calzada Reforma Agraria,Ciudad de México,,way/106093084,2026-11-10
@@ -1511,6 +1545,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 37e413c96cba46f76d2d2a32f99fac37,49.224338,-123.007284,street_only,Silver Avenue,Burnaby,,node/8997357823,2026-11-26
 37e559673f191f3af065117c754a549c,32.692253,-114.024385,street_only,East County 9th Street,Noah,,way/1447038511,2026-11-04
 37ebfde92dadf0cf1c1c22cb6c4d5420,48.380755,-123.533245,street_only,Happy Valley Road,Metchosin,,way/1550942209,2026-12-07
+37f52983c0ed48ee09b2942d0f6ff8da,33.638551,-91.404582,street_only,North 3rd Street,McGehee,,way/1462245092,2026-12-16
 37fd01e785478e1c80137729f9fa393e,41.202192,-73.566898,street_only,Fox Run Road,Town of Pound Ridge,,way/1508639441,2026-12-16
 380576ccdadb9701dbf40203c2ffb6e1,31.537264,-96.522568,street_only,County Road 412,Groesbeck,,way/496012217,2026-11-12
 380b3479cf79ceb7f3ba43ca4a78c519,19.345124,-99.187834,address,Avenida Insurgentes Sur 2140,Ciudad de México,0,way/524186702,2026-11-10
@@ -1542,6 +1577,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 391123cbd6d5212f6a91eb52b990aa10,44.750452,-93.330617,street_only,Glendale Road,Savage,,way/272302776,2026-12-15
 3919afb1d7a61795711cb61269bec58c,46.603466,-94.192481,street_only,Pelican Trail,Pelican Township,,way/581681080,2026-12-15
 391ce9350d9a9f6c6c3d459cecd4b1af,40.76889,-73.718893,street_only,Vanderbilt Drive,Village of Lake Success,,way/613207303,2026-12-16
+39209c46d7b7f1fb430792468c16b26a,34.421625,-91.70563,street_only,Main Street,Humphrey,,way/628663068,2026-12-16
 392fbbcfdcabed700cd877a0be7c4547,44.933809,-93.123559,street_only,Saint Clair Avenue,Saint Paul,,way/1293948386,2026-12-15
 39343c0e51c739c1bcc7bacd6e1398d2,30.037167,-90.235519,street_only,44th Street,Kenner,,way/532818771,2026-12-16
 3935963cc0fd739228057347ee959512,38.939931,-92.367743,street_only,Oxford Drive,Columbia,,way/1377803460,2026-12-16
@@ -1564,6 +1600,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 39ffab0a306c0f0cdfa6e0ad382e0aa7,29.45996,-98.68172,street_only,Hyatt Resort Drive,San Antonio,,way/1326293529,2026-11-12
 3a005cd200d83bb3c82afc3d7adca767,37.085325,-94.503643,street_only,Southeast Murphy Boulevard,Joplin,,way/377406722,2026-12-16
 3a0433b2d11700410d674e150b199b18,34.411233,-119.51541,street_only,Franklin Trail,Carpinteria,,way/942792451,2026-10-16
+3a108cba13dd70a027a10cc62300d30b,33.608367,-91.214058,street_only,Linda Street,Arkansas City,,way/1524720656,2026-12-16
 3a188e5ec0e8daa86b09ce68383b2364,19.605419,-104.444196,street_only,Prolongación Aldama,La Resolana,,way/1376873227,2026-11-10
 3a1bd193221669e409adb5ac1225454a,46.973772,-92.218471,street_only,Fish Lake Road,Fredenberg Township,,way/241652849,2026-12-15
 3a238d6d0e37fb3b5b6f0e73437071ee,43.255806,-77.642298,street_only,George Badgerow Park,Town of Greece,,way/1512562031,2026-12-16
@@ -1582,10 +1619,12 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 3aa0b391df913290b1691ce46b5ac1d2,39.25096,-94.663798,street_only,Northwest 86th Terrace,Kansas City,,way/1466835956,2026-12-16
 3aa6c910d29c22dd2b14f51f2f938551,40.945923,-73.011943,street_only,Grassland Circle,Sound Beach,,way/511852484,2026-12-16
 3aaa474109f55dffb0a7511cdc3d8450,40.66568,-73.959493,street_only,Franklin Avenue,New York,,way/753576406,2026-12-16
+3ae843933a48065fad8526b5ba136cb5,35.671714,-90.524363,street_only,West Main Street,Trumann,,way/1221077066,2026-12-16
 3af26a5634b7d3004c1d2a6b1b674acf,32.492973,-93.735665,street_only,Olive Street,Shreveport,,way/1530389925,2026-12-16
 3af2ce9c48eefd3a4dba33050ea76701,32.565182,-117.045758,address,179 Diza Road,San Diego,0,way/790659918,2026-10-22
 3af3593716473dd91711ad8d500b9f54,19.067136,-98.295295,street_only,Calle 10 Norte,Cholula,,node/1931726957,2026-11-10
 3b0ad6ca30102a3bc434c3058b388176,44.950365,-93.19944,too_far,,Saint Paul,299,way/35996092,2026-12-15
+3b14be10f99512be3c8ceb4dda19b7ef,34.786761,-92.256832,street_only,Cedar Street,North Little Rock,,way/675183687,2026-12-16
 3b3a353dfe9ef513a77ae5f6b27fedb3,42.355137,-78.696504,street_only,Woodlawn Drive,Town of East Otto,,way/1506080296,2026-12-16
 3b3f93d0375c664e09cf4dc92966dcf9,42.61378,-71.412052,street_only,Plain Road,Westford,,way/267948745,2026-12-16
 3b403e57c1947ed7ccca4531666dd791,45.063519,-93.389995,street_only,60th 1/2 Avenue North,New Hope,,way/763213375,2026-12-15
@@ -1593,7 +1632,9 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 3b49b9c2fc03366876e2162e8f3ee987,40.682124,-73.839275,street_only,102nd Street,New York,,way/1215797821,2026-12-16
 3b63d085105c12039cc478dbe52aeb3c,25.617121,-100.304304,street_only,Privada Sonona,Monterrey,,way/683574124,2026-11-10
 3b75294fe7b05772b128c5fcceda6681,48.442385,-123.345893,address,2859 Cedar Hill Road,Victoria,19,way/1064625980,2026-12-07
+3b789bc9f61c998ac9395b04c1fcae80,34.682062,-92.338285,street_only,Woodson Road,Little Rock,,way/689751561,2026-12-16
 3b78c2a714ada45ab7dab50c06934741,48.586412,-123.422021,street_only,Hovey Road,Central Saanich,,way/967361654,2026-12-07
+3b79ff7448168f17c17bd683b3a8be5f,35.847804,-90.757635,street_only,Joe Mack Loop,Jonesboro,,way/1346428840,2026-12-16
 3b845f6cf7e1415644866ff49ec6f06e,40.046532,-105.014145,street_only,Erie Parkway,Erie,,way/192560173,2026-12-14
 3b980870b5396dc518ef7d975f0f4ac0,38.581303,-90.342449,street_only,Landscape Circle,Webster Groves,,way/1474905259,2026-12-16
 3b9fa447429a7ad2c0f13d2bd4717a21,38.844503,-104.828996,street_only,Monument Valley Park Trail,Colorado Springs,,way/1077540226,2026-12-15
@@ -1642,6 +1683,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 3d0fb5a7cb125f998d01f30f2fcc639d,32.50792,-92.630094,street_only,South Vienna Street,Ruston,,relation/12607733,2026-12-16
 3d13587e24123e436f8dd51a96ca6a77,49.353248,-123.263105,street_only,Keith Road,West Vancouver,,way/1446047530,2026-12-07
 3d196cff8a6746d7361a01bf1c47da14,17.052694,-96.731065,street_only,Calle Riveras del Atoyac,Oaxaca,,way/1356793515,2026-12-11
+3d36ce71ace9964ff7d5206342e8b777,33.802205,-93.377401,street_only,East 3rd Street North,Prescott,,way/1221077135,2026-12-16
 3d3b2c15e14c61d5ee8e574f07369add,42.819137,-73.887907,street_only,Steve Evans Walking Path,Town of Niskayuna,,way/63703847,2026-12-16
 3d4af85a9585d8c3117e29e439f24a5e,34.10989,-117.765071,street_only,D Street,La Verne,,way/1092856025,2026-10-16
 3d589ea1f7e452d7b559962704cc145f,42.39107,-73.777256,street_only,County Road 26A,Town of Stuyvesant,,way/1281780260,2026-12-16
@@ -1755,6 +1797,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 4106d7758bce334e0fb26c3303b6e7ca,46.588484,-94.217206,street_only,North Lakeview Drive,Breezy Point,,relation/12935146,2026-12-15
 4107657756bdc15f3b2712ead3a67a91,40.67481,-73.865754,street_only,Belmont Avenue,New York,,way/451798773,2026-12-16
 413705307c00312b93046dee475f2cab,42.060038,-71.252481,street_only,Centennial Court,Foxborough,,way/29870101,2026-12-16
+41451ce5bdceb0b62c76100ebac2d82b,35.249689,-93.162409,street_only,Lock and Dam Road,Russellville,,way/1221065741,2026-12-16
 415034f0a297488c5a4356250db4c356,41.892205,-73.551006,street_only,Morse Hill Road,,,way/1150548991,2026-12-16
 41543e747e685ca2f7c9f376f39e0cf2,48.468956,-123.399915,street_only,Marigold Road,Saanich,,way/1432210285,2026-12-07
 416e3afa7e430b74518de405f4348da1,36.178825,-115.069099,address,825 Marion Drive,Las Vegas,35,way/130789324,2026-10-16
@@ -1776,6 +1819,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 41cfe2e883a0c29c18afb0e93eaeae55,45.023504,-92.992544,street_only,19th Avenue,North Saint Paul,,way/1299841675,2026-12-15
 41d929c99636e68017d406e30dd3b681,40.769653,-73.59237,address,7 Linden Lane,Village of Old Westbury,27,way/771500526,2026-12-16
 41eeef8c1d830a1fd9aa770b07519a79,30.200091,-91.124847,street_only,Betty Martin Drive,Saint Gabriel,,way/1431589238,2026-12-16
+41f66042fdc34e5ef3331bd5a1182e9b,34.790604,-92.407408,street_only,Desoto Forest Drive,Little Rock,,way/673893544,2026-12-16
 42041a1890cec8f0a2ec38fb667aaee5,36.107176,-115.162654,city_only,,Paradise,,,2026-10-17
 4204fa5abdce2c7dddd3355663dddeff,40.614342,-73.944874,street_only,Nostrand Avenue,New York,,way/1017955121,2026-12-16
 4210613f2d930b94c7c759091189cb8a,38.022029,-121.336409,street_only,West Hammer Lane Frontage North Road,Stockton,,way/586074563,2026-11-11
@@ -1866,6 +1910,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 4561f87b3eb15d67c43eda242f6ca892,32.424945,-117.085592,street_only,Calle Tlatelolco,Tijuana,,way/675328874,2026-11-05
 456b3b92fde65ad0c6c3af6b8caa123f,40.905464,-72.652451,street_only,Brown Street,Riverside,,way/196723928,2026-12-16
 4571b522f85e2ed0972295ffc39902a1,49.213764,-122.945518,street_only,15th Street,Burnaby,,way/902163079,2026-12-07
+457ead1b685e8b051dbdb1536a2cabeb,35.088219,-92.481477,address,555 Country Club Road,Conway,106,node/3007599649,2026-12-16
 4580d7d9ef61ac927cb2e7d1921dd4a4,38.448569,-105.234083,street_only,North 12th Street,Cañon City,,way/511870235,2026-12-15
 4588be6d863fbff9f4472b8636390cc5,40.724896,-73.89571,street_only,Brown Place,New York,,way/1159018166,2026-12-16
 459b39dd0fdf90536758d8b8c617f78b,45.215792,-93.369628,street_only,Sunny Lane,Anoka,,way/344413611,2026-12-15
@@ -1894,6 +1939,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 4654e01cc1dd6e03a9cdd1b5e6e61a30,43.123257,-77.640746,street_only,Genesee Street,City of Rochester,,way/1203314453,2026-12-16
 46556448687bc208526290c48deacb79,49.885884,-119.347854,street_only,Birkdale Avenue,Kelowna,,way/396130307,2026-12-07
 465ec5faf0fd27ae5da5ff212f24b6d1,34.917382,-117.92608,city_only,,,,,2026-10-17
+46650ee6c739097415f6f972c8643553,35.155177,-90.221796,street_only,Rogers Park Pvt,West Memphis,,way/1216927727,2026-12-16
 4672a4a44090fb7d74c567fa5f4a99ab,41.085149,-74.020489,street_only,Convent Road,Nanuet,,way/1516162550,2026-12-16
 4675f84b7bbfa08b840bcaefd87292dd,44.99846,-93.185175,street_only,Roselawn Avenue West,Roseville,,way/904271898,2026-12-15
 46918e60476b00a5ec5238c36af702d1,41.850595,-70.956126,street_only,Deer Crossing,Lakeville,,way/1504424897,2026-12-16
@@ -1902,6 +1948,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 4699bda3c49d1bebf8bfa0020aa68e86,44.868489,-93.448177,street_only,Zenith Lane,Eden Prairie,,way/43415075,2026-12-15
 46a6e568c02646bbb58706eba7578fbd,44.66699,-75.00275,street_only,Maple Street,Village of Potsdam,,way/1462201085,2026-12-16
 46ab9b8b2abe81a1e02618eb89f7c4f1,43.136496,-79.033387,address,13 University Drive,,65,node/8793231160,2026-12-16
+46bcd84e2f75032af8b01f002d83e99c,35.1431,-90.211213,street_only,Meadowbrook Lane,West Memphis,,node/11267147900,2026-12-16
 46c2263b6d7ba50054c907a5cb1bed77,37.070596,-120.815512,too_far,,Los Banos,226,way/305512589,2026-10-16
 46cb5e54843c2716eeec35f87f462bb1,37.483365,-105.890061,street_only,Carroll Street,Alamosa,,way/1333149817,2026-12-15
 46d1cada4cb244db8098f15e8e595804,49.275151,-123.24535,street_only,Kingston Road,Electoral Area A,,way/23477212,2026-11-26
@@ -1929,6 +1976,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 47e80cd8d87cce0e7e6373b8866e9959,40.72388,-73.796401,street_only,Union Turnpike,New York,,way/1283050167,2026-12-16
 4801f70aa047678183aad64a495f3f42,38.967184,-92.733212,street_only,Mueller Street,Boonville,,way/1183844056,2026-12-16
 4809a28edadac1f7277406cbfacd4e7b,21.299223,-157.672341,street_only,Namahealani Place,East Honolulu,,node/14191806047,2026-11-04
+480b00472a67f36ee3dc3ddea5808589,36.363641,-93.562003,street_only,Basore Avenue,Berryville,,way/1436696977,2026-12-16
 480f47061af0ffae2469ea4dff1273d7,42.844491,-106.285098,street_only,Lion Court,Casper,,way/1066608526,2026-12-16
 481727b0227932828fb1a15fc7afee71,42.862522,-105.872959,street_only,Al's Way,Glenrock,,way/1592334877,2026-12-16
 4823c8278ed994b59229e237178f83e8,36.574803,-115.677165,city_only,,,,,2026-10-17
@@ -1963,6 +2011,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 48ff91f518935ad31978cc07c6c7f947,36.147141,-115.114712,street_only,Atlantic Street,Las Vegas,,way/1560296813,2026-10-16
 49021d81aec8a8be91bffaeae74fd89b,31.778624,-116.613707,street_only,Pablo Orta,Ensenada,,way/291332260,2026-11-05
 49052d3a9990f2c67fa86f74b9417b9a,38.568202,-92.169112,street_only,Greenway Bike Trail,Jefferson City,,way/1053204255,2026-12-16
+490ac33ad2cd2f00586561d4a25c4217,33.272646,-93.218984,street_only,Pittman,Magnolia,,way/1216927420,2026-12-16
 490e7d03fa2ae1e68d6a102309a91dcb,41.774229,-70.052519,street_only,Nickerson Lane,Brewster,,way/1485877594,2026-12-16
 491fc0803e7cdee5f31719fecfaafe07,42.395788,-71.21542,street_only,North Campus Access Road,Waltham,,way/75700690,2026-12-16
 493aad5ce6314facb324e271d1868b00,42.310631,-71.529475,street_only,School Street,Southborough,,node/9461882420,2026-12-16
@@ -2103,6 +2152,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 4e9abc7168d2cafc136478d1e8e83aae,49.274829,-122.74121,street_only,Cornwall Drive,Port Coquitlam,,way/1087957008,2026-12-07
 4e9d0af9d67eb168935b49a335bd9a96,33.957141,-118.286396,street_only,South Hoover Street,Los Angeles,,way/1474521615,2026-10-22
 4e9d453dd51d764df77b7340a0143499,36.189818,-115.062645,city_only,,Sunrise Manor,,,2026-10-17
+4ea49000e734860a0ef2e7903e38147d,34.476827,-91.556622,street_only,West 25th Street,Stuttgart,,way/1223297694,2026-12-16
 4ea499bac8de2b46ba3fad5f764f4eb9,44.70219,-93.198211,street_only,Flagstaff Avenue,Lakeville,,way/882407229,2026-12-15
 4ead3f5b7a9db2c4feda56299b4ecadd,36.139209,-115.119489,street_only,South Eastern Avenue,Winchester,,way/1064918833,2026-10-16
 4eb3c9d1fd89e36b0c2f2f56c0ec8827,40.810643,-73.697613,street_only,Gristmill Lane,Village of Plandome Manor,,way/1456623195,2026-12-16
@@ -2117,6 +2167,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 4f12db08f3da8252aa084165caafbd05,20.714088,-103.343805,street_only,Calle Jerez,Guadalajara,,way/405358303,2026-11-10
 4f1df831f9a24e614285754f8ba3477b,44.887802,-123.056744,street_only,Arlene Avenue Southeast,Salem,,node/11749361543,2026-11-02
 4f26940d8ff2dad068ec66ce503988ea,39.606837,-119.251531,street_only,Veterans Memorial Highway,Fernley,,way/1448299640,2026-10-16
+4f2c2077b23cdb3fbc5f9d82d3ecaf82,34.758978,-92.251644,street_only,North Smothers Street,North Little Rock,,way/1339619172,2026-12-16
 4f3798c2550f1cf8ba95e95a8df11fc8,20.883143,-156.477557,street_only,Onehee Avenue,Kahului,,way/455763073,2026-11-02
 4f3abee3e1401ea91cfbf6617075bb61,45.593758,-122.402066,street_only,Northeast Garfield Street,Camas,,way/1066597870,2026-11-11
 4f46e7fc539423cd91f6103f0534f9d3,48.990987,-123.827956,street_only,6th Avenue,Ladysmith,,way/469729339,2026-12-07
@@ -2262,6 +2313,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 5489bd9c608b3bf1c2155af059ce5721,45.019373,-93.239399,street_only,Northeast Buchanan Street,Minneapolis,,way/1197099863,2026-12-15
 54913373149b6a3804b88fcd924962b1,29.884886,-90.085909,street_only,Curtis Street,Marrero,,way/1472883831,2026-12-16
 549d85070bb8d78c0426ea7408a0bca5,20.506668,-87.230063,street_only,Calle Álamo,Ciudad Aventuras,,way/589143127,2026-11-10
+54aafff61f9eeafb323977eeddbf8037,33.948385,-93.863658,street_only,West Johnson,Nashville,,way/1339617683,2026-12-16
 54ca45e9d14a1197cdd0661a93d71b0d,46.372675,-92.556033,street_only,Oak Leaf Road,Kerrick Township,,way/1297733397,2026-12-15
 54da1f08f546282da54ab797932baf12,19.357809,-99.342418,street_only,Avenida Benito Juárez,Huixquilucan de Degollado,,way/1360415911,2026-11-10
 54df4529d91e8e93ce09ebe84c1fa6f4,41.937205,-71.300632,street_only,Atlantic Avenue,Attleboro,,way/1467195728,2026-12-16
@@ -2336,8 +2388,10 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 57871fb5fa2341485a0d1ace5e916f41,39.694471,-104.91359,street_only,South Monaco Street Parkway,Denver,,way/371298206,2026-12-15
 578c1e2ac192d5d61e228b1cdcd2c3d7,41.652273,-73.882253,street_only,Daria Drive,Red Oaks Mill,,way/1446968254,2026-12-16
 579773ebe527cd49a9037236d7077aec,41.19678,-73.645331,street_only,Spruce Pond Lane,Town of Bedford,,way/220411803,2026-12-16
+57a24fb3ab1bd3cfe29002cde06fed63,34.293693,-92.419259,street_only,South Rose Street,Sheridan,,way/1472814479,2026-12-16
 57b53cd2292f11e2b628e8116459f519,42.722188,-78.768671,street_only,Bunting Road,Town of Orchard Park,,way/1020827948,2026-12-16
 57b6f451f55860eb3baadc47347db036,30.165529,-90.929468,street_only,Championship Court,,,way/1472884426,2026-12-16
+57c6957cd7a3c5aa8945a4d72ddcd232,36.400776,-94.214171,street_only,Northwest Linebarger Lane,Bentonville,,way/1428395488,2026-12-16
 57cb41fc468bbef241b74c3d602a8190,25.590623,-100.254534,street_only,Cañon Grande,Monterrey,,way/378312327,2026-11-10
 57d613ff7ff61a1c6b5398fba7af66bb,32.652753,-115.418316,street_only,Avenida Macristy de Hermosillo,Mexicali,,way/790193890,2026-11-05
 57dbf095bf877f53f88135db4972a7ef,48.613428,-93.338593,street_only,Poplar Street,Ranier,,way/800760342,2026-12-15
@@ -2393,6 +2447,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 59bbfedab0d12055e07ce58e79b32763,39.988281,-105.250386,street_only,Bear Creek Greenway,Boulder,,way/1442901033,2026-12-15
 59c11b27e56d72bb6d38f5a84341612a,40.512646,-105.010936,street_only,Saber Cat Drive,Fort Collins,,way/161732391,2026-12-15
 59d8ae85b5b96fe5c00b194aaaa99838,38.978695,-94.599,street_only,Park Road,Kansas City,,way/1110797261,2026-12-16
+59d98f971063b30215639bd877bd6c94,33.660938,-93.605634,street_only,West 7th Street,Hope,,way/1221613980,2026-12-16
 59df20a47a5be0d707247db24200784b,49.184868,-122.94276,street_only,Salter Street,New Westminster,,way/1526555998,2026-12-07
 59e9bf4221bfeb7f2ea784b612ed0ec8,34.113534,-116.425753,address,7600 Sage Avenue,Yucca Valley,149,way/95963452,2026-10-16
 59ebb6dc384044aee22abbead90a679c,49.093155,-123.052633,street_only,Brodie Road,Delta,,way/61698013,2026-12-07
@@ -2530,12 +2585,14 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 5eec061457627d264393041242d6c49e,19.718445,-155.066598,street_only,Kalanikoa Street,Hilo,,node/11390576412,2026-11-04
 5eee3fa2f48997d60873ddfee94b4a4d,39.70578,-105.128143,street_only,South Simms Street,Lakewood,,way/1005722667,2026-12-15
 5ef5748725e99644a754b55ebaef8bb3,40.640588,-116.953401,street_only,Lemaire Road,Battle Mountain,,way/680791567,2026-10-16
+5efa8bc6415662122e61d201cc046e93,34.721455,-92.273924,street_only,South Main Street,Little Rock,,way/1462244540,2026-12-16
 5efae9d50ac338dd216288fbe55242f3,49.573694,-119.625297,street_only,Powell Beach Road,Summerland,,way/223583292,2026-12-07
 5f1027b44de36fc4b1b30ae2f4d12ec2,39.867271,-104.957145,street_only,Eppinger Boulevard,Thornton,,way/1455384890,2026-12-15
 5f2f73186d5ee6358a759e007331bbd0,40.950884,-73.783753,street_only,Pondview Lane,New Rochelle,,way/140271128,2026-12-15
 5f4624f490d5c1f9d196ad7219d74805,21.347476,-157.888433,street_only,Palm Circle Drive,Honolulu,,way/926034377,2026-11-04
 5f4d48ab39f07f1774162407c096ed81,19.35807,-99.259514,street_only,Avenida Carlos Lazo,Ciudad de México,,way/130507189,2026-11-10
 5f4e41b87ab65cd7e49c2e7c2c707aa9,36.07657,-115.03792,address,1195 Wellness Place,Henderson,0,way/1017483700,2026-10-16
+5f5aae1fc4a6fd2e96e6c7bae813c786,35.631385,-91.258438,street_only,Stowe Road,Newport,,way/1339743910,2026-12-16
 5f67754f55bc3c13358e01bc1ccb061f,42.888823,-78.886376,street_only,Village Court,Buffalo,,way/140543515,2026-12-16
 5f6a1518cd2d63993b456051e7cddd2e,36.287047,-115.148002,too_far,,North Las Vegas,204,way/1124506353,2026-10-16
 5f6a48eeea3ffeeb64d4e8f90fbc672a,20.638242,-87.06381,street_only,Calle 48 Norte,Playa del Carmen,,node/14325412813,2026-11-10
@@ -2648,10 +2705,12 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 6371befec8bba5bd07a022795c28d318,39.650418,-105.035303,street_only,West Hampden Avenue Freeway,Denver,,way/132238288,2026-12-15
 6371da91d617cab9567284c101853bcb,19.316275,-99.138001,street_only,Prolongacion División del Norte,Ciudad de México,,way/868725911,2026-11-10
 637352c44b6d9d7db4eea125a72a29a9,41.591711,-109.209708,street_only,Virginia Street,Rock Springs,,way/1360768017,2026-12-16
+6383d2e887aff325d0f51500ba81ba7e,36.404992,-94.213144,address,2709 Northwest A Street,Bentonville,62,node/1127319474,2026-12-16
 6394369c7e5e7eac4abcb543c613ea11,39.648804,-119.731848,too_far,,Sparks,210,way/325378747,2026-10-16
 63b09f1991bfa96ba4129a20a7575d3e,43.133122,-77.44581,street_only,Harris Whalen Park Road,Town of Penfield,,way/860503963,2026-12-16
 63bb4ade411883796a0a4f27e3e79175,41.151708,-73.861554,street_only,Lafayette Avenue,Village of Ossining,,way/550027094,2026-12-16
 63c6ce6d7901e1eeec0501d2d6922e61,40.704526,-73.903816,street_only,Madison Street,New York,,way/1453169166,2026-12-16
+63c9bd01fb73862689c1b0511afdf463,35.237738,-90.728472,street_only,US 64B,Levesque,,way/1462244821,2026-12-16
 63ce57c09bbd9fea0d4107dfa010f020,38.737782,-121.07892,city_only,,,,,2026-10-17
 63dcfa24e1698dc5657c933595089f29,42.709927,-73.190905,street_only,Linear Park,Williamstown,,way/668568832,2026-12-16
 63df8131622e514f9f514dd1c65364b0,42.409224,-71.70437,street_only,Dike Drive,Clinton,,relation/13618657,2026-12-16
@@ -2662,6 +2721,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 644a12ca9d912bd02fd5113d6f2f3c9b,39.485664,-104.765261,street_only,East Creekside Drive,Parker,,way/1482229421,2026-12-15
 645a20068345e5b1761808d949a9c00f,42.351476,-72.199353,street_only,Petersham Road,Hardwick,,way/1547079225,2026-12-16
 645b835074270a2db1bfdb7d90d7c356,40.575968,-73.940711,street_only,Oriental Boulevard,New York,,way/470125416,2026-12-16
+6470f8c33a367a82cf845d453e4bcd8a,34.562718,-92.577682,street_only,Tyndall Park Walkway,Benton,,way/1364341227,2026-12-16
 647ae1443992d8861c6298ebac30b28b,40.858598,-73.934074,street_only,Fort Washington Avenue,New York,,node/9432234241,2026-12-16
 648c3d6809ef2eeaeff5df7b7f12c1c5,36.195378,-115.285229,street_only,Scholar Lane,Las Vegas,,way/27549536,2026-10-16
 648e20c94d8a6a0bc067671b3fb7e26e,39.687858,-104.820659,street_only,East Gunnison Place,Aurora,,way/1176909449,2026-12-15
@@ -2730,6 +2790,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 66e3c7eacb3865ed0bdec11d3dcb87bc,43.214235,-77.198988,street_only,State Route 21,Town of Williamson,,way/546386805,2026-12-16
 66fc2836714b6e9050efac21b0a90eaa,39.734345,-105.194728,street_only,Ulysses Street,Golden,,way/121164781,2026-12-15
 6700ed057eef0a1b16e4f0be9d836889,29.901472,-90.038346,street_only,Wright Avenue,Terrytown,,way/1322140143,2026-12-16
+67038e95103680a04a423ba1e0d3293e,34.978643,-91.498407,street_only,West Cairborne Street,Des Arc,,way/392702297,2026-12-16
 6712462eac2d415e600ed07ae3ed1f43,49.05058,-122.795004,street_only,27 Avenue,Surrey,,way/806547450,2026-12-07
 671266c8f453bc99acba3973c9f012fa,44.832898,-93.392568,street_only,Bloomington Ferry Road,Bloomington,,way/119051459,2026-12-15
 6714d48f42afe77f1f6c6a5fbc1a7c44,43.346938,-75.754941,street_only,Oswego Street,Village of Camden,,way/1160593971,2026-12-16
@@ -2810,6 +2871,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 69c9faa204d018905cc69c9f0c4e1e92,42.37218,-72.698052,street_only,Myrtle Avenue,Williamsburg,,way/250889877,2026-12-16
 69d262fcc5da382a9f9fb189a17f8fbb,20.704613,-103.290198,street_only,Avenida Paseo de la Selva Sur,Pueblo Abandonado Las Juntas,,node/4734977927,2026-11-10
 69d37fbe91eb27f70b8dde3aa2d57a10,42.062141,-79.151456,street_only,Ivory Street,Frewsburg,,way/1486771024,2026-12-16
+69e2a3bbf25468cd7f4481a04383ee94,35.336952,-94.178493,street_only,West Main Street,Lavaca,,way/1472109740,2026-12-16
 6a2574612853437d29832eb4130f00fb,49.271548,-123.013346,street_only,Kitchener Street,Burnaby,,node/12238482087,2026-12-07
 6a2927325e82efb2c2dfe7a72a070d12,39.026303,-94.58979,street_only,Wyandotte Street,Kansas City,,way/356104259,2026-12-16
 6a2988fa83f578045acefd411bd08759,42.048795,-75.939583,street_only,Vestal Hills Club Road,,,way/1335027132,2026-12-16
@@ -2933,6 +2995,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 6dcd792411f2182b4b781df1ccb35036,43.095137,-78.868762,street_only,Steig Road,Saint Johnsburg,,way/1517854764,2026-12-16
 6dd112be8acf0fdae81a7c4de07922f7,42.630917,-71.287471,street_only,Rogers Street,Lowell,,way/488586705,2026-12-16
 6dd28aa1b77285111b57f2e881e3dc9a,39.061274,-94.581766,street_only,Gillham Road,Kansas City,,way/205630169,2026-12-16
+6de41ffb45b0b1638b239477b5e14385,36.332817,-94.461745,street_only,Pool Street,Decatur,,way/1354482729,2026-12-16
 6dea7e9c2706fcde26144de8941da265,21.320345,-157.978779,street_only,Gannet Avenue,Ewa Beach,,way/650348378,2026-11-04
 6e02f0d35565d99e2dd7e0f5af30e338,21.39556,-157.73979,street_only,Kuulei Road,Kailua,,way/842251256,2026-11-02
 6e08934896df274ca718ed29d0e04f69,21.30768,-157.875582,street_only,Sand Island Parkway,Honolulu,,way/325535243,2026-11-02
@@ -2974,6 +3037,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 6f8ac5279f5bd62278f8aa693f3148d6,33.596054,-117.166976,street_only,Bronco Way,Murrieta,,way/725727106,2026-10-16
 6fb58a314839258412ef07f473e25bdb,25.75346,-100.460462,street_only,Calzada las Mitras,,,way/1085191143,2026-11-12
 6fbd685d3868f452b68c7e314d29505b,36.793628,-90.452225,street_only,US 67,Poplar Bluff,,way/1365061563,2026-12-16
+6fcc019bc46f94141bd1e59ae2cd0b73,34.743646,-92.241891,street_only,Townsend Street,Little Rock,,way/1221613816,2026-12-16
 6fd29f22b99fbebe8f5c5ce118d0f69e,25.799419,-100.11348,street_only,Avenida Miguel Alemán,Apodaca,,way/691711700,2026-11-12
 6fd61b47e9002a33e0c931ecd8110bb7,49.146366,-123.179152,street_only,Hugh Boyd Drive,Richmond,,node/12829431589,2026-12-07
 6fdce5e095fc013a490d96dc6f224da8,42.339846,-71.114109,street_only,Newell Road,Brookline,,way/307312633,2026-12-16
@@ -3095,6 +3159,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 742749f76f22855d7158d7cc7dea5912,37.929588,-90.559173,street_only,West Desoto Road,Bonne Terre,,way/1266244763,2026-12-16
 742c010547dbc201dad23d3720f31158,42.529093,-72.797237,street_only,Buckland Road,Ashfield,,way/460342229,2026-12-16
 743242d61758eb001082c594cced414d,49.062218,-122.314093,street_only,Old Riverside Trail,Abbotsford,,way/1539494652,2026-12-07
+743cfabe30132abbc3c896cb950273b6,35.222037,-92.405585,street_only,High School Drive,Greenbrier,,way/261095613,2026-12-16
 745b3204b595a52355a54dc5d1ded37c,40.819787,-73.640526,street_only,Engineers Road,Village of Roslyn Harbor,,way/1441485040,2026-12-16
 74677219f7a13b9bb41b04db79d8dc3d,21.965672,-159.390295,street_only,Nahema Street,Puhi,,way/370810831,2026-11-04
 747ee3eca0f2e1db5955b0c45d6bae49,32.34148,-96.646948,street_only,Park Street,Ennis,,way/1556921900,2026-11-12
@@ -3112,6 +3177,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 74d0f5d5e768b132da15a4700a44e6fa,38.694694,-90.339833,street_only,Delport Drive,Vinita Park,,way/1204326326,2026-12-16
 74d6e78b81aa48bc907c536bc4d7858b,38.776919,-90.337859,address,8701 Dunn Road,Hazelwood,0,node/12579077164,2026-12-16
 74de5466232d920c54b13e82c486ba5a,42.226857,-71.796444,street_only,Jay Street,Worcester,,way/1344548183,2026-12-16
+74f680d12ab70639c99439100795fc0e,34.247242,-92.025168,street_only,North Magnolia Street,Pine Bluff,,way/671816261,2026-12-16
 7512548202cd2363c5dbbce47814492d,33.660453,-117.935718,address,2323 Placentia Avenue,Costa Mesa,120,way/190856987,2026-10-16
 7520ce1a12624ba04bd17395fbb30e75,40.849329,-73.901176,street_only,Valentine Avenue,New York,,way/285973725,2026-12-16
 7523366ce465440fd8bc72eadd221630,19.06897,-98.236481,street_only,Avenida Aquiles Serdán,Puebla,,way/771913994,2026-11-18
@@ -3193,6 +3259,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 77de564532fb68982b08c65b4d418b4b,18.460098,-96.364365,street_only,Boulevard Juan Malpica Mimendi,Tierra Blanca,,way/836916630,2026-11-18
 77e9d7e4072415c35490d79c3c1601cc,38.645241,-90.449711,street_only,Outer Belt Freeway,Creve Coeur,,way/1208102047,2026-12-16
 77ea87a73b214ce1926c16e587e8af65,37.956756,-91.784013,street_only,MO E,Rolla,,way/506835248,2026-12-16
+77ef6da57513a4128c92731129fb3b47,35.326571,-94.299823,street_only,A Street,Barling,,way/624769489,2026-12-16
 77f05aab4dc49ecb5cfb3d74e55ed597,49.134485,-122.694339,street_only,191 Street,Surrey,,node/12238570272,2026-12-07
 77f6c723cde55099c244faa5ed313b2e,42.169528,-76.729212,street_only,North Chemung Road,Breesport,,way/473827344,2026-12-16
 781508e558d311ca973880b7bf1a00e1,30.086084,-90.49778,street_only,Fairway Drive,LaPlace,,way/610649025,2026-12-16
@@ -3222,6 +3289,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 78cf6eba7c789b2109f8e57651775b7d,44.301089,-94.461084,street_only,South Garden Street,New Ulm,,way/343821164,2026-12-15
 7904349e1ad410eb1c5ec08b43e4d1bf,24.813511,-107.383755,street_only,Calle General Rafael Buelna Tenorio,Culiacán,,way/291307355,2026-12-11
 791018d3528b9afc8ed592b52b9c8de7,32.57629,-117.12339,address,425 Imperial Beach Boulevard,Imperial Beach,1,relation/12920251,2026-10-17
+7919b1de7e92e366e9496023ab6aec7c,35.634619,-94.169573,street_only,US 71,Mountainburg,,way/1472109891,2026-12-16
 791a061b854781cb763aea9675c07767,41.952702,-70.654884,street_only,Sandwich Street,Plymouth,,way/1442735844,2026-12-16
 79253b668531f3a2f96cf8d6abd5af46,40.773059,-73.897405,street_only,47th Street,New York,,way/240502415,2026-12-16
 7925b31c4ea5046987880f4a6a63ac81,46.801583,-92.112868,street_only,Hilltopper (Duluth Traverse),Duluth,,way/1221223371,2026-12-15
@@ -3370,6 +3438,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 7e936312fdcaaa865934c9de7a0026b8,36.318991,-115.208055,street_only,North Decatur Boulevard,Las Vegas,,way/1558229655,2026-10-16
 7e9709be159b720e103f1515209f945b,21.151838,-86.832512,street_only,Avenida Yaxchilán,Cancún,,way/161046903,2026-11-18
 7ec1348188e168221fcea996f513fd3c,49.249301,-122.936307,street_only,Kentwood Street,Burnaby,,way/31150424,2026-12-07
+7ec9641d67373472bdd405293cd33bb1,36.490376,-94.344768,street_only,Edinburgh Road,Bella Vista,,way/245557698,2026-12-16
 7ecbdaf2ced08c91e9576ef56a0397e2,38.789817,-90.669693,street_only,Blue Water Drive,Saint Peters,,way/667011244,2026-12-16
 7eed69a7a419d863719435b118ecd6da,42.566264,-70.931092,street_only,Park Street,Danvers,,way/939844775,2026-12-16
 7eedd065a63fb6e2b34d5c4eeec28243,22.874993,-109.911657,street_only,Camino de Los Gatos,Cabo San Lucas,,relation/13840044,2026-11-13
@@ -3550,6 +3619,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 85be01a14dc4167606c9ec4cd4e41be1,36.156147,-115.198542,city_only,,Las Vegas,,,2026-10-17
 85c45d71c79a40792abeec78b8939ae4,44.823944,-93.257694,street_only,13th Avenue South,Bloomington,,way/1247976134,2026-12-15
 85d38c3d86c9740d78bc9e3b762bd8c7,44.905091,-93.269632,street_only,Hampshire Drive,Minneapolis,,way/126155347,2026-12-15
+85d9651a4ecc25122a1291a51ddd4592,33.5938,-91.807965,street_only,Scogin Drive,Monticello,,way/1220604760,2026-12-16
 85db7b0fd4bc39e5c2d455f005bdd675,38.584784,-90.329278,street_only,Hazel Avenue,Shrewsbury,,way/332419862,2026-12-16
 85e531da9658408b68cad8758f6591de,45.61835,-94.191617,street_only,Park Avenue,Sartell,,way/1298158297,2026-12-15
 85f39e3d8b6a7cd762d9511d10e9507a,45.063759,-92.81561,street_only,Aspen Street West,Stillwater,,way/1568322057,2026-12-15
@@ -3570,6 +3640,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 86ddc38fabce69d6241d67ea9819befb,25.576665,-100.248665,street_only,Carretera Nacional,Monterrey,,node/6401634290,2026-11-10
 86e08f459e09e5d77f659898bcfade59,46.738234,-96.042877,street_only,Lakeview Lane,Cormorant,,way/946869940,2026-12-15
 86f255616963bf57f613ab49f0c6b5b7,20.117266,-98.768333,street_only,Retorno de Huasca,Pachuca,,way/276288761,2026-11-18
+86f34f809afe59eb8dddc7a75ea6766e,34.736357,-92.29383,street_only,West 15th Street,Little Rock,,way/673200091,2026-12-16
 86fb0fe9da4cd2d5348a55f9009b19c2,36.09147,-115.115238,city_only,,Paradise,,,2026-10-17
 86fe210d3eedb2ed3d585cd0270ae927,33.001242,-96.965609,street_only,East Vista Ridge Mall Drive,Lewisville,,way/1170383480,2026-11-18
 870409638e4ba0bb2e5da0d7f9985c93,40.880488,-73.075294,address,286 Hawkins Road,Centereach,43,way/970495354,2026-12-16
@@ -3622,6 +3693,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 88cb1eb98aeabfd52caf2aab5e7fc95c,22.034938,-159.337308,street_only,Nehe Road,Wailua,,way/388142712,2026-11-02
 88de16c1438ae8406a8628b5c3ba9648,28.647843,-106.084376,address,Calle Ortiz de Campos 711,Chihuahua,89,node/5994253896,2026-11-10
 88f3e517633aa2dbc48bc6c793bcb3e1,20.632882,-87.094692,street_only,Poliforum,Playa del Carmen,,node/13374535132,2026-11-13
+88f5ae5e2da79380ed8dc310c696062f,34.666233,-93.037575,no_match,,Hot Springs Village,,way/12797731,2026-12-16
 89054562298368f4f2213c6017c88313,43.55811,-92.006976,street_only,4th Street Northeast,Harmony,,way/1293951252,2026-12-15
 89145a3f96c0066e7edbd9526cb2ae4b,21.424461,-157.953068,street_only,Auhuhu Street,Pearl City,,way/1228987529,2026-11-02
 8920b03935914e3498ac20c7968c89d5,39.012767,-94.288736,street_only,Park Road,Blue Springs,,way/375837652,2026-12-16
@@ -3669,6 +3741,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 8aa7e6a13414537230f0ba1695264e8f,40.730997,-73.92531,street_only,43rd Street,New York,,way/1445281391,2026-12-16
 8aa8c844d25f20c8bf86482f54c68737,39.997581,-105.280666,street_only,Morning Glory Drive,Boulder,,node/1211146628,2026-12-15
 8aacaa6f73b243d04d3d985cd45ba4ab,44.991567,-93.363201,street_only,Phoenix Street,Golden Valley,,way/1293734992,2026-12-15
+8ab8680be4a3a087232ffc21447fc60a,35.146381,-93.917478,street_only,East 8th Street,Booneville,,way/1472812689,2026-12-16
 8ab99b4fe6f671d4d2272c910058a037,44.066964,-95.663596,street_only,Sweetman Street,Currie,,way/1295789390,2026-12-15
 8abd7cf872f1737d433918956162090d,30.463802,-97.538124,too_far,,,535,way/385935697,2026-11-12
 8acb6342531d1e02a6f4d1104e747120,25.57094,-100.269839,street_only,Avenida Valle Alto,Monterrey,,way/531337436,2026-11-12
@@ -3689,6 +3762,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 8b48fd8d9b5fd623ecf327d01cd491b6,41.448158,-74.026851,street_only,Brooks Road,Town of Cornwall,,way/1050053162,2026-12-16
 8b4c2883a2d285482947c0e38305013b,19.47605,-99.072643,street_only,Avenida Francisco Morazán,Ciudad de México,,way/1329421479,2026-11-10
 8b566940d5672968b440ef1b18c05cc1,41.995583,-70.95906,street_only,Meadow Lane,Bridgewater,,way/886790713,2026-12-16
+8b78a7b55e9deb1687492a18f4f0b67d,36.099367,-94.184541,street_only,West Red Tip Drive,Fayetteville,,way/1355447915,2026-12-16
 8b7c621440fbc3d7900f3b87ffc9a5cc,21.045933,-89.558548,street_only,Calle 17,Cholul,,way/172816699,2026-11-10
 8b8d07c9a11cc52a8f08a370c5dfb293,40.686189,-73.910922,street_only,Schaefer Street,New York,,way/1479481367,2026-12-16
 8b97bc8d208857118e066956549d7d0a,36.174671,-115.203808,address,4601 West Bonanza Road,Las Vegas,53,way/80341613,2026-10-16
@@ -3827,6 +3901,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 90de93eb6e1f9eadbab58eec89660679,49.22996,-122.98249,street_only,Elgin Place,Burnaby,,way/971022822,2026-11-26
 90e5ad4d589f6e52cef17a8255027ac9,38.716557,-90.47098,street_only,Connector Path,Maryland Heights,,way/1448320225,2026-12-16
 90e9427b2758401109b604beff2c5d7b,44.787509,-93.525559,street_only,Fuller Street South,Shakopee,,way/1221128255,2026-12-15
+90f9d0ea9b017832adc4ab5f341e04f5,36.220284,-92.679332,street_only,Potter Street,Yellville,,way/353012075,2026-12-16
 911bc67b610d9fcf0b4258e2e25a466e,42.928294,-75.860706,street_only,Ledyard Avenue,Village of Cazenovia,,way/294174324,2026-12-16
 911dbcc84a72fa9042ae8280e4ede205,38.73653,-90.630104,street_only,Shirleyridge Drive,,,way/270722381,2026-12-16
 912e69a249b27e435318ce5c3bb467e2,44.847225,-93.253345,street_only,Bloomington Avenue South,Bloomington,,way/704288582,2026-12-15
@@ -3851,6 +3926,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 91f25127cc3b6d2eda12d49fabd7fc5f,43.815836,-91.752521,street_only,North Mill Street,Rushford,,way/1295485614,2026-12-15
 9203c528a35f749a244c6fd91ce779c2,20.657409,-156.440185,street_only,Makena Alanui,Wailea,,way/333764154,2026-11-04
 9206e71d7897acb718d26bd6aac5e457,49.348516,-123.023809,street_only,Evelyn Street,District of North Vancouver,,way/398991043,2026-11-26
+92089ad922fd9e1c58094e48b44d1cdc,34.673605,-92.356515,street_only,Azalea Drive,Little Rock,,way/627856773,2026-12-16
 9213c7d5be7ac617567770e5d2425e6d,20.52411,-100.328512,street_only,Blvd. Real de Mallorca,,,way/1552709604,2026-12-11
 922e7f8fc23ebc22417b7f2da9c52843,42.94527,-74.182045,street_only,Locust Avenue,City of Amsterdam,,way/136667687,2026-12-16
 9230546bee493dc8a4717fb69a587b74,49.211309,-123.054347,street_only,Fraserview Golf Course Perimeter Path,Vancouver,,way/973584628,2026-12-07
@@ -3878,6 +3954,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 92cce7968d9438f2ab3e34f2c3fd28ed,38.776634,-90.58428,street_only,Highland Hill Drive,Saint Peters,,way/670169793,2026-12-16
 92cd459d87be256a550ae06a0f1f5753,22.148367,-101.019106,street_only,Calle Tenería,San Luis Potosí,,way/53442415,2026-11-10
 92d61b32d0d5f21b97a3b54a7ff1fdb3,43.053502,-78.824552,street_only,Connecting Boulevard,,,way/120667906,2026-12-16
+92d8f695e4336be4209804980b8b4d99,34.321398,-91.83528,street_only,Orchard,Altheimer,,way/672180490,2026-12-16
 92e60d5c088f92aa47489350ffe10779,40.342354,-105.571293,street_only,Association Drive,,,way/1520352466,2026-12-15
 92e8fb0a6c3bcff49393de7faeb8948b,44.39285,-93.734531,street_only,West Washington Street,Le Center,,way/1221554785,2026-12-15
 931015a636bdd458dd05c5c33ebcf739,44.224855,-93.441921,street_only,Washington Street East,Morristown,,way/235060836,2026-12-15
@@ -3901,6 +3978,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 93d29b508e689312adf215ac0069e4ce,49.148677,-125.908154,street_only,Arnet Road,Tofino,,node/13094747352,2026-12-07
 93d797220cb8ef5d54cde6dfa4884cb6,40.982697,-72.532836,street_only,Bay Avenue,Mattituck,,way/1445698206,2026-12-16
 93d83646ab2bfee2d5cff6427b3b6445,40.999614,-73.68018,street_only,Garibaldi Place,Village of Rye Brook,,way/138546185,2026-12-16
+93dc562c4705261bdfaef246d0a5e5f3,36.265775,-90.966675,street_only,North Marr Street,Pocahontas,,way/1219651133,2026-12-16
 93dfd4197cffdc16836925c92fc23900,42.00799,-76.551753,street_only,West Pine Street,Waverly,,way/1511066861,2026-12-16
 940f885167d8e6f93bdafd2089c73804,43.08263,-77.415327,street_only,Dave Paddock Way,,,way/1174634413,2026-12-16
 941c00e2e1112fec70eaa23a3950cff9,43.265932,-73.673919,street_only,Adirondack Northway,Town of Queensbury,,way/1354307186,2026-12-16
@@ -3921,9 +3999,11 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 947b19bf03f3487798380d7183b3ba58,39.781395,-104.761251,street_only,East 47th Drive,Denver,,way/220074490,2026-12-15
 9494544f4ca2c7b0a73f5afb1118de66,38.647515,-90.288029,street_only,Forest Park Parkway,Saint Louis,,way/623360075,2026-12-16
 949928291590c7c34bb5fc930bdcfe85,36.108887,-115.320754,street_only,Siena Monte Avenue,Summerlin South,,way/456222524,2026-10-16
+949ba2354593295e87060e6e9e55f005,36.263795,-93.127425,street_only,Country Club Lane,Harrison,,way/501724830,2026-12-16
 94a0b93161d9ec2afdffd1a5d36eae4f,42.42398,-76.490381,street_only,Lyceum Drive,,,way/207811665,2026-12-16
 94a84e7cff50f5d4652c8dbe95b16113,36.204682,-121.124149,street_only,Golf Drive,King City,,way/495664912,2026-10-16
 94b04438d24f0deba2adf18c47e3595f,41.272525,-73.608693,street_only,John Jay Middle School,Town of Lewisboro,,way/1508856944,2026-12-16
+94bc428f84aff797cbf78e8ea554fe18,34.781787,-92.474544,street_only,Vigne Boulevard,Little Rock,,way/681627562,2026-12-16
 94c8c6eda660b1ef9c58b6889bdd4469,32.542707,-93.757014,street_only,Mayfair Drive,Shreveport,,way/1472131116,2026-12-16
 94dc902d29e39cdb1fb4535e727b7e8f,54.055463,-128.63141,street_only,Oriole Street,Kitimat,,way/219179006,2026-12-07
 94f22bb184992e93e9d7b7d5eb42eaf1,43.117896,-75.205987,street_only,Euclid Road,City of Utica,,way/134377985,2026-12-16
@@ -4077,6 +4157,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 9a28b41fb475ffa473944bd2263fb119,42.305304,-71.123354,street_only,Linden Path,Boston,,way/1479821463,2026-12-16
 9a2ec447d0ea9b57d8ab83a5cfa8a0db,42.392428,-71.079622,street_only,Grand Union Boulevard,Somerville,,way/1376048563,2026-12-16
 9a356e2a6ce8a70e013b6e65651e77ef,16.815112,-99.853615,street_only,Privada Corbeta,Acapulco,,way/180713277,2026-12-11
+9a6ed86213e9f939909a99f4a0e75250,35.269489,-90.470873,street_only,Main Street,Earle,,way/623164254,2026-12-16
 9a7ee77f83a3eb105e8cb6594e0ffe6a,42.729957,-73.715668,street_only,Hillside Drive,City of Watervliet,,way/142575600,2026-12-16
 9a9e029f8d2102d8dc1af2d04890a541,38.692644,-90.479979,street_only,Greenbough Drive,Maryland Heights,,way/1474903483,2026-12-16
 9aa52e95a8d639aa8c525968ed206c03,20.657238,-103.428238,street_only,Calle Fuente de Agua Azul,Zapopan,,way/297312209,2026-11-18
@@ -4087,6 +4168,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 9ac386ac069b6b376e4b2a5b98aba49b,42.741162,-74.175402,street_only,Duanesburg Road,Quaker Street,,way/1506276425,2026-12-16
 9ac6e39456ec192e83e7544832a83265,30.499889,-90.462356,street_only,West Coleman Avenue,Hammond,,way/364965237,2026-12-16
 9acfa9b24f13a1588ce1705a6abd0fb9,42.298408,-70.884357,street_only,N Street,Hull,,way/823023462,2026-12-16
+9ad9d80a4a4e95d29465eabe20cde008,36.0041,-93.196498,street_only,Nancy Haller Drive,Jasper,,way/623108099,2026-12-16
 9adf25b3d325bca4b431bcbfd5caffef,39.988261,-105.138732,street_only,Regal Street,Louisville,,way/1434440890,2026-12-15
 9ae96b37dc9e093bf02fd122e1981969,19.298964,-99.188835,street_only,Calle del Olimpo,Ciudad de México,,way/317142960,2026-11-18
 9af9b5d3f6dd430e5e251000eee77823,41.606065,-70.913041,street_only,Gary Bosworth Memorial Way,New Bedford,,way/1503984233,2026-12-16
@@ -4135,6 +4217,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 9cc85d48b371e7b6f059b8243296cbbb,30.211972,-91.998065,street_only,Fisher Road,Lafayette,,way/1264360876,2026-12-16
 9cca991359e075b7d00800bd4c8d09e4,36.822609,-119.69601,city_only,,Clovis,,,2026-10-17
 9cd0f4f81e6b562ce21e0989ece2ec02,47.938174,-119.015648,street_only,Grand Coulee Avenue,Grand Coulee,,way/1454072762,2026-11-02
+9cdf99f190bfd12299b1f611e999e8b3,34.277168,-92.099238,street_only,Erin,White Hall,,way/1313596284,2026-12-16
 9ce1be434eda3414444a2f6997e08a31,16.787937,-99.812347,street_only,Avenida Costera de las Palmas,Acapulco,,way/671561810,2026-11-18
 9ce758a74c4cb5316fcdb9a49072690a,19.711956,-99.229828,no_match,,Tepotzotlán,,way/785990490,2026-11-18
 9ce8420693cac6a97cb66e1c96715915,38.717648,-120.776269,city_only,,Placerville,,,2026-10-17
@@ -4231,6 +4314,7 @@ a056d50b8e9687f20699dde9d020c252,40.085217,-105.205152,street_only,63rd Street,B
 a05cb4ce38139bc02bfab3d093523960,35.95837,-115.184415,city_only,,,,,2026-10-17
 a05d19d3f7bfec300aa33e170e248786,49.106876,-122.65433,address,20501 Logan Avenue,City of Langley,0,way/254554614,2026-12-07
 a062523fcac782133114a9c2cbc2e302,33.04673,-96.82043,address,5801 West Parker Road,Plano,1,node/11023551505,2026-11-18
+a0675bd5ea56429d38f42bccf6abf280,35.929936,-89.892654,street_only,Walker Park Drive,Blytheville,,way/925216018,2026-12-16
 a091f2c7814afed5b00147d0dfaa8217,43.82236,-111.791013,street_only,West 2nd South,Rexburg,,way/1528914564,2026-11-25
 a09a37416f613d3670a4ce270c5873e0,42.950392,-77.584787,street_only,Papermill Street,Village of Honeoye Falls,,way/1190022668,2026-12-16
 a0b0093c137d9b120caa8c7340644f52,39.008651,-94.314846,street_only,Southwest 44th Street Drive,Blue Springs,,way/375837642,2026-12-16
@@ -4244,6 +4328,7 @@ a0f31bdc1bf398078ff0ec2035ad4d64,50.704434,-120.402214,street_only,Lisa Place,Ka
 a0f44ebd4cdab4760e9c4e1fbda95f3a,36.062354,-115.299454,address,9525 West Maule Avenue,Las Vegas,79,way/27750750,2026-10-16
 a0f496afa41cfa27c126ded3dbe0a7dd,44.937242,-92.908803,street_only,Bluegill Road,Woodbury,,way/483976232,2026-12-15
 a10443b0d8771707f1cb75bcad90e434,39.236306,-119.937874,city_only,,Incline Village,,,2026-10-17
+a10bdcb97372f67707333c3fc3caa2a1,34.814397,-92.227246,street_only,Sherwood Avenue,Sherwood,,way/486917906,2026-12-16
 a10c2831b420dd7d0ccfa6c9575906e7,45.505057,-92.969534,street_only,Grand Avenue,North Branch,,relation/9154750,2026-12-15
 a116edc6347ac62b0c1682c3fbfff964,40.938326,-73.023961,street_only,Nantucket Way,Miller Place,,way/49857482,2026-12-16
 a11e644666411672b6131ddeeb0c7e3d,39.200526,-122.021957,street_only,8th Street,Colusa,,way/495574391,2026-10-16
@@ -4320,6 +4405,7 @@ a3cd9376679480443de44e2027623b30,38.697263,-90.308106,street_only,Saint Vincent 
 a3d3e0f8b3a4db0f2d6109f3789dc462,45.136135,-93.154428,street_only,West Golden Lake Road,Circle Pines,,way/323110675,2026-12-15
 a3dd8ec7ccd30f9c827fe6d01aa099f8,42.799719,-73.966614,street_only,Fairview Avenue,City of Schenectady,,way/1455560485,2026-12-16
 a3e55e20eedb27cbe197fbf09b9fba82,43.036602,-77.706601,street_only,Scottsville-West Henrietta Road,Town of Henrietta,,way/1467178779,2026-12-16
+a3e8c45d62dab81782ea5e17c1510800,36.373832,-90.184748,street_only,South Garfield Avenue,Piggott,,way/1221597960,2026-12-16
 a3e91bf56f5f5ce87854c716be0d2db3,46.08505,-94.875215,street_only,West 6th Street,Browerville,,way/567191136,2026-12-15
 a3eab344f4654c7850c5590dfdeb4cb3,40.796714,-73.572117,street_only,Wenwood Drive,Village of Brookville,,relation/16371473,2026-12-16
 a4030e852f93cdaf8d46b7b1ed57b1f3,34.085979,-118.072088,street_only,Rosemead Boulevard,Rosemead,,way/1419124411,2026-10-16
@@ -4365,6 +4451,7 @@ a5ddececcb4227098bb599a324830714,42.686079,-73.084418,street_only,West Shaft Roa
 a5e2dabf3817d4823f489a7b7c195fc2,39.730219,-121.813626,street_only,CA 99,Chico,,way/1392307454,2026-10-16
 a5e340da08d0af51a3271ecf38187f0e,42.199441,-72.620058,too_far,,Holyoke,199,way/374367068,2026-12-16
 a602e3da97cae4e74417213e44a50e44,50.01543,-125.241222,street_only,Birch Street,Campbell River,,way/333522384,2026-12-07
+a60bd7ce3055bf5c6ead7ab38055d5a8,35.197096,-90.196483,street_only,L H Polk Drive,Marion,,way/1219652376,2026-12-16
 a60f6acd80a7355645ba932a5f31257a,44.761684,-93.543427,street_only,130th Street West,Jackson Township,,way/1167640690,2026-12-15
 a61feeb6c733204c8a11ce41e142dfd3,40.017351,-105.089926,street_only,Maccullen Drive,Erie,,way/1470378630,2026-12-15
 a62394e6cc626b12b6465148244af547,33.010649,-96.759235,street_only,Woodburn Corners,Plano,,way/590269688,2026-11-12
@@ -4398,6 +4485,7 @@ a6e76fa639830f1becffd35b2eb565b0,33.234183,-117.373028,city_only,,,,,2026-10-17
 a6ea7e8ef2da901d6289c7821844563b,20.734129,-103.376014,street_only,Avenida Enrique Díaz de León Norte,Zapopan,,way/898031237,2026-11-10
 a6ee5712b98c2454dda62eed1f364900,36.159135,-115.368121,street_only,Crossbridge Drive,Las Vegas,,way/1350986412,2026-10-16
 a6fbcadf933b3f1bc30e30b946601ffd,31.36834,-110.948058,street_only,North Frank Reed Road,Nogales,,way/1232087362,2026-11-04
+a708ec784e8ebb7996efde0c132ec7f3,34.219778,-92.010208,street_only,South Oak Street,Pine Bluff,,relation/21520187,2026-12-16
 a7162594bc2b8fff2bd3e9942aeeec3a,44.997048,-73.364118,street_only,Rose Avenue,Village of Rouses Point,,way/1070335505,2026-12-16
 a7354381693d107a9a667569367c915f,44.023648,-121.332241,street_only,Southwest Hollygrape Street,Bend,,way/1032972410,2026-11-11
 a735f6c0f0e8c5a1d1bfe6c1041dd2d5,20.09223,-98.773581,street_only,Vía de los Prismas Basálticos,Venta Prieta,,way/1534381326,2026-12-11
@@ -4524,6 +4612,7 @@ ab75083187a39927eb0a6f5778508d99,19.66546,-155.10731,address,1200 Ainaola Drive,
 ab82b561499ecc0bba486ab2294a12f7,40.649148,-73.884783,street_only,Croton Loop,New York,,way/412093468,2026-12-16
 ab86e9714465b08950e8da1b3e3052ba,40.509546,-105.013944,street_only,Kechter Road,Fort Collins,,way/941045666,2026-12-15
 ab9056eb3f880ba2dd93ccb7deefd2c9,44.93667,-93.341945,street_only,36th Street West,Saint Louis Park,,node/7811027671,2026-12-15
+aba3bd5bb34e47d2d7eb8ee1b8266ca1,36.082004,-94.186116,street_only,West Lawson Street,Fayetteville,,way/432629996,2026-12-16
 aba5aa36e7f1ef23af9847edccc57b03,41.175072,-73.86167,street_only,Hudson Watch Drive,Village of Ossining,,way/1271178400,2026-12-16
 aba9d01832849d96abda69723bd923a3,46.86019,-96.721058,street_only,Ridgewood Boulevard,Moorhead,,way/675053412,2026-12-15
 abb1de1753a1873a9aafd31a104cc1b0,50.326624,-115.853951,street_only,Fairway Drive,Area F (Columbia Lake/Windermere Lake),,way/1126609730,2026-11-26
@@ -4535,6 +4624,7 @@ abe815a7734fe263b7bdaf0d52d64459,30.335892,-91.028178,street_only,Boulevard Loui
 abfa6851800e53fddf6b229c489f9216,56.26225,-120.83958,street_only,96 Street,Fort St. John,,way/1347910728,2026-12-07
 abfadc72f98c31403c0dd50dfbdefa88,19.296092,-99.057474,street_only,Lago Superior,Ciudad de México,,way/841492104,2026-12-11
 ac04b0927a4d3ea149afd032e468b8ad,45.551274,-93.215264,street_only,Bridgewater Place South,Cambridge,,way/780814632,2026-12-15
+ac04f30e0e845aac93b78631f6bab7b6,33.588227,-91.813664,street_only,Babin Drive,Monticello,,way/921448371,2026-12-16
 ac07d1d836a1dc5e049b68450d3b976c,39.970206,-105.140365,street_only,South Carter Court,Louisville,,way/1085616772,2026-12-15
 ac09f05aa67ca677f8de7b11589fbd63,45.127242,-95.038335,street_only,Business 71-23,Willmar,,way/331468640,2026-12-15
 ac113464bd9646ac704a2152f92b6ba3,40.732618,-73.668347,street_only,Tullamore Road,Village of Garden City,,way/616986950,2026-12-16
@@ -4579,9 +4669,11 @@ ad775d5e3fa3a327e76f07be6d9e95df,42.650302,-71.335878,street_only,Woodward Avenu
 ad85f4cc127611b1cb20710e8b27e351,39.669133,-104.914162,street_only,High Line Canal Trail,Denver,,way/51964767,2026-12-15
 ad99a3bdbf90c9d120c8b3de0c613da4,42.570129,-71.462448,street_only,Concord Road,Westford,,way/579973458,2026-12-16
 ad9b0d1fc46820d58b3b8aa73efc465e,40.818896,-73.87072,street_only,Metcalf Avenue,New York,,way/817579494,2026-12-16
+ad9f1b033f8ad8753eaff0da3755576c,35.272454,-91.639184,street_only,East 6th Street,Judsonia,,way/1510506667,2026-12-16
 adab0c68921e5fa82b81bfc03b0db87d,36.153261,-115.195485,city_only,,Las Vegas,,,2026-10-17
 ade0a1050247143fe2f792fcbfdbcd0a,42.247233,-71.830561,street_only,Irene Street,Worcester,,way/1290042871,2026-12-16
 ade60a3d781295287ac565706b96fbf6,54.063479,-124.84316,street_only,Park Drive,Fraser Lake,,node/12957896714,2026-12-07
+adefe856f4e220554eef01d9d0c806da,36.379938,-91.991938,street_only,Barker Cemetery Lane,,,way/624147692,2026-12-16
 adf2b597609cb67e92fd66d111b948fb,19.393665,-99.023857,street_only,Calle Palacio Nacional,Nezahualcóyotl,,way/27785954,2026-11-18
 adf39d06c8cb4a65cc172c0e3a1417da,38.681008,-90.346261,street_only,Laughlin Avenue,University City,,way/636646205,2026-12-16
 adfa9d3c0f0196b297d1b8d2b50f3ba6,40.823573,-73.12629,street_only,Kirk Avenue,Town of Islip,,way/1500304496,2026-12-16
@@ -4731,6 +4823,7 @@ b419c52012f61d4f79adf84000e33e03,42.582488,-73.882524,street_only,Mathias Place,
 b4219f8f766848e99c1b45ba2fbde63b,19.39769,-99.528763,street_only,Poniente 3,Col. Emiliano Zapata,,way/603491737,2026-11-10
 b42c9a84c16fd3d18d5dd58684ab49d1,40.733718,-73.332462,street_only,August Road,North Babylon,,way/1446964615,2026-12-16
 b435a18769ddc5e5d55d6ae91e717085,46.505382,-92.687074,street_only,Pine Street,Barnum,,way/1236160562,2026-12-15
+b43c3271e9fedef7fb881cb096c2ead5,35.757182,-90.322232,street_only,South New York Avenue,Caraway,,way/546027188,2026-12-16
 b44bd8ee4829c7285d59ae962434feb5,30.29514,-89.719693,street_only,Cross Gates Boulevard,Willow Wood,,way/411817837,2026-12-16
 b4580852a35cc79fef15a60e2801f56c,20.671059,-103.44902,street_only,Calzada San Juan,Zapopan,,way/124012348,2026-11-10
 b4679e9ec32a649f5f9a1a4c46475cd7,39.535613,-119.884404,street_only,Lancer Street,Reno,,way/1343388585,2026-10-16
@@ -4785,7 +4878,9 @@ b611c79954dda7a2ac8d826285f11792,43.111894,-75.589581,street_only,Snyder Road,To
 b6126ccfc3778b9a24474a1a1f281af9,33.751171,-117.93001,address,706 North Newhope Street,Santa Ana,2,way/930881428,2026-10-22
 b61e1f4711b462a610dc50b9a4934968,30.239904,-92.099204,street_only,Lions Club Street,Scott,,way/607112050,2026-12-16
 b625b34df3b10538e35b4ac6da4e6d49,42.077741,-71.434847,street_only,Forge Hill Road,Franklin,,way/443687183,2026-12-16
+b6388908fd4127f8ddeef93b3974351b,34.531077,-90.636132,street_only,Able,Helena-West Helena,,way/262000527,2026-12-16
 b63e754396d6f9805ebf6b3df76cecaf,42.844355,-106.298585,street_only,South Beverly Street,Casper,,way/1591497184,2026-12-16
+b64994488c4e08f3ccbfcafd1d6da125,34.042585,-94.333271,street_only,East Haes Avenue,De Queen,,way/134637780,2026-12-16
 b650760c8f7890ddef5f48b0ba4bc436,42.954552,-78.79092,street_only,Berryman Drive,Eggertsville,,way/139931094,2026-12-16
 b6650def3e6807607a03edcd5c64d704,42.298857,-71.638682,street_only,South Street,Northborough,,way/1324721140,2026-12-16
 b6667f82497668d20501cb69b428396d,43.625229,-94.986136,street_only,Riverside Drive,Jackson,,way/1293956823,2026-12-15
@@ -4883,6 +4978,7 @@ b96ab58bd519534d5c149c953228f682,42.259572,-71.753249,street_only,Lake Avenue,Wo
 b97605ff15c45f4f35aac40648aeaacd,33.06352,-96.77191,street_only,Coit Road,Plano,,way/1479321671,2026-11-18
 b9b4a6934cff3a8896f253606a7686f2,48.906287,-123.725025,street_only,Trans-Canada Highway,North Cowichan,,way/1448045705,2026-12-07
 b9c5f68170b12bda24169c507e9b6371,42.587032,-72.544419,street_only,Hillside Road,Montague,,way/29907903,2026-12-16
+b9d2e5393a42f595da4291a16baf1d83,34.792859,-92.377337,street_only,Rivers Edge Road,Little Rock,,way/940506315,2026-12-16
 b9dbf4c23b5a3435a468ca615522d0c5,41.462557,-74.615028,street_only,Prospect Hill Road,Roses Point,,way/236130410,2026-12-16
 b9df9b7140d18bf30c38f90cca85bbc1,39.77758,-105.079531,street_only,Vance Street,Wheat Ridge,,way/537809974,2026-12-15
 b9eddb8beff856da6e5cd6adfa77d6ab,42.423482,-70.930625,street_only,Flash Road,Nahant,,way/1117268357,2026-12-16
@@ -4913,6 +5009,7 @@ bae38ae98879cf47f59e1f55ae6e6292,43.155317,-75.892716,street_only,Chapman Park R
 baebd37d83e9667e2a3a7de812dc950d,35.162081,-114.61301,street_only,Spirit Lane,Laughlin,,way/142522793,2026-10-16
 bafb60d48de9ba5cb7a582385d501239,40.798687,-73.607448,street_only,Miller Trail,Village of Old Westbury,,way/1490704731,2026-12-16
 bb06af5376bee10026bad2f5fb7f5263,50.837921,-118.981379,street_only,Finlayson Street,Sicamous,,way/1448053717,2026-12-07
+bb0d96e91ee0bd70eac64faf43b4b7a4,35.887544,-90.158984,street_only,Airport Road,Manila,,way/1478688419,2026-12-16
 bb0e6b8713e9c2897403ed4b27a9adf6,25.636544,-100.282425,street_only,Avenida Eugenio Garza Sada,Monterrey,,way/546924128,2026-11-10
 bb167fbb734724d219831a5e86f6a237,41.149031,-73.857715,street_only,Old Croton Aqueduct Trail,Village of Ossining,,way/550196623,2026-12-16
 bb188f5ee9ff90eeb2905fc24be86700,19.23951,-99.596247,street_only,Calle Agustín de Iturbide,San Lorenzo Coacalco,,way/533406199,2026-11-10
@@ -4971,11 +5068,13 @@ bd74fcb76a4b3ea42b9f958aec50a6d7,19.951361,-155.861038,too_far,,,170,way/1210809
 bd89e5b1c3f169010ed0b0d024f641f7,36.794585,-119.911518,street_only,West Ashlan Avenue,Fresno,,way/1459638473,2026-10-16
 bd9930d599dc71271acbf0cba65fc02c,49.025223,-122.801025,street_only,Buena Vista Avenue,White Rock,,way/667745034,2026-12-07
 bda610d8ce199acd7d5939eeb006061b,19.641181,-156.004221,street_only,Kona Bay Drive,Kailua,,node/12444888875,2026-11-04
+bdab024d677ca3f8b30e3f7b932e5a38,34.496922,-91.542428,street_only,South Vine Street,Stuttgart,,way/628120550,2026-12-16
 bdae266e4a9afb719162ef55561d3eba,44.559231,-94.222987,street_only,Linden Avenue,Gaylord,,way/1293973047,2026-12-15
 bdb488135cd9e461a187694de0759799,49.143215,-123.112769,street_only,Number 4 Road,Richmond,,way/1059732756,2026-12-07
 bdb8a01162be71fd2915a5e1a18d4a4f,39.823343,-105.139592,street_only,Ralston Creek Trail,Arvada,,way/769800535,2026-12-15
 bdb994f17bb6794eabae32fb0bba17a2,44.844092,-93.506273,street_only,Bearpath Trail,Eden Prairie,,way/1221183123,2026-12-15
 bdbab6e22a8cef165bf191d1a46cad4c,49.506209,-117.281537,street_only,Lakeside Shared Pathway,Nelson,,way/1383088458,2026-11-26
+bdd4c6b563136f83f40f72fe915059b5,36.322005,-94.122721,street_only,War Eagle Trail,Rogers,,way/548197224,2026-12-16
 bdddca1d5d45d08d3d4ba5b4eac69af1,21.122966,-86.844223,street_only,Privada Nogal,Cancún,,way/577324661,2026-11-10
 bde4ec7249690bf6163f612daebe1571,44.960975,-92.975393,street_only,7th Street North,Oakdale,,way/1221204809,2026-12-15
 bdef1e6623ae1713be5904780cab3311,42.133401,-75.910418,street_only,South College Drive,,,way/136643385,2026-12-16
@@ -5010,6 +5109,7 @@ befd488de5ddc733cc6153e17d9529d5,29.585825,-98.617257,address,1 UTSA Circle,San 
 bf076be2ae6d9c84493469886b7708f1,43.006791,-77.470814,street_only,Fowler Street Trail,Fishers,,way/1240792174,2026-12-16
 bf0982b666b91f0ec916932f13ade7ed,45.058049,-92.843803,street_only,Northland Avenue,Stillwater,,way/1560023840,2026-12-15
 bf1bf9dcdc02c7301cce2cb384e87d9d,27.545761,-109.950175,street_only,Calle California,Cócorit,,way/1194338491,2026-12-11
+bf2ed87815a482fc93d5921a5be7d556,33.610923,-92.740345,street_only,Highland Drive,East Camden,,way/1472815465,2026-12-16
 bf38c89c0f5944aa27c3fcacf72be0ef,38.53743,-90.488658,street_only,Valley Park Road,Peerless Park,,way/235902852,2026-12-16
 bf3e8df79c95bf59fdd6ace2c87839b1,33.977752,-117.327512,street_only,Aberdeen Drive,Riverside,,way/545974820,2026-10-16
 bf41588237dfd5db85e3acdb470c0d1b,42.764986,-73.941957,street_only,Fayette Drive,Town of Rotterdam,,way/1495640573,2026-12-16
@@ -5053,6 +5153,7 @@ c0eb1bc3aafedbb04afb9439d7c67f3c,42.829098,-77.895195,street_only,Genesee Street
 c0f664c4b34678469176dacd8662bdf1,43.017147,-78.771664,street_only,Little Robin Road,Town of Amherst,,way/83178443,2026-12-16
 c0fcfa9a05ace5c6021606a35dd57419,38.823492,-104.704764,street_only,Ent Avenue,Colorado Springs,,way/619132478,2026-12-15
 c10692780c11d76b4b338e76850ccacc,40.971557,-117.725308,street_only,Mizpah Street,Winnemucca,,way/1163984586,2026-10-16
+c10eeb75ed146d2521d7d83aabf1478e,35.141687,-92.545457,street_only,South Park Street,Menifee,,way/622909474,2026-12-16
 c111a616264c7f40333acddafb508d93,39.1113,-94.51969,street_only,Hardesty Avenue,Kansas City,,way/1085948293,2026-12-16
 c11692e4a91527e5692767f9a40d091d,44.037015,-92.750472,street_only,7th Street Northwest,Kasson,,way/226923036,2026-12-15
 c13eae4bdd7165c073428c6a7d8a5e44,40.793165,-73.934098,street_only,FDR Drive,New York,,way/225138997,2026-12-16
@@ -5085,6 +5186,7 @@ c2a76a8f745dbe336d1c89519b5d5e19,19.445791,-99.190464,address,Calle Lago Ladoga 
 c2c1ade0d2b668236d078ffa97d1376a,40.483037,-104.917202,street_only,Mason Court,Windsor,,way/788745987,2026-12-15
 c2c7f80524ec690ba9b91a83ce1a61a6,42.434949,-71.192769,street_only,Sheila Road,Lexington,,way/591076007,2026-12-16
 c2c9506a7b40632f8513fcfbd3a2ee42,43.552494,-116.568632,street_only,Constitution Way,Nampa,,way/1581946774,2026-11-25
+c2cd2642d67cf49749f1cea4d3f2b6ea,36.274507,-92.599864,street_only,South 1st Street,Flippin,,way/629519452,2026-12-16
 c2d4065ef308d1a0726d3c5a6f6473c8,44.786355,-93.233916,street_only,River Hills Drive,Burnsville,,way/1221126749,2026-12-15
 c2d677431ec8316c51d16c39c840ef26,40.852964,-73.843931,street_only,Eastchester Road,New York,,way/972138855,2026-12-15
 c2e558115590ee5ef1c226e6619947ea,36.021508,-115.06472,street_only,Desert Shadow Trail,Henderson,,node/9967115183,2026-10-16
@@ -5105,6 +5207,7 @@ c334b8ded7b4d10b6430b0be300a2567,36.786772,-89.977814,street_only,Brown Pilot La
 c33c9f42a0c68eb75c64a544e3a69fa0,39.62699,-104.876445,street_only,South Dayton Street,Greenwood Village,,way/1561412019,2026-12-15
 c33ef4cc3c511983e11e8accbe585128,42.343723,-71.789065,street_only,Woodland Street,West Boylston,,way/251284028,2026-12-16
 c3493203d8a9c4d14dcd960f883a4199,32.363295,-97.688086,street_only,Magnolia Vale Drive,Pecan Plantation,,way/1568768688,2026-11-12
+c34bbdd734519bcbf5e88f27f8399702,33.82788,-92.415488,street_only,US 79;US 167,Fordyce,,way/1223114624,2026-12-16
 c3525b8cd9ed9e53d67c98a98468a8c3,42.7121,-73.661907,street_only,Parmenter Avenue,City of Troy,,way/74767225,2026-12-16
 c35411b1859490185c6056d1b9fdcfa1,40.851251,-73.455341,street_only,Saw Mill Lane,Huntington Station,,way/1235896877,2026-12-16
 c36c9f8edf6bb711e9fff9a7fb7caf88,38.86493,-92.311016,street_only,MO 163,Pierpont,,way/1427805635,2026-12-16
@@ -5120,6 +5223,7 @@ c39cac2223b1eb376c48e7ac8de31415,49.977427,-125.234336,address,1800 South Alder 
 c39da70ac4dc1bcd45c3e6444b8b3788,19.513029,-101.608604,street_only,Calle Doctor Coss,Pátzcuaro,,way/172909294,2026-11-18
 c3a26ed1d2798acb237af7f701d95ab2,42.305793,-71.814987,address,110 Shore Drive,Worcester,87,node/257536155,2026-12-16
 c3bb9ad8989bb3e6d6b4a4fcd72e91a2,40.777021,-73.601781,street_only,Prince Path,Village of Old Westbury,,way/1320078335,2026-12-16
+c3cc9073b38f406b7fba8350cd801480,36.001662,-94.006402,street_only,Doolin Drive,Elkins,,way/745390036,2026-12-16
 c3d5099eaf131a82ae23cb38bd04d442,44.481705,-93.427334,street_only,Northeast 1st Avenue,Lonsdale,,way/1293481096,2026-12-15
 c3dea3a0832149c5a8c1e98984ef43e9,39.18911,-120.199022,street_only,Alpine Meadows Road,Olympic Valley,,way/187210728,2026-10-16
 c3e37fa4650af19c74a76d01448357c7,39.608691,-104.882897,street_only,Goldsmith Gulch Trail,Greenwood Village,,way/51965893,2026-12-15
@@ -5148,6 +5252,7 @@ c4b5be13edf09d5e7faa1f5d0204824f,45.389496,-93.34871,street_only,Kerry Street No
 c4c858b044a138e000443762d95b0e80,41.714069,-74.383303,street_only,Berme Road,Village of Ellenville,,way/1504150118,2026-12-16
 c4cdd1aa83863309802926d09e96be09,41.587314,-109.20138,street_only,Garnet Street,Rock Springs,,way/824728809,2026-12-16
 c4f667ad1f130b1e15bbb1f9f4b2d035,19.38415,-99.187437,street_only,Calle Miguel Ángel Buonarroti,Ciudad de México,,node/344410755,2026-12-11
+c5019bc66cfeae6be5e934f93f94dee0,35.70164,-89.988631,street_only,West Ford Avenue,Osceola,,way/1472818809,2026-12-16
 c504dc193716ef649cf0c5536862d82a,49.158417,-122.908592,street_only,113B Street,Delta,,way/128444773,2026-12-07
 c50ab61a5ee65a44a7b58804fd404de8,19.353093,-99.187106,street_only,Calle Fernando Villalpando,Ciudad de México,,way/406120154,2026-11-10
 c5156ac4b3b8156bc76022a43be76152,19.506924,-99.248445,street_only,Calle Cuicacalli,Naucalpan de Juárez,,way/543925305,2026-12-11
@@ -5198,6 +5303,7 @@ c6d7f63ad529904f571b6a619946e4b2,30.006552,-90.172437,street_only,Cleary Avenue,
 c6e90eef831008253ad0cdefb6ab23e4,33.419165,-111.894479,address,2150 East Orange Street,Tempe,0,node/5233388028,2026-11-04
 c6f68bca6829e2de4d37d58967286265,38.659888,-90.481794,street_only,Mason Road,Town and Country,,way/618106824,2026-12-16
 c701153da54132878aa55d3cdd8ba449,36.098308,-115.284935,city_only,,Spring Valley,,,2026-10-17
+c70f60e20bf9f30f326113ff1337e3ee,35.937621,-91.55129,street_only,West South Street,Cave City,,way/953824667,2026-12-16
 c71a431b25a0e3e0068bbe57fcf57caf,29.931018,-95.74037,street_only,Roaming Bison Trail,,,way/1472930938,2026-11-12
 c721825417ef2179bab97fade69a94ef,42.465292,-71.370399,address,199 Simon Willard Road,Concord,42,way/212585455,2026-12-16
 c723b217413bbf77b0619c5cdefec5e7,42.220908,-121.732361,street_only,Upland Way,Klamath Falls,,way/1528575982,2026-11-02
@@ -5206,6 +5312,7 @@ c72ae2b9c6576715c7003b0374b0b0c7,44.950235,-93.314915,street_only,Lake Street We
 c72e9d27c8ff76ad8241071bdffb7185,31.066853,-97.663657,address,307 Miller's Crossing Road,Harker Heights,101,way/195818873,2026-11-18
 c7383e1e6a75145d9bdcc8f613570c47,42.147035,-76.834009,street_only,Pineview Drive,,,way/473829977,2026-12-16
 c74bec89dae481f308c30948c8cebf14,40.955155,-73.77092,street_only,Ward Lane,,,way/122734665,2026-12-16
+c74f70c444c4300b1a05051ea351b66c,33.942102,-91.849874,street_only,Nobles Street,Star City,,way/1339743191,2026-12-16
 c7551c8c1c9f57445553583e0c5b75ce,29.980867,-95.16774,address,13600 Will Clayton Parkway,Humble,36,way/556626658,2026-11-18
 c761ddb8b01f5d1953f93981dd6351b4,44.888152,-92.931233,street_only,Pioneer Drive,Woodbury,,node/8298763431,2026-12-15
 c77e0d1a4440625180435a96cf45a5f7,44.895553,-93.521675,street_only,Manchester Street,Minnetonka,,way/1293730925,2026-12-15
@@ -5310,6 +5417,7 @@ cb6c0cb370357870b93a8134002db5e2,36.332057,-119.65981,street_only,Greenfield Ave
 cb6f9290f617bf2ae2c32b3dcb15d6ed,32.617014,-115.496737,address,Avenida Doroteo Arango 1392,Mexicali,30,node/7406358370,2026-11-05
 cb717419491142ac1545e2a6758c3389,39.077781,-94.525999,street_only,Poplar Avenue,Kansas City,,way/516267047,2026-12-16
 cb7d36421ef061093d9b9231eb3fdb51,19.930151,-100.005559,street_only,Calle Compositores,Temascalcingo,,way/401332295,2026-11-10
+cb87deb6730d6ca9dab9c0da56163aac,33.541185,-92.46898,street_only,Park Drive,Hampton,,way/1472815182,2026-12-16
 cb9419d381c9131c93db47dd87450b9f,49.215867,-122.90555,street_only,Millennium Trail,New Westminster,,way/1432210190,2026-12-07
 cb99e1d3c8f8db53977449f82b402bed,20.769699,-105.537193,no_match,,Corral del Risco,,way/226074836,2026-11-18
 cba1f66165e65985e7c847cc1da9dd6a,33.312137,-104.525888,address,52 University Boulevard,Roswell,45,node/12176092801,2026-11-18
@@ -5336,6 +5444,7 @@ cc54f4d7a88442dea3f47698f02bee11,40.708109,-73.96374,street_only,Division Avenue
 cc688df2ba2a4b9d5c2cd370deed5c99,42.419135,-71.091069,street_only,Yeomans Avenue,Medford,,way/1470413485,2026-12-16
 cc69aa08d1eb4e3d6f09626bb81e5a57,37.835729,-122.247422,too_far,,Oakland,266,relation/3092771,2026-10-16
 cc714361214e48ff333f6194bb3b56cf,32.711717,-117.197058,city_only,,Coronado,,,2026-10-17
+cc78b75fb4a566636e148baedb9d2613,36.355398,-94.217257,street_only,Southwest 14th Street,Bentonville,,way/766136001,2026-12-16
 cc7f0cf1c642cf2f2b2344f8bdf51b7b,21.160803,-86.807978,street_only,Main Street,Cancún,,way/1427224704,2026-11-10
 cc84e9ec53317387d465f12a9f5e6c81,38.756922,-119.365872,city_only,,,,,2026-10-17
 cc88541e7ea253eb6193b98058588ff1,32.492978,-93.784805,street_only,Lakeshore Drive,Shreveport,,way/1530388030,2026-12-16
@@ -5352,9 +5461,11 @@ ccf3965e128c4889ae3914da8d89d396,40.87626,-73.088144,street_only,Midday Court,Ce
 ccf69496c7399a2e1231e87d0934c726,45.173833,-93.351455,street_only,Mississippi Boulevard Northwest,Coon Rapids,,node/6528440628,2026-12-15
 ccf9cf0957b20136269414657952de20,42.282535,-71.175898,street_only,Gardner Street,Boston,,way/1395815667,2026-12-16
 cd00d582b8360faf873fafabaa266712,42.746433,-73.668347,street_only,Frear Park Road,City of Troy,,way/1506371448,2026-12-16
+cd10ced3245ce44ea074972024bd5b52,36.12811,-90.935601,street_only,Frazier Street,Walnut Ridge,,way/1295429006,2026-12-16
 cd29c087e7b11192216cd6a8a69bf77c,45.587714,-94.388152,street_only,Prep School Road,Collegeville Township,,way/859023569,2026-12-15
 cd2bad07dcbc8a604092be7769b3e0de,43.677109,-93.34958,street_only,Riverland Drive,Albert Lea,,way/1046899960,2026-12-15
 cd2eb583fcabbb20f2bb99b7f47162ad,46.286412,-96.081152,street_only,North Oak Street,Fergus Falls,,way/1223115587,2026-12-15
+cd47340f6648155ec249a1343d17dc83,34.794229,-92.383137,street_only,River Ridge Point,Little Rock,,way/940506304,2026-12-16
 cd5259198bb58669662e76d63bc62be4,44.94984,-93.130771,street_only,Iglehart Avenue,Saint Paul,,way/1299855549,2026-12-15
 cd67b091e9027d48d1c05488d6d9c8ed,48.659677,-123.57394,street_only,The Jack Long Trail,Area A (Mill Bay / Malahat),,relation/2619061,2026-11-26
 cd88e8783d8047fb23edb891e45612f8,19.18573,-99.417574,street_only,Avenida Niños Héroes,Santiago Tilapa,,way/1061562260,2026-11-10
@@ -5484,10 +5595,13 @@ d2798a8e21860609c29c8941677f61e9,45.515792,-122.553414,address,740 Southeast 106
 d2806e6eb86fe31392e496320d3e0a8e,29.393724,-95.142921,street_only,Maple Street,Santa Fe,,way/944735345,2026-11-12
 d29413c508f58a580a4db7b2ac7e55e1,40.612038,-73.750412,street_only,Merril Place,Inwood,,way/605958237,2026-12-16
 d2a56831dac4bc14bffc0db295f4e5cf,41.675696,-73.797099,street_only,Stringham Road,Freedom Plains,,way/200232484,2026-12-16
+d2c3b4fbb835c9c287f32f05b3381f29,36.224106,-93.108716,street_only,West Newman Avenue,Harrison,,way/1436944649,2026-12-16
 d2c823c81f0705aabc7de09a6d5ccb9f,39.49708,-106.048592,street_only,Valley Brook Street,Breckenridge,,way/225594002,2026-12-15
 d2c99dd26d0b88ecaa182d55af517671,47.740402,-116.836934,street_only,West Lotze Loop,Coeur d'Alene,,way/1528567322,2026-11-25
 d2d837992893d0482f5af9bb83731727,21.871774,-159.44619,street_only,Poipu Crater Driveway,Poʻipū,,way/1569167969,2026-11-02
+d2db3cb2c89b0e93693ef5ef5f43d988,35.711956,-89.97018,street_only,O T Williams Drive,Osceola,,way/624146867,2026-12-16
 d2f26e7e547386f7c6302ec1f4e4b45f,21.303478,-157.826457,street_only,Piper's Pali,East Honolulu,,way/503156351,2026-11-02
+d2fafd0a9aadf03660bbc223747ef4b1,34.767885,-92.43874,street_only,Wellington Village Road,Little Rock,,way/1137515126,2026-12-16
 d2fcbc7c7b6ddb607351649611986157,44.046776,-92.634668,street_only,Bridgeford,Byron,,way/1295487711,2026-12-15
 d2ff31c9b722bcc318d5890a809ea386,42.157759,-79.394889,street_only,Parkside Avenue,Village of Bemus Point,,way/940804496,2026-12-16
 d30e993465d2fea875af57c4c7821cb8,40.487312,-105.085442,street_only,Avondale Road,Fort Collins,,way/941145558,2026-12-15
@@ -5521,6 +5635,7 @@ d40625eac398eba6548d6fc97591c243,42.475412,-70.903707,street_only,Forest Avenue,
 d41b3d78ea5ef4283bb2f13e1e076ecd,32.670272,-97.286496,street_only,CA Robertson Boulevard,Fort Worth,,way/804457210,2026-11-12
 d428320c9bcabbaea3903a95b82148d5,42.266445,-71.426951,street_only,Lake Avenue,Framingham,,way/1466035678,2026-12-16
 d42c520ea86084598c6cfa91984738db,33.802416,-118.305582,street_only,West 247th Street,Los Angeles,,way/685539319,2026-10-16
+d43310ca496013ad5f800ac7ac128b26,33.224557,-92.659445,street_only,North Madison Avenue,El Dorado,,way/439474434,2026-12-16
 d43fac22aecd1f17013a76bcf0d29e7a,19.24118,-98.993825,street_only,Calle Mariano Escobedo,San Juan Ixtayopan,,way/318630459,2026-11-10
 d4423d0bdeece9e7eb8c7de045caf48a,44.917232,-93.583432,street_only,Echo Bay Drive,Tonka Bay,,way/1487508863,2026-12-15
 d447c0cf2fbb56c4ccbfce3f6b0a6a9f,42.260247,-71.63084,street_only,Ranger Trail,Westborough,,way/313326355,2026-12-16
@@ -5549,6 +5664,7 @@ d522cc8f80990e6eb8a76447bfecdc21,20.647108,-103.322767,street_only,Privada 0,Gua
 d524d268a8ee94231bc1bedcde749ca5,40.665191,-73.865747,street_only,Autumn Avenue,New York,,way/1479481331,2026-12-16
 d52d8d72be1ca6302572334feafae63c,42.479082,-73.375834,street_only,NY 22,Town of New Lebanon,,way/1507928746,2026-12-16
 d535ed943ec62666b54540a4875f3e36,32.957369,-105.736931,city_only,,Cloudcroft,,,2026-11-12
+d53740a45b88ee019cefb1b6e3f15495,36.496145,-91.544869,street_only,Cochran Avenue,Mammoth Spring,,way/623154048,2026-12-16
 d558721c1ac4b309c3690931c3063bd6,35.685969,-121.167116,street_only,North Esplanade,,,way/90954903,2026-10-16
 d55ce9faa8f90e7ec359e10c0e4a65ee,37.720491,-122.413145,street_only,Philosopher's Way,San Francisco,,node/4265327207,2026-10-16
 d5668d79b876cf6db4b34890f50a71b9,33.86861,-117.74876,address,8152 Santa Ana Canyon Road,Anaheim,79,node/10783356791,2026-10-22
@@ -5625,6 +5741,7 @@ d76c2198a17e81eee908d75d8871357d,40.417517,-104.725973,street_only,13th Street,G
 d78055943b4f2ae115baaae065019821,44.534199,-92.519078,street_only,County 21 Boulevard,Red Wing,,way/530930334,2026-12-15
 d7812091451de1578b2505956b865010,42.479325,-71.173543,street_only,Fred Sceabro Drive,Woburn,,way/376015645,2026-12-16
 d78b3178de6d4d09abe71fcb3e1103bf,49.287786,-123.118653,address,1055 West Hastings Street,Vancouver,28,way/143682591,2026-12-07
+d7902cd2f3c56a155e2fd1e29a661987,35.812394,-90.655152,street_only,Allen Park Loop,Jonesboro,,way/1337751061,2026-12-16
 d7a8dab3ebb69ec0b915762ae98a87fb,20.652756,-87.068517,street_only,Calle 68-A Norte,Playa del Carmen,,way/80560267,2026-11-10
 d7adcaa47ce8b46acee66ee4143f7620,49.267341,-123.137129,street_only,West 4th Avenue,Vancouver,,way/1008214909,2026-12-07
 d7b490ff9cc45f86e1ea111f3c2698d9,33.920892,-118.175149,street_only,Los Angeles River Horse Path,Paramount,,way/895047931,2026-10-16
@@ -5664,6 +5781,7 @@ d8922208860d0bdc56f2cf0d2ddab180,20.827099,-156.329383,street_only,Kula Highway,
 d8a924d9d1bbd5933b9b664cb3d1d296,42.998639,-77.569532,street_only,Southern Meadow,Town of Mendon,,way/1207805549,2026-12-16
 d8b02fba0897407ab2456a40c971c4d5,42.294923,-71.315381,street_only,Central Street,Wellesley,,node/10017100971,2026-12-16
 d8bac7e83777a18a8d9b6900d873a17e,42.241478,-70.92078,address,3601;3602;3603;3604;3605;3606;3607;3608;3609;3610 Tuckers Lane,Hingham,95,way/213475636,2026-12-16
+d8dab2f9ad0c63bdac4dde63b0ccf7f1,34.604129,-92.482222,street_only,Bass Road,Bryant,,way/496187225,2026-12-16
 d8eb566e114777d710390a574192ec4f,45.514266,-122.395848,address,26000 Southeast Stark Street,Gresham,0,way/110161817,2026-11-18
 d9138f8d34e1d04a588af0e819d9ce1d,45.082542,-93.266513,street_only,Sylvan Lane Northeast,Fridley,,way/219860816,2026-12-15
 d919bd25c517b9215f8ad97a26f5b50f,42.709895,-78.938184,street_only,Burke Road,Lake View,,way/1505968386,2026-12-16
@@ -5681,6 +5799,7 @@ d968c523f2c178258b152473af0a8ab4,29.966254,-95.545974,address,7717 Willow Chase 
 d968c9ddd7bc7c3c5ef21d82e8f0e5b9,45.004103,-93.033719,street_only,Prosperity Road,Maplewood,,way/356342300,2026-12-15
 d969b533ef5b7d1b576523d9e28eb14f,19.450699,-99.192501,street_only,Cerrada Lago Erne,Ciudad de México,,way/845053046,2026-11-10
 d9814d05fb77a48dd525ce505695fd9f,19.339123,-98.988766,street_only,Cerrada Chabacano,Ciudad de México,,way/930875563,2026-11-10
+d99613c99f67657453a38020cedabf4b,35.487352,-93.821351,street_only,East College Street,Ozark,,way/1416750312,2026-12-16
 d996721a4c8f264a44528712d39d84c2,40.720658,-73.859958,street_only,Dieterle Crescent,New York,,way/1193049604,2026-12-16
 d9a22bb9ecda5c3e5640e0eec1b95fd9,50.171074,-119.442086,street_only,Blue Heron Road,Vernon,,way/1528559372,2026-12-07
 d9b28f7182baca050c9591486688ec01,40.709985,-73.982931,street_only,East River Esplanade,New York,,way/1515782438,2026-12-16
@@ -5697,6 +5816,7 @@ d9ffd92145e67ca608c86dc26d0b3ad1,36.131853,-115.108754,street_only,McLeod Drive,
 da03b1f39175cc745ad99fe28d6f7e7e,44.720021,-93.032473,street_only,158th Street East,Coates,,way/239259259,2026-12-15
 da090ca7ebe2b2bf0791dc17391bb39a,42.651368,-74.530437,street_only,Scholar Path,,,way/1557393166,2026-12-16
 da093d9715f0f1fc8ccfa6782546c52e,47.51231,-116.870373,street_only,South Kimberlite Drive,Rockford Bay,,way/1047862787,2026-11-25
+da183c519acc4b64e72d8f83ee21f228,34.786306,-91.745525,street_only,East 5th Street,Carlisle,,way/623173634,2026-12-16
 da1ec39da642a454531813a268b4a9f8,44.929959,-93.494957,street_only,Lake Minnetonka LRT Regional Trail,Minnetonka,,way/700180788,2026-12-15
 da28b3cf952448e3e7f703e20589d006,19.077223,-98.271078,street_only,Avenida Forjadores de Puebla,Cholula,,way/107441862,2026-12-11
 da4e4e31b95831d4d998d8b4e61aa38d,39.370206,-104.814681,street_only,Campden Court,Castle Rock,,way/221267140,2026-12-15
@@ -5770,6 +5890,7 @@ dc701e49a7a3b2aa906a4c44a72bba57,44.896008,-92.924215,street_only,Heritage Way,W
 dc738de214972e7c1bb32e5500b10d69,45.014249,-93.003656,street_only,MN 36,North Saint Paul,,way/738262309,2026-12-15
 dc7cf7347ee3ea39df1010f0782a3741,19.269619,-99.139832,street_only,Calle Cuauhtémoc,Ciudad de México,,way/694399242,2026-11-10
 dc9d89381bacbe40c6328d16731d5dbe,49.243911,-123.187594,street_only,West 31st Avenue,Vancouver,,way/1067400377,2026-12-07
+dcaa7e590c31af274f2dac5dd56ba5c6,36.455101,-94.249378,street_only,Kingsdale Lane,Bella Vista,,way/1221626328,2026-12-16
 dcbf964382ac8a023589c31d86b2e26e,38.565224,-91.030045,street_only,North Park Drive,Washington,,node/4972880199,2026-12-16
 dcc401e72092d1054dab7f6c71410361,29.358885,-89.534058,street_only,Highway 11,Buras,,way/1296706272,2026-12-16
 dcc9289b8a44f5efee40072fd872860d,44.728898,-116.075727,street_only,F.W. Gestrin Street,Donnelly,,way/374049900,2026-11-25
@@ -5999,6 +6120,7 @@ e552db7771fe4adfdd978a37e818fd1e,49.251439,-122.850917,street_only,King Albert A
 e556c0f61118e6f7f7963483ca31c8ec,33.727219,-117.953384,street_only,Brookhurst Street,Fountain Valley,,way/963507842,2026-10-16
 e556dc27000ee22bb1d21153ce1a4022,42.745591,-70.918933,street_only,Triton Regional School,Newbury,,node/3262463681,2026-12-16
 e558e8811e09bed993de8b92bca2cc8f,47.433681,-122.288299,address,3595 South 188th Street,SeaTac,0,way/647239368,2026-11-10
+e56886f8701f8fda1c91394d934c7ae8,35.050061,-93.3845,street_only,Park Avenue,Danville,,way/674466865,2026-12-16
 e56c6539f0f3fc026df755f7652f2996,40.729905,-73.879268,street_only,57th Avenue,New York,,way/379587711,2026-12-16
 e56c955b4676008c69cf1a139278547c,42.933789,-78.860237,street_only,Meadow Drive,Buffalo,,way/1367201132,2026-12-16
 e57269d1fb3858fa4c7b71d01cea72a4,42.033305,-76.020383,street_only,Coleman Street,Town of Vestal,,way/1512986255,2026-12-16
@@ -6054,6 +6176,7 @@ e6fcddaca5fbd62057765e334d2aea6b,37.52476,-121.90676,street_only,Peak Trail,Frem
 e6fed331d8f9bde2e209ad52895db4d9,46.264499,-96.595894,street_only,Minnesota Avenue,Breckenridge,,way/369602027,2026-12-15
 e70b0ccd516e3700c92972fd1c8088f3,49.094304,-122.645667,street_only,50A Avenue,City of Langley,,way/1539223969,2026-12-07
 e72301314f4ca2ebb7acc6025f9732d1,42.590369,-79.042808,street_only,Walking Path,Town of Brant,,way/469319997,2026-12-16
+e724ec4a2d7a763ad0c22537e22a113a,35.087738,-92.422285,street_only,Vine Street,Conway,,way/436717720,2026-12-16
 e73ded750ce29a51d4767e9ce42fccff,40.743108,-73.741796,street_only,Alley Pond Park Greenway,New York,,way/1119277217,2026-12-16
 e75c4fed02434c615e359bc4dc252209,45.090123,-92.974975,street_only,Dellwood Avenue,Dellwood,,way/1084331782,2026-12-15
 e7613f424f9883e40171353ff832befa,40.820344,-73.586345,address,21 Old Wheatley Road,Glen Head,3,way/771507418,2026-12-16
@@ -6064,6 +6187,7 @@ e7ac9ae6025996265e05e1163a779df3,40.662448,-73.940218,street_only,East New York 
 e7b3c144dd2d7a8c585bd1aaee256608,39.523346,-119.817933,street_only,Eloise Avenue,Reno,,way/337226750,2026-10-16
 e7bb01da326ac6e3cee0241002b33a8b,42.329394,-71.141642,street_only,Olmsted Road,Brookline,,way/667988180,2026-12-16
 e7e556e0e7520ec597a5c9c57d274b7a,36.232197,-115.25307,street_only,The Loop,Las Vegas,,node/13546781441,2026-10-16
+e7ecdb32fcc5a0d0908c095d44b2c2a4,34.890996,-92.409343,street_only,Stonebrook Lane,,,way/1387347106,2026-12-16
 e7f5fb3f7dd724007d81a911615ddd5f,42.367574,-72.512638,street_only,Fayerweather Road,Amherst,,relation/19964376,2026-12-15
 e7f8684e09738e81e9470126dc1e1b29,44.068363,-93.232624,street_only,16th Street Southwest,Owatonna,,way/1517240079,2026-12-15
 e7fea5c226607d710e91b1f4cc3cb120,39.646366,-105.06767,street_only,West Mansfield Avenue,Denver,,node/12218094236,2026-12-15
@@ -6093,7 +6217,9 @@ e8c89bd942ba9f4c145d878631dcdbb8,36.126632,-115.323649,street_only,Garden Park D
 e8cabcf237b01860899d23ed2f6558e6,33.644183,-117.96552,street_only,Banning Avenue,Huntington Beach,,way/1472021870,2026-12-11
 e904b7663a9a50da45454c8d698f668e,38.653037,-90.420297,street_only,South Graeser Road,Creve Coeur,,way/1205917383,2026-12-16
 e9198efca5c85035acb8658a6bfe2679,42.363086,-71.18929,street_only,Union Street,Watertown,,way/718446510,2026-12-16
+e9347e537a588c180408d6ae6d2ecb30,34.82154,-92.219176,street_only,North Devon Avenue,Sherwood,,way/73200258,2026-12-16
 e942ad24a041118f4414fba93945477d,33.703102,-116.989925,street_only,Angler Avenue,Hemet,,way/909979525,2026-10-16
+e9547558bcc1e36d90e9c6a744986ffc,35.858202,-90.041742,street_only,Wilson Street,Dell,,way/629516927,2026-12-16
 e95562ff23f56973d5175f2bb34a43e1,36.146845,-115.266409,city_only,,Las Vegas,,,2026-10-17
 e9638cd19105e7cf0bed9ec05652f5c6,37.094262,-94.462899,street_only,Julie Hughes Drive,Joplin,,way/551681037,2026-12-16
 e9711c47c07acc8557c7dcd4617e3b42,26.198087,-98.280965,street_only,Victoria Drive,Mission,,way/1331465079,2026-11-18
@@ -6132,6 +6258,8 @@ ead966dc12f81f2d29f1c5ce268d030f,41.058738,-73.813527,street_only,White Plains A
 eadfd95461098c9a71761dc430357fb4,37.543224,-122.039299,address,6201 Lafayette Avenue,Newark,132,way/101154252,2026-10-16
 eae6d78b2da36de014b02be62c209ed5,42.471734,-70.97909,street_only,Walnut Street,Lynn,,way/312530265,2026-12-16
 eaeafa4c8bf286b18d7bc6f4c1bcce6f,33.034813,-96.67691,address,2709 Laurel Lane,Plano,8,way/1175939682,2026-11-12
+eb041a1bfc6b3691357b523056c3783b,36.07271,-94.162624,street_only,West Louise Street,Fayetteville,,way/1219649859,2026-12-16
+eb07a196102e5a41aebbb4a61277c67b,36.345332,-92.366309,street_only,Spring Street,Mountain Home,,way/1216927040,2026-12-16
 eb10371773e3b1b4000add5013b14e9b,38.644497,-121.103076,street_only,Healthy Way,Folsom,,way/1555351864,2026-10-16
 eb10cbace6dc0d8a503e5af58d6cd1a5,29.297179,-94.813403,address,718 Jack Johnson Boulevard - 41st Street,Galveston,0,way/20909145,2026-12-11
 eb15200b2e4d6dff3e013a964f01d151,39.845885,-105.090049,street_only,North Pomona Drive,Arvada,,way/48161764,2026-12-15
@@ -6219,6 +6347,7 @@ edef1d59e95fa161aa8f79a82dac32f1,42.608322,-70.677402,street_only,Western Avenue
 edf0dde19ff53db83f074e70e1520480,38.942891,-94.591646,street_only,East 103rd Street,Kansas City,,way/553866067,2026-12-16
 edf2b26bd42b1a6e7751609cc3cabb2f,42.608384,-70.857491,street_only,Bridge Street,South Hamilton,,way/29689937,2026-12-15
 edf8651ad58b20a55af08ab21a489b69,40.688492,-73.280034,street_only,Pace Drive South,Town of Islip,,way/474838552,2026-12-16
+ee02b1d6becf45b6e1439da8fd1e9cd1,34.653576,-92.381532,street_only,Morehart Park Road,Little Rock,,way/484730352,2026-12-16
 ee03d2019e4f8019bbfdcd32bef8e48d,36.491564,-90.078398,street_only,Plainview Street,Campbell,,way/1368282708,2026-12-16
 ee04a8878cb45029e0a18e6ed12cf255,49.230176,-123.000632,street_only,Hazel Street,Burnaby,,way/1556459934,2026-12-07
 ee20b4afe9e154d94c59e2b7e1538f5b,36.012425,-115.060459,city_only,,Henderson,,,2026-10-17
@@ -6254,6 +6383,7 @@ eed2d840257366b4013e8fa534034533,35.149373,-114.623393,street_only,Arie Avenue,L
 eeef0692078629b626a474b52ba99eff,40.678321,-73.914463,street_only,Fulton Street,New York,,way/1479494300,2026-12-16
 eefcf6e8490cdc9c47f6bcc083d8caa5,41.679648,-73.905367,street_only,Red Cardinal Court,City of Poughkeepsie,,way/1511783092,2026-12-16
 eefda2866be8bfd3eb8e000ab22751f4,42.311806,-71.53032,street_only,Saint Marks Road,Southborough,,way/1009398871,2026-12-16
+eeff52f030026323ec899c7d557a607c,34.989426,-93.305967,street_only,Park,Plainview,,way/627022235,2026-12-16
 ef0185794d913bd8cce96cedebb9c396,40.841714,-72.662688,street_only,Stewart Avenue,Westhampton,,way/1341616862,2026-12-16
 ef0623318e808ff80a4d5c0b31956076,43.189939,-77.552892,street_only,Densmore Road,Town of Irondequoit,,way/197826536,2026-12-16
 ef0b9da828893a43b2564cd40ea37e77,40.625497,-74.112908,street_only,Law Place,New York,,way/1116563654,2026-12-16
@@ -6271,6 +6401,7 @@ ef542a44537a74c1292cb2890269262a,45.156773,-93.016488,street_only,Garden Way,Hug
 ef604fc1253be81a35c79dcf63aa0cd4,29.795724,-95.12018,street_only,Sheldon Road,Channelview,,way/52461152,2026-11-12
 ef6255d06bf02e9e9d07ef8e930bfab3,40.577872,-105.103612,street_only,Birch Street,Fort Collins,,way/358700221,2026-12-15
 ef62a1efaebb8a9e84c95c656b9f102c,34.066234,-106.911059,street_only,Canyon Drive,Socorro,,way/583601539,2026-11-18
+ef87d18ce1ff5f546c36dfcd6351b907,35.252291,-91.716775,street_only,East Moore Avenue,Searcy,,way/1272644233,2026-12-16
 ef90afca5dfb35eecbddc73844ba1d48,36.904372,-119.122702,city_only,,,,,2026-10-17
 ef99c8cbd50dce7bd8426b82ad865c66,29.583856,-98.621719,address,1 UTSA Circle,San Antonio,73,node/10290401213,2026-11-12
 efa5ffd72ecce7748a4269c699ab083e,42.547591,-71.411287,street_only,Carlisle Road,Westford,,way/1528630897,2026-12-16
@@ -6356,11 +6487,13 @@ f2de7b1c8cb42bcf0c18088d841781f5,40.587994,-73.614409,street_only,Lido Boulevard
 f2df8e6cd82474227fba7ec492f939a8,42.30677,-71.137025,street_only,Hopkins Road,Brookline,,way/29797143,2026-12-16
 f2f336d3651383ee44b720e08f8ad8b4,40.706024,-73.933971,street_only,McKibbin Street,New York,,way/1192728928,2026-12-16
 f2fc4b04a250bd45b14a6c036cb2de85,36.597889,-117.421875,street_only,Upper Marble Canyon Trail,,,way/1085568185,2026-10-16
+f308a940dad30c2fb975f0ec80e4d74b,35.963401,-89.969397,street_only,Jolly Rodger Lane,Gosnell,,way/1428333703,2026-12-16
 f32721e68941f39b91bcf9ea84ed01b1,36.701028,-119.578361,street_only,East Annadale Avenue,Sanger,,way/578935996,2026-10-16
 f344aa57915e9af4d9c95a0d5fcec627,19.053297,-98.297955,street_only,Avenida 5 de Mayo,San Andrés Cholula,,way/914021319,2026-12-11
 f34faad7d3a4bfd01ba450e9d8079c44,29.987493,-90.223657,street_only,North Upland Avenue,Metairie,,way/722621542,2026-12-16
 f356f8be239200c3f6560b615ab0930f,25.644049,-100.158527,street_only,Libia,Benito Juárez,,way/441453842,2026-11-12
 f35bcb46306123623c24136c0a767bbc,21.281937,-157.831875,street_only,Saratoga Road,East Honolulu,,way/303883687,2026-11-02
+f35c206e22d747e7f6ee3bb08512fb01,34.541064,-90.586549,street_only,Jackson Street,Helena-West Helena,,way/134680200,2026-12-16
 f3699419b9550ca2a95c6f15b88ca591,39.934727,-122.187049,city_only,,Corning,,,2026-10-17
 f36c256f8ba871345ccf999995521e04,39.73857,-105.17944,street_only,Orchard Street,West Pleasant View,,way/1470427428,2026-12-15
 f37cfe6ea484930b0f4a843de239f40c,42.640684,-78.682625,street_only,State Road,Town of Colden,,way/136526421,2026-12-16
@@ -6370,10 +6503,12 @@ f3b0e399fea6d8ce35f9b9b0838c3ed3,38.249486,-104.515512,street_only,29th Lane,,,w
 f3b3197d4cd3086871f1e1052b49fc82,41.116867,-73.712299,street_only,Business Park Drive,Armonk,,way/1322411592,2026-12-16
 f3b95828dffcfb0b7814b27058553ce5,20.921808,-100.750664,address,Calle Luis Malo 5,San Miguel de Allende,7,node/9017609149,2026-11-18
 f3c610f1c57d07182bb07708f2e60e18,20.711322,-103.448886,street_only,Avenida 5 de Mayo,San Juan de Ocotán,,way/540113438,2026-11-10
+f3c7118ecff1a02d7e72f819a65bfa76,35.404273,-90.751208,street_only,Stark Street,Cherry Valley,,way/1462244797,2026-12-16
 f3c86ea2f0102afe9c0a561996d68259,45.102949,-93.307528,street_only,Newton Avenue North,Brooklyn Park,,way/1298685136,2026-12-15
 f3d1dab437f66353ff30db70c77052ec,42.29882,-75.479669,street_only,Greenlawn Avenue,Village of Bainbridge,,way/1510315634,2026-12-16
 f3daf5da4f9817c099f20d93904d7448,37.139916,-92.766785,street_only,South Water Street,Seymour,,way/398438927,2026-12-16
 f3e058108a29d0c60220dccd835f87e8,40.90735,-73.004562,street_only,Patchogue-Mount Sinai Road,Coram,,way/1341618429,2026-12-16
+f3e0d94f668ea4ce9299fdb29c1361a9,34.736269,-92.256971,street_only,Hanger Street,Little Rock,,way/487092300,2026-12-16
 f3fd62bcb4d2f0c28db16a2ff31c4306,40.814366,-73.600556,street_only,Polo Boxwood Trail,Village of Old Westbury,,way/1283704071,2026-12-16
 f404971cec0603effec01c2698cb3506,19.275206,-99.156431,street_only,Calle Cedros,Ciudad de México,,way/52462071,2026-11-10
 f410e562aba6d5771557104bb37fcaea,43.040425,-76.306433,street_only,1st Street,Village of Camillus,,way/1509218824,2026-12-16
@@ -6395,6 +6530,7 @@ f4860264adf3b4ab6235d54b5e086de1,39.755285,-105.226505,street_only,10th Street,G
 f4862bb69e1d7f40ebb78d76f105009b,39.993885,-105.227435,street_only,Iroquois Drive,Boulder,,way/134044789,2026-12-15
 f486f7cb6a26472a60fc22310f8debb3,35.075422,-120.582287,street_only,Pony Place,,,way/380822065,2026-11-11
 f48a63b4072e73415f3f2eb5615987e4,40.709632,-73.403133,street_only,Liberty Way,North Lindenhurst,,way/413141250,2026-12-16
+f49f080a72f93300663d5058ada99c45,35.250281,-91.728577,street_only,East Race Avenue,Searcy,,node/13447275577,2026-12-16
 f4ab7eb11b31ab765c1ea0f5b2c85839,33.07366,-117.29147,address,756 Olympus Street,Encinitas,36,way/1319262455,2026-10-17
 f4b5dd8d9c4405cd59ee814e84d99549,42.36425,-71.254262,too_far,,Waltham,397,way/162340490,2026-12-16
 f4be8beee8a3e86277b791d030be80de,30.207285,-92.059594,street_only,Susan Street,Lafayette,,way/339052760,2026-12-16
@@ -6424,6 +6560,7 @@ f579f62df7af0f3cab1f029c3d773692,42.301546,-71.711345,address,56 Prospect Street
 f57d114bacd64d847ae745f77251824a,36.17045,-115.27905,street_only,Venetian Strada,Las Vegas,,way/1432652608,2026-10-16
 f580c33cececeb8303d716f364ec3ac6,38.314356,-104.638943,street_only,South Place,Pueblo,,way/546236939,2026-12-15
 f58751128c93753a59e5ad7532115bc4,49.266636,-122.813288,street_only,Mariner Way,Coquitlam,,way/1117993618,2026-11-26
+f5b2c78b5a8d4b64a7c5e0d2d0a43fb3,36.34923,-94.185135,street_only,Southeast Augusta Boulevard,Bentonville,,way/1445758390,2026-12-16
 f5b6645126035497a0e9b4c9841af665,42.534061,-70.871878,street_only,Restaurant Row,Salem,,node/1737929152,2026-12-16
 f5c123537ea09906e71be944043da8d8,40.838589,-73.831383,street_only,La Salle Avenue,New York,,way/1257884489,2026-12-16
 f5cc1d32b405b77b05b7803979fb3d83,36.203522,-115.095804,street_only,East Carey Avenue,Sunrise Manor,,way/724760806,2026-10-16
@@ -6447,7 +6584,11 @@ f689f3b0472a6596f392eddedc115853,36.10613,-115.251741,street_only,New Forest Dri
 f6967a8ce057e182f14daf6c33c3e004,29.949297,-90.369388,street_only,Eastbank Bridge Park Walking Path,Destrehan,,way/1498628221,2026-12-16
 f6a9ce455312452a5feac22e100a17c6,41.351878,-74.138705,street_only,Weinsoff Circle,Village of Woodbury,,way/1320460687,2026-12-16
 f6af711e84d68c8df7e154083b36e798,49.239121,-122.82296,street_only,Mariner Way,Coquitlam,,way/463412261,2026-12-07
+f6bcf7f037ca68b6c601feb89720c061,36.482402,-94.456842,street_only,Fair Avenue,Sulphur Springs,,way/626960656,2026-12-16
+f6c79b8888590b10eacfdc82292948d7,34.366195,-92.811642,street_only,East 1st Street,Malvern,,way/1475305961,2026-12-16
+f6cbabb2207eebe42ad0a18c29cdbb86,36.387185,-94.213362,street_only,Northwest Tiger Boulevard,Bentonville,,way/810218086,2026-12-16
 f6dc6d8b5de916a53a1d96f293ff4ec8,42.628707,-70.972899,street_only,Endicott Road,Boxford,,way/29692632,2026-12-16
+f6e5ea1c8b7efa752825b859691241b2,35.213507,-90.195622,street_only,South Court Street,Marion,,way/1201543121,2026-12-16
 f6e872f415abebbf56b1a825bf722610,30.115185,-91.993901,street_only,Copperfield Way,Youngsville,,way/1333476968,2026-12-16
 f6e95ce23c71c454fc026a3a653837c0,42.673235,-71.16417,street_only,Canterbury Street,Andover,,way/264546399,2026-12-16
 f6eff3d8a2ce2cb14ba22a7fd99b2512,33.910295,-118.133652,street_only,Columbia Way,Downey,,way/1250089459,2026-11-11
@@ -6481,9 +6622,11 @@ f7db7b2d1993d933e8dc00e6a5f59659,40.700574,-73.95559,street_only,Middleton Stree
 f7e2ff37cbdbe268b50de56252c1e9c4,43.220818,-75.470679,street_only,West Court Street,City of Rome,,way/1226025051,2026-12-16
 f7f0d92a78b98920fc0f9647ce5d5eb4,42.427292,-71.123691,street_only,Winthrop Street,Medford,,way/94334325,2026-12-16
 f7fc7d15741c359e2da503aee866aa42,40.669073,-73.586773,street_only,Colonial Avenue,Village of Freeport,,way/621638231,2026-12-16
+f80ff9b064423b915f71d29bf2593ab0,35.765657,-91.632002,street_only,20th Street,Batesville,,way/1223307512,2026-12-16
 f81fd34255bfd3f986ae111b9ceacac4,36.035483,-114.972555,address,500 Harris Street,Henderson,0,way/14321913,2026-10-16
 f8373a478c5e3265dfc7e736736613e6,19.667673,-155.998417,street_only,Haleolono Place,Kailua,,way/198656277,2026-11-04
 f83b01d20b95202baf2c48f77899087a,40.404417,-104.718229,street_only,20th Street Road,Greeley,,way/318448207,2026-12-15
+f8416d52445d39b8680b16589db018ff,33.634377,-91.391185,street_only,Abner Mc Gehee Drive,McGehee,,way/1462245027,2026-12-16
 f841f7d8e9fb8617b939a18b27761726,19.438977,-99.211326,address,Calle Presa Escame 1125,Ciudad de México,116,way/421328416,2026-11-10
 f851515759807de167069f0dfa3ef8c1,44.64417,-93.150759,street_only,3rd Street,Farmington,,way/336082325,2026-12-15
 f857397f0ed1f3e7173147c8df5e9904,21.281183,-157.778322,street_only,Halekoa Drive,East Honolulu,,way/800505462,2026-11-02
@@ -6494,6 +6637,7 @@ f87f8dac51e4e33bc02f062f136db94d,40.754565,-73.871967,street_only,96th Street,Ne
 f8855164095973e3df575ccba2241ff9,35.567349,-117.672314,street_only,College Heights Boulevard,Ridgecrest,,way/691843748,2026-10-16
 f8a54b900de02eac484d19f8846a72af,41.426654,-74.171847,street_only,West Main Street,Village of Washingtonville,,way/328788126,2026-12-16
 f8b53e4d50e4fdef13544391f5adac40,44.782763,-106.951888,street_only,Emerson Street,Sheridan,,way/257046642,2026-12-16
+f8b70f2605ac4969eaeb353e7de8ef67,35.235199,-93.178055,street_only,AR 22,Dardanelle,,way/1472813120,2026-12-16
 f8c32ddf4fc95c7c40ae9e70694df45f,30.156585,-91.329736,street_only,Snooks Lane,Bayou Sorrel,,way/1583820942,2026-12-16
 f8c733e7bcfec73e9e3c90d789995112,45.000374,-92.877268,street_only,36th Street North,Lake Elmo,,way/1293991520,2026-12-15
 f8d1ec5d9b0fb4469a52ae41c659a431,42.151978,-79.097,street_only,Grubb Hill Road,Kennedy,,way/1424892308,2026-12-16
@@ -6527,6 +6671,7 @@ f9bdef2dfb638e2da8569ecfd38cfa04,42.163596,-71.357211,street_only,Monroe Street,
 f9c4689bd1f8481ad7d41c5716dc292b,20.592497,-100.341515,no_match,,Santiago de Querétaro,,way/311852270,2026-11-18
 f9d0f07eb985484cd42689089986407d,42.576371,-71.334848,street_only,South Row Street,Chelmsford,,way/29869290,2026-12-16
 f9d107fb201f9eff7a31c63d3890c4f7,36.194173,-115.358323,street_only,North Fox Hill Drive,Las Vegas,,way/1473278964,2026-10-16
+f9d62ba09296419de68c72f9e661f14e,33.292145,-93.232608,street_only,Cresent Drive,Magnolia,,relation/11517620,2026-12-16
 f9ddf452e4961f7c26735a26176a24c5,37.310146,-89.559438,street_only,Cape La Croix Trail,Cape Girardeau,,way/1144255825,2026-12-16
 f9ed55785bf31d329262de56e1de51a7,40.933948,-73.739272,street_only,Fairway Lane,Village of Mamaroneck,,way/122888214,2026-12-16
 f9f95ee464998caee674966e43b89d1c,30.310369,-92.050279,street_only,Prejean Road,Carencro,,way/1436423453,2026-12-16
@@ -6560,6 +6705,7 @@ fafb5a4d3fc3cecf3819d8d97527175d,32.96457,-96.64811,address,5602 Naaman Forest B
 fb013750cf793b0d7bf777b8dd723df2,39.351308,-104.856603,street_only,Players Club Drive,Castle Rock,,way/50977593,2026-12-15
 fb055b8d701cebd07e5366574d9ed2e3,47.788882,-116.90443,street_only,West Lancaster Road,Rathdrum,,way/1123017169,2026-11-25
 fb0659ce7152837e4ffd3b2305caedb5,45.055623,-93.267512,street_only,48th Avenue Northeast,Fridley,,way/1453749784,2026-12-15
+fb12af8ead71cf37a9765dbda55dce40,35.237268,-91.731041,street_only,Meadow Lake Circle,Searcy,,way/480234455,2026-12-16
 fb1a05e000d2c30cc62660198e62a49d,46.75661,-92.145203,street_only,Grand Avenue,Duluth,,way/1455256682,2026-12-15
 fb1e01eee4179401394ab37d430cad5a,36.151895,-115.422999,city_only,,,,,2026-10-17
 fb3578b4f1629915ca220d7bd3438392,41.65837,-70.907635,street_only,Livesey Parkway,Fairhaven,,way/1135317887,2026-12-16
@@ -6624,6 +6770,7 @@ fd97bf7a0def37ecf743b8f734e2e349,42.785889,-71.105228,street_only,Brook Street,H
 fd98c3556e65637cd1243f3601fbfaf8,44.312783,-74.005547,street_only,Whiteface Inn Lane,Whiteface,,way/1499932658,2026-12-16
 fda6112ce4f841a881a1105a5e3b75fe,33.579526,-117.612167,street_only,Tesoro Creek Road,Ladera Ranch,,way/1471403271,2026-10-16
 fdd2056f0caaa5b9680fe2f90cd361d5,49.2604,-122.877477,street_only,Smith Avenue,Coquitlam,,way/185573508,2026-12-07
+fddb31a3dc1f416625c8c55c9a65e1ae,36.454206,-94.196222,street_only,Hilltop Drive,Bella Vista,,way/557505937,2026-12-16
 fde1729ce4e589832d39d6e2b49af4ee,40.70319,-73.923245,street_only,Suydam Street,New York,,way/308825968,2026-12-16
 fde3c57bba78b7fdafe8c22bdbf0e1dc,19.928674,-155.883374,street_only,Waikoloa Beach Drive,Kapalaoa,,way/700975205,2026-11-04
 fde5d18faab3a0a8865639b7d7b56199,40.830915,-73.129052,street_only,Lake Shore Road,Lake Ronkonkoma,,way/340149192,2026-12-16
@@ -6671,8 +6818,10 @@ ff7918cd0f150e2b02e1d88a8688865a,40.738314,-73.75654,street_only,Bell Boulevard,
 ff7baba702e1971991c1eb57e8d4d97c,49.273756,-123.199735,street_only,Seaside Greenway,Vancouver,,way/53785332,2026-11-26
 ff807087fa9fa380eaa59cff0c2dfde2,43.106485,-75.607405,street_only,Deep Woods Trail,Town of Verona,,way/223904607,2026-12-16
 ff8431db00e226799769539f2608578b,42.072996,-74.565864,street_only,Mill Brook Road,Town of Hardenburgh,,way/290379017,2026-12-16
+ff884fa4cb9a1980526e5d4f22ea167f,33.610267,-91.390125,street_only,West Park Street,McGehee,,way/416343688,2026-12-16
 ff9e489b5d6b03a3c246ab852021b1f1,39.645536,-119.840503,street_only,West Patrician Drive,Lemmon Valley,,way/515726340,2026-10-16
 ffa5f263c928ea7d9e6e88ff1236b5e2,29.323528,-100.925529,street_only,Calle Libramiento Oriente,Ciudad Acuña,,way/1304491190,2026-11-18
+ffad71e8c37cc1107acccebf2a570e26,35.297913,-93.634065,street_only,North Subiaco Avenue,Subiaco,,way/1206695200,2026-12-16
 ffb1ddef2675c5ffe05425a569756d31,38.556792,-94.185887,street_only,Willow Lane,Garden City,,way/1454208963,2026-12-16
 ffb68e01da04ab6de373614563670e0a,36.141661,-115.264456,city_only,,Spring Valley,,,2026-10-17
 ffc9980055ff27edd4ac03c5c16e330c,39.547166,-119.809519,street_only,Manogue Road,Reno,,way/487893087,2026-10-16
