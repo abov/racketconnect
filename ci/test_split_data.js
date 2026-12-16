@@ -31,6 +31,31 @@ doc.venues.forEach((v, n) => { for (const k of CORE_KEYS) assert.deepStrictEqual
 VenueData.mergeDetails(doc.venues, JSON.parse(detText));
 assert.strictEqual(doc.venues.length, full.venues.length);
 doc.venues.forEach((v, n) => assert.deepStrictEqual(v, full.venues[n], "venue " + n + " (" + full.venues[n].i + ") differs after details"));
+// first_view.json (ingestion/first_view.mjs, PR #1647): the clusters an unfiltered first load draws before the 32k-point source.
+// Optional on Pages (the map clusters the pins itself without it); --strict (ci.yml) requires it, so a MapLibre bump or a broken export fails CI.
+const fvPath = path.join(dir, "first_view.json");
+if (fs.existsSync(fvPath)) {
+  const fv = JSON.parse(read("first_view.json"));
+  assert.strictEqual(fv.len, early.list.length, "first_view.json len");
+  assert.deepStrictEqual(Object.keys(fv.z), ["0", "1", "2", "3", "4"], "first_view.json zooms");
+  const famOf = {};   // a sport's pin family is one value everywhere (index.html familyOf)
+  for (const [z, fc] of Object.entries(fv.z)) {
+    let n = 0; const seen = new Set();
+    for (const f of fc.features) {
+      const p = f.properties, at = "first_view.json z" + z + " ";
+      if (p.cluster) { assert.ok(p.point_count >= 2, at + "cluster size"); n += p.point_count; continue; }
+      const e = early.list[p.k]; assert.ok(e && !seen.has(p.k), at + "pin k " + p.k); seen.add(p.k); n++;
+      assert.ok(Math.abs(f.geometry.coordinates[0] - e.x) < 1e-9 && Math.abs(f.geometry.coordinates[1] - e.y) < 1e-9, at + "pin " + p.k + " position");   // MapLibre projects and back: float round-off only
+      assert.strictEqual(p.q, e.q, at + "pin " + p.k + " q"); assert.strictEqual(p.up, e.up ? (e.ul ? 2 : 1) : 0, at + "pin " + p.k + " up");
+      assert.strictEqual(p.h === 0, e.ha === undefined, at + "pin " + p.k + " h");
+      const fam = e.ha !== undefined ? "wall" : e.s < 0 ? "other" : (famOf[e.s] ??= p.g);
+      assert.strictEqual(p.g, fam, at + "pin " + p.k + " g");
+    }
+    assert.strictEqual(n, early.list.length, "first_view.json z" + z + ": clusters + lone pins = every venue");
+  }
+  console.log("first_view.json: zooms 0-4 cover all " + fv.len + " venues (" + Object.values(fv.z).map(c => c.features.length).join("/") + " features).");
+} else if (process.argv.includes("--strict")) { console.log("::error::app/data/first_view.json missing: ingestion/first_view.mjs failed (see its warning above)"); process.exit(1); }
+else console.log("first_view.json not present: the map clusters the pins itself.");
 console.log("pins.json + map.json + details.json rebuild venues.json exactly (" + doc.venues.length + " venues).");
 
 if (process.argv.includes("--measure")) {
