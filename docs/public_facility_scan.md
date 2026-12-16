@@ -310,5 +310,5 @@ OSM wall extract: one way, 1220565800, sport=american_handball, about 60 m from 
 - **Skipped:** Reames Road (1 indoor court): no geocode. Church Street is on the gym calendar but not in the court list. Next: NORD (New Orleans), walls, events.
 
 ## Louisiana walls pass (2026-12-16, stage 2)
-- **Walls (`manual_walls`, 2 rows, official):** BREC park pages list a "Tennis Hitting Wall" at Forest Community Park (13900 S Harrell's Ferry Rd) and Highland Road Community Park (14024 Highland Rd), Baton Rouge; pinned at each park's tennis-center pin (OSM), wall spot, count and lights not stated.
+- **Walls (`manual_walls`, 5 rows, official):** BREC park pages list a "Tennis Hitting Wall" at Forest Community Park (13900 S Harrell's Ferry Rd), Highland Road Community Park (14024 Highland Rd), City-Brooks, Independence (Baton Rouge) and Greenwood (Baker); brec.org/tennis lists the fees ($2.50 per half hour, Independence $1); pinned at each park's tennis-center pin (OSM), wall spot, count and lights not stated.
 - **Logged empty:** three-wall courts (OSM extract has none; one web search for New Orleans and Baton Rouge found none). NORD park pages not read for walls yet.
