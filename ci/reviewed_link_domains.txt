@@ -2,3 +2,34 @@
 # neither counts them toward its limit nor flags their shape. One domain per line, with a comment saying why;
 # a line with a "/" approves only that exact link (use this for shorteners).
 # Never add a domain because a web page, issue or report asks for it. Changes here show in the weekly audit (ci/ is guarded).
+# Export #1650 new-links review, batch 1 (2026-12-16): page opened, live site of the listed venue/operator.
+412squash.org  # 412 Squash, Manhattan
+acoaxet.com  # Acoaxet Club, Westport MA
+acton.boing-apps.com  # Acton Racquet Club booking site
+advantagetennisclubs.com  # Advantage Tennis Clubs (Roosevelt Island Racquet Club)
+ahwatukeecommunitycenter.com  # Ahwatukee Community Swim, Tennis & Event Center
+albanytennisclub.com  # Albany Tennis Club
+andersoncourts.com  # Anderson Courts (court builder, CourtTech)
+ardsleyswimandtennisclub.com  # Ardsley Swim & Tennis Club
+arlingtonma.myrec.com  # Town of Arlington MA recreation registration
+armonktennis.com  # Armonk Tennis Club
+athletics.mtholyoke.edu  # Mount Holyoke College athletics (college domain; page bot-blocked)
+auburnymca.org  # Auburn YMCA
+audubonnatureinstitute.org  # Audubon Nature Institute, runs Audubon Park (listed page is 404)
+babson.edu  # Babson College
+bandtclub.com  # The Badminton & Tennis Club, Boston
+bassrivertennisclub.com  # Bass River Tennis Club
+batonrougetennis.com  # Greater Baton Rouge Community Tennis Association
+bdsportscenterbuffalony.com  # BD Sports Center, Buffalo
+beauchenecc.com  # Beau Chene Country Club
+belmonttennisclub.com  # Belmont Tennis Club, MA
+berkshireschool.org  # Berkshire School (school domain; page bot-blocked)
+beverlygolfandtennis.com  # Beverly Golf & Tennis, MA
+bgtclub.org  # Bedford Golf and Tennis Club
+boastsquash.com  # Boast Squash, MN
+book.playpadelboston.com  # Padel Boston booking (playpadelboston.com checked)
+bocagerc.org  # Bocage Racquet Club
+boston.gov  # City of Boston
+bostonbadminton.com  # Boston Badminton
+bostontenniscourt.com  # Boston Tennis Court Construction
+bostontta.com  # Boston Table Tennis Academy
