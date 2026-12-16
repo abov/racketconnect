@@ -1,12 +1,13 @@
 """Set up a fresh cloud checkout (scheduled routines, docs/cloud_routines.md): deps, raw CSVs, racketconnect.duckdb.
 
 The raw extract CSVs are gitignored (655 MB), so cloud sessions and GitHub Actions get them from the `raw-data` release of
-this repo (gzipped assets, big files split in `.partNN` chunks; refreshed by `make push-data`), downloaded with `gh api` (REST, so it also works in Claude Code sessions).
+this repo (gzipped assets, big files split in `.partNN` chunks; refreshed by `make push-data`), listed with one `gh api` call (REST, so it also works in Claude Code sessions) and downloaded from the public asset URLs
+(no API quota; sha256-checked; `gh api` by asset id only as a fallback).
 
     python ingestion/cloud_bootstrap.py [--data-repo PATH] [--release-dir DIR] [--skip GLOB ...] [--no-build]
 
 Uses <folder>/raw when given (--data-repo or $RACKETCONNECT_DATA_REPO (old name: $COURTCONNECT_DATA_REPO), e.g. a checkout of the old data repo); otherwise downloads the
-release (`gh api`, REST; retries 403/429/5xx and waits out an exhausted rate limit up to $RAW_DATA_MAX_WAIT s, default 600,
+release (one `gh api` call, REST, then the public asset URLs; retries 403/429/5xx and waits out an exhausted rate limit up to $RAW_DATA_MAX_WAIT s, default 600,
 and prints gh's error and HTTP status on failure; --release-dir / $RAW_DATA_RELEASE_DIR keeps the assets between runs; --skip GLOB, repeatable, leaves matching assets out). No sibling-folder guessing any more: a stale old copy must not be picked up silently (2026-11-15). Unpacks it into the default raw folder (ingestion/rawdir.py, so no env var is needed afterwards); installs
 requirements.txt if dbt is missing; then runs ingestion/fresh_db.py (~1-2 min) unless --no-build.
 """
@@ -112,15 +113,19 @@ def download_release(dest: Path | None = None, skip: list[str] | None = None) ->
     dest.mkdir(parents=True, exist_ok=True)
     print(f"downloading the raw-data release of {repo} -> {dest}")
     # REST only: `gh release download` goes through GraphQL, which Claude Code sessions block (403). Assets come with the release
-    # object (up to 100 per release), each fetched by id as an octet stream.
-    r = gh_api(f"repos/{repo}/releases/tags/raw-data", "--jq", r'.assets[] | "\(.id) \(.name)"', what="(release) ")
+    # object (up to 100 per release). Files come from their public browser_download_url (github.com -> objects CDN), which does
+    # not count against the API quota (2026-12-16: ~90 per-asset calls per run exhausted the Actions token); by id only as a fallback.
+    r = gh_api(f"repos/{repo}/releases/tags/raw-data", "--jq",
+               r'.assets[] | "\(.id) \(.digest // "-") \(.browser_download_url) \(.name)"', what="(release) ")
     if r.returncode != 0:
         if _http_status(r.stderr) == 404:
             _fail(f"raw-data release not found in {repo}: run `make push-data ARGS=--push` once from the checkout that holds "
                   "data/raw, or pass --data-repo PATH", r)
         _fail(f"could not read the raw-data release of {repo} (the release itself may be fine: a 403/429 is usually the "
               "token's API rate limit or permissions, not missing data; do NOT re-push data)", r)
-    assets = [ln.split(" ", 1) for ln in r.stdout.splitlines() if " " in ln]
+    rows = [ln.split(" ", 3) for ln in r.stdout.splitlines() if ln.count(" ") >= 3]
+    assets = [(aid, name) for aid, _, _, name in rows]
+    public = {name: (url, digest.removeprefix("sha256:")) for _, digest, url, name in rows}
     if not any(".gz" in n for _, n in assets):
         sys.exit(f"raw-data release of {repo} has no .gz assets ({len(assets)} assets): refresh it with "
                  "`make push-data ARGS=--push`")
@@ -132,11 +137,23 @@ def download_release(dest: Path | None = None, skip: list[str] | None = None) ->
     for stale in dest.iterdir():   # assets dropped from the release must not be unpacked from an old cache
         if stale.name not in keep:
             stale.unlink()
-    fetched = 0
+    fetched = api_calls = 0
     for aid, name in assets:
         if have.get(name) == aid and (dest / name).exists():
             continue
         have.pop(name, None)
+        fetched += 1
+        url, digest = public[name]
+        try:
+            data = _get(url)
+            if digest != "-" and hashlib.sha256(data).hexdigest() != digest:
+                raise ValueError("sha256 does not match the release")
+            (dest / name).write_bytes(data)
+            have[name] = aid
+            continue
+        except Exception as e:  # noqa: BLE001
+            print(f"  {name}: public download failed ({e}); falling back to gh api")
+        api_calls += 1
         with open(dest / name, "wb") as f:
             r = gh_api(f"repos/{repo}/releases/assets/{aid}", "-H", "Accept: application/octet-stream", stdout=f,
                        what=f"(asset {name}) ")
@@ -145,9 +162,9 @@ def download_release(dest: Path | None = None, skip: list[str] | None = None) ->
             ids_file.write_text(json.dumps(have))
             _fail(f"could not download asset {name} of the raw-data release of {repo} (release exists; not a data problem)", r)
         have[name] = aid
-        fetched += 1
     ids_file.write_text(json.dumps(have))
-    print(f"  {len(assets)} assets: {fetched} downloaded, {len(assets) - fetched} reused from {dest}"
+    print(f"  {len(assets)} assets: {fetched} downloaded, {len(assets) - fetched} reused from {dest}; "
+          f"{1 + api_calls} GitHub API call(s)"
           + (f"; {total - len(assets)} skipped ({', '.join(skip)})" if skip else ""))
     return dest
 
