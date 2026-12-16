@@ -42,6 +42,23 @@ assert.deepStrictEqual(S.params("join"), {lead: "games", offer: "ODCLGETS"}); as
 assert.deepStrictEqual(S.filtersFor("join"), ["kind", "sport", "where", "date"]);
 assert.strictEqual(Object.values(S.JOIN_KINDS).map(k => k.offer).join(""), "ODCLGETS");
 q = S.expand(new URLSearchParams("scope=join&offer=S")); assert.strictEqual(q.get("offer"), "S"); assert.strictEqual(q.get("lead"), "games");
+// zero within the distance limit (ADR 0058 note 2026-12-16, widen): find people and join in widen, never one far venue; watch and vacations drop mi; courts open the closest place
+assert.strictEqual(S.zeroRule("set.players"), "widen"); assert.strictEqual(S.zeroRule("join"), "widen"); assert.strictEqual(S.zeroRule("new.circuit"), "widen");
+assert.strictEqual(S.zeroRule("spectate"), "all"); assert.strictEqual(S.zeroRule("trips"), "all");
+assert.strictEqual(S.zeroRule("set.book"), "venue"); assert.strictEqual(S.zeroRule("practice.wall"), "venue"); assert.strictEqual(S.zeroRule("practice"), "venue");
+const at = t => m => t[m] || 0; let asked = [];
+assert.deepStrictEqual(S.widen(25, at({50: 4, 0: 90})), {mi: 50, n: 4});   // step by step: 50 before no limit
+assert.deepStrictEqual(S.widen(25, at({0: 90})), {mi: 0, n: 90});
+assert.strictEqual(S.widen(25, at({})), null);
+assert.deepStrictEqual(S.widen(5, m => { asked.push(m); return m === 25 ? 2 : 0; }), {mi: 25, n: 2}); assert.deepStrictEqual(asked, [10, 25]);   // only the map's own distances, in order, stopping at the first hit
+assert.deepStrictEqual(S.widen(50, at({0: 1})), {mi: 0, n: 1});
+// fallback links keep the visitor's filters: only the distance changes; a venue link drops the place keys and nothing else
+const base = "lead=games&offer=OD&sport=Pickleball&date=weekend.any.me&mi=25&near=1&on=indoor";
+assert.strictEqual(S.zeroParams(new URLSearchParams(base), {mi: 50}).toString(), "lead=games&offer=OD&sport=Pickleball&date=weekend.any.me&near=1&on=indoor&mi=50");
+assert.strictEqual(S.zeroParams(new URLSearchParams(base), {mi: 0}).toString(), "lead=games&offer=OD&sport=Pickleball&date=weekend.any.me&near=1&on=indoor");
+assert.strictEqual(S.zeroParams(new URLSearchParams("lead=games&offer=ODE&open=players&sport=Tennis&mi=25&q=Fresno"), {}).toString(), "lead=games&offer=ODE&open=players&sport=Tennis&q=Fresno");
+assert.strictEqual(S.zeroParams(new URLSearchParams("offer=CG&sport=Padel&mi=25&q=Fresno&on=indoor,lit"), {venue: "abc"}).toString(), "offer=CG&sport=Padel&on=indoor%2Clit&venue=abc");
+for (const m of S.MI_STEPS) assert.ok([5, 10, 25, 50].includes(m));   // index.html readHash accepts exactly these
 // "On the rise" = the seed's Growing sports, exactly (no hand-kept list)
 const growing = JSON.parse(process.argv[2]);
 assert.deepStrictEqual(S.RISING.slice().sort(), growing, "scope.js RISING must be the Growing sports of all_racquet.csv: " + JSON.stringify(growing));
