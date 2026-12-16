@@ -116,3 +116,10 @@ Owner ask (2026-12-15): more US cities not yet searched. Public pages only; 8 st
 - **Eugene:** not found. Searches turned up only pickleball and tennis venues. Nearest padel is Portland (Foundry Padel) and Bend, outside this pass.
 - **Adds:** pin The Pad Tucson (300 S Toole Ave, address-level geocode). Leads: The Heights MN, Olympus Padel, Rally for Serve, Padel Alley.
 - **Not done:** Nominatim was unreachable once before a retry worked; no other geocoder used.
+
+## Massachusetts (2026-12-16, stage 2: padel, Pop Tennis, Beach Tennis, coming soon)
+Searches: MA pop tennis, MA beach tennis, MA padel/pickleball opening 2027. Official pages read: openplayppc.com, ballers-us.com (Boston Seaport), mouratogloupadel.com (Malden); bostonbeachtennis.com returned HTTP 500.
+- **Pinned:** Ballers Boston Seaport (3 outdoor padel, 5 outdoor pickleball, seasonal, public booking); Open Play Pickleball & Padel, Hopkinton (Opening soon: 8 padel, 11 pickleball; merges with the Overture "under construction" place).
+- **Leads:** `ma-m-padel-malden` (club page says open daily, but booking is an enquiry form and a directory says not open yet), `ma-boston-beach-tennis-westborough` (directory only).
+- **Empty:** Pop Tennis (no MA court or club page found); Beach Tennis beyond the Westborough lead (Cape Cod "Beach & Tennis" clubs are tennis/pickleball member clubs, not beach tennis).
+- **Recheck:** M Padel Malden and Open Play Hopkinton opening (January 2027), bostonbeachtennis.com.
