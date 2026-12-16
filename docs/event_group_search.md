@@ -519,3 +519,8 @@ Searches (5): St. Louis pickleball 2027, MO squash 2027, KC Parks pickleball dro
 - **Leads (not added):** St. Louis racquetball at Vetta Racquet Sports Concord (Midwest Championships Jan 29-30, NMRA Nationals Apr 2-4, Gateway City Pro/Am Jun 3-6 2027; Vetta Concord has no pin). KC Parks Westport session ends Dec 17. MLP St. Louis (Chaifetz Arena) was June 2026; 2027 not posted. Ataxia Open pickleball (Feb 6 2027) venue not confirmed.
 - **Empty / failed:** stlouiscountymo.gov returned 403; no St. Louis-area city drop-in page read. No MO table tennis or badminton drop-in found on the pages read.
 - **Recheck next cycle:** KC Parks spring dates and years, MLP 2027 schedule, St. Louis County parks pickleball, SDA Super Series spectator info, US Open racquetball site.
+## Louisiana: BREC Baton Rouge pickleball (2026-12-16, stage 2 step 4)
+Source: BREC pickleball page (brec.org/pickleball) and the Winter Social event page, read as text 2026-12-16. Scope: BREC programs only (owner go-ahead 2026-12-16); a statewide LA event search is still open.
+- **Added (watch_events):** BREC Winter Social Open Mixed Doubles Pickleball Tournament (Greenwood, Sat Jan 30 2027; spectator terms not stated, so `in_person_unconfirmed`).
+- **Added (social_events):** Spring Pickleball League (Greenwood, Mar 18-May 21 2027, $60/team), Greenwood intermediate/advanced open play (Tue/Thu 5-9 PM, $2), Greenwood Free Fridays (8 AM-noon), Highland Road weekend open play (Sat/Sun 1-5 PM, $1), youth clinics (Dec 21/23, Jan 18) plus youth/family gym play at Forest Community Park.
+- **Recheck next cycle:** BREC adult clinic and drill-session calendar (`/calendar/category/pickleball-sessions`), the monthly indoor gym calendar PDF, Spring League after it ends May 21 2027.
