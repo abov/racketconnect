@@ -558,3 +558,81 @@ siouxlandtennis.org  # First Serve Tennis Center, South Sioux City
 tennisandsoccer.com  # redirects to Maple Athletic Complex, Omaha (tennis, pickleball courts)
 westside66.org  # Westside Community Schools (District 66), Omaha: official district site; 403 to bots
 woodstenniscenter.com  # Woods Tennis Center, Lincoln (NJTL nonprofit)
+
+# Quebec first export (owner-approved extract, ADR 0057): home pages read 2026-12-16, each is the named club, city or federation site
+514pickleball.com
+academiedetennis.com
+associationtennisvictoriaville.com
+atfz.ca
+bad-estrie.ca
+badmintonlachine.com
+ballejaune.com
+cascadegolfandtennis.com
+centredetennis.ulaval.ca
+centrepickleballmarcottesports.com
+cluballiance.org
+clubbadmintonrepentigny.org
+clubdelexcellence.ca
+clubmaisonneuve.ca
+clubprestige.ca
+clubsmash.ca
+clubtennismaskoutain.com
+clubttl.ca
+csltennisclub.com
+ctib.ca
+drummondvilleolympique.com
+epikpickleball.com
+espacepickleball.com
+espacetennismatapedien.square.site
+hillsidetennis.ca
+larrimac.com
+lastationpickleball.com
+lehangarpickleball.com
+lepickleballclub.ca
+lespatriotesgolfpickleball.com
+lespritsportif.club
+monklandtennis.com
+montreal.ca
+petitsas.com
+pickhull.playbypoint.com
+pickleballlevis.com
+pickleballmaniwaki.github.io
+qgpickleball.com
+royaloaktennisclub.com
+smashgatineau.ca
+squash.qc.ca
+tandempickleball.com
+tenicourt.com
+tennis-hull.ca
+tennis-ids.com
+tennis-montreal.com
+tennis.qc.ca
+tennis13.com
+tennis3r.com
+tennisclearpoint.com
+tennisdetable.ca
+tennisdetablern.com
+tennisdorval.org
+tennisgranby.com
+tennisjoyce.net
+tennislacbrome.com
+tennislasalle.ca
+tennislaval.com
+tennismomentum.com
+tennisndg.com
+tennisstlambert.com
+tennisterrebonne.net
+tennistremblant.com
+toptennis.ca
+valoistennis.org
+wpickleball.ca
+squashcapitalenationale.com
+https://tinyurl.com/pb101memberships  # 301 to app.playbypoint.com/f/Pickleball-101-Montreal/memberships, checked 2026-12-16
+# Same export: municipal sites (Quebec .qc.ca / city home pages read; deep links 404 or bot-blocked), a club's booking site, the pickleball book shop and a booking-software vendor
+hampstead.qc.ca
+boucherville.ca
+ville.cowansville.qc.ca
+www1.ville.montreal.qc.ca  # City of Montreal, same city as montreal.ca; 403 to bots
+book.padelfvr.ca  # booking site of Padel FVR (padelfvr.ca read)
+gomaniac.com  # Go Maniac, pickleball books and shirts (Pickleball Go Maniac)
+courtreserve.com  # CourtReserve booking software, linked by ProGym Pickleball
