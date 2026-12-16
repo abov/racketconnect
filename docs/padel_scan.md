@@ -134,3 +134,10 @@ Searches: padel New Orleans; padel Baton Rouge; padel Lafayette/Shreveport; Pick
 - **New Orleans Padel Club, Lower Garden District** (First St and Tchoupitoulas; club site reportedly gives 2375 Tchoupitoulas, directories 421 First St): directories say "Opening soon", 4 padel and 4 pickleball courts, no date. Pin as "Opening soon" only once its own page says so; otherwise "Reported: opening soon" + `venue_leads.csv`.
 - **Empty:** Baton Rouge, Lafayette, Shreveport/Bossier: no padel club found; padeldir lists tennis centers (LTA Siegen Lane, Querbes, Independence Park) with 0-1 "padel" courts, which look like tennis or pickleball mislabelled.
 - **Not done:** Pop Tennis, Beach Tennis and Squash in LA (parity shows no pins) are still to search.
+## Wyoming other sports (2026-12-16, stage 2 gap 4)
+Three web searches (padel in Wyoming; badminton open gym in Cheyenne, Casper and Laramie; Wyoming courts opening 2027) plus the official rec pages read for the WY social pass (Casper Rec Center, Teton County open gym).
+- **Padel:** none. padeldir.com lists the UW Indoor Tennis Complex and a Laramie "Tennis Courts" entry as padel, calls them outdoor, and no UW page confirms padel: not pinned.
+- **Pop tennis, beach tennis, badminton:** none found. Teton County's Red Ball Tennis open gym is starter tennis, not pop tennis.
+- **Squash:** UW Half Acre squash court is a hand-added venue (#1682); no other squash court found.
+- **Coming soon:** none confirmed by an owner or city page. A ConstructConnect bid listing for a 4-court indoor pickleball facility (Cody area) and a Greybull multipurpose court project have no date or official page: recheck the Cody and Greybull town pages.
+- Padel, pop tennis, beach tennis and badminton logged empty in `ci/parity_logged_empty.csv`.
