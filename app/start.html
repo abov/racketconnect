@@ -357,36 +357,60 @@ function link() {
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const distKm = (p, c) => Math.hypot((p.x - c.lng) * Math.cos(c.lat * Math.PI / 180) * 111.32, (p.y - c.lat) * 110.57);
 const SERIES = {O: ["open_play", "match_play"], D: ["open_play"], E: ["league"], S: ["social_night", "meetup", "mixer", "club_night"]};   // social series kinds per offer letter
-function count() {
-  if (!D) return null;
-  const f = filters(), solo = wall(), m = mode(), prm = mp();
+function matcher(limit) {   // the filters the count applies; limit false = the same ones without the distance
+  const f = filters(), solo = wall(), prm = mp();
   const names = f.includes("sport") && A.s.length && !solo ? new Set(A.s) : null;
-  const mi = miNow(), c = f.includes("where") && mi ? radius() : null, near = p => !c || distKm(p, c) <= mi * 1.609344;   // as inRadius on the map
+  const mi = miNow(), c = limit && f.includes("where") && mi ? radius() : null, near = p => !c || distKm(p, c) <= mi * 1.609344;   // as inRadius on the map
   const sOk = n => !names || names.has(n);
+  const idx = names ? new Set(sports.map((s, i) => names.has(s.n) ? i : -1)) : null;
+  const of = new Set(f.includes("kind") && A.kd.size ? kindOffer() : prm.offer || "");
+  const lit = f.includes("lit") && A.lit, fee = f.includes("free") && A.fr, st = f.includes("setting") ? A.st : "";
+  const vOk = v => !(solo && !soloWallCount(v)) && !(idx && !v.p.some(p => idx.has(p[0]))) && !(of.size && ![...of].some(k => (v.o || "").includes(k)))
+    && !(lit && !(v.f & 1)) && !(fee && !(v.f & 4)) && !(st && !v.p.some(p => (!idx || idx.has(p[0])) && (p[2] & (st === "indoor" ? 1 : 2))));
+  return {names, sOk, near, of, prm, vOk, narrowed: !!(lit || fee || st || (f.includes("kind") && A.kd.size))};
+}
+function count(limit = true) {
+  if (!D) return null;
+  const {names, sOk, near, of, prm, vOk} = matcher(limit), m = mode();
   if (m === "trips") return (D.vacations || []).filter(t => (!names || t.sp.some(x => names.has(x))) && near(t)).length;
   if (m === "watch") {
     const t = today();
     return (D.events || []).filter(e => (!e.e || e.e >= t) && sOk(e.sp) && near(e)).length + (D.social || []).filter(s => (!s.ll || s.ll >= t) && sOk(s.sp) && near(s)).length;
   }
-  const idx = names ? new Set(sports.map((s, i) => names.has(s.n) ? i : -1)) : null;
-  const of = new Set(f.includes("kind") && A.kd.size ? kindOffer() : prm.offer || "");
-  const lit = f.includes("lit") && A.lit, fee = f.includes("free") && A.fr, st = f.includes("setting") ? A.st : "";
   let n = 0;
-  for (const v of venues) {
-    if (solo && !soloWallCount(v)) continue;
-    if (idx && !v.p.some(p => idx.has(p[0]))) continue;
-    if (of.size && ![...of].some(k => (v.o || "").includes(k))) continue;
-    if (lit && !(v.f & 1)) continue;
-    if (fee && !(v.f & 4)) continue;
-    if (st && !v.p.some(p => (!idx || idx.has(p[0])) && (p[2] & (st === "indoor" ? 1 : 2)))) continue;
-    if (!near(v)) continue;
-    n++;
-  }
+  for (const v of venues) if (vOk(v) && near(v)) n++;
   if (prm.lead === "games") {   // the map lists series and leagues first (ADR 0048), then the venues counted above
     const ks = new Set([...of].flatMap(k => SERIES[k] || [])), t = today();
     n += (D.social || []).filter(s => (!s.ll || s.ll >= t) && ks.has(s.k) && sOk(s.sp) && near(s)).length;
   }
   return n;
+}
+// Zero within the distance limit (ADR 0058 note 2026-12-16, owner: "when the count is zero, show the closest place instead"): never a dead "Show 0" link.
+// {k:"venue"}: the closest named, non-members place that passes the same filters, at any distance, straight-line from the place centre (venue counts only);
+// {k:"all", n}: matches exist but the map has no "open this event" key (events, vacations, series), so the link drops `mi`; {k:"none"}: nothing matches anywhere.
+function zeroCase(n) {
+  if (n !== 0 || view) return null;
+  const c = has("where") && miNow() ? radius() : null;
+  if (!c) return {k: "none"};
+  if (mode() === "play") {
+    const {vOk} = matcher(false); let best = null, bd = Infinity;
+    for (const v of venues) {
+      if (!v.n || v.q === "u" || (v.f & 8) || !vOk(v)) continue;
+      const d = distKm(v, c); if (d < bd) { bd = d; best = v; }
+    }
+    if (best) return {k: "venue", v: best, mi: aboutMi(bd / 1.609344, miNow())};
+  }
+  const all = count(false);
+  return all ? {k: "all", n: all} : {k: "none"};
+}
+const aboutMi = (d, limit) => Math.max(limit + 1, d < 50 ? Math.round(d) : Math.round(d / 5) * 5);   // straight-line, so rounded; never at or under the limit it is outside of
+function zeroLink(z) {
+  if (z.k === "venue") return z.v.i ? "./#" + new URLSearchParams({...(has("sport") && !wall() && A.s.length ? {sport: A.s.join("|")} : {}), venue: z.v.i, from: "start"}) : link();   // no id yet (map.json core): the click loads details.json first
+  if (z.k === "all") return link().replace(/([#&])mi=\d+&?/, "$1");   // the place stays, so the map still centres there
+  const p = new URLSearchParams(["watch", "trips"].includes(mode()) ? {mode: mode()} : {});   // nothing matches: the map without the dead filters
+  if (has("where")) { if (A.loc) p.set("near", "1"); else if (A.q) p.set("q", A.q); }
+  if (!p.toString()) return "./#all";
+  p.set("from", "start"); return "./#" + p;
 }
 
 // Hitting alone, as soloWallCount in index.html: only walls of a known type one person can hit against count.
@@ -397,11 +421,18 @@ function soloWallCount(v) {
   return (v.wl || []).filter(w => soloType(w[0])).reduce((s, w) => s + w[1], 0);
 }
 // The one button: what the map will show, with the count inside. A picked day drops the number (the preview does not apply days), so it never overstates.
-function showText(n) {
+function showText(n, z) {
   if (view) return "Open the closest " + view.sport + " venue";
   const sc = scopeNow(), node = Scope.find(sc), sp = has("sport") && !wall() && A.s.length === 1 ? A.s[0].toLowerCase() + " " : "";
   const N = n === null || dayOn() ? "" : n.toLocaleString("en-US") + " ", one = N && n === 1;
   if (!node) return "Show the map";
+  if (z) {   // zero: say so, then the closest place, everything further away, or that nothing is listed; never a far place as a nearby one
+    const m = mode(), within = "None within " + miNow() + " miles. ", A1 = dayOn() ? "" : z.n === 1 ? "the 1 " : "all " + (z.n || 0).toLocaleString("en-US") + " ";
+    const noun = m === "watch" ? ["event or group", "events and groups"] : m === "trips" ? ["racket vacation", "racket vacations"] : sc === "join" ? ["thing to join", "things to join"] : ["place", "places"];
+    if (z.k === "venue") return within + "Open the closest: " + z.v.n + ", about " + z.mi.toLocaleString("en-US") + " mi";
+    if (z.k === "all") return within + "Show " + (A1 || "all ") + sp + noun[z.n === 1 && A1 ? 0 : 1];
+    return "No " + sp + (m === "watch" ? "events or groups" : noun[1]) + (z.narrowed || (m === "play" && sc !== "set.book" && sc !== "join") ? " match this yet" : " listed yet") + ". Show the map";
+  }
   if (sc === "set.book") return "Show " + N + (one ? "place" : "places") + " to play" + (sp ? " " + sp.trim() : "");
   if (sc === "set.players") return "Show ways to find " + sp + "players";
   if (mode() === "watch") return "Show " + N + sp + (one ? "event or group" : "events and groups");
@@ -639,7 +670,7 @@ for (const id of ["dpFrom", "dpTo"]) $(id).addEventListener("change", () => {
 
 // Screen 2 headings for the four goals; any other pick (the "More" row, old saved answers) shows its own name.
 const HEAD = {"set.book": "Which sport, and where?", "set.players": "Who do you want to play with?", spectate: "What would you like to watch?", join: "What sounds fun?"};
-let said = "";
+let said = "", zero = null, idsAsked = false;   // zero: the count is 0 (zeroCase), so the button offers the closest place instead
 function update() {
   save();
   if (view && view.msg && view.mk !== A.q + "|" + A.loc) view.msg = "";
@@ -669,15 +700,26 @@ function update() {
   $("distNote").hidden = !(A.mi && !radius());
   $("wqNote").textContent = !A.q || A.loc || !A.mi || radius() ? "" : centre ? "A venue opens on the map; the distance limit needs a city, ZIP or your location." : "Pick a city or ZIP to use the distance limit; otherwise the map zooms to what you typed.";
   $("prev").hidden = step === 1 && !view; $("skip").hidden = step === 1 && !view; $("foot").hidden = !two;
-  $("now").href = link();
-  const txt = two ? showText(count()) : "";
+  const n = two ? count() : null;
+  zero = two ? zeroCase(n) : null;
+  if (zero && zero.k === "none") zero.narrowed = matcher(false).narrowed;
+  if (zero && zero.k === "venue" && !zero.v.i && !idsAsked) { idsAsked = true; loadDetails().then(() => update()); }   // once: the link gets its venue id
+  $("now").href = zero ? zeroLink(zero) : link();
+  const txt = two ? showText(n, zero) : "";
   $("nowTxt").textContent = txt || "Show the map";
-  if (txt !== said) { said = txt; $("live").textContent = txt ? txt + (where() ? ", " + where() : "") : ""; }   // screen readers hear the button change after each pick
+  if (txt !== said) { said = txt; $("live").textContent = txt ? txt + (where() && !zero ? ", " + where() : "") : ""; }   // screen readers hear the button change after each pick
   if (sv) renderSports2();
 }
 function go(n) { view = null; step = n; trackStep(n); hideSugg(); hideSportSugg(); update(); window.scrollTo(0, 0); const h = $("s" + step).querySelector("h1"); if (h) h.focus({preventScroll: true}); }
 $("now").addEventListener("click", e => {
   if (view && view.k === "closest") { e.preventDefault(); openClosest(view.sport); return; }
+  if (zero && zero.k === "venue") {
+    const z = zero; trackEnd("closest-venue");   // start-intent stays the pick's scope id
+    if (z.v.i) return;   // the href already opens it
+    e.preventDefault();   // map.json has no ids: they come with details.json, as on the map
+    loadDetails().then(() => { location.href = z.v.i ? zeroLink(z) : zeroLink({k: "all"}); });
+    return;
+  }
   trackEnd("show-on-map");
 });
 for (const id of ["skip", "skip1"]) $(id).addEventListener("click", () => trackEnd("skip"));

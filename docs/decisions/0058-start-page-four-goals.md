@@ -16,6 +16,9 @@ ADR 0051 asked up to three questions in a row (Play or Spectate, a card, a dropd
 ## Note 2026-12-16: 25 miles by default once a place is set
 Owner 2026-12-16 ("yes, build it with the 25-mile default"). With Use my location, a city or a ZIP set and no distance chosen, the page assumes 25 miles: the count uses it, the link writes `mi=25`, the 25 mi chip shows pressed. Why: a count that ignores the typed place (Fresno + Padel showed the all-regions number) reads as wrong. "Any" switches the limit off and stays off (`ms` in `cc.start` marks a chosen distance; an older saved `mi: 0` without it counts as not chosen). A venue name or unmatched text adds no radius, and neither does the "closest venue" view. `app/index.html` is unchanged.
 
+## Note 2026-12-16: zero within the limit shows the closest place
+Owner 2026-12-16 ("when the count is zero, show the closest place instead"). When the count is 0 and a distance limit is in force, the button no longer reads "Show 0 ...". Venue counts: "None within 25 miles. Open the closest: <name>, about N mi", the closest named, non-members place that passes the same filters (sport, offer, indoor/outdoor, lights, free, solo walls), straight-line from the place centre, opened with `sport` + `venue` (no `mi`). Events, vacations and series have no "open this one" link key, so: "None within 25 miles. Show all N ..." and the link drops `mi` but keeps the place. Nothing matching anywhere: "No <sport> places listed yet. Show the map", without the dead filters. The far place is never presented as nearby. GoatCounter: `start-finish-via/closest-venue`, no new event names. `app/index.html` is unchanged.
+
 ## Honesty rules
 - The button says "Show N places to play tennis", not "tennis courts": the number counts places. A picked day drops the number, because the preview count does not apply days.
 - "On the rise" is the sheet's label, not measured growth, and the page says so. No availability, player-count or growth claims.
