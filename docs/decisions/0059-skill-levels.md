@@ -52,7 +52,7 @@ What exists today:
    - no pair: no estimate. Two source sports giving Y: show the higher.
    Never Advanced in a sport not yet played, never a number in another rating system. Always labelled "Estimate". The 16 pairs today (X > Y, tie, effort): Pickleball > Padel equipment easy; Pickleball > Tennis skills medium; Pickleball > Racquetball feel medium; Tennis > Padel skills easy; Tennis > Pickleball skills easy; Tennis > Squash skills medium; Padel > Pickleball feel easy; Padel > Tennis skills medium; Padel > Squash feel medium; Squash > Racquetball court easy; Racquetball > Squash court medium; Badminton > Tennis skills medium; Badminton > Table Tennis feel easy; Table Tennis > Badminton feel easy; Beach Tennis > Padel feel easy; Pop Tennis > Pickleball equipment easy. So only Tennis > Padel and Tennis > Pickleball step down one band; every other pair gives Beginner. Worked examples: Advanced tennis to padel = Intermediate (Estimate); Intermediate tennis to pickleball = Beginner, "expect to move up fast"; Advanced padel to pickleball = Beginner with a head start; Advanced pickleball to Basque pelota = no estimate.
 5. **Event data.** `social_events.csv` gains `skill_min`, `skill_max` and `skill_basis`; the free text stays and is still shown. The reading rules and the row-by-row result are in the build spec, slice 1.
-6. **Screens** (each a later, separate step): a level picker and self-check page; a level sort and optional filter on social listings; the estimate card; optional "Your level?" chips on the play-with-people and join screens of `app/start.html` (reverses 0058's "don't ask", only once filtering works, and only with the owner's yes to open question 1); one line beside each partner app on what that app asks.
+6. **Screens** (each a later, separate step): a level picker and self-check page; a level sort and optional filter on social listings; the estimate card; optional "Your level?" chips on the play-with-people and join screens of `app/start.html` (reverses 0058's "don't ask", only once filtering works, owner said yes 2026-12-16, open question 1); one line beside each partner app on what that app asks.
 
 ## Keep the details or hand off (owner 2026-12-16)
 The owner wants levels and ratings integrated so the project can keep a visitor's details or direct them to other services to get games and people together. Two steps; only step A fits today's rules. Owner ruling 2026-12-16: "browser-only is enough for now", so Step A is the choice and Step B is not wanted now.
@@ -138,7 +138,7 @@ Done when: full `--full-refresh` build green including the new test; `check_expo
 - Uses `Levels.estimate` from slice 3. Shown on `app/level.html` and under "Find people to play with" for a sport the visitor has no level in: "Estimate: Beginner with a head start, from your Advanced padel. Set your own level". Never used for sorting or filtering; never stored.
 - Done when: the four worked examples render as written and a visitor with no saved level sees no card.
 
-### Slice 6: start-page chips and partner-app lines (small; chips need the owner's yes to open question 1)
+### Slice 6: start-page chips and partner-app lines (small; chips approved by the owner 2026-12-16, only once filtering works)
 - `app/start.html`: on the play-with-people and join screens (scope ids in `app/scope.js`), when exactly one sport is chosen, a "Your level?" chip row (New / Beginner / Intermediate / Advanced, plus "Not sure" linking to `level.html`). It writes `cc.level` (method `pick`) and adds `lv=1` to the map link. Skippable; no chip is pre-selected unless a level is saved.
 - `transform/seeds/player_platforms.csv`: add `level_ask` (what the app asks, in a short phrase, e.g. "own 0-7 level, set in the app") and `level_evidence`; public pages only, blank when not read. Export as `la`; "Find people to play with" then shows the hand-off line of "Keep the details or hand off", using the visitor's saved band for that sport when there is one.
 - Done when: the hand-off line shows only for apps with a filled `level_ask`, and no link carries a level.
@@ -175,7 +175,7 @@ No accounts, bookings or payments. No rating-provider APIs, data or partnership 
 - A browser-only level is lost when the visitor clears storage or changes device; that is the cost of no accounts (Step B would be the fix, with its own costs).
 
 ## Open questions for the owner
-1. Reverse "don't ask skill on the start page" once filtering works?
-2. Playtomic and NPRP: will the owner report the labels the apps show, or stay pick/self-check only?
-3. "New" as a fourth choice, or folded into Beginner? (Folding changes labels only: the data keeps `new` so nothing is re-banded.)
-4. Reading rules 3 and 4 (a beginner session takes first-timers; "beginners welcome" means open to all): agreed?
+1. Decided (owner 2026-12-16: "yes to start-page chips once filtering works"): the start-page "Your level?" chips reverse 0058's "don't ask skill on the start page", but only once filtering works (slice 6, after the filter slices).
+2. Decided for now (owner 2026-12-16: "playtomic and nprp stay pick/self-check only for now"): no owner report of the apps' labels; Playtomic and NPRP stay pick/self-check only until the owner says otherwise or a public page is read (slice 7).
+3. Decided (owner 2026-12-16: "keep new as a fourth choice"): New stays a fourth choice beside Beginner, Intermediate and Advanced; it is not folded into Beginner.
+4. Decided (owner 2026-12-16: "agree on rules 3 and 4"): reading rules 3 and 4 stand (a beginner session takes first-timers; "beginners welcome" means open to all).
