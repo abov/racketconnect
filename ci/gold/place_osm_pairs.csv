@@ -240,3 +240,24 @@ e0735e03-ac9a-451c-8b35-4ba5983d669a,way/1037024109,same,region_seed_matched,"OS
 500c32e5-38a4-4ffc-8403-75a5e9d89425,way/881414885,same,region_seed_matched,"OSM parent is Tennis Center; the place is XULA (Xavier University) Tennis Center",2026-12-15
 92d4e1c8-853f-4272-a10d-b512dc78184b,way/862786665,same,region_seed_matched,"OSM parent is Forest Community Park at 13900 South Harrell's Ferry Road; the place is Forest Park Tennis Center at 13900 S Harrells Ferry Rd",2026-12-15
 c3d49ae6-3d8c-4b69-83e6-c95e21684da1,way/862786655,different,region_seed_100_300m,"OSM element is an outdoor tennis court in Forest Community Park; the place is Baton Rouge Table Tennis Club, a table-tennis club 264 m away",2026-12-15
+17113458-9889-4863-a284-4eb66521cbef,way/822921226,same,region_seed_matched,"OSM court's parent is Genesis Health Clubs, 10930 Hickman Road; the place (Thrive Tennis Academy) has the same address",2026-12-16
+367462d8-85ca-4463-9975-05734abe6ccb,way/354062542,same,region_seed_matched,OSM court's parent is A N Kuyper Athletics Complex (Central College athletics); the place is Central College Tennis 16 m away,2026-12-16
+bd1f7e34-ef64-4f61-81bf-55faa9dbcb18,way/950050427,same,region_seed_matched,OSM court's parent is McCollum Waveland Tennis Complex; the place is Waveland Tennis Courts 6 m away,2026-12-16
+b047983c-51ec-4990-b9fc-e4486a895325,way/297465664,same,region_seed_matched,The place (generic Tennis Court) sits 0 m from the OSM court in Duck Creek Park,2026-12-16
+249ede20-5264-4852-8815-6f3628e4cc18,way/471562337,same,region_seed_matched,OSM court's parent is Loras College; the place is Loras College Tennis Courts 4 m away,2026-12-16
+54fa3d67-006d-4640-b6d2-c995c10a6d78,way/839863623,same,region_seed_matched,"OSM court's parent is Clinton Community College (Lincoln Blvd); the place is Max Lynn Tennis Courts on Lincoln Blvd, 8 m away",2026-12-16
+216d0162-a493-4b63-978c-e1f27081d623,way/1352634782,same,region_seed_matched,OSM court's parent is Norwalk Community School District; the place is Norwalk Schools Tennis Courts 3 m away,2026-12-16
+0a37644a-3979-4c0e-95c5-6f5310067dde,way/860822808,same,region_seed_matched,OSM court's parent is Noelridge Park; the place is Noelridge Tennis Courts 35 m away,2026-12-16
+c9701f79-56dd-4be5-8e9b-41ddc6843f4c,way/883925283,same,region_seed_matched,OSM court's parent is Wulfsberg Tennis Courts; the place is Luther College Wulfsberg Tennis Courts,2026-12-16
+14ef01b9-5a49-418a-9b71-65b9b14ab0d8,relation/5592572,same,region_seed_matched,OSM court is named Observatory Courts; so is the place (Seattle Parks page),2026-12-16
+abd0d512-39e4-44ce-bb55-a6654ad28301,way/390358042,same,region_seed_matched,OSM court's parent is Erickson Playfield; the place is Erickson Tennis Courts 19 m away,2026-12-16
+4ba07a53-0e16-4994-b27a-ace900cdf711,way/441999994,same,region_seed_matched,OSM court's parent is Woodland Park; the place is Lower Woodland Tennis Courts 15 m away,2026-12-16
+d5baf3f4-1d47-4fc7-90d8-eb31e1166c45,way/460258708,same,region_seed_matched,OSM court's parent is Foster Memorial Park; the place is Joseph Foster Memorial Park Pickleball Court,2026-12-16
+ed22419a-0878-4930-bbed-af8104ef2d71,way/1526199614,same,region_seed_matched,OSM court's parent is Meadowbrook Playfield; so is the place's name,2026-12-16
+b762b14b-d953-4afa-b96c-74d0956d76a3,way/1502990179,same,region_seed_matched,OSM court's parent is Peninsula High School; the place is Peninsula High School Tennis Courts 5 m away,2026-12-16
+b58059ca-8199-48b0-83b3-d62316ebcd04,way/1302774840,same,region_seed_matched,OSM court's parent is East Sammamish Park; so is the place's name,2026-12-16
+368b24af-4565-4ab6-a930-fb5929aedc44,way/1264652186,same,region_seed_matched,"OSM court's parent is Shoreline Park, 19030 1st Avenue Northeast; the place has the same name and address",2026-12-16
+e9f7a64b-b443-42be-8712-589de2e9d893,way/1526207104,same,region_seed_matched,"OSM court's parent is Redmond Middle School, 10055 166th Avenue Northeast; the place (Redmond Junior High School Tennis Courts) has the same address",2026-12-16
+11b3770a-a264-487b-ba4d-63a2b3d33c16,relation/21676008,same,region_seed_matched,OSM feature is named Klahya Swim & Tennis club (swimming;tennis); the place is Klahaya Swim & Tennis Club 17 m away,2026-12-16
+12bb05cc-874b-4da0-b492-ed354b61d265,node/14005376908,different,region_seed_100_300m,"OSM court is a table tennis table in Occidental Square park; the place is a pickleball foundation's office, 600 1st Ave suite 102",2026-12-16
+4d90ea16-eee0-4137-9b3d-2187369da7f7,way/1302776626,different,region_seed_100_300m,"OSM court is a table tennis table in Westlake Park (401 Pine Street); the place is Urban Pickleball, an indoor facility at 401 Union St Suite 230",2026-12-16
