@@ -125,13 +125,14 @@ official_website as (
 osm_final as (
     select
         v.venue_id,
-        coalesce(v.tagged_name, v.operator_name, bm.venue_name, on_.venue_name,
+        -- a hand-checked name (venue_name_official.csv, read from the venue's own page) beats the OSM tag: Forest Lake Tennis and Swim Club's courts carry another club's name
+        coalesce(on_.venue_name, v.tagged_name, v.operator_name, bm.venue_name,
                  case when pl.confidence >= 0.5 then pl.place_name end, pp.parent_name)   as venue_name,
         case
+            when on_.venue_name is not null                     then 'manual'
             when v.tagged_name is not null                      then 'court_name'
             when v.operator_name is not null                    then 'operator'
             when bm.venue_name is not null                      then 'manual'
-            when on_.venue_name is not null                     then 'manual'
             when pl.confidence >= 0.5                           then 'places_directory'
             when pp.parent_name is not null                     then 'enclosing_feature'
             else 'unnamed'
