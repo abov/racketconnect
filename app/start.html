@@ -117,6 +117,13 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
   footer { position: sticky; bottom: 0; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--panel); }
   .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 4px 12px; border-radius: 12px; border: none; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 16px; line-height: 1.2; text-align: center; text-decoration: none; }
   .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; flex: none; }
+  /* zero case (ADR 0058 note 2026-12-16): always two lines; the middle part (venue or sport name) truncates, the rest (the distance) never does */
+  .btn .z2 { display: flex; flex-direction: column; min-width: 0; }
+  .z2 .ln { display: flex; justify-content: center; min-width: 0; white-space: pre; }
+  .z2 .ln:first-child { font-size: 13px; }
+  .z2 .ln:last-child { font-size: clamp(14px, 4.1vw, 16px); }
+  .z2 .ln span { flex: none; }
+  .z2 .ln .cut { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .go { border: none; background: var(--accent); color: var(--on-accent); font-weight: 700; border-radius: 8px; min-height: 44px; min-width: 48px; padding: 0 14px; margin-right: -8px; }
   .link { border: none; background: none; padding: 0 2px; min-height: 44px; color: var(--accent); text-decoration: underline; font-size: inherit; }
   [hidden] { display: none !important; }
@@ -420,19 +427,22 @@ function soloWallCount(v) {
   if (v.kd === "w") return v.hw && soloType(v.hw.t.join(";")) ? (v.hw.wn || 1) : 0;
   return (v.wl || []).filter(w => soloType(w[0])).reduce((s, w) => s + w[1], 0);
 }
+// The zero-case button as two lines of [before, name, after]: only the name (venue or sport) may truncate on screen; the full sentence is the link's aria-label and title.
+function zeroLines(z, sp) {
+  const m = mode(), sc = scopeNow(), within = "None within " + miNow() + " miles", A1 = dayOn() ? "" : z.n === 1 ? "the 1 " : "all " + (z.n || 0).toLocaleString("en-US") + " ";
+  const noun = m === "watch" ? ["event or group", "events and groups"] : m === "trips" ? ["racket vacation", "racket vacations"] : sc === "join" ? ["thing to join", "things to join"] : ["place", "places"];
+  const s = sp.trim(), gap = s ? " " : "";
+  if (z.k === "venue") return [[within, "", ""], ["Closest: ", z.v.n, ", about " + z.mi.toLocaleString("en-US") + " mi"]];
+  if (z.k === "all") return [[within, "", ""], ["Show " + (A1 || "all "), s, gap + noun[z.n === 1 && A1 ? 0 : 1]]];
+  return [["No ", s, gap + (m === "watch" ? "events or groups" : noun[1]) + (z.narrowed || (m === "play" && sc !== "set.book" && sc !== "join") ? " match this yet" : " listed yet")], ["Show the map", "", ""]];
+}
 // The one button: what the map will show, with the count inside. A picked day drops the number (the preview does not apply days), so it never overstates.
 function showText(n, z) {
   if (view) return "Open the closest " + view.sport + " venue";
   const sc = scopeNow(), node = Scope.find(sc), sp = has("sport") && !wall() && A.s.length === 1 ? A.s[0].toLowerCase() + " " : "";
   const N = n === null || dayOn() ? "" : n.toLocaleString("en-US") + " ", one = N && n === 1;
   if (!node) return "Show the map";
-  if (z) {   // zero: say so, then the closest place, everything further away, or that nothing is listed; never a far place as a nearby one
-    const m = mode(), within = "None within " + miNow() + " miles. ", A1 = dayOn() ? "" : z.n === 1 ? "the 1 " : "all " + (z.n || 0).toLocaleString("en-US") + " ";
-    const noun = m === "watch" ? ["event or group", "events and groups"] : m === "trips" ? ["racket vacation", "racket vacations"] : sc === "join" ? ["thing to join", "things to join"] : ["place", "places"];
-    if (z.k === "venue") return within + "Open the closest: " + z.v.n + ", about " + z.mi.toLocaleString("en-US") + " mi";
-    if (z.k === "all") return within + "Show " + (A1 || "all ") + sp + noun[z.n === 1 && A1 ? 0 : 1];
-    return "No " + sp + (m === "watch" ? "events or groups" : noun[1]) + (z.narrowed || (m === "play" && sc !== "set.book" && sc !== "join") ? " match this yet" : " listed yet") + ". Show the map";
-  }
+  if (z) return zeroLines(z, sp).map(l => l.join("")).join(". ");   // zero: say so, then the closest place, everything further away, or that nothing is listed; never a far place as a nearby one
   if (sc === "set.book") return "Show " + N + (one ? "place" : "places") + " to play" + (sp ? " " + sp.trim() : "");
   if (sc === "set.players") return "Show ways to find " + sp + "players";
   if (mode() === "watch") return "Show " + N + sp + (one ? "event or group" : "events and groups");
@@ -706,7 +716,10 @@ function update() {
   if (zero && zero.k === "venue" && !zero.v.i && !idsAsked) { idsAsked = true; loadDetails().then(() => update()); }   // once: the link gets its venue id
   $("now").href = zero ? zeroLink(zero) : link();
   const txt = two ? showText(n, zero) : "";
-  $("nowTxt").textContent = txt || "Show the map";
+  { const t = $("nowTxt"), a = $("now"), L = two && zero && Scope.find(scopeNow()) ? zeroLines(zero, has("sport") && !wall() && A.s.length === 1 ? A.s[0].toLowerCase() + " " : "") : null;
+    t.className = L ? "z2" : "";
+    if (L) { t.replaceChildren(...L.map(l => { const d = document.createElement("span"); d.className = "ln"; d.append(...l.map((x, i) => { const e = document.createElement("span"); if (i === 1) e.className = "cut"; e.textContent = x; return e; }).filter(e => e.textContent)); return d; })); a.setAttribute("aria-label", txt); a.title = txt; }
+    else { t.textContent = txt || "Show the map"; a.removeAttribute("aria-label"); a.removeAttribute("title"); } }
   if (txt !== said) { said = txt; $("live").textContent = txt ? txt + (where() && !zero ? ", " + where() : "") : ""; }   // screen readers hear the button change after each pick
   if (sv) renderSports2();
 }
