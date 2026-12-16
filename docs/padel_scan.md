@@ -141,3 +141,11 @@ Three web searches (padel in Wyoming; badminton open gym in Cheyenne, Casper and
 - **Squash:** UW Half Acre squash court is a hand-added venue (#1682); no other squash court found.
 - **Coming soon:** none confirmed by an owner or city page. A ConstructConnect bid listing for a 4-court indoor pickleball facility (Cody area) and a Greybull multipurpose court project have no date or official page: recheck the Cody and Greybull town pages.
 - Padel, pop tennis, beach tennis and badminton logged empty in `ci/parity_logged_empty.csv`.
+
+## Louisiana (2026-12-16, stage 2 other sports)
+Searches (3): Louisiana padel (New Orleans, Baton Rouge, Lafayette), New Orleans/Baton Rouge squash, Louisiana pop and beach tennis. Sources read: neworleanspadelclub.com, picklenpins.com.
+- **Added (manual_venues + venue_actions):** New Orleans Padel Club (421 1st St, Lower Garden District; "NOW OPEN", 4 outdoor courts, Playtomic link). Pickle N Pins, Metairie (indoor padel at an entertainment venue; court count not stated; booking link).
+- **Added (squash):** Tulane Reily Student Recreation Center, 1 squash court (4th floor), members incl. paid community memberships; reserve up to 24 h ahead (campusrecreation.tulane.edu, found by the sibling pass #1724). Lead only: Hilton New Orleans Riverside health club (third-party listing). Red Lerille's (Lafayette) lists racquetball/handball, not squash.
+- **Logged empty:** Pop Tennis, Beach Tennis.
+- **Not used:** padel directory pages listing BREC tennis centers as padel venues (no padel on BREC pages).
+- **Recheck next cycle:** Hilton Riverside health club page for squash, Tulane/LSU rec centers, more padel openings in Baton Rouge and Lafayette.
