@@ -1,6 +1,5 @@
 -- Competition around each venue, per sport the venue is listed for: how many OTHER venues with the same sport sit within 5 and 15 miles
--- (straight-line). Plain counts, not count(distinct): int_venue_pairs_15mi has one row per (venue, other venue, sport) because a venue has
--- one location per sport (guarded by assert_venue_pairs_unique); 10x faster. Known venues only, so it undercounts private clubs; INFERRED, not a market study. Null nearest_same_sport_mi = none within 15 miles.
+-- (straight-line), read from int_venue_sport_nearby_15mi (counts per venue and sport at other venues; vs is one row per venue and sport). Known venues only, so it undercounts private clubs; INFERRED, not a market study. Null nearest_same_sport_mi = none within 15 miles.
 with vs as (
     select
         venue_id,
@@ -22,11 +21,10 @@ select
     vs.region,
     vs.sport_name,
     vs.courts_for_sport,
-    count(*) filter (where p.dist_mi <= 5)                                as same_sport_venues_5mi,
-    count(p.other_venue_id)                                               as same_sport_venues_15mi,
-    round(min(p.dist_mi), 2)                                              as nearest_same_sport_mi,
+    coalesce(p.venues_5mi, 0)                                             as same_sport_venues_5mi,
+    coalesce(p.venues_15mi, 0)                                            as same_sport_venues_15mi,
+    round(p.nearest_mi, 2)                                                as nearest_same_sport_mi,
     'inferred'                                                            as confirmation
 from vs
-left join {{ ref('int_venue_pairs_15mi') }} p
+left join {{ ref('int_venue_sport_nearby_15mi') }} p
   on p.venue_id = vs.venue_id and p.sport_name = vs.sport_name
-group by 1, 2, 3, 4, 5, 6
