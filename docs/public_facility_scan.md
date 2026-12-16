@@ -303,6 +303,10 @@ OSM wall extract: one way, 1220565800, sport=american_handball, about 60 m from 
 - **Events (#1696):** 2027 Tournament of Champions (Grand Central, Jan 21-28); 5 open-play series (Erie Canal, Pickleball XPO, Pickleball Island, FLX, True Pickleball). US Open 2027 not added (usopen.org timed out).
 - **Beach Tennis:** no pins. A web search found only beach clubs with ordinary tennis courts (Atlantic Beach, Cold Spring Harbor, New Rochelle), no sand beach tennis courts.
 - **Not done / leads:** padel.haus (JS-only), Padel& Greenpoint, Brisas at Cityview LIC, Reserve padel, CityPickle Wollman Rink (seasonal) and Brooklyn Bridge, Pickleball Barn and Long Beach TC (sites refused the connection), TopSpin LI (possibly pre-opening), Roc Dome (site hijacked by spam: link check), Westchester clubs (Court 16, SPORTIME) are members-only.
+
+## Louisiana: NORD New Orleans pickleball (2026-12-16, stage 2)
+- **Source:** nordc.org/home (open-play location list), nordc.org/sports/tennis (Atkinson-Stern fees, updated 5/1/2026) and nordc.org/parks (addresses, map points, rec-center phones), read 2026-12-16.
+- **Added (`manual_venues`, 7 `la-nord-pb-*` rows, 6 sites):** NORD open play at Atkinson-Stern (1 hard court, $5-7/h), Joe W. Brown, Morris F.X. Jeff (gym + outdoor court), Gernon Brown, Lyons and Treme rec centers; times by phone, no fee or court count stated for the rec centers. Four merge onto existing pins; club-page link-outs in `venue_actions`.
 ## Louisiana (2026-12-16, stage 2: BREC Baton Rouge pickleball)
 - **Source:** BREC's official court list (https://www.brec.org/assets/Tennis/2026/BRECTennisandPickleballCourts_REV10.pdf, read 2026-12-16) and brec.org/pickleball.
 - **Added (`manual_venues`, 33 `la-brec-pb-*` rows, 112 courts at 30 sites):** neighbourhood tennis courts with pickleball lines (free), indoor recreation-center gyms, and the two staffed centers (Greenwood 16 lighted courts, $2/day; Highland Road 6 lighted, $5/h per court, reservations by phone).
