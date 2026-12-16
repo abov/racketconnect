@@ -37,10 +37,28 @@ jobs:
         with: {python-version: "3.12", cache: pip, cache-dependency-path: requirements.txt}
       - if: steps.changes.outputs.run == 'true'
         run: pip install -r requirements.txt
+      # Cache the release assets (~90 REST calls per cold download; GITHUB_TOKEN allows 1,000/h per repo, shared by every PR's CI:
+      # 2026-12-16 parallel sessions exhausted it). Key = the release's asset ids (new ids on every `make push-data`); a key read that
+      # fails falls back to the newest cache, and cloud_bootstrap re-downloads only assets whose id changed.
+      - if: steps.changes.outputs.run == 'true'
+        id: rawkey
+        run: |
+          key=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/raw-data" --jq '[.assets[] | [.id, .name]]' | sha256sum | cut -c1-16) || key=unknown
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+      - if: steps.changes.outputs.run == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/raw-data-release
+          key: raw-data-${{ steps.rawkey.outputs.key }}
+          restore-keys: raw-data-
       - if: steps.changes.outputs.run == 'true'
         name: Raw data (raw-data release) and dbt packages
+        env:
+          RAW_DATA_RELEASE_DIR: ${{ runner.temp }}/raw-data-release
         run: |
-          python ingestion/cloud_bootstrap.py --no-build
+          # The match models read only the OSM files, overture_places and website_checks: skip the ~580 MB address chunks, borders
+          # and census polygons (load_raw loads absent optional files as empty tables): 34 fewer calls cold, ~11 MB cache instead of ~655.
+          python ingestion/cloud_bootstrap.py --no-build --skip 'overture_addresses.*' --skip '*_border.wkt.gz' --skip 'census_boundaries*'
           python ingestion/load_raw.py
       # Only what the eval reads (int_place_venue_match, int_court_clusters, dim_place, dim_court) and their upstream seeds/models, no tests:
       # data tests on the release can fail for rows of states it lacks; the full build is ci.yml's job. ~27 nodes, ~15 s.
