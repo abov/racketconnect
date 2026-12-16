@@ -55,15 +55,15 @@ What exists today:
 6. **Screens** (each a later, separate step): a level picker and self-check page; a level sort and optional filter on social listings; the estimate card; optional "Your level?" chips on the play-with-people and join screens of `app/start.html` (reverses 0058's "don't ask", only once filtering works, and only with the owner's yes to open question 1); one line beside each partner app on what that app asks.
 
 ## Keep the details or hand off (owner 2026-12-16)
-The owner wants levels and ratings integrated so the project can keep a visitor's details or direct them to other services to get games and people together. Proposed in two steps; only step A fits today's rules.
+The owner wants levels and ratings integrated so the project can keep a visitor's details or direct them to other services to get games and people together. Two steps; only step A fits today's rules. Owner ruling 2026-12-16: "browser-only is enough for now", so Step A is the choice and Step B is not wanted now.
 
-**Step A (proposed, fits the standing rules): keep it in the visitor's browser, hand off by link.**
+**Step A (owner's choice for now, 2026-12-16; fits the standing rules): keep it in the visitor's browser, hand off by link.**
 - What is kept, per sport: band, how it was set (`pick` / `check` / `rating`), and when; for `rating` also the system and the number the visitor typed. Stored in `localStorage` under `cc.level` (shape in slice 3). Nothing is sent to us or to anyone; a "Clear my levels" control removes it. Blocked storage just forgets, as on the start page.
 - What it does for the visitor: sorts and optionally filters the social series to their band (slice 4); shows estimates for related sports (slice 5); and on "Find people to play with" shows, beside each partner app, what that app asks for and which of the visitor's own details to bring: "Playtomic asks for a level on its own 0-7 scale. You told us Intermediate; set your level inside the app." We never pass a level or rating in a link, never pre-fill another service, and never state the visitor's number in another system (item 3: no conversions).
 - What it needs in data: `player_platforms.csv` gains what each app asks (slice 6), from the app's public pages only, with `evidence` and `verified_on`; blank = not read, and the line is then left out.
 - Hand-off targets are the existing link-outs: the organizer's page on each social series, and the partner apps in `player_platforms.csv`. No new service is contacted; no partnership or data-license emails (owner 2026-10-16).
 
-**Step B (not proposed now; needs an explicit owner ruling): keep details on our side.** A saved profile that follows the visitor across devices, or a list of players looking for a game, means accounts, a login, a privacy policy, storage of personal data and moderation. That reverses "no accounts" and the "we list no individual players" position, and is a different product step from this ADR. If the owner wants it, it gets its own ADR; nothing in slices 1-7 depends on it, and the `cc.level` shape below is the natural payload to sync later.
+**Step B (not wanted now, owner 2026-12-16; would need a new explicit owner ruling): keep details on our side.** A saved profile that follows the visitor across devices, or a list of players looking for a game, means accounts, a login, a privacy policy, storage of personal data and moderation. That reverses "no accounts" and the "we list no individual players" position, and is a different product step from this ADR. If the owner wants it, it gets its own ADR; nothing in slices 1-7 depends on it, and the `cc.level` shape below is the natural payload to sync later.
 
 ## Build spec
 Shared facts for every slice:
@@ -178,5 +178,4 @@ No accounts, bookings or payments. No rating-provider APIs, data or partnership 
 1. Reverse "don't ask skill on the start page" once filtering works?
 2. Playtomic and NPRP: will the owner report the labels the apps show, or stay pick/self-check only?
 3. "New" as a fourth choice, or folded into Beginner? (Folding changes labels only: the data keeps `new` so nothing is re-banded.)
-4. Keeping details: is browser-only (Step A) enough, or does the owner want saved profiles or a players list (Step B, a separate ADR that reverses "no accounts")?
-5. Reading rules 3 and 4 (a beginner session takes first-timers; "beginners welcome" means open to all): agreed?
+4. Reading rules 3 and 4 (a beginner session takes first-timers; "beginners welcome" means open to all): agreed?
