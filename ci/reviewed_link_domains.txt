@@ -477,3 +477,9 @@ westfordswimandtennis.com
 winnetu.com
 wtawinchester.com
 youthandtennis.org
+# Export #1663 new-links review, rest (2026-12-16): page read as text, live official site of the listed venue/operator.
+callahanpickleball.com  # Callahan Pickleball Academy, Chesterfield MO
+chesterfieldathleticclub.com  # Chesterfield Athletic Club, home of Apex Tennis Academy
+picklecape.com  # The Pickleball Factory, Cape Girardeau
+ustastlouis.com  # USTA St. Louis district
+woodsmilltc.com  # Woodsmill Tennis Club, Chesterfield MO
