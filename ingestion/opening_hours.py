@@ -200,6 +200,8 @@ def zone_for(region: str, lat: float, lon: float) -> str:
         return "Pacific/Honolulu"
     if region == "TX":
         return "America/Denver" if lon < -105.0 else "America/Chicago"   # El Paso and Hudspeth counties are Mountain
+    if region == "LA":
+        return "America/Chicago"
     if region == "BC":
         return "America/Edmonton" if lon > -116.3 else "America/Vancouver"   # Metro Vancouver, Victoria, Okanagan and Kamloops are Pacific; the East Kootenay is Mountain
     if region == "MX":
