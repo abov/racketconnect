@@ -85,7 +85,8 @@ def main() -> None:
     with SEED.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS, lineterminator="\r\n")
         w.writeheader()
-        w.writerows(sorted(old.values(), key=lambda r: r["venue_id"]))
+        # names holding a quote first: dbt-duckdb seeds via COPY, whose sniffer reads only the first ~2k rows to detect the "" escape
+        w.writerows(sorted(old.values(), key=lambda r: ('"' not in r["place_name"], r["venue_id"])))
     kinds = [k for _, k, _ in found.values()]
     print(f"place {kinds.count('place')}, county only {kinds.count('county')} (of these {len(near)} by nearest shape), none {len(pins) - len(found)}")
 
