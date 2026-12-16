@@ -409,3 +409,52 @@ zingtt.com
 goarmywestpoint.com   # Army West Point Athletics official site (read 2026-12-16)
 latechsports.com      # LA Tech Athletics, LA Tech Tennis Complex facility page (read 2026-12-16)
 nyc.gov               # NYC Parks department (nyc.gov/parks, redirects to nycgovparks.org; read 2026-12-16)
+
+# Owner review 2026-12-16 (export PR #1650, rest of the list after #1657/#1658): approved; gamepoint.au left out (mislocated, #1659)
+abcmoralestennis.com
+buckskilltennis.com
+cstclub.com
+evolutiontennisacademy.com
+fscamps.com
+gocrimson.com
+gristmillpool.com
+harborpickleballli.com
+hopkintontennisandswim.net
+hptabr.org
+hvpickleball.com
+kingstoncityschools.org
+leecta.com
+lexingtontennisclub.com
+manhattansquash.org
+marionindoortennis.com
+mcneese.edu
+northporttennis.com
+nprc.clubexpress.com
+nycacestennis.com
+nycgovparks.org
+nyjtl.org
+nyttf.org
+publicindoortennis.com
+quincytennisclub.com
+ramapoparks.org
+sippicantennisclub.com
+sportsmenstennisclub.org
+squashgalaxy.com
+squashoc.com
+stclouddiscgolfclub.com
+synergytennis.com
+tennisatthebarn.com
+tennisinnovators.com
+tiacademies.com
+tigerbadminton.com
+topspinttcma.com
+torview.com
+usopen.org
+uspaddleballassociation.org
+villageofeasthills.org
+wbtclub.org
+westchestertennis.gotennissource.com
+westfordswimandtennis.com
+winnetu.com
+wtawinchester.com
+youthandtennis.org
