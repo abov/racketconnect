@@ -83,7 +83,7 @@ def main() -> None:
                             (select count(*) from core.dim_venue where name_source in ('court_name', 'operator', 'places_directory')),
                             (select count(*) from core.dim_venue where venue_source = 'osm+places'),
                             (select count(*) from core.dim_venue where venue_source = 'places_only'),
-                            (select count(*) from core.dim_venue where venue_kind = 'hitting_wall')""").fetchone()
+                            (select count(*) from core.dim_venue where venue_kind = 'hitting_wall')""").fetchall()[0]
     surf = con.sql("select surface_type, count(*) from core.dim_court where record_kind='court' group by 1 order by 2 desc").fetchall()
     sett = con.sql("select setting, count(*) from core.dim_court group by 1 order by 2 desc").fetchall()
     setting = con.sql("""select region, venues, indoor_confirmed, indoor_inferred, outdoor_confirmed, outdoor_likely, unknown, confirmed_pct, unknown_pct

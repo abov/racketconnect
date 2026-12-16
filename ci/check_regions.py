@@ -386,7 +386,13 @@ def main() -> int:
     bad = check_dbt_var() + check_outlines() + check_us_ca_outline() + check_is_gl_outline()
     if "--config-only" in sys.argv:
         return 1 if bad else 0
+    # region_at skips a region with no OSM relation and no cached border (stage 1, ADR 0050), so a point that expects such a region
+    # can only be tested once its border is in data/raw (the raw-data release lacked MT, ND and OK on 2026-12-16). Say so, don't fail.
+    noborder = {c for c, cfg in overpass.REGIONS.items() if not cfg["relation"] and not Path(cfg["cache"]).exists()}
     for lat, lon, want in POINTS:
+        if want in noborder:
+            print(f"skip ({lat}, {lon}) want {want}: no border for {want} yet (no OSM relation, no cached border file)")
+            continue
         got = overpass.region_at(lat, lon)
         ok = got == want
         bad += not ok
