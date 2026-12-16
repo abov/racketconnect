@@ -2901,7 +2901,7 @@ function initCoverage() {
   $("openCoverage").addEventListener("click", () => { $("about").close(); $("coverage").showModal(); });   // the link sits inside About
   $("closeCoverage").addEventListener("click", () => $("coverage").close());
   const mx = DATA.venues.filter(v => v.r === "MX");   // Mexican pins add the Mexico country pick; the home view frames them too
-  const ca = DATA.venues.filter(v => v.r === "BC");   // Canadian pins add the Canada country pick (British Columbia; ADR 0042)
+  const ca = DATA.venues.filter(v => v.r === "BC" || v.r === "QC");   // Canadian pins add the Canada country pick (British Columbia ADR 0042, Quebec ADR 0057)
   const is = DATA.venues.filter(v => v.r === "IS");   // Icelandic pins add the Iceland country pick (ADR 0055)
   const gl = DATA.venues.filter(v => v.r === "GL");   // Greenland pins add the Greenland country pick (ADR 0054)
   hasMx = mx.length > 0; hasCa = ca.length > 0; hasGl = gl.length > 0; hasIs = is.length > 0;

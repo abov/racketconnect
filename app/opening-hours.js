@@ -47,6 +47,7 @@
     if (r === "HI") return "Pacific/Honolulu";
     if (r === "TX") return lon < -105.0 ? "America/Denver" : "America/Chicago";
     if (r === "BC") return lon > -116.3 ? "America/Edmonton" : "America/Vancouver";
+    if (r === "QC") return lat > 50.0 && lon > -63.7 ? "America/Blanc-Sablon" : (lat < 48.0 && lon > -62.5 ? "America/Moncton" : "America/Toronto");
     if (r === "MX") {
       if (lat > 28.0 && lon <= -114.85) return "America/Tijuana";
       if (lon > -114.85 && lon < -108.4 && ((lat >= 28.0 && lat < 32.6) || (lat > 26.3 && lon > -111.3))) return "America/Hermosillo";
