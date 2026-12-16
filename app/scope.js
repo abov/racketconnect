@@ -1,13 +1,15 @@
-// One `scope` value for the map (ADR 0051): the visitor's LAST choice on the start pages, e.g. "practice.wall". Pure data and logic, no DOM, so node can test it (ci/test_scope.py).
+// One `scope` value for the map (ADR 0051, start page of ADR 0058): the visitor's choice on the start page, e.g. "set.book" or "practice.wall". Pure data and logic, no DOM, so node can test it (ci/test_scope.py).
 // A scope maps onto the map's existing link keys (mode, solo, offer, lead, open): no new data. Keys written in the link win over the scope's, so a scope is only a starting point.
-// `short` is the lower-case name in the start page's "Show ... on the map" button (top-level picks use their label).
-// `filters` lists the filters that mean something for that pick (the start page shows only these); `opts` are the page-3 dropdown choices under a card.
+// `short` is the lower-case name in the start page's "Show ..." button (top-level picks use their label).
+// `filters` lists the filters that mean something for that pick (the start page shows only these); `opts` are the narrower picks under an ADR 0051 card (old ids, still valid in links and saved answers).
+// The four start-page goals (ADR 0058) are GOALS below: court = set.book, people = set.players, watch = spectate, join = join.
 // Browser: window.Scope; Node: require("../app/scope.js").
 (function (root) {
   // Link keys per scope. offer letters are the map's OFFER: O open play, C clinics, L private lessons, G group classes, D drop-in, T tournaments, E leagues, S social events.
   const TREE = {
     play: {label: "Play", map: {}},
-    spectate: {label: "Spectate", map: {mode: "watch"}, filters: ["sport", "where", "date"]},
+    spectate: {label: "Watch a match", short: "events", map: {mode: "watch"}, filters: ["sport", "where", "date"], note: "Only events with a date we checked on the organiser's page."},
+    join: {label: "Join in", short: "things to join", map: {lead: "games", offer: "ODCLGETS"}, filters: ["kind", "sport", "where", "date"], note: "Only what venues and organisers list. We link out; there is no sign-up here."},
     practice: {label: "Practice", map: {offer: "CLG"}, filters: ["sport", "where"], note: "Lessons and clinics are only what venues list. Hitting walls are under Solo.",
       opts: {
         private: {label: "Private lessons", short: "private lessons", map: {offer: "L"}, filters: ["sport", "where"], note: "Only venues whose own page lists private lessons (ADR 0044). Coverage is thin."},
@@ -15,7 +17,7 @@
         wall: {label: "Solo: find hitting walls", short: "hitting walls", map: {solo: "1"}, filters: ["where", "free", "lit"], note: "Hitting a wall works for any sport, so there is no sport to pick."}}},
     set: {label: "Play a set game", map: {}, filters: ["sport", "where"],
       opts: {
-        players: {label: "Find players for my set game", short: "players for set games", map: {lead: "games", offer: "ODE", open: "players"}, filters: ["sport", "where"], note: "Shows the find-players apps we list for the sport first, then groups, series and venues. We list no individual players."},
+        players: {label: "Find players for my set game", short: "players for set games", map: {lead: "games", offer: "ODE", open: "players"}, filters: ["sport", "where"], note: "We link to partner apps and local groups. They match you by level and age; we don't list individual players."},
         games: {label: "Find set games that need players", short: "set games needing players", map: {lead: "games", offer: "ODE"}, filters: ["sport", "where", "date"], note: "Series, leagues and venues with a link to the organiser. We do not list individual games."},
         book: {label: "Book my own court", short: "courts to book", map: {}, filters: ["sport", "where", "setting", "surface", "lit", "free"], note: "Courts, with booking links out. No live availability."},
         size: {label: "Find court sizes for personal games", short: "court sizes", map: {open: "court"}, filters: ["where", "setting"], note: "Opens the map's Find by court size: what fits inside the court."}}},
@@ -27,7 +29,13 @@
     trips: {label: "Racket vacations", short: "racket vacations", map: {mode: "trips"}, filters: ["sport", "where"]},
   };
   TREE.watch = TREE.spectate;
-  const OPT_OFFERS = {O: "Open play", D: "Drop-in", E: "Leagues", T: "Tournaments"};   // the "kind" filter
+  const OPT_OFFERS = {O: "Open play", D: "Drop-in", E: "Leagues", T: "Tournaments"};   // the "kind" letters of ADR 0051 (old saved answers)
+  // The "kind" chips (ADR 0058): each stands for offer letters the map already reads; the picked groups' letters are written as offer= and win over the scope's.
+  const JOIN_KINDS = {open: {label: "Open play", offer: "OD"}, learn: {label: "Clinics & lessons", offer: "CLG"}, compete: {label: "Leagues & tournaments", offer: "ET"}, social: {label: "Social nights", offer: "S"}};
+  const GOALS = {court: "set.book", people: "set.players", watch: "spectate", join: "join"};   // start-page card -> scope
+  // "On the rise" on the start page: the sports whose popularity_class is "Growing" in transform/seeds/all_racquet.csv (the sheet's label, not measured growth; never shown with numbers).
+  // Generated from the seed, not typed by hand: ci/test_scope.py fails when this list and the seed differ (after make sync-sports, copy the list the test prints).
+  const RISING = ["Crossminton", "Platform Tennis", "Teqis", "Teqpong", "Typti"];
 
   function find(id) {   // "practice" | "practice.wall" | "spectate" ... -> {id, label, map, filters, note, opts?, parent?} or null
     const [a, b] = String(id || "").split(".");
@@ -46,6 +54,6 @@
   }
   // Which filters the start page shows for a scope (empty = just the main map's own).
   const filtersFor = id => { const n = find(id); return n && n.filters ? n.filters.slice() : []; };
-  const api = {TREE, OPT_OFFERS, find, params, expand, filtersFor};
+  const api = {TREE, OPT_OFFERS, JOIN_KINDS, GOALS, RISING, find, params, expand, filtersFor};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Scope = api;
 })(typeof window !== "undefined" ? window : globalThis);

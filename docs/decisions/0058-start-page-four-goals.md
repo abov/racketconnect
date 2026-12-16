@@ -1,0 +1,25 @@
+# 0058. Start page: four goals, then one screen per goal
+
+Date: 2026-12-16. Status: accepted and built 2026-12-16 (owner: "Use the sheet's Growing sports, no numbers, and go build it"). Supersedes ADR 0051 (Welcome, Play or Spectate, one narrowing choice at a time). The map, `#scope=` links, dates (0047), social focus (0048) and the "no bookings, no accounts" rules stand; `app/index.html` is unchanged.
+
+## Context
+ADR 0051 asked up to three questions in a row (Play or Spectate, a card, a dropdown) before a visitor saw the sport and place questions. The owner wants the front door to match the mission (ADR 0015): pick what you came for, answer on one screen, see the map.
+
+## Decision
+1. **Screen 1: "What are you up for?"** Four cards, each a scope in `app/scope.js` (`Scope.GOALS`): **Find a court** (`set.book`), **Find people to play with** (`set.players`), **Watch a match** (`spectate`), **Join in** (new scope `join`). The Find a court line "Tennis, padel, pickleball and 80 more" is the owner's wording.
+2. **`join` scope:** open play, clinics and lessons, leagues and tournaments, social nights. Its "kind" chips (`Scope.JOIN_KINDS`) stand for offer letters the map already reads; no new data.
+3. **Two panels under the cards.** "Most places to play": the five sports with the most places of their own, counted from the map data on load. "On the rise": `Scope.RISING`, the sports whose `popularity_class` is Growing in `transform/seeds/all_racquet.csv`, shown without numbers. The list is generated from the seed and `ci/test_scope.py` fails when the two differ (after `make sync-sports`, copy the list the test prints). Exporting the class through `ingestion/export_app_data.py` was skipped: it needs a full re-export. A tap on an "On the rise" sport opens that sport's row of the sports list (Learn more, Closest venue).
+4. **Also on screen 1:** "Just show me the map", a folded "More" row (hitting walls, lessons, court sizes, racket vacations, all sports) and the one-line "Or ask in your own words" box.
+5. **Screen 2: one screen per goal.** Sport chips (Tennis, Padel, Pickleball, Table Tennis, Badminton, Squash, Racquetball, two rotating "New to you?" sports, Any sport, More sports), one sport at a time; place; day chips where the goal has dates; the rest folded under "More options"; one sticky button with the count.
+6. **Removed:** the Welcome and Play / Spectate pages, the stepper, the page-3 dropdown, the side notes ("Did you know?") and the "What can I play near me?" view. Find a court + Any sport + a place replaces it. Old `start.html` links and saved `cc.start` answers still map onto a scope.
+
+## Honesty rules
+- The button says "Show N places to play tennis", not "tennis courts": the number counts places. A picked day drops the number, because the preview count does not apply days.
+- "On the rise" is the sheet's label, not measured growth, and the page says so. No availability, player-count or growth claims.
+- Find people asks no skill or age questions: "We link to partner apps and local groups. They match you by level and age; we don't list individual players."
+
+## Usage counting
+GoatCounter event names are unchanged. Steps are now step 1 (the goals) and step 2 (a goal's screen); `start-intent` gains `join` and no longer sends `near-me`.
+
+## Later map ideas (not built)
+Who's playing filter; level filter and free-to-watch flag on watch events; Opening soon filter; list view for watch and join; sourced yearly participation figures.
