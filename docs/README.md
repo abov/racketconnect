@@ -34,12 +34,12 @@ Every doc, runbook, monitor and tool, grouped by purpose, with a search box. Doc
 
 ### Live pages
 
-[Map](https://abov.github.io/racketconnect/), ["Find my court" questions](https://abov.github.io/racketconnect/start.html) (first visit, ADR 0045), [project hub](https://abov.github.io/racketconnect/hub.html), [how it's built](https://abov.github.io/racketconnect/how-its-built.html), [run history](https://abov.github.io/racketconnect/run-history.html), [database docs and lineage](https://abov.github.io/racketconnect/dbt-docs/#!/overview) (dbt docs, built from sample data), and for builders and AI tools the [data dictionary](../app/data-dictionary.md) and [`llms.txt`](../app/llms.txt).
+[Map](https://abov.github.io/racketconnect/), ["Find my court" questions](https://abov.github.io/racketconnect/start.html) (first visit, ADR 0045, 0058), [project hub](https://abov.github.io/racketconnect/hub.html), [how it's built](https://abov.github.io/racketconnect/how-its-built.html), [run history](https://abov.github.io/racketconnect/run-history.html), [database docs and lineage](https://abov.github.io/racketconnect/dbt-docs/#!/overview) (dbt docs, built from sample data), and for builders and AI tools the [data dictionary](../app/data-dictionary.md) and [`llms.txt`](../app/llms.txt).
 
 ### Understand it
 - [Source repository](https://github.com/abov/racketconnect) and [`../README.md`](../README.md): what it is, quick start, how to edit the data. Reports and PRs: [`../CONTRIBUTING.md`](../CONTRIBUTING.md).
-- [Decision records](decisions) (ADRs, architecture decision records 0001-0057: one short file per design choice).
-- [Start pages mockup](https://github.com/abov/racketconnect/blob/main/docs/mockups/start-v2.html) (clickable, not deployed; for owner review of ADR 0051).
+- [Decision records](decisions) (ADRs, architecture decision records 0001-0058: one short file per design choice).
+- [Start pages mockup](https://github.com/abov/racketconnect/blob/main/docs/mockups/start-v2.html) (clickable, not deployed; for owner review of ADR 0051, superseded by 0058).
 - [`architecture.md`](architecture.md) (with `architecture.svg`): layers and flow.
 - [`tools_and_strategies.md`](tools_and_strategies.md): tools, sources, governance, ML, CI. The tool dictionary (every tool, lifecycle, license) is a private [Google Sheet](https://docs.google.com/spreadsheets/d/1RWONK-tLDJh5lRNyAISlNMEY4UH9ZHWGSW2ytlo5k1c/edit?gid=0#gid=0) (owner); update its row and this file's in the same task whenever a tool, library, service or data source is added or removed. Date picker (`app/date-pick.js`, ADR 0047): see its row.
 - [`data_guide.md`](data_guide.md): sources, seeds and how to edit them.

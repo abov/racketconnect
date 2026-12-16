@@ -199,7 +199,7 @@ Over {totals[0].days} days with any traffic. The link-out rate is link-outs divi
 
 ## "Find my court" questions
 
-The question flow before the map (`start.html`, ADR 0045): first visits land there, and anyone can open it. Started counts each time the questions open (first visits are the ones the map sent there; "Change my answers" on the results counts as a start too); finished means "Show my map" or "See results now", skipped means "Skip, show me everything" or the logo. Answers typed (place, distance, location, the words of a typed question) are never counted; only the last choice (`start-intent`, ADR 0051: a scope id such as `practice.wall`, `set.players`, `spectate`, or `near-me`, `all-sports`, `closest-venue` from the page-1 side note; ADR 0046 card names before 2026-12-12, `start-activity` before 2026-12-10), where a typed question went (scopes, chatbot or none), sports and the button (`start-finish-via`: `show-on-map` since 2026-12-12; also `closest-venue` and `learn-more` from the all-sports list).
+The question flow before the map (`start.html`, ADR 0045, 0058): first visits land there, and anyone can open it. Started counts each time the questions open (first visits are the ones the map sent there; "Change my answers" on the results counts as a start too); finished means the "Show ..." button, skipped means "Just show me the map" ("Skip, show me everything" before 2026-12-16) or the logo. Answers typed (place, distance, location, the words of a typed question) are never counted; only the last choice (`start-intent`: a scope id such as `set.book`, `set.players`, `spectate`, `join` (new 2026-12-16, ADR 0058) or `practice.wall`, plus `all-sports` and `closest-venue` from the sports list; `near-me` only 2026-12-12 to 2026-12-16; ADR 0046 card names before 2026-12-12, `start-activity` before 2026-12-10), where a typed question went (scopes, chatbot or none), sports and the button (`start-finish-via`: `show-on-map` since 2026-12-12; also `closest-venue` and `learn-more` from the all-sports list).
 
 {#if start_totals[0].started > 0}
 
@@ -210,7 +210,7 @@ The question flow before the map (`start.html`, ADR 0045): first visits land the
 <BigValue data={start_totals} value=skipped title="Skipped" fmt=num0 />
 <BigValue data={start_totals} value=completion_rate title="Completion rate" fmt=pct0 />
 
-Drop-off by step: how many reached each step, finished or skipped there, and left another way (closed the tab, went back). Watch and racket vacations end at step 2 (step 3 is only for join, players, practice and group, ADR 0046); "Previous" can make a step's split approximate.
+Drop-off by step: how many reached each step, finished or skipped there, and left another way (closed the tab, went back). Since 2026-12-16 (ADR 0058) step 1 is the four goals and step 2 is the chosen goal's one screen; step 3 rows are from the earlier flows (ADR 0046, 0051). "Previous" can make a step's split approximate.
 
 <DataTable data={start_steps}>
   <Column id=step />

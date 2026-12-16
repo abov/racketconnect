@@ -744,6 +744,7 @@ Promise.all([window.CC_CORE, window.CC_PINS]).then(([core, pins]) => core && cor
   .catch(() => {});
 $("wq").value = A.q;
 renderPanels(); renderSports(); update();
+if (step === 2) $("h2").focus({preventScroll: true});   // "Change my answers" opens the goal's screen directly
 </script>
 </body>
 </html>
