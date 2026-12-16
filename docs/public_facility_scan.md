@@ -279,3 +279,9 @@ All 84 sports in `all_racquet.csv`, plus ones missing from it. One or grouped st
 
 ## Greenland (2026-12-15, ADR 0054)
 Municipality sports pages (sermersooq.gl, qeqqata.gl, avannaata.gl) load but were not read yet. Public halls found in OSM: Inussivik and Godthåbhallen (Nuuk), Sisimiut hal, Ilulissat hallen, Qaqortoq hal. Walls: none found (see `ci/parity_logged_empty.csv`). Open: read the municipal facility lists for outdoor tennis, wall and table-tennis tables.
+
+## Massachusetts (2026-12-16, stage 2 pass 1)
+- **Added (`manual_venues`, 5 rows, official pages):** Life Time Westwood and Life Time Northshore (Peabody), indoor pickleball, members; SquashBusters Center, Northeastern (8 squash); MIT Zesiger Center (6 squash); Wellesley Warren Recreation Building (town drop-in pickleball, $5). Link-outs in `venue_actions.csv`.
+- **Already in the automatic layer:** Harvard Murr Center, North Shore Tennis & Squash, Cross Courts, SquashWest, Concord Acton Squash, Newton Squash and Tennis, Dover Squash, Padel Boston, The Badminton & Tennis Club, Boston Badminton, LJB, the main table tennis clubs and many indoor pickleball clubs.
+- **Not pinned:** Life Time MetroWest-Boston (Framingham) and Burlington: pickleball pages read but no address on Life Time's own pages; Lynch/van Otterloo YMCA squash (3 singles + 1 doubles, members, ClubLocker): address not on the page read; YMCA of Greater Boston: drop-in pickleball for members at 11 branches, no court counts or addresses on the page; BCYF Curley and Roslindale: official pages name no courts (pickleball listed only in third-party directories, not used).
+- **Not done:** city park and rec pages beyond Boston and Wellesley, campuses other than MIT/Northeastern, military, resorts.
