@@ -123,3 +123,8 @@ Searches: MA pop tennis, MA beach tennis, MA padel/pickleball opening 2027. Offi
 - **Leads:** `ma-m-padel-malden` (club page says open daily, but booking is an enquiry form and a directory says not open yet), `ma-boston-beach-tennis-westborough` (directory only).
 - **Empty:** Pop Tennis (no MA court or club page found); Beach Tennis beyond the Westborough lead (Cape Cod "Beach & Tennis" clubs are tennis/pickleball member clubs, not beach tennis).
 - **Recheck:** M Padel Malden and Open Play Hopkinton opening (January 2027), bostonbeachtennis.com.
+## Missouri (2026-12-16, stage 2 other sports and coming soon)
+- **Padel:** Padel + Pickle Club Olivette (#1683) is the only MO padel club found; the KC-area clubs (Overland Park Racquet Club, La Casa del Padel, Padel KC) are in Kansas. Privé Padel's St. Louis plans (Sophisticated St. Louis, Dec 2025) name no site: recheck.
+- **Squash:** Missouri Athletic Club pins (#1692); the Racquet Club of St. Louis hosts the SDA Super Series Finals (#1703).
+- **Pop Tennis, Beach Tennis:** searched, none found (logged in `ci/parity_logged_empty.csv`).
+- **Coming soon:** Lee's Summit Indoor Sports Complex (20 pickleball courts, city pages, late fall 2027) pinned as "Opening soon". Special Olympics Missouri's Back Nine (Jefferson City, pickleball, fall 2027, press only) is a lead in `venue_leads.csv`. Lee's Summit Longview Pickleball Complex shows only as a facility link (no project dates).
