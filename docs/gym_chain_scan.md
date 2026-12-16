@@ -60,3 +60,4 @@ Life Time, 24 Hour Fitness and LA Fitness were not searched for New Mexico in th
 
 ## Greenland (2026-12-15, ADR 0054)
 No racket-court gym chain found; fitness centres in Nuuk not scanned for courts. Nothing pinned.
+**Louisiana, New Orleans Athletic Club (2026-12-16, stage 2):** its racquetball page and FAQ were read: racquetball courts (no count), members reserve; guests only with a member -> 1 manual row + club-page link-out. Handball and squash are not on its site. noac.com did not resolve; noacevents.com (events) not read. Not done: other Louisiana athletic clubs, LA Fitness/Life Time/YMCA scans.
