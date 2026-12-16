@@ -406,3 +406,6 @@ youthtennisacademy.com
 zenarec.com
 zerozerotwopickleball.net
 zingtt.com
+goarmywestpoint.com   # Army West Point Athletics official site (read 2026-12-16)
+latechsports.com      # LA Tech Athletics, LA Tech Tennis Complex facility page (read 2026-12-16)
+nyc.gov               # NYC Parks department (nyc.gov/parks, redirects to nycgovparks.org; read 2026-12-16)
