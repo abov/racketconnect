@@ -155,7 +155,7 @@ check-links:      ## verify every link-out in venue_actions.csv still loads
 rank-review:      ## order the sport review queue, clear-cut cases first -> docs/review_priority.csv (needs requirements-ml.txt)
 	$(PY) ingestion/rank_review_queue.py
 
-eval-match:      ## score the Overture place -> OSM match against ci/gold/place_osm_pairs.csv (report only; docs/gold_set_plan.md)
+eval-match:      ## score the Overture place -> OSM match against ci/gold/place_osm_pairs.csv (report; --strict gate in eval-match.yml; docs/gold_set_plan.md)
 	$(PY) ingestion/eval_match_gold.py
 
 pin-accuracy:     ## per-region pin accuracy: rule checks on every automatic pin + a fixed-seed sample to spot-check (ci/pin_accuracy.py; warn only)
