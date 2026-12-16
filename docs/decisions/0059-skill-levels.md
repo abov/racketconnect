@@ -145,6 +145,17 @@ Done when: full `--full-refresh` build green including the new test; `check_expo
 
 ### Slice 7: second source pass (small, research)
 - Read the unread leads and any new public URLs for the systems item 3 lists as unreadable; update `skill_rating_maps.csv` and item 3. The owner may report what the Playtomic and Playbypoint apps show (`source` = owner report, dated). Replace the DUPR draft cuts with DUPR's own once read, then re-run slice 1's mapped rows.
+- Work through "Reading list for later" below in the same pass.
+
+## Reading list for later (owner 2026-12-16)
+Owner: "add to the plan to read the usa racquetball ranking range pdfs and all the other sports ranking/ratings docs so we can look at this later". Reading only, nothing built; part of slice 7. For each item, when read, record the published bands verbatim, the source URL and `verified_on`. Public pages only, no logins, no provider APIs. Pages that returned 403/404 on 2026-12-16 need a different public URL, not a retry of the same one.
+- USA Racquetball: the ranking-range PDFs linked from usaracquetball.com/rankings ("Skill Divisions That Ranked Players May Play In") and the Ranking Guidelines page named in rule C.
+- Padel: Playtomic 0-7 level labels (help centre and blog refused automated reads: another public route, or the owner reports what the app shows); NPRP (Playbypoint); recheck the World Padel Rating guide rows by eye.
+- Tennis: UTR, ITF World Tennis Number, ITF ITN standards, the full NTRP per-level descriptions.
+- Pickleball: USA Pickleball skill rating definitions, UTR-P, DUPR's band cut-offs (only in a graphic).
+- Squash: US Squash band table if one exists; Squash 57 (England Squash).
+- Table tennis: USA Table Tennis ratings. Platform tennis: APTA PTI. Badminton: USA Badminton / BWF recreational scale if any. Beach tennis: ITF / USTA.
+- Every other sport in `transform/seeds/all_racquet.csv`: one check each for a governing-body rating or level scale; record "none published" where that is the answer (Basque pelota already checked: none).
 
 ## Rules for whoever builds this
 - One slice per session and per PR, in order; start a slice only when the owner has said go for that slice. Slices 1, 2, 5 and 7 are fully specified here; 3, 4 and 6 touch page code and need more care with `app/index.html` and `app/start.html`.
