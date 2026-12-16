@@ -1,0 +1,50 @@
+# By hand: list courts inside a large golf course / resort bounding box but outside its real OSM outline
+# (ingestion/parent_outlines.py) for one region and add data/raw/osm_court_parent_outside_<code>.csv to the `raw-data` release.
+# Cloud sessions cannot reach Geofabrik or upload release assets; Actions can. Pushes ONLY that one file (push_data_bundle from a
+# folder holding just it), like add-border.yml. Waits until no add-region-raw / export-venues run is in progress so the release
+# manifest is never written by two runs at once. Does not touch add-region-raw.
+name: parent-outlines
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: Region code from ingestion/regions.json, e.g. TX
+        required: true
+        default: TX
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: parent-outlines
+  cancel-in-progress: false
+jobs:
+  outlines:
+    if: github.repository == 'abov/racketconnect'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REGION: ${{ inputs.region }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: requirements.txt}
+      - run: pip install -r requirements.txt
+      - name: Fetch the raw-data release (parents + courts CSVs)
+        run: python ingestion/cloud_bootstrap.py --no-build
+      - name: Build outlines from the region PBF and list courts outside them
+        run: python ingestion/parent_outlines.py --region "$REGION"
+      - name: Keep only the output file
+        run: |
+          f="osm_court_parent_outside_$(echo "$REGION" | tr '[:upper:]' '[:lower:]').csv"
+          mkdir -p outlines && cp "data/raw/$f" outlines/ && wc -l "outlines/$f"
+      - uses: actions/upload-artifact@v7
+        with: {name: parent-outlines, path: outlines/}
+      - name: Wait until no add-region-raw / export-venues run is in progress
+        run: |
+          busy() { for wf in add-region-raw.yml export-venues.yml; do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/runs?status=in_progress&per_page=1" --jq .total_count)
+            [ "$n" != "0" ] && return 0; done; return 1; }
+          while busy; do echo "release busy; waiting"; sleep 60; done
+      - name: Push only that file to the raw-data release
+        run: RACKETCONNECT_DATA_DIR=outlines python ingestion/push_data_bundle.py --push
