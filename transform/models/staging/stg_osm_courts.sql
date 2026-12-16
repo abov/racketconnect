@@ -116,7 +116,7 @@ select
     {{ clean_website('website') }}                            as website,
     nullif(trim(phone), '')                                   as phone,
     nullif(trim(opening_hours), '')                           as opening_hours,
-    nullif(trim(case when region in ('MX', 'IS') then concat_ws(' ', addr_street, addr_housenumber) else concat_ws(' ', addr_housenumber, addr_street) end), '') as address_line,   -- Mexico writes street then number (ADR 0034)
+    nullif(trim({{ strip_invisible("case when region in ('MX', 'IS') then concat_ws(' ', addr_street, addr_housenumber) else concat_ws(' ', addr_housenumber, addr_street) end") }}), '') as address_line,   -- Mexico writes street then number (ADR 0034)
     nullif(trim(addr_city), '')                               as city,
     lower(nullif(trim(building), ''))                       as building,
     host_building_id,                                         -- building way around the pitch centre (inferred indoor evidence; set only for untagged pitches)

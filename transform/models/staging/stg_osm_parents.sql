@@ -21,9 +21,9 @@ select
     (cast(maxlat as double) - cast(minlat as double))
       * (cast(maxlon as double) - cast(minlon as double))     as bbox_area_deg2,
     -- the address mapped on the feature itself (addr:housenumber + addr:street), when someone tagged one
-    case when nullif(trim(addr_housenumber), '') is not null and nullif(trim(addr_street), '') is not null
-         then case when region in ('MX', 'IS') then trim(addr_street) || ' ' || trim(addr_housenumber)   -- Mexico writes street then number (ADR 0034)
-                   else trim(addr_housenumber) || ' ' || trim(addr_street) end end   as address_line,
+    case when nullif(trim({{ strip_invisible('addr_housenumber') }}), '') is not null and nullif(trim({{ strip_invisible('addr_street') }}), '') is not null
+         then case when region in ('MX', 'IS') then trim({{ strip_invisible('addr_street') }}) || ' ' || trim({{ strip_invisible('addr_housenumber') }})   -- Mexico writes street then number (ADR 0034)
+                   else trim({{ strip_invisible('addr_housenumber') }}) || ' ' || trim({{ strip_invisible('addr_street') }}) end end   as address_line,
     nullif(trim(addr_city), '')                               as addr_city
 from {{ source('raw', 'osm_parents') }}
 where name is not null and trim(name) <> ''

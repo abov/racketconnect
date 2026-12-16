@@ -12,7 +12,7 @@ select
     cast(confidence as double)                                as confidence,
     {{ clean_website('website') }}                            as website,
     nullif(trim(phone), '')                                   as phone,
-    nullif(trim(address), '')                                 as address_line,
+    nullif(trim({{ strip_invisible('address') }}), '')       as address_line,
     nullif(trim(city), '')                                    as city,
     nullif(trim(postcode), '')                                as postcode,
     license,

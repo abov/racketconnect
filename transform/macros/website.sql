@@ -23,5 +23,10 @@
    (Overture: 'http://www.\u200bfoxmeadowtennisclub.\u200bcom'); they make a look-alike host and fail ci/check_new_links.py.
    Plain replace() only, so it runs on any engine. Empty -> null. #}
 {% macro clean_website(col) -%}
-  nullif(trim(replace(replace(replace(replace(replace({{ col }}, chr(8203), ''), chr(8204), ''), chr(8205), ''), chr(8288), ''), chr(65279), '')), '')
+  nullif(trim({{ strip_invisible(col) }}), '')
+{%- endmacro %}
+
+{# The same zero-width characters, dropped from any text (OSM addr:* tags put two into a Bellingham WA address line). #}
+{% macro strip_invisible(col) -%}
+  replace(replace(replace(replace(replace({{ col }}, chr(8203), ''), chr(8204), ''), chr(8205), ''), chr(8288), ''), chr(65279), '')
 {%- endmacro %}
