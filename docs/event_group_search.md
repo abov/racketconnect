@@ -503,3 +503,11 @@ Picked because earlier BC passes (2026-11-26) covered Kootenay venues only, not 
 
 ### Iceland (IS), searched 2026-12-15 (public pages, no extract)
 - tennis.is, badminton.is (+ /motaskra), rig.is, bordtennis.is, sporthusid.is read. **Empty:** no dated 2027 tournament with its own page (BSÍ 2027 draft schedule is a PDF whose text could not be read: recheck by hand; Reykjavik International Games 2027 cancelled per rig.is; tennis.is/mot is a 2023 list). Meetup Reykjavik searches for pickleball/padel/tennis/badminton are JS-rendered and inconclusive. Not found: Squash Iceland site, Padel Iceland page, tennishollin.is/pickleball (bot challenge page). TBR-Íþróttahúsið also hosts table tennis (bordtennis.is news). Recheck: 2027-01.
+
+## Massachusetts (2026-12-16, stage 2 pass)
+Searches (7): MA squash 2027, MA pickleball 2027, Boston table tennis 2027, Boston pickleball open play, MA tennis/squash/badminton/racquetball 2027, CSA 2026-27 schedule, court tennis 2027. Sources read: SDA Pro Tour calendar, USCTA events calendar, CSA 2026-27 schedule, JCC Greater Boston, Town of Wellesley, YMCA of Greater Boston pickleball pages.
+- **Added (watch_events):** 2027 MFS Boston ProAm (SDA doubles squash, Jan 6-10; venue not listed, city centre point), 2027 Hickey Cup (court tennis, Tennis & Racquet Club, Jan 29-31).
+- **Added (social_events):** Wellesley Warren Building drop-in pickleball ($5; fall session ends Dec 22), JCC Greater Boston open play (Newton; schedule behind a Canva link, not read).
+- **Leads (not added):** Platform tennis Boston Open (APTA, Jan 22-23 2027; platformtennis.org returned 503; host club unconfirmed, a search snippet says Weston Golf Club). YMCA of Greater Boston drop-in pickleball at 11 branches (members only, no times listed). Massachusetts Senior Games pickleball (late July, 2027 not posted). Wayside Athletic Club (Marlborough) hosted 2026 USA Badminton selection event.
+- **Empty:** no 2027 MA table tennis, racquetball or badminton tournament page; no CSA championship in MA in 2026-27 (all in NY, Philadelphia, Princeton). USTA New England WMA leagues run through 2027 but are leagues, not events.
+- **Recheck next cycle:** platformtennis.org Boston Open page, Wellesley winter drop-in dates, SDA calendar for the ProAm venue, uscourttennis.org events after Feb 5 2027, Massachusetts Senior Games 2027.
