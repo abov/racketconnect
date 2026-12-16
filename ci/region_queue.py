@@ -1,13 +1,13 @@
 """Run the region queue: dispatch the next add-region-raw run, then export-venues, with no Claude session polling.
 
 Called by .github/workflows/region-queue.yml after every add-region-raw / export-venues run and on a schedule.
-Reads ingestion/region_queue.json. Does nothing while an add-region-raw or export-venues run is queued or running.
+Reads ingestion/region_queue.json. Does nothing while an add-region-raw or export-venues run is queued or running (checked again 10 s before dispatching, since both share one concurrency group and a pending run is replaced by the next).
 Otherwise dispatches the first entry not done (a successful add-region-raw run titled "add-region-raw <REGION>" on or
 after its `since` date) and not stuck (max_tries failures). When every entry is done or stuck and a queue run succeeded
 after the last export-venues run started, dispatches export-venues. Stuck entries open (or update) one issue.
 REST only (`gh api`), so it also works from a cloud session: `python ci/region_queue.py --dry-run`.
 """
-import argparse, json, os, pathlib, subprocess, sys
+import argparse, json, os, pathlib, subprocess, sys, time
 
 REPO = os.environ.get("GITHUB_REPOSITORY", "abov/racketconnect")
 QUEUE = pathlib.Path(__file__).resolve().parent.parent / "ingestion" / "region_queue.json"
@@ -24,6 +24,11 @@ def gh(*args, data=None):
 
 def runs(workflow):
     return gh(f"repos/{REPO}/actions/workflows/{workflow}/runs?per_page=100")["workflow_runs"]
+
+
+def busy_now():
+    """Fresh check of the shared concurrency group (add-region-raw and export-venues), right before a dispatch."""
+    return any(r["status"] in BUSY for w in ("add-region-raw.yml", "export-venues.yml") for r in runs(w))
 
 
 def plan(queue, add_runs, export_runs):
@@ -83,6 +88,10 @@ def main():
     report_stuck(stuck, a.dry_run)
     if a.dry_run:
         return
+    if action in ("dispatch", "export"):
+        time.sleep(10)  # let a run another session just dispatched show up; a pending run is replaced by the next one
+        if busy_now():
+            print("A run started meanwhile; nothing dispatched, the next queue run retries."); return
     if action == "dispatch":
         inputs = {"region": entry["region"], **{k: str(entry.get(k, True)).lower() for k in ("overture", "osm", "geocode")}}
         gh("-X", "POST", f"repos/{REPO}/actions/workflows/add-region-raw.yml/dispatches", "--input", "-",
