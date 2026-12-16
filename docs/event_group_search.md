@@ -507,10 +507,10 @@ Picked because earlier BC passes (2026-11-26) covered Kootenay venues only, not 
 ## Mexico: Tamaulipas (Tampico, Reynosa, Matamoros) (2026-12-16, first pass)
 Picked because no section covered the state. 3 standard searches (padel tournaments Tampico, pickleball Reynosa/Matamoros, pickleball Tampico/Madero).
 - **Already on the map:** BePadel, Padel 11:11, 120 Padel (Tampico), PCR Padel Club Reynosa, Padel Universe, Yaqui Padel & Golf, Club de Padel Matamoros, Frontón courts (Puerto de Tampico).
-- **Not on the map, seen in directory results only (not leads yet):** Padel Club 833 (Tampico, 8 courts per Playtomic listing), Centro Deportivo Español de Tampico (Playtomic page), Racquet 3 Center (Ciudad Victoria: padel, pickleball, padbol), Rincón del Bosque (4 pickleball courts per its own site per a guide; city not confirmed). Own pages not read.
+- **Follow-up read (same day):** the four venues first listed here as unmapped were already in the seeds: Padel Club 833 (`mx-833-padel-club`), Racquet 3 Center (`mx-racquet-3-center`, padel + pickleball, Ciudad Victoria), Deportivo Rincón del Bosque (`mx-deportivo-rincon-del-bosque`; it is in Piedras Negras, Coahuila, not Tamaulipas) and Centro Deportivo Español de Tampico (lead `mx-tampico-centro-deportivo-espanol`). Their own sites were not found; search results gave only Playtomic and directory listings (833: 8 courts, 4 roofed; Racquet 3: 5 padel courts; Rincón: 10 padel, 7 tennis, 4 pickleball per Padelbrowser). Nothing new to add; no seed change.
 - **Events:** no 2027 date found. Past: CHIC Pádel Open (Tampico, 2025 and 2026), ExaPadel (Club Pádel 11:11, Dec 8-13 2025), Abierto de Tampico WTA 125 (Oct 2025; no 2027 date).
 - **Empty:** no pickleball club or group in Tampico, Madero, Reynosa or Matamoros; frontenis tournaments appear only as El Sol de Tampico news items.
-- **Recheck (from 2027-01-16):** own pages of the four directory-only venues, Chic Magazine Tamaulipas for CHIC Pádel Open 2027, ExaPadel Dec 2026.
+- **Recheck (from 2027-01-16):** Chic Magazine Tamaulipas for CHIC Pádel Open 2027, ExaPadel Dec 2026.
 
 ## British Columbia: Whistler and Squamish (2026-12-16, first pass)
 2 standard searches, 1 fetch (whistler.com tennis page: HTTP 403, not read).
