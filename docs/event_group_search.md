@@ -519,3 +519,11 @@ Searches (5): St. Louis pickleball 2027, MO squash 2027, KC Parks pickleball dro
 - **Leads (not added):** St. Louis racquetball at Vetta Racquet Sports Concord (Midwest Championships Jan 29-30, NMRA Nationals Apr 2-4, Gateway City Pro/Am Jun 3-6 2027; Vetta Concord has no pin). KC Parks Westport session ends Dec 17. MLP St. Louis (Chaifetz Arena) was June 2026; 2027 not posted. Ataxia Open pickleball (Feb 6 2027) venue not confirmed.
 - **Empty / failed:** stlouiscountymo.gov returned 403; no St. Louis-area city drop-in page read. No MO table tennis or badminton drop-in found on the pages read.
 - **Recheck next cycle:** KC Parks spring dates and years, MLP 2027 schedule, St. Louis County parks pickleball, SDA Super Series spectator info, US Open racquetball site.
+
+## Louisiana (2026-12-16, stage 2 pass)
+Searches (4): Louisiana 2027 pickleball tournaments (PPA/APP), Louisiana 2027 pro tennis (USTA Pro Circuit/ITF), Baton Rouge ATP Challenger 2027, Stacks Pickleball 2027. Sources read: brec.org/pickleball, brec.org/tennis.
+- **Added (watch_events):** BREC Winter Social Pickleball Tournament (Greenwood Community Park Racquet Facility, Baker, Jan 30 2027; spectator access not stated).
+- **Added (social_events):** BREC Greenwood intermediate/advanced open play (Tue/Thu), Greenwood Free Fridays, Highland Road open play (Sat/Sun), BREC Spring Pickleball League (Mar 18-May 21 2027).
+- **Leads (not added):** Baton Rouge ATP Challenger (LSU Tennis Complex, Feb 2026 inaugural; no 2027 date posted). Stacks Pickleball Louisiana Open (Baton Rouge, Aug 2026; 2027 not posted; Stacks pin not checked). Lafayette PARC Pickleball Spring Classic (Mar 2026; 2027 not posted). BREC youth clinics (MLK Jan 18) left out as instruction.
+- **Empty / not read:** no 2027 PPA/APP or pro tennis stop in Louisiana found; NORD (New Orleans) event pages not read in this pass.
+- **Recheck next cycle:** ATP Challenger calendar for Baton Rouge 2027, Stacks 2027 calendar, BREC spring program guide.
