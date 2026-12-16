@@ -33,3 +33,45 @@ boston.gov  # City of Boston
 bostonbadminton.com  # Boston Badminton
 bostontenniscourt.com  # Boston Tennis Court Construction
 bostontta.com  # Boston Table Tennis Academy
+# Export #1650 new-links review, batch 2 (2026-12-16): page opened, live site of the listed venue/operator.
+box-pickleball.com  # Box Pickleball
+brainiactennis.com  # Brainiac Tennis
+breakpointny.com  # Break Point Tennis & Pickleball, Kingston NY
+brec.org  # BREC, Baton Rouge parks agency
+bronxvillefieldclub.com  # Bronxville Field Club
+brooklinepaddle.com  # Brookline Paddle Club
+brooklinetennis.com  # Brookline Tennis Academy
+brooklynbadmin.com  # Brooklyn Badminton club
+brooklynbadmintoncenter.com  # Brooklyn Badminton Center
+brooklynsquashacademy.com  # Brooklyn Squash Academy
+brooklynyouthtennis.org  # Brooklyn Youth Tennis Association
+bstc.org  # Burlington Swim & Tennis Club
+buffaloracquetclub.com  # Buffalo Racquet Club
+buffalotands.org  # Buffalo Tennis & Squash Club
+bvnstc.com  # Buccaneer Villa North Swim & Tennis Club
+cabpbhub.podplay.app  # Cabrera Pickleball Hub booking
+calendar.college.harvard.edu  # Harvard College calendar (Murr Center; listed page 404)
+callabarclub.org  # Callabar Club
+cambridgetennis.org  # Cambridge Tennis Club
+carefreetennis.com  # Carefree Racquet Club
+centralpark.org  # Central Park visitor guide (handball page)
+centralparknyc.org  # Central Park Conservancy
+championshall.net  # Champions Hall, Eden Prairie MN
+charlesrivertennisclub.com  # Charles River Tennis Club
+chautauquatennisclub.somee.com  # Chautauqua Tennis Club
+chestnutridgetennis.com  # Chestnut Ridge Racquet Club
+cheyenne.org  # Visit Cheyenne (Holliday Park listing)
+chipspickleball.com  # Chip's Pickleball Club
+ci.owatonna.mn.us  # City of Owatonna MN (redirects to owatonna.gov; listed page 404)
+cityofutica.com  # City of Utica
+cityviewracquet.com  # CityView Racquet Club
+cmttennis.com  # Christopher Morley Tennis
+columbia.edu  # Columbia University (page bot-blocked)
+commodoresquashclub.com  # Commodore Squash Club
+cornersquashacademy.com  # Corner Squash Academy
+countytennis.org  # County Tennis Club (redirects to its CourtReserve portal)
+court16.com  # Court 16
+courtorderinc.com  # Court Order Inc, court builder
+covenecktennis.com  # Cove Neck Tennis
+crosscourtsquash.com  # Cross Courts Squash (redirects to its CourtReserve portal)
+crosscourttennis.com  # Cross Court Tennis Club
