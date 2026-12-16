@@ -518,3 +518,8 @@ Picked because no section covered the state. 3 standard searches (padel tourname
 - **Seen:** Whistler Racket Club runs a Canada Day pickleball tournament series and a fall classic (pickleballtournaments.com, 2025-2026 editions only); Whistler council reviewing a proposal to convert some public tennis courts to pickleball (staff-review stage); Bounce lists no upcoming Squamish tournaments.
 - **Empty:** no 2027 event with an organizer page; no Squamish group found.
 - **Recheck (from 2027-01-16):** mywrc.ca and pickleballtournaments.com for 2027 Whistler dates.
+
+### Events-only follow-up, Mexico and BC (2026-12-16, 4 more standard searches, 9 of 15 used)
+- **BC:** no 2027 date with an organizer page. Pickleball Canada national championship page says "2027 TBC" (bids open for 2027-2029); BC pickleball events seen (Kelowna Open, Clipper Cup, Pickles for Patients, Parksville summer tournament) are all 2025-2026 and past. Badminton BC calendar not found in results; Badminton Canada shows only the 2026 Canadian Masters (Kelowna). Canada Open badminton (Jun 29 - Jul 4 2027) host city not stated, not added.
+- **Mexico:** no Jan-Mar 2027 pickleball or padel call found (Circuito Pickleball México, Americas Pickleball Cup 2026 and Premier Padel Acapulco Nov 23-29 2026 are past or already in `watch_events.csv`). Abierto Mexicano 2027 is already a row.
+- **Next:** recheck from 2027-01-16: Circuito Pickleball México site, Badminton BC calendar, pickleballtournaments.com BC listings.
