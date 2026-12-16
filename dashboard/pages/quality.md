@@ -39,7 +39,7 @@ select region, bucket, venues from (
 ```
 
 ```sql setting_unknown_trend
-select cast(date as date) as date, round(100.0 * sum(unknown) / sum(venues), 1) as unknown_pct
+select cast(date as date) as date, sum(unknown) * 1.0 / sum(venues) as unknown_share
 from courtconnect.setting_coverage where venues > 0 group by 1 order by 1
 ```
 
@@ -205,7 +205,7 @@ Venues (not courts) sorted by what the map's Indoor / Outdoor / Unknown chips wo
 
 {#if setting_unknown_trend.length > 1}
 
-<LineChart data={setting_unknown_trend} x=date y=unknown_pct title="Share of venues with no setting, all regions" yAxisTitle="% unknown" yMin=0 />
+<LineChart data={setting_unknown_trend} x=date y=unknown_share yFmt=pct1 xFmt="d mmm" title="Share of venues with no setting, all regions" yAxisTitle="% unknown" yMin=0 />
 
 One point per scorecard run; falling is better.
 
