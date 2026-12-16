@@ -303,3 +303,8 @@ OSM wall extract: one way, 1220565800, sport=american_handball, about 60 m from 
 - **Events (#1696):** 2027 Tournament of Champions (Grand Central, Jan 21-28); 5 open-play series (Erie Canal, Pickleball XPO, Pickleball Island, FLX, True Pickleball). US Open 2027 not added (usopen.org timed out).
 - **Beach Tennis:** no pins. A web search found only beach clubs with ordinary tennis courts (Atlantic Beach, Cold Spring Harbor, New Rochelle), no sand beach tennis courts.
 - **Not done / leads:** padel.haus (JS-only), Padel& Greenpoint, Brisas at Cityview LIC, Reserve padel, CityPickle Wollman Rink (seasonal) and Brooklyn Bridge, Pickleball Barn and Long Beach TC (sites refused the connection), TopSpin LI (possibly pre-opening), Roc Dome (site hijacked by spam: link check), Westchester clubs (Court 16, SPORTIME) are members-only.
+## Louisiana (2026-12-16, stage 2: BREC Baton Rouge pickleball)
+- **Source:** BREC's official court list (https://www.brec.org/assets/Tennis/2026/BRECTennisandPickleballCourts_REV10.pdf, read 2026-12-16) and brec.org/pickleball.
+- **Added (`manual_venues`, 33 `la-brec-pb-*` rows, 112 courts at 30 sites):** neighbourhood tennis courts with pickleball lines (free), indoor recreation-center gyms, and the two staffed centers (Greenwood 16 lighted courts, $2/day; Highland Road 6 lighted, $5/h per court, reservations by phone).
+- **Link-outs (`venue_actions`):** club pages and open play for Greenwood and Highland; the monthly gym calendar PDF for the six indoor sites on it (session times not copied: they change monthly).
+- **Skipped:** Reames Road (1 indoor court): no geocode. Church Street is on the gym calendar but not in the court list. Next: NORD (New Orleans), walls, events.
