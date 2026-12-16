@@ -54,6 +54,24 @@
   }
   // Which filters the start page shows for a scope (empty = just the main map's own).
   const filtersFor = id => { const n = find(id); return n && n.filters ? n.filters.slice() : []; };
-  const api = {TREE, OPT_OFFERS, JOIN_KINDS, GOALS, RISING, find, params, expand, filtersFor};
+  // Nothing within the distance limit (ADR 0058 note 2026-12-16, widen). What the start page's button falls back to, per scope:
+  // "widen" (lead=games: find people, join in): never one far venue; try the map's next wider distances, then no limit, keeping every other key;
+  // "all" (watch, vacations): the map has no "open this event" key, so the same link without `mi`; "venue" (courts, lessons, walls): the closest place that fits.
+  const MI_STEPS = [5, 10, 25, 50];   // the `mi` values the map reads
+  const zeroRule = id => { const m = params(id) || {}; return m.lead === "games" ? "widen" : m.mode ? "all" : "venue"; };
+  // The first wider distance with anything in it: {mi, n}; mi 0 = no limit; null = nothing matches anywhere. countAt(mi) is the caller's count at that distance.
+  function widen(mi, countAt) {
+    for (const m of MI_STEPS.filter(x => x > mi).concat(0)) { const n = countAt(m); if (n > 0) return {mi: m, n}; }
+    return null;
+  }
+  // The fallback link's keys from the normal link's: `mi` replaced (0 or absent = dropped); with `venue`, the place keys (mi, near, q) go and every filter stays (sport, offer, lead, open, on, date).
+  function zeroParams(p, o) {
+    const q = new URLSearchParams(p.toString());
+    q.delete("mi"); q.delete("venue");
+    if (o && o.venue) { q.delete("near"); q.delete("q"); q.set("venue", o.venue); }
+    else if (o && o.mi) q.set("mi", o.mi);
+    return q;
+  }
+  const api = {MI_STEPS, zeroRule, widen, zeroParams, TREE, OPT_OFFERS, JOIN_KINDS, GOALS, RISING, find, params, expand, filtersFor};
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Scope = api;
 })(typeof window !== "undefined" ? window : globalThis);
