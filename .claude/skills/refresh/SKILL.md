@@ -7,7 +7,7 @@ description: Run the twice-monthly RacketConnect data refresh (sports sheet sync
 
 `docs/monthly_refresh.md` is the source of truth for every step and flag. Read it by step number when you reach that step; do not restate it from memory. This skill only fixes the order, the stop points and the cost rules.
 
-Cost rules: CLAUDE.md "Keeping usage low" (no subagents, no screenshots, public pages only, narrow check before the full build, fresh session at ~150k).
+Cost rules: CLAUDE.md "Keeping usage low" (no subagents, no screenshots, public pages only, narrow check before the full build, fresh session at ~250k).
 
 ## Order and stop points
 0. Start: `git fetch`, `git log origin/main --since=1.day --oneline`, `gh pr list` (another refresh PR may exist). Branch `claude/monthly-YYYY-MM` from fresh main. Note the last line of `docs/data_quality_trend.csv`.
