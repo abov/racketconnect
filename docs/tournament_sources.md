@@ -406,3 +406,10 @@ Last run: 2026-12-15. Added 0 events; re-dated 25 upcoming rows (same dates at s
 - Social-series rotation: last venue covered: Gene Fullmer Recreation Center (Utah/NM/OR/WA/AZ/NV padel and pickleball venues without a row; California venues not yet started).
 - Not built: cloud bootstrap failed (raw-data release not available), so no dbt build or export; `ci/check_seed_evidence.py` passed. Run the full build before merge.
 - Last run: 2026-12-15
+
+### Pass 12-16 (cycle 2026-12-15), Part 4c
+- Recheck pause (until 2027-01-15): BC events recheck, per-region recheck, MX/BC lead recheck: paused until 2027-01-15. MX/BC section and lead rotations: unchanged.
+- New-area search (2 areas, 5 searches + 1 fetch): Mexico Tamaulipas (venues already pinned, 4 directory-only venues noted; no 2027 events); BC Whistler/Squamish (no 2027 events; whistler.com HTTP 403). Sections added to `docs/event_group_search.md`. No seed changes.
+- Browser-only, skipped in cloud: Playtomic club pages.
+- Not built: cloud bootstrap failed (raw-data release not available); docs-only diff.
+- Last run: 2026-12-16
