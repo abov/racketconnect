@@ -503,3 +503,18 @@ Picked because earlier BC passes (2026-11-26) covered Kootenay venues only, not 
 
 ### Iceland (IS), searched 2026-12-15 (public pages, no extract)
 - tennis.is, badminton.is (+ /motaskra), rig.is, bordtennis.is, sporthusid.is read. **Empty:** no dated 2027 tournament with its own page (BSÍ 2027 draft schedule is a PDF whose text could not be read: recheck by hand; Reykjavik International Games 2027 cancelled per rig.is; tennis.is/mot is a 2023 list). Meetup Reykjavik searches for pickleball/padel/tennis/badminton are JS-rendered and inconclusive. Not found: Squash Iceland site, Padel Iceland page, tennishollin.is/pickleball (bot challenge page). TBR-Íþróttahúsið also hosts table tennis (bordtennis.is news). Recheck: 2027-01.
+
+## Mexico: Tamaulipas (Tampico, Reynosa, Matamoros) (2026-12-16, first pass)
+Picked because no section covered the state. 3 standard searches (padel tournaments Tampico, pickleball Reynosa/Matamoros, pickleball Tampico/Madero).
+- **Already on the map:** BePadel, Padel 11:11, 120 Padel (Tampico), PCR Padel Club Reynosa, Padel Universe, Yaqui Padel & Golf, Club de Padel Matamoros, Frontón courts (Puerto de Tampico).
+- **Not on the map, seen in directory results only (not leads yet):** Padel Club 833 (Tampico, 8 courts per Playtomic listing), Centro Deportivo Español de Tampico (Playtomic page), Racquet 3 Center (Ciudad Victoria: padel, pickleball, padbol), Rincón del Bosque (4 pickleball courts per its own site per a guide; city not confirmed). Own pages not read.
+- **Events:** no 2027 date found. Past: CHIC Pádel Open (Tampico, 2025 and 2026), ExaPadel (Club Pádel 11:11, Dec 8-13 2025), Abierto de Tampico WTA 125 (Oct 2025; no 2027 date).
+- **Empty:** no pickleball club or group in Tampico, Madero, Reynosa or Matamoros; frontenis tournaments appear only as El Sol de Tampico news items.
+- **Recheck (from 2027-01-16):** own pages of the four directory-only venues, Chic Magazine Tamaulipas for CHIC Pádel Open 2027, ExaPadel Dec 2026.
+
+## British Columbia: Whistler and Squamish (2026-12-16, first pass)
+2 standard searches, 1 fetch (whistler.com tennis page: HTTP 403, not read).
+- **Already known:** lead `bc-whistler-racket-club` (own page not read).
+- **Seen:** Whistler Racket Club runs a Canada Day pickleball tournament series and a fall classic (pickleballtournaments.com, 2025-2026 editions only); Whistler council reviewing a proposal to convert some public tennis courts to pickleball (staff-review stage); Bounce lists no upcoming Squamish tournaments.
+- **Empty:** no 2027 event with an organizer page; no Squamish group found.
+- **Recheck (from 2027-01-16):** mywrc.ca and pickleballtournaments.com for 2027 Whistler dates.
