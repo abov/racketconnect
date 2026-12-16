@@ -48,7 +48,8 @@ jobs:
           key=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/raw-data" --jq '[.assets[] | [.id, .name]]' | sha256sum | cut -c1-16) || key=unknown
           echo "key=$key" >> "$GITHUB_OUTPUT"
       - if: steps.changes.outputs.run == 'true'
-        uses: actions/cache@v4
+        id: rawcache
+        uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/raw-data-release
           key: raw-data-match-${{ steps.rawkey.outputs.key }}
@@ -62,6 +63,12 @@ jobs:
           # and census polygons (load_raw loads absent optional files as empty tables): 34 fewer calls cold, ~11 MB cache instead of ~655.
           python ingestion/cloud_bootstrap.py --no-build --skip 'overture_addresses.*' --skip '*_border.wkt.gz' --skip 'census_boundaries*'
           python ingestion/load_raw.py
+      # Save right after the download, not at job end: a later failing step (e.g. a refused export) must not lose the cache.
+      - if: steps.changes.outputs.run == 'true' && steps.rawcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/raw-data-release
+          key: raw-data-match-${{ steps.rawkey.outputs.key }}
       # Only what the eval reads (int_place_venue_match, int_court_clusters, dim_place, dim_court) and their upstream seeds/models, no tests:
       # data tests on the release can fail for rows of states it lacks; the full build is ci.yml's job. ~27 nodes, ~15 s.
       - if: steps.changes.outputs.run == 'true'
