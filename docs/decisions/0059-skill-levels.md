@@ -17,7 +17,7 @@ The owner wants visitors grouped as beginner, intermediate or advanced in every 
    - LTA padel rating 1.0-7.0: Beginner 1.0-3.0, Intermediate 3.5-5.0, Advanced 5.5-7.0. Published. <https://www.lta.org.uk/advantage-home/my-game/what-is-my-padel-rating/>
    - Padel Australia 1.0-7.0: Beginner 1.0-2.5, Intermediate 3.0-4.0, Advanced 4.5-5.5, Expert 6.0-7.0 (Expert folds into Advanced). Published. <https://www.padelaus.com.au/padel-aus-ranking/>
    - The two padel scales share numbers but not cuts (3.0 is Beginner in one, Intermediate in the other): the entry screen asks which system, never a bare number.
-   - World Padel Rating (its site: "the official rating system of the USA and Canadian Padel Associations"): max self-rating 16.0 men, 12.0 women, a table from international federation rankings up to 20.6, no band labels. No mapping until its Rating Guide is read. <https://worldpadelrating.com/>
+   - World Padel Rating (its site: "the official rating system of the USA and Canadian Padel Associations"): max self-rating 16.0 men, 12.0 women, a table from international federation rankings up to 20.6, no band labels. No mapping until its Rating Guide is read. Owner confirmed 2026-12-16: "wpr" in our event text means World Padel Rating. <https://worldpadelrating.com/>
    - NTRP (tennis): 1.5 beginner to 7.0 touring pro; 3.0 "fairly consistent when hitting medium-paced shots". Ours: Beginner to 2.5, Intermediate 3.0-3.5, Advanced 4.0+. <https://www.usta.com/en/home/coach-organize/tennis-tool-center/run-usta-programs/national/understanding-ntrp-ratings.html>
    - DUPR (pickleball): 2.000-8.000, ranges named Novice / Intermediate / Advanced / Professional, cut-offs only in a graphic. Ours (draft, replace with DUPR's own cuts once read): Beginner under 3.0, Intermediate 3.0-3.99, Advanced 4.0+. <https://www.dupr.com/how-it-works>
    - US Squash rating: "roughly from 1.5 for a beginner to 7.0 for a top-level professional", no band table. No mapping yet. <https://ussquash.org/ratings/>
@@ -48,7 +48,6 @@ No accounts, bookings or payments. No rating-provider APIs, data or partnership 
 - Providers change bands: each mapping keeps `verified_on` and gets rechecked.
 
 ## Open questions for the owner
-1. Is "wpr" World Padel Rating?
-2. Reverse "don't ask skill on the start page" once filtering works?
-3. Playtomic and NPRP: will the owner report the labels the apps show, or stay pick/self-check only?
-4. "New" as a fourth choice, or folded into Beginner?
+1. Reverse "don't ask skill on the start page" once filtering works?
+2. Playtomic and NPRP: will the owner report the labels the apps show, or stay pick/self-check only?
+3. "New" as a fourth choice, or folded into Beginner?
