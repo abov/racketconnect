@@ -31,7 +31,7 @@ try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("c
 <meta name="twitter:title" content="RacketConnect: where to play racket sports in the western, central and northeastern US, British Columbia and parts of Mexico">
 <meta name="twitter:description" content="Tennis, pickleball, padel, squash, badminton and more on one map, with honest notes on how complete the data is.">
 <meta name="twitter:image" content="https://abov.github.io/racketconnect/share-card.png">
-<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.css" integrity="sha384-S+OnE5M4U3Qc2nR0RgljGrVs06xqfRg8L7uFk/pOF5+sRuSDG4oKkqKZmFrx7w09" crossorigin="anonymous">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" integrity="sha384-JF+nm1xJ1Wse+O5mj+7zpKoPWmNhYx6UJf/zX+dqkO6GfbdjW/xnduVFSSPStPdA" crossorigin="anonymous">
 <style>
   /* Plus Jakarta Sans (SIL OFL 1.1, fonts/OFL.txt) is the font for headings and body text alike, hosted here so no visitor data goes to a font service. The system font is the fallback while it loads and for characters it lacks. */
   @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 400 800; font-display: swap; src: url(fonts/plus-jakarta-sans-latin.woff2) format("woff2"); }
@@ -425,7 +425,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 </script>
 <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
 <!-- Basemap speed (2026-12-15, docs/scale.md part 3): fetch the map library and the basemap style while the page and map.json download, not after the body is parsed -->
-<link rel="modulepreload" href="https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs" integrity="sha384-WjYP49XXainFWgjVvmNPQTymOSyf+IjkeoWzDZrDDU6YMJBCcKfn6nwpRILu29/I" crossorigin="anonymous">
+<link rel="modulepreload" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs" integrity="sha384-b/+WndgAfRx18rL8sxDgBQxaX8wwW5DoPPgbnWVjMsnTEEEIQYduyRhrDkAJRZmj" crossorigin="anonymous">
 <link rel="preload" href="https://tiles.openfreemap.org/styles/liberty" as="fetch" crossorigin="anonymous">
 <!-- The cluster numbers' font (0-255 = digits): pins wait for it (their layer has text), and fetched by MapLibre it queued behind the basemap tiles: ~18 s -> ~10.5 s to first pins on slow 4G (docs/scale.md part 3). Same URL MapLibre requests. -->
 <link rel="preload" href="https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/0-255.pbf" as="fetch" crossorigin="anonymous">
@@ -695,7 +695,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 <script src="scope.js"></script>
 <script src="ask.js"></script>
 <script src="ask-widget.js"></script>
-<script type="importmap">{"imports":{"maplibre-gl":"https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs"},"integrity":{"https://unpkg.com/maplibre-gl@6.21.0/dist/maplibre-gl.mjs":"sha384-WjYP49XXainFWgjVvmNPQTymOSyf+IjkeoWzDZrDDU6YMJBCcKfn6nwpRILu29/I"}}</script>
+<script type="importmap">{"imports":{"maplibre-gl":"https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs"},"integrity":{"https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs":"sha384-b/+WndgAfRx18rL8sxDgBQxaX8wwW5DoPPgbnWVjMsnTEEEIQYduyRhrDkAJRZmj"}}</script>
 <script type="module">
 import * as maplibregl from "maplibre-gl";
 // ---------- anonymous usage counts (ADR 0013) ----------
