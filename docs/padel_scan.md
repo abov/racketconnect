@@ -128,3 +128,9 @@ Searches: MA pop tennis, MA beach tennis, MA padel/pickleball opening 2027. Offi
 - **Squash:** Missouri Athletic Club pins (#1692); the Racquet Club of St. Louis hosts the SDA Super Series Finals (#1703).
 - **Pop Tennis, Beach Tennis:** searched, none found (logged in `ci/parity_logged_empty.csv`).
 - **Coming soon:** Lee's Summit Indoor Sports Complex (20 pickleball courts, city pages, late fall 2027) pinned as "Opening soon". Special Olympics Missouri's Back Nine (Jefferson City, pickleball, fall 2027, press only) is a lead in `venue_leads.csv`. Lee's Summit Longview Pickleball Complex shows only as a facility link (no project dates).
+## Louisiana (2026-12-16, stage 2: padel)
+Searches: padel New Orleans; padel Baton Rouge; padel Lafayette/Shreveport; Pickle N Pins official site; New Orleans Padel Club opening. No club's own page read yet (directories and one business-news item only).
+- **Pickle N Pins, Metairie** (6930 Veterans Memorial Blvd; Drew Brees venue, opened Oct 2024, booking via picklenpins.com): padelbrowser says 2 indoor padel courts, CourtSource says 4; the only playable padel found in LA. Not pinned: read picklenpins.com for the court count, then add a manual row.
+- **New Orleans Padel Club, Lower Garden District** (First St and Tchoupitoulas; club site reportedly gives 2375 Tchoupitoulas, directories 421 First St): directories say "Opening soon", 4 padel and 4 pickleball courts, no date. Pin as "Opening soon" only once its own page says so; otherwise "Reported: opening soon" + `venue_leads.csv`.
+- **Empty:** Baton Rouge, Lafayette, Shreveport/Bossier: no padel club found; padeldir lists tennis centers (LTA Siegen Lane, Querbes, Independence Park) with 0-1 "padel" courts, which look like tennis or pickleball mislabelled.
+- **Not done:** Pop Tennis, Beach Tennis and Squash in LA (parity shows no pins) are still to search.
