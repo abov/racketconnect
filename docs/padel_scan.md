@@ -128,3 +128,8 @@ Searches: MA pop tennis, MA beach tennis, MA padel/pickleball opening 2027. Offi
 - **Squash:** Missouri Athletic Club pins (#1692); the Racquet Club of St. Louis hosts the SDA Super Series Finals (#1703).
 - **Pop Tennis, Beach Tennis:** searched, none found (logged in `ci/parity_logged_empty.csv`).
 - **Coming soon:** Lee's Summit Indoor Sports Complex (20 pickleball courts, city pages, late fall 2027) pinned as "Opening soon". Special Olympics Missouri's Back Nine (Jefferson City, pickleball, fall 2027, press only) is a lead in `venue_leads.csv`. Lee's Summit Longview Pickleball Complex shows only as a facility link (no project dates).
+## Louisiana (2026-12-16, stage 2: padel, squash, Pop Tennis, Beach Tennis)
+Searches: padel New Orleans / Baton Rouge / Lafayette / Shreveport, Louisiana squash, Louisiana beach/pop tennis. Official pages read: neworleanspadelclub.com, picklenpins.com, campusrecreation.tulane.edu, redlerilles.com.
+- **Pinned:** New Orleans Padel Club (now open, 4 outdoor padel, Playtomic booking; directories still say opening soon); Pickle N Pins, Metairie (padel + pickleball, court count not stated; PlayByPoint booking); Tulane Reily Center squash court (members, community memberships sold).
+- **Not squash:** Red Lerille's (Lafayette) lists racquetball/handball only on its own site, though a directory says squash.
+- **Empty:** Pop Tennis, Beach Tennis (logged in `ci/parity_logged_empty.csv`); no padel found outside metro New Orleans.
