@@ -13,6 +13,9 @@ ADR 0051 asked up to three questions in a row (Play or Spectate, a card, a dropd
 5. **Screen 2: one screen per goal.** Sport chips (Tennis, Padel, Pickleball, Table Tennis, Badminton, Squash, Racquetball, two rotating "New to you?" sports, Any sport, More sports), one sport at a time; place; day chips where the goal has dates; the rest folded under "More options"; one sticky button with the count.
 6. **Removed:** the Welcome and Play / Spectate pages, the stepper, the page-3 dropdown, the side notes ("Did you know?") and the "What can I play near me?" view. Find a court + Any sport + a place replaces it. Old `start.html` links and saved `cc.start` answers still map onto a scope.
 
+## Note 2026-12-16: 25 miles by default once a place is set
+Owner 2026-12-16 ("yes, build it with the 25-mile default"). With Use my location, a city or a ZIP set and no distance chosen, the page assumes 25 miles: the count uses it, the link writes `mi=25`, the 25 mi chip shows pressed. Why: a count that ignores the typed place (Fresno + Padel showed the all-regions number) reads as wrong. "Any" switches the limit off and stays off (`ms` in `cc.start` marks a chosen distance; an older saved `mi: 0` without it counts as not chosen). A venue name or unmatched text adds no radius, and neither does the "closest venue" view. `app/index.html` is unchanged.
+
 ## Honesty rules
 - The button says "Show N places to play tennis", not "tennis courts": the number counts places. A picked day drops the number, because the preview count does not apply days.
 - "On the rise" is the sheet's label, not measured growth, and the page says so. No availability, player-count or growth claims.
