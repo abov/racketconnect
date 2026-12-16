@@ -1,11 +1,12 @@
 """Keyword sweep: OSM venues tagged or named for a racket sport that RacketConnect does not list yet.
 
-Queries Overpass per region (MX plus the US regions in regions.json) for sport= values, name~ and description~ keywords
+Reads each region's Geofabrik PBF (MX plus the US regions in regions.json; osm_pbf.py, filtered locally, no Overpass) for sport= values,
+name and description keywords
 (English plus Spanish) of every sport in transform/seeds/all_racquet.csv, matches each hit to a sport, then keeps only hits
 with no pin for that sport within --radius metres in app/data/venues.json (read by script, never opened whole).
 Tennis, table tennis and pickleball are searched by name only (their sport= tags are already extracted statewide).
 
-    python ingestion/oneoff/keyword_sport_sweep.py query --region MX --out <dir>     # slow, resumable: caches raw hits per region
+    python ingestion/oneoff/keyword_sport_sweep.py query --region MX --out <dir>     # caches raw hits per region (delete raw_<region>.json to redo)
     python ingestion/oneoff/keyword_sport_sweep.py diff --out <dir> [--region MX]    # candidates not yet pinned for that sport
 
 Output goes to <dir> (raw_<region>.json, candidates.csv), outside the repo. Public OSM data only (ADR 0005).
@@ -18,7 +19,6 @@ import json
 import math
 import re
 import sys
-import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
@@ -105,60 +105,29 @@ def sport_value_map(tags_only: bool = False) -> dict[str, str]:
     return {k: v for k, v in m.items() if k not in SKIP_SPORT_VALUES}
 
 
-def esc(s: str) -> str:
-    return re.sub(r"([.\\+*?\[^\]$(){}=!<>|:\-])", r"\\\1", s)
-
-
-def build_query_for(region: str, tags_only: bool = False):
+def want_for(region: str, tags_only: bool = False):
+    """The tag test of the old Overpass query: a sport= value, or (keyword run) a keyword in name / description, case ignored."""
+    sv = re.compile(f"(^|;)({'|'.join(re.escape(v) for v in sorted(TAG_ONLY if tags_only else sport_value_map()))})($|;)")
     if tags_only:
-        sv = "|".join(sorted(TAG_ONLY))
-        return lambda bbox: f"""
-        {overpass.header(bbox)}
-        nwr["sport"~"(^|;)({sv})($|;)"];
-        out center tags;
-        """
+        return lambda t: bool(sv.search(t.get("sport", "")))
     kws = keywords()
     words = sorted({w for s, ws in kws.items() for w in ws if region in NAME_ONLY_REGIONS.get(s, REGIONS)})
-    name_rx = "|".join(esc(w) for w in words)
-    sv = "|".join(sorted(sport_value_map()))
-
-    def build(bbox):
-        return f"""
-        {overpass.header(bbox)}
-        (
-          nwr["sport"~"(^|;)({sv})($|;)"];
-          nwr["name"~"{name_rx}",i];
-          nwr["description"~"{name_rx}",i];
-        );
-        out center tags;
-        """
-    return build
-
-
-def tiles_for(region: str):
-    return overpass.tiles(region, 3.2, 4.2)
+    name_rx = re.compile("|".join(re.escape(w) for w in words), re.I)
+    return lambda t: bool(sv.search(t.get("sport", "")) or name_rx.search(t.get("name", "")) or name_rx.search(t.get("description", "")))
 
 
 def cmd_query(args) -> None:
+    import osm_pbf
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)
     for region in args.region or REGIONS:
         path = out / f"raw_{region}{'_tags' if args.tags_only else ''}.json"
-        done = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"tiles": {}, "failed": []}
-        build = build_query_for(region, args.tags_only)
-        tl = tiles_for(region)
-        failed: list = []
-        for i, bbox in enumerate(tl, 1):
-            key = str(list(bbox))
-            if key in done["tiles"]:
-                continue
-            els = overpass.fetch_adaptive(build, bbox, f"{region} {i}/{len(tl)}", failed)
-            done["tiles"][key] = [e for e in els if e.get("tags")]
-            done["failed"] = [list(b) for b in failed]
-            path.write_text(json.dumps(done, ensure_ascii=False), encoding="utf-8")
-            print(f"{region} tile {i}/{len(tl)} {bbox}: {len(els):,} elements", flush=True)
-            time.sleep(2)
-        print(f"{region}: failed tiles {failed}" if failed else f"{region}: all tiles ok", flush=True)
+        if path.exists():
+            continue   # cached; delete the file to query again
+        els = osm_pbf.elements(osm_pbf.ensure(region), want_for(region, args.tags_only), "center",
+                               keys=("sport",) if args.tags_only else ("sport", "name", "description"))
+        path.write_text(json.dumps({"tiles": {"pbf": [e for e in els if e.get("tags")]}, "failed": []}, ensure_ascii=False), encoding="utf-8")
+        print(f"{region}: {len(els):,} elements", flush=True)
 
 
 def match_sports(tags: dict, region: str, kws: dict[str, list[str]], svm: dict[str, str]) -> dict[str, str]:

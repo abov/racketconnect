@@ -9,7 +9,7 @@ The long version is the owner's Google Sheet [RacketConnect tool dictionary](htt
 - `.venv`; `requirements-ml.txt` for the optional ML dependencies.
 
 ## Data sources (public and open only)
-- OpenStreetMap from Geofabrik `.osm.pbf` extracts filtered locally with pyosmium (courts, walls, parent parks and schools; `ingestion/osm_pbf.py`, Overpass only for small ad-hoc queries), Overture Maps places and addresses (S3), US Census place and county boundaries (Mexico and British Columbia: Overture divisions municipios, regional districts and localities, ADR 0034, 0042), Nominatim reverse geocoding (cached), the Google Sheet sports list, public venue and city pages, community reports and GitHub issues. `make extract` skips OSM states extracted in the last 7 days and Overture files already at the newest release (`FORCE=1` overrides).
+- OpenStreetMap from Geofabrik `.osm.pbf` extracts filtered locally with pyosmium (courts, walls, parent parks and schools, pitches inside buildings, the snapshot-diff check and one-off sweeps; `ingestion/osm_pbf.py`; no Overpass since 2026-12-15), Overture Maps places and addresses (S3), US Census place and county boundaries (Mexico and British Columbia: Overture divisions municipios, regional districts and localities, ADR 0034, 0042), Nominatim reverse geocoding (cached), the Google Sheet sports list, public venue and city pages, community reports and GitHub issues. `make extract` skips OSM states extracted in the last 7 days and Overture files already at the newest release (`FORCE=1` overrides).
 - Not used: Google Places (ADR 0005), owner logins (ADR 0007), directory sites whose terms forbid reuse.
 
 ## Back end

@@ -73,7 +73,6 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--area", choices=[*overpass.BBOXES, "metros", *overpass.STATE_AREAS], default="la")
     ap.add_argument("--out", default=raw_path("osm_walls.csv"))
-    ap.add_argument("--resume", action="store_true", help="no-op since the PBF switch (one local pass); kept for old callers")
     ap.add_argument("--force", action="store_true", help="no-op: walls have no freshness skip (same flags as the courts / parents extracts)")
     args = ap.parse_args()
 

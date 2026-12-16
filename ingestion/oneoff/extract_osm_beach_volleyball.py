@@ -1,39 +1,37 @@
-"""Find beach / sand volleyball courts in CA + NV from OpenStreetMap (Overpass API).
+"""Find beach / sand volleyball courts in CA + NV from OpenStreetMap (the states' Geofabrik PBFs, filtered locally: osm_pbf.py).
 
 Why: sand courts can be reused for Pro Sunball (sheet sport; no court data of its own).
 These rows are CANDIDATES (inferred from the volleyball tag), not confirmed Pro Sunball venues.
 
-    python ingestion/oneoff/extract_osm_beach_volleyball.py            # both states, ~ a few minutes
+    python ingestion/oneoff/extract_osm_beach_volleyball.py            # both states (or name areas: ... nevada)
 
-Output: data/raw/osm_beach_volleyball.csv (one row per OSM element, de-duplicated across tiles)
+Output: data/raw/osm_beach_volleyball.csv (one row per OSM element)
 Not loaded into dbt: a scan to size the opportunity first.
 """
 from __future__ import annotations
 
 import csv
-import time
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 
 import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # shared helpers in ingestion/
-import overpass
+import osm_pbf  # noqa: E402
+import overpass  # noqa: E402
 from rawdir import raw_path
 
 FIELDS = ["osm_type", "osm_id", "lat", "lon", "name", "sport", "surface", "leisure", "access", "fee", "operator",
           "courts", "lit", "indoor", "website", "addr_street", "addr_city", "match", "extracted_at", "region"]
 
 
-def build_query(bbox) -> str:
-    return f"""
-    {overpass.header(bbox)}
-    (
-      nwr["sport"~"(^|;)(beachvolleyball|beach_volleyball)($|;)"];
-      nwr["sport"="volleyball"]["surface"~"^(sand|beach)$"];
-      nwr["sport"="volleyball"]["leisure"="beach_resort"];
-    );
-    out center tags;
-    """
+BEACH_RE = re.compile(r"(^|;)(beachvolleyball|beach_volleyball)($|;)")
+
+
+def wanted(t: dict) -> bool:
+    """Tagged beach volleyball, or volleyball on sand / at a beach resort."""
+    sport = t.get("sport", "")
+    return bool(BEACH_RE.search(sport)) or (sport == "volleyball" and (t.get("surface") in ("sand", "beach") or t.get("leisure") == "beach_resort"))
 
 
 def to_row(el: dict, ts: str) -> dict:
@@ -55,19 +53,15 @@ def to_row(el: dict, ts: str) -> dict:
 def main() -> None:
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
     seen: dict[tuple, dict] = {}
-    failed: list = []
-    for area in ("california", "nevada"):
-        tiles = overpass.area_tiles(area)
-        for i, bbox in enumerate(tiles, 1):
-            els = overpass.fetch_adaptive(build_query, bbox, f"{area} {i}/{len(tiles)}", failed)
-            for e in els:
-                row = to_row(e, ts)
-                if row["lat"] is None or not overpass.keep(row["lat"], row["lon"], area):
-                    continue
-                row["region"] = overpass.region_at(row["lat"], row["lon"])
-                seen[(e["type"], e["id"])] = row
-            print(f"{area} {i}/{len(tiles)}: {len(els):>5} elements (unique so far {len(seen):,})", flush=True)
-            time.sleep(2)
+    for area in sys.argv[1:] or ("california", "nevada"):
+        els = osm_pbf.area_elements(area, wanted, "center", keys=("sport",))
+        for e in els:
+            row = to_row(e, ts)
+            if row["lat"] is None or not overpass.keep(row["lat"], row["lon"], area):
+                continue
+            row["region"] = overpass.region_at(row["lat"], row["lon"])
+            seen[(e["type"], e["id"])] = row
+        print(f"{area}: {len(els):>5} elements (unique so far {len(seen):,})", flush=True)
 
     out = Path(raw_path("osm_beach_volleyball.csv"))
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -76,9 +70,6 @@ def main() -> None:
         w.writeheader()
         w.writerows(seen.values())
     print(f"Wrote {len(seen):,} rows to {out}")
-    if failed:
-        print(f"WARNING: {len(failed)} tile(s) failed and are MISSING: {failed}")
-        raise SystemExit(2)
 
 
 if __name__ == "__main__":

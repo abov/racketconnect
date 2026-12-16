@@ -4,7 +4,7 @@ The OSM side of the closure signal that overture_release_diff.py gives Overture 
 Writes a CSV only; nothing public.
 
     python ingestion/osm_snapshot_diff.py                 # saved manifest vs the extract now in the raw folder, then rotate the manifest
-    python ingestion/osm_snapshot_diff.py --no-verify     # offline: skip the Overpass check of the gone ids
+    python ingestion/osm_snapshot_diff.py --no-verify     # offline: skip the PBF check of the gone ids
     python ingestion/osm_snapshot_diff.py --dry-run       # print what it would do; write and rotate nothing
     python ingestion/osm_snapshot_diff.py --old-dir DIR --new-dir DIR --out-dir DIR --seed FILE   # fixtures / tests
 
@@ -16,9 +16,10 @@ the shared raw folder and not committed (about 2 MB of git history twice a month
 it saves the manifest and says so. A region file is only diffed when its newest `extracted_at` changed, so a one-state re-extract
 leaves the other states' manifests alone.
 
-An element missing from the new extract was deleted, lost its racket sport/leisure tags, or was dropped by a flaky Overpass tile.
-Unless --no-verify, the gone ids are looked up in Overpass (one small query per 400 ids): still tagged for a racket court ->
-extract miss, ignored; absent -> `deleted`; present without the tags -> `retagged`. Without the lookup the kind is `gone`.
+An element missing from the new extract was deleted, lost its racket sport/leisure tags, or moved out of its region.
+Unless --no-verify, the gone ids are looked up in their region's Geofabrik PBF (osm_pbf.ensure: the cached file the extract read,
+downloaded when missing or older than 7 days; no Overpass): still tagged for a racket court -> extract miss, ignored; absent ->
+`deleted`; present without the tags -> `retagged`. Without the lookup the kind is `gone`.
 
 Output: data/raw/osm_snapshot_diff.csv. Gone rows are also added to transform/seeds/osm_gone_elements.csv (the manifest and the raw
 extract are overwritten, so the seed is the only lasting memory): a closure signal, not a closure (mart_venue_closure_signal).
@@ -41,7 +42,6 @@ GONE_FIELDS = ["element_id", "osm_name", "sport", "leisure", "lat", "lon", "regi
 GONE_SEED = Path(__file__).resolve().parent.parent / "transform" / "seeds" / "osm_gone_elements.csv"
 MOVED_M = 25            # a court node nudged a few metres is a mapper's tidy-up; 25 m+ is a different spot
 MAX_SHRINK = 0.10       # same guard as load_raw.py
-VERIFY_CHUNK = 400
 
 
 def raw_files(folder: Path) -> list[Path]:
@@ -89,7 +89,7 @@ def diff(old: dict, new: dict, old_ext: str, new_ext: str) -> list[dict]:
             add("moved", n, f"{d:.0f} m")
     for key, o in old.items():
         if key not in new:
-            add("gone", o, "not in the new extract (deleted, lost its racket tags, or an Overpass tile dropped it)")
+            add("gone", o, "not in the new extract (deleted, lost its racket tags, or moved out of its region)")
     return out
 
 
@@ -107,32 +107,36 @@ def classify_gone(current: dict | None) -> str:
     return "still_listed" if is_racket_court(current) else "retagged"
 
 
-def fetch_current(keys: list[tuple[str, str]]) -> dict[tuple[str, str], dict]:
-    """Tags of the elements that still exist, from Overpass (ids only, so a few hundred per query)."""
-    import overpass
+def fetch_current(keys: list[tuple[str, str, str]]) -> dict[tuple[str, str], dict]:
+    """Tags of the elements that still exist: keys are (region, osm_type, osm_id), looked up in that region's PBF (one pass each)."""
+    import osmium
+    import osm_pbf
     found: dict[tuple[str, str], dict] = {}
-    for i in range(0, len(keys), VERIFY_CHUNK):
-        part = keys[i:i + VERIFY_CHUNK]
-        by_type = {t: [oid for ty, oid in part if ty == t] for t in ("node", "way", "relation")}
-        body = "".join(f"{t}(id:{','.join(ids)});" for t, ids in by_type.items() if ids)
-        for e in overpass.run(f"[out:json][timeout:120];({body});out tags;", f"verify {i // VERIFY_CHUNK + 1}"):
-            found[(e["type"], str(e["id"]))] = e.get("tags", {})
+    for region in sorted({k[0] for k in keys}):
+        track = osmium.IdTracker()
+        add = {"node": track.add_node, "way": track.add_way, "relation": track.add_relation}
+        for reg, typ, oid in keys:
+            if reg == region:
+                add[typ](int(oid))
+        for o in osmium.FileProcessor(str(osm_pbf.ensure(region))).with_filter(track.id_filter()):
+            typ = "node" if o.is_node() else "way" if o.is_way() else "relation"
+            found[(typ, str(o.id))] = dict(o.tags)
     return found
 
 
 def verify(rows: list[dict]) -> tuple[list[dict], int]:
-    """Replace `gone` with deleted/retagged using Overpass; drop extract misses. Returns (rows, misses)."""
+    """Replace `gone` with deleted/retagged using the region PBFs; drop extract misses. Returns (rows, misses)."""
     gone = [r for r in rows if r["kind"] == "gone"]
     if not gone:
         return rows, 0
     try:
-        current = fetch_current([(r["osm_type"], r["osm_id"]) for r in gone])
+        current = fetch_current([(r["region"], r["osm_type"], r["osm_id"]) for r in gone if r.get("region")])
     except Exception as err:  # noqa: BLE001 - keep the unverified kind rather than lose the diff
         print(f"  WARNING: could not verify {len(gone)} gone ids ({err}); kept as `gone`")
         return rows, 0
     out, misses = [], 0
     for r in rows:
-        if r["kind"] != "gone":
+        if r["kind"] != "gone" or not r.get("region"):   # no region: no PBF to look in, so it stays `gone`
             out.append(r)
             continue
         kind = classify_gone(current.get((r["osm_type"], r["osm_id"])))
@@ -217,7 +221,7 @@ def main() -> None:
     ap.add_argument("--old-dir", default=None, type=Path, help="manifest folder (default: <new-dir>/osm_snapshot)")
     ap.add_argument("--out-dir", default=None, type=Path, help="where osm_snapshot_diff.csv goes (default: <new-dir>)")
     ap.add_argument("--seed", default=GONE_SEED, type=Path)
-    ap.add_argument("--no-verify", action="store_true", help="skip the Overpass lookup of the gone ids")
+    ap.add_argument("--no-verify", action="store_true", help="skip the PBF lookup of the gone ids")
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--force", action="store_true", help="accept an extract that shrank by more than 10%%")
     args = ap.parse_args()
