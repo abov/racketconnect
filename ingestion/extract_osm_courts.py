@@ -74,7 +74,6 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--area", choices=[*overpass.BBOXES, *overpass.STATE_AREAS], default="la")
     ap.add_argument("--out", default=None, help="default: data/raw/osm_courts.csv for California, osm_courts_<code>.csv for another state")
-    ap.add_argument("--resume", action="store_true", help="no-op since the PBF switch (one local pass); kept for old callers")
     ap.add_argument("--max-age-days", type=float, default=7, help="skip a state whose file was extracted fewer days ago (default 7; 0 = always extract)")
     ap.add_argument("--force", action="store_true", help="extract even when the file is fresh")
     args = ap.parse_args()

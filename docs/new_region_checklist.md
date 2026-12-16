@@ -6,7 +6,7 @@ Owner 2026-11-03: every new state (and country, ADR 0034) gets the same work the
 
 ## 1. Data layer (one PR, mostly configuration)
 Stage 1 (ADR 0050): `python ci/region_parity.py --stage1 [--region XX]` checks only the items below that need no extract or research. It never says "done".
-- [ ] `ingestion/regions.json` entry (bbox, OSM relation checked against Overpass, `fips`, cache file) and the `regions` var in `transform/dbt_project.yml`; test points in `ci/check_regions.py` (cities inside, neighbours across each border, and a nearby foreign city as `None`).
+- [ ] `ingestion/regions.json` entry (bbox, OSM relation checked on openstreetmap.org, `fips`, cache file) and the `regions` var in `transform/dbt_project.yml`; test points in `ci/check_regions.py` (cities inside, neighbours across each border, and a nearby foreign city as `None`).
 - [ ] Extract: OSM courts + parents (`--area <name>`), Overture places + addresses, `load`, `build`, `reverse_geocode_blanks.py`, `make city-boundaries`, `make extract-boundaries` (Census places), `make app-data`.
 - [ ] `app/data/state_outline.json` via `python ingestion/add_state_outline.py`, ZIPs (`zips.json`) and places (`places.json`): in the app and drawn.
 - [ ] **Home view**: `HOME_BOUNDS` in `app/index.html` contains the region with at least 0.25 degrees to spare on every side (the parity script checks it); far-away regions (Hawaii, Mexico) get a shortcut instead; Hawaii is detected by distance, Mexico is a country the home view frames only in part (the pilot and its pins, not the whole country), so its `regions.json` entry has `"home_shortcut": "country"` (the Country dropdown id) and the parity check passes while that control is in `app/index.html`.
