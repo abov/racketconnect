@@ -1,7 +1,7 @@
 """Set up a fresh cloud checkout (scheduled routines, docs/cloud_routines.md): deps, raw CSVs, racketconnect.duckdb.
 
 The raw extract CSVs are gitignored (655 MB), so cloud sessions and GitHub Actions get them from the `raw-data` release of
-this repo (gzipped assets, big files split in `.partNN` chunks; refreshed by `make push-data`), listed with one `gh api` call (REST, so it also works in Claude Code sessions) and fetched from the public download URLs.
+this repo (gzipped assets, big files split in `.partNN` chunks; refreshed by `make push-data`), fetched from the public download URLs via the release's manifest.json (no API quota), `gh api` (REST) as the fallback.
 
     python ingestion/cloud_bootstrap.py [--data-repo PATH] [--no-build]
 
@@ -37,29 +37,61 @@ def find_data_repo(arg: str | None) -> Path:
     return download_release()
 
 
+UA = {"User-Agent": "racketconnect/0.1 (+https://github.com/abov/racketconnect)"}
+
+
+def _fetch(url: str, path: Path) -> bool:
+    """Download url to path; False on 404 (no such asset), other errors raise."""
+    import urllib.error
+    try:
+        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=300) as resp, open(path, "wb") as f:
+            shutil.copyfileobj(resp, f)
+        return True
+    except urllib.error.HTTPError as e:
+        if e.code == 404:
+            return False
+        raise
+
+
+def _download_by_manifest(repo: str, dest: Path) -> bool:
+    """No API calls: read the release's manifest.json from its public download URL, then fetch `name.gz`, or its
+    `name.gz.partNN` chunks until the first 404. The GITHUB_TOKEN's 1,000 requests/hour per-repo limit ran out on a busy
+    CI day when every eval-match run made 90 `gh api` calls (2026-12-16)."""
+    base = f"https://github.com/{repo}/releases/download/raw-data/"
+    if not _fetch(base + "manifest.json", dest / "manifest.json"):
+        return False
+    for name in json.loads((dest / "manifest.json").read_text(encoding="utf-8")):
+        if _fetch(base + name + ".gz", dest / (name + ".gz")):
+            continue
+        n = 0
+        while _fetch(base + f"{name}.gz.part{n:02d}", dest / f"{name}.gz.part{n:02d}"):
+            n += 1
+        if n == 0:
+            print(f"  {name}: in the manifest but not in the release", file=sys.stderr, flush=True)
+            return False
+    return True
+
+
 def download_release() -> Path:
-    """Fetch the `raw-data` release of this repo into a temp folder (needs `gh`, logged in or GH_TOKEN)."""
+    """Fetch the `raw-data` release of this repo into a temp folder: public download URLs first, `gh api` as the fallback."""
     import tempfile
     repo = os.environ.get("GITHUB_REPOSITORY", "abov/racketconnect")
     dest = Path(tempfile.mkdtemp(prefix="raw-data-"))
     print(f"downloading the raw-data release of {repo} -> {dest}", flush=True)
-    # One REST call lists the assets (`gh release download` goes through GraphQL, which Claude Code sessions block). Each asset is
-    # then fetched from its public github.com download URL, which does not count against the API quota: 90 `gh api` calls per run
-    # hit the GITHUB_TOKEN's 1,000 requests/hour per-repo limit on busy CI days (eval-match, 2026-12-16). `gh api` by id is the fallback.
-    r = subprocess.run(["gh", "api", f"repos/{repo}/releases/tags/raw-data", "--jq", r'.assets[] | "\(.id) \(.name) \(.browser_download_url)"'],
+    try:
+        if _download_by_manifest(repo, dest):
+            return dest
+    except Exception as e:  # e.g. a proxy that blocks the download host
+        print(f"direct download failed ({e}); trying gh api", file=sys.stderr, flush=True)
+    # Fallback, REST only: `gh release download` goes through GraphQL, which Claude Code sessions block (403). Assets come with the
+    # release object (up to 100 per release), each fetched by id as an octet stream. Costs 1 + one API call per asset.
+    r = subprocess.run(["gh", "api", f"repos/{repo}/releases/tags/raw-data", "--jq", r'.assets[] | "\(.id) \(.name)"'],
                        capture_output=True, text=True)
     if r.returncode != 0:
         print(f"listing the release failed (gh exit {r.returncode}): {r.stderr.strip()}", file=sys.stderr, flush=True)
-    assets = [ln.split(" ", 2) for ln in r.stdout.splitlines() if ln.count(" ") >= 2]
-    ok = r.returncode == 0 and any(".gz" in n for _, n, _ in assets)
-    for aid, name, url in assets if ok else []:
-        try:
-            req = urllib.request.Request(url, headers={"User-Agent": "racketconnect/0.1 (+https://github.com/abov/racketconnect)"})
-            with urllib.request.urlopen(req, timeout=300) as resp, open(dest / name, "wb") as f:
-                shutil.copyfileobj(resp, f)
-            continue
-        except Exception as e:  # e.g. a proxy that blocks the download host: fall back to the API
-            print(f"  {name}: direct download failed ({e}); trying gh api", file=sys.stderr, flush=True)
+    assets = [ln.split(" ", 1) for ln in r.stdout.splitlines() if " " in ln]
+    ok = r.returncode == 0 and any(".gz" in n for _, n in assets)
+    for aid, name in assets if ok else []:
         with open(dest / name, "wb") as f:
             g = subprocess.run(["gh", "api", f"repos/{repo}/releases/assets/{aid}", "-H", "Accept: application/octet-stream"],
                                stdout=f, stderr=subprocess.PIPE, text=True)
