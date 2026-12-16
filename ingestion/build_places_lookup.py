@@ -72,8 +72,8 @@ def is_places() -> list:
     return out
 
 
-def bc_places() -> list:
-    """British Columbia (ADR 0042): every Overture locality in census_boundaries_ca.csv as [name, "BC", lat, lon], the point being inside the polygon (offline, spatial extension)."""
+def ca_places(prov: str) -> list:
+    """Canada (BC ADR 0042, QC ADR 0057): every Overture locality of one province in census_boundaries_ca.csv as [name, prov, lat, lon], the point being inside the polygon (offline, spatial extension)."""
     import duckdb
     con = duckdb.connect()
     try:
@@ -82,10 +82,10 @@ def bc_places() -> list:
         con.execute("install spatial")
         con.execute("load spatial")
     rows = con.execute("""select name, round(st_y(st_pointonsurface(st_geomfromtext(wkt))), 3), round(st_x(st_pointonsurface(st_geomfromtext(wkt))), 3)
-                          from read_csv(?) where state_fips = 'CA-BC' and kind = 'place' order by name""", [str(rawdir.raw_dir() / "census_boundaries_ca.csv").replace("\\", "/")]).fetchall()
+                          from read_csv(?) where state_fips = ? and kind = 'place' order by name""", [str(rawdir.raw_dir() / "census_boundaries_ca.csv").replace("\\", "/"), f"CA-{prov}"]).fetchall()
     if not rows:
-        raise SystemExit("no BC localities in census_boundaries_ca.csv: run extract_overture_boundaries.py --country CA first")
-    return [[n, "BC", lat, lon] for n, lat, lon in dict(((r[0].lower(), r[0]), r) for r in rows).values()]
+        raise SystemExit(f"no {prov} localities in census_boundaries_ca.csv: run extract_overture_boundaries.py --country CA first")
+    return [[n, prov, lat, lon] for n, lat, lon in dict(((r[0].lower(), r[0]), r) for r in rows).values()]
 
 
 # Places whose Census internal point is far from where people mean: San Francisco's lies about 54 km out at sea
@@ -115,8 +115,8 @@ def main() -> None:
     if "--is" in sys.argv:   # Iceland (ADR 0055): Overture localities; a plain run keeps these rows
         write([p for p in old if p[1] != "IS"] + is_places())
         return
-    if "--ca" in sys.argv:   # British Columbia (offline, from the Overture localities); a plain run keeps these rows
-        write([p for p in old if p[1] != "BC"] + bc_places())
+    if "--ca" in sys.argv:   # British Columbia and Quebec (offline, from the Overture localities); a plain run keeps these rows
+        write([p for p in old if p[1] not in ("BC", "QC")] + ca_places("BC") + ca_places("QC"))
         return
     r = requests.get(URL, headers=UA, timeout=120)
     r.raise_for_status()
@@ -135,7 +135,7 @@ def main() -> None:
         rank = (not row[ix["NAME"]].strip().endswith("CDP"), float(row[ix["ALAND"]] or 0))
         if key not in out or (key not in KEEP_FIRST and rank > out[key][0]):
             out[key] = (rank, [nm, row[ix["USPS"]], round(float(row[ix["INTPTLAT"]]), 3), round(float(row[ix["INTPTLONG"]]), 3)])
-    write([v[1] for v in out.values()] + [p for p in old if p[1] in ("MX", "BC", "IS")])
+    write([v[1] for v in out.values()] + [p for p in old if p[1] in ("MX", "BC", "QC", "IS")])
 
 
 if __name__ == "__main__":

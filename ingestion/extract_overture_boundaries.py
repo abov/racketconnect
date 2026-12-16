@@ -26,7 +26,7 @@ from extract_overture_places import BUCKET, latest_release, overture_connection
 from rawdir import raw_path
 
 SIMPLIFY_DEG = 0.001   # about 100 m; the US files are 1:500k
-COUNTRIES = {"MX": "", "CA": "and region = 'CA-BC'"}   # country -> extra filter: Canada is read for British Columbia only (the one Canadian region so far)
+COUNTRIES = {"MX": "", "CA": "and region in ('CA-BC', 'CA-QC')"}   # country -> extra filter: Canada is read for British Columbia and Quebec only (the Canadian regions so far)
 
 
 def main() -> None:
