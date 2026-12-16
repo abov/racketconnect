@@ -37,6 +37,9 @@ def wanted(tags: dict) -> bool:
             or bool(WALL_SPORT.search(tags.get("sport", ""))))
 
 
+QUERY = osm_pbf.Query(wanted, "center", ("leisure", "tennis", "sport"))   # extract_osm_all.py reads it with the others in one pass
+
+
 def to_row(el: dict, ts: str) -> dict:
     t = el.get("tags", {})
     c = el.get("center", {})
@@ -69,18 +72,18 @@ def merge_rows(old: list[dict], new: dict[tuple, dict], tiles, area: str, any_fa
     return [*kept, *new.values()]
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--area", choices=[*overpass.BBOXES, "metros", *overpass.STATE_AREAS], default="la")
     ap.add_argument("--out", default=raw_path("osm_walls.csv"))
     ap.add_argument("--force", action="store_true", help="no-op: walls have no freshness skip (same flags as the courts / parents extracts)")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
 
     area = "california" if args.area == "metros" else args.area
     tiles = (METROS if args.area == "metros" else overpass.area_tiles(args.area))   # the boxes this run covers (merge_rows)
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
     seen: dict[tuple, dict] = {}
-    for e in osm_pbf.area_elements(area, wanted, "center", keys=("leisure", "tennis", "sport")):
+    for e in osm_pbf.area_elements(area, *QUERY):
         row = to_row(e, ts)
         if in_tile(row, tiles) and overpass.keep(row["lat"], row["lon"], area):
             row["region"] = overpass.region_at(row["lat"], row["lon"])   # CA / NV from the border polygon (ADR 0014)

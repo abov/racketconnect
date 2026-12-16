@@ -52,6 +52,9 @@ def wanted(tags: dict) -> bool:
     return bool(SPORT_RE.search(tags.get("sport", ""))) and bool(keeps(tags))
 
 
+QUERY = osm_pbf.Query(wanted, "center", ("sport",))   # extract_osm_all.py reads it with the others in one pass
+
+
 def to_row(el: dict, ts: str) -> dict:
     t = el.get("tags", {})
     c = el.get("center", {})
@@ -70,20 +73,20 @@ def to_row(el: dict, ts: str) -> dict:
     }
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--area", choices=[*overpass.BBOXES, *overpass.STATE_AREAS], default="la")
     ap.add_argument("--out", default=None, help="default: data/raw/osm_courts.csv for California, osm_courts_<code>.csv for another state")
     ap.add_argument("--max-age-days", type=float, default=7, help="skip a state whose file was extracted fewer days ago (default 7; 0 = always extract)")
     ap.add_argument("--force", action="store_true", help="extract even when the file is fresh")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     args.out = args.out or raw_path(overpass.out_name("osm_courts", args.area))
     if args.area in overpass.STATE_AREAS and not args.force and overpass.is_fresh(args.out, args.max_age_days):
         return
 
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
     seen: dict[tuple, dict] = {}
-    for e in osm_pbf.area_elements(args.area, wanted, "center", keys=("sport",)):
+    for e in osm_pbf.area_elements(args.area, *QUERY):
         row = to_row(e, ts)
         if overpass.keep(row["lat"], row["lon"], args.area):   # drop other states / Mexico / ocean
             row["region"] = overpass.region_at(row["lat"], row["lon"])   # CA / NV from the border polygon (ADR 0014)

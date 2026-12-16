@@ -11,7 +11,7 @@ setup:            ## one-time: create venv and install deps
 	$(PY) -m venv .venv && .venv/bin/pip install -r requirements.txt || .venv/Scripts/pip install -r requirements.txt
 
 extract-osm:      ## one section of the extract: OSM courts + parents for ONE state (AREA=texas) from its Geofabrik PBF (data/raw/pbf/, re-downloaded after 7 days), filtered locally; a file extracted under 7 days ago is skipped, FORCE=1 re-extracts; `make extract` loops this over every state
-	$(PY) ingestion/extract_osm_courts.py --area $(AREA) $(if $(FORCE),--force) && $(PY) ingestion/extract_osm_parents.py --area $(AREA) $(if $(FORCE),--force)
+	$(PY) ingestion/extract_osm_all.py --area $(AREA) --kinds "courts parents" $(if $(FORCE),--force)
 
 extract-court-buildings: ## untagged pitches inside a mapped building (indoor INFERRED; not yet in `make extract`; reads the cached Geofabrik PBF, ~1 min a small state): AREA=oregon for one state, else every state
 	for a in $(or $(AREA),$(STATES)); do $(PY) ingestion/extract_osm_court_buildings.py --area $$a || exit 1; done

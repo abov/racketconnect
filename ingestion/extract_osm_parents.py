@@ -33,6 +33,9 @@ def wanted(tags: dict) -> bool:
     return "name" in tags and any(tags.get(k) in v.split("|") for k, v in KINDS)
 
 
+QUERY = osm_pbf.Query(wanted, "bounds", ("name",), "wr")   # extract_osm_all.py reads it with the others in one pass
+
+
 def kind_of(tags: dict) -> str:
     for k, _ in KINDS:
         if tags.get(k):
@@ -40,20 +43,20 @@ def kind_of(tags: dict) -> str:
     return "other"
 
 
-def main() -> None:
+def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--area", choices=[*overpass.BBOXES, *overpass.STATE_AREAS], default="la")
     ap.add_argument("--out", default=None, help="default: data/raw/osm_parents.csv for California, osm_parents_<code>.csv for another state")
     ap.add_argument("--max-age-days", type=float, default=7, help="skip a state whose file was extracted fewer days ago (default 7; 0 = always extract)")
     ap.add_argument("--force", action="store_true", help="extract even when the file is fresh")
-    args = ap.parse_args()
+    args = ap.parse_args(argv)
     args.out = args.out or raw_path(overpass.out_name("osm_parents", args.area))
     if args.area in overpass.STATE_AREAS and not args.force and overpass.is_fresh(args.out, args.max_age_days):
         return
 
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
     seen: dict[tuple, dict] = {}
-    for e in osm_pbf.area_elements(args.area, wanted, "bounds", keys=("name",), types="wr"):
+    for e in osm_pbf.area_elements(args.area, *QUERY):
         b = e["bounds"]
         lat, lon = (b["minlat"] + b["maxlat"]) / 2, (b["minlon"] + b["maxlon"]) / 2
         if not overpass.keep(lat, lon, args.area):

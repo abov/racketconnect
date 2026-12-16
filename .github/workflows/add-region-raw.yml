@@ -2,7 +2,8 @@ name: add-region-raw
 run-name: add-region-raw ${{ inputs.region }}   # ci/region_queue.py matches runs to queue entries by this title
 # By hand: refresh ONE region's raw data in the `raw-data` release, from the current release, so export-venues can build it:
 # Overture places + addresses, a Census border when the OSM one is missing, and the OSM courts, parents and walls (the region's
-# Geofabrik PBF filtered locally, ingestion/osm_pbf.py; no Overpass). For when the extract was not pushed from a local checkout
+# Geofabrik PBF filtered locally in one read for all three, ingestion/extract_osm_all.py; the PBF is cached a week, so a rerun skips
+# the download; no Overpass). For when the extract was not pushed from a local checkout
 # (cloud sessions cannot upload release assets; Actions can). Then (geocode) builds the warehouse and reverse-geocodes the
 # region's blank pins (Nominatim, 1 req/s, cached in transform/seeds/nominatim_addresses.csv) and opens or updates ONE PR per
 # region (branch raw/geocode-<code>; a rerun adds to it). Uses the built-in token (or EXPORT_PR_TOKEN for the PR, as export-venues).
@@ -92,6 +93,16 @@ jobs:
         run: |
           python ingestion/extract_overture_places.py --region "$REGION"
           python ingestion/extract_overture_addresses.py --region "$REGION"
+      # The region's Geofabrik PBF, kept a week (osm_pbf.ensure re-downloads one older than 7 days), so a rerun skips the download.
+      - id: pbfkey
+        if: inputs.osm
+        run: echo "key=pbf-$(echo "$REGION" | tr '[:upper:]' '[:lower:]')-$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
+      - id: pbfcache
+        if: inputs.osm
+        uses: actions/cache/restore@v4
+        with:
+          path: data/raw/pbf/*.osm.pbf
+          key: ${{ steps.pbfkey.outputs.key }}
       - name: OSM courts, parents and walls for the region
         id: osm
         if: inputs.osm
@@ -100,15 +111,22 @@ jobs:
           OSM_KINDS: ${{ inputs.osm_kinds }}
         run: |
           area=$(python -c "import json,os; print(json.load(open('ingestion/regions.json'))['regions'][os.environ['REGION']]['name'])")
-          code=$(echo "$REGION" | tr '[:upper:]' '[:lower:]')
-          incomplete=""
-          # Each extract on its own, 2 tries (a failed PBF download is the likely cause); files are written whole or not at all.
           for kind in $OSM_KINDS; do
             case "$kind" in courts|parents|walls) ;; *) echo "::error::unknown osm_kinds entry: $kind"; exit 1 ;; esac
-            python ingestion/extract_osm_$kind.py --area "$area" --force || python ingestion/extract_osm_$kind.py --area "$area" --force || incomplete="$incomplete $kind"
           done
-          echo "incomplete=${incomplete# }" >> "$GITHUB_OUTPUT"
-          [ -z "$incomplete" ] || echo "::warning::OSM extracts failed:$incomplete (not pushed; rerun with overture off)"
+          incomplete=""
+          # All kinds in one read of the PBF (extract_osm_all.py), 2 tries (a failed PBF download is the likely cause); files are
+          # written whole or not at all.
+          python ingestion/extract_osm_all.py --area "$area" --kinds "$OSM_KINDS" --force \
+            || python ingestion/extract_osm_all.py --area "$area" --kinds "$OSM_KINDS" --force || incomplete="$OSM_KINDS"
+          echo "incomplete=${incomplete}" >> "$GITHUB_OUTPUT"
+          if ls data/raw/pbf/*.osm.pbf >/dev/null 2>&1; then echo "pbf=1" >> "$GITHUB_OUTPUT"; fi   # for the cache save below
+          [ -z "$incomplete" ] || echo "::warning::OSM extracts failed: $incomplete (not pushed; rerun with overture off)"
+      - if: always() && steps.osm.outputs.pbf == '1' && steps.pbfcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: data/raw/pbf/*.osm.pbf
+          key: ${{ steps.pbfkey.outputs.key }}
       - name: Push the changed files to the raw-data release
         if: ${{ always() }}   # also after an OSM failure or step timeout (a timeout skipped `!cancelled()`, run 49626215328): extracts write only complete files
         run: python ingestion/push_data_bundle.py --push   # refuses a >10% shrink per file; incomplete OSM files were removed above
@@ -158,4 +176,4 @@ jobs:
           [ -n "$PR_TOKEN" ] || gh workflow run ci.yml --ref "$branch"
       - name: Fail when an OSM extract stayed incomplete
         if: steps.osm.outputs.incomplete != ''
-        run: echo "::error::OSM extracts failed after 2 tries:${{ steps.osm.outputs.incomplete }}. Finished files were pushed; rerun with overture off." && exit 1
+        run: echo "::error::OSM extracts failed after 2 tries: ${{ steps.osm.outputs.incomplete }}. Finished files were pushed; rerun with overture off." && exit 1
