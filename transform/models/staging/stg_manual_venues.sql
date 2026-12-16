@@ -9,7 +9,7 @@ select
     cast(lat as double)                                       as lat,
     cast(lon as double)                                       as lon,
     nullif(trim(location_precision), '')                      as location_precision,
-    nullif(trim(website), '')                                 as website,
+    {{ clean_website('website') }}                            as website,
     lower(trim(surface_type))                                 as surface_type,
     lower(trim(setting))                                      as setting,
     nullif(trim(offerings), '')                               as offerings,

@@ -10,7 +10,7 @@ select
     cast(lat as double)                                       as lat,
     cast(lon as double)                                       as lon,
     cast(confidence as double)                                as confidence,
-    nullif(trim(website), '')                                 as website,
+    {{ clean_website('website') }}                            as website,
     nullif(trim(phone), '')                                   as phone,
     nullif(trim(address), '')                                 as address_line,
     nullif(trim(city), '')                                    as city,
