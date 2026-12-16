@@ -54,6 +54,18 @@ def main():
     nocheck = pr(40)
     nocheck["statusCheckRollup"] = []
     assert "#40" in w.build_digest([nocheck], chain, NOW)[0].split("## Touched")[0]
+
+    # files_by_commit: a squash commit with a "(#N)" subject is found by number; one without (#1438) only by its SHA
+    log = ("\x01" + "a" * 40 + " Fix a (#7)\n\nci/x.py\n\n"
+           "\x01" + "b" * 40 + " Trim wall extract query to exact tags\n\ningestion/y.py\n")
+    real_run = w.subprocess.run
+    w.subprocess.run = lambda *a, **k: type("R", (), {"returncode": 0, "stdout": log, "stderr": ""})()
+    try:
+        files = w.files_by_commit(NOW)
+    finally:
+        w.subprocess.run = real_run
+    assert files[7] == [{"path": "ci/x.py"}] and files["a" * 40] == files[7]
+    assert files["b" * 40] == [{"path": "ingestion/y.py"}] and 1438 not in files
     print("weekly audit tests passed")
 
 

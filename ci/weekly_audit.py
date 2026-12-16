@@ -100,25 +100,29 @@ def build_digest(merged, chain_prs, now):
     out += [line(p) for p in sample] or ["- none"]
     unknown = [p for p in week if p.get("filesKnown") is False]
     if unknown:
-        out += ["", f"Files not found in the git history for {len(unknown)} PR(s) (not squash-merged?): " + ", ".join(f"#{p['number']}" for p in unknown)]
+        out += ["", f"Files not found in the git history for {len(unknown)} PR(s) (merge commit not on origin/main in the window): " + ", ".join(f"#{p['number']}" for p in unknown)]
     out += ["", "_Rule-based digest (no model). The second-model re-check from ADR 0019 is not built._"]
     return "\n".join(out), alert
 
 
-def files_by_pr(now):
-    """PR number -> changed paths, read from squash-merge commits on origin/main (the API times out on 100+ PRs with files).
-    Needs history for the window: the workflow fetches `--shallow-since`."""
+def files_by_commit(now):
+    """Commit SHA and PR number -> changed paths, read from the commits on origin/main (the API times out on 100+ PRs with files).
+    A commit is keyed by its SHA (matches a PR's merge commit, whatever its subject) and, when the subject ends in "(#N)",
+    by N too. Needs history for the window: the workflow fetches `--shallow-since`."""
     since = (now - timedelta(days=WINDOW_DAYS + 1)).strftime("%Y-%m-%d")
-    out = subprocess.run(["git", "log", "origin/main", f"--since={since}", "--name-only", "--format=%x01%s"],
+    out = subprocess.run(["git", "log", "origin/main", f"--since={since}", "--name-only", "--format=%x01%H %s"],
                          capture_output=True, text=True, timeout=120, cwd=ROOT)
     if out.returncode:
         raise RuntimeError(f"git log failed: {out.stderr.strip()[:200]}")
     files = {}
     for block in out.stdout.split("\x01")[1:]:
-        subject, *paths = block.strip().splitlines()
+        head, *paths = block.strip().splitlines()
+        sha, _, subject = head.partition(" ")
+        changed = [{"path": x} for x in paths if x]
+        files[sha] = changed
         m = re.search(r"\(#(\d+)\)$", subject)
         if m:
-            files[int(m.group(1))] = [{"path": x} for x in paths if x]
+            files[int(m.group(1))] = changed
     return files
 
 
@@ -128,12 +132,14 @@ def merged_prs(now):
     for d in range(WINDOW_DAYS + 1):
         day = (now - timedelta(days=d)).strftime("%Y-%m-%d")
         for p in json.loads(run_gh(["pr", "list", "--state", "merged", "--search", f"merged:{day}", "--limit", "100",
-                                    "--json", "number,title,mergedAt,headRefName,statusCheckRollup"])):
+                                    "--json", "number,title,mergedAt,headRefName,statusCheckRollup,mergeCommit"])):
             prs[p["number"]] = p
-    files = files_by_pr(now)
+    files = files_by_commit(now)
     for n, p in prs.items():
-        p["files"] = files.get(n, [])
-        p["filesKnown"] = n in files
+        # Squash subjects normally end in "(#N)", but a merge made without that suffix (#1438) still has its commit SHA.
+        key = n if n in files else (p.get("mergeCommit") or {}).get("oid")
+        p["files"] = files.get(key, [])
+        p["filesKnown"] = key in files
     return list(prs.values())
 
 
