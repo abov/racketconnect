@@ -416,7 +416,7 @@ Picked because earlier BC passes covered Fraser Valley venues only (2026-11-26) 
 
 ## British Columbia: Prince George (2026-12-15, first pass)
 Picked because the Northern BC venue pass (2026-11-26) logged venues and leads only. Searches: PG pickleball, PG badminton, PG squash/table tennis/racquetball, PG indoor winter pickleball, PG Racket Sports Society. Read: the PG Tennis and Pickleball Club page on secure.pickleballcanada.org.
-- **Added:** group Prince George Tennis and Pickleball Club (pgtennis.ca; season April to October).
+- **Added:** group Prince George Tennis and Pickleball Club (pgtennisandpickleball.ca; season April to October).
 - **Leads:** `bc-pg-racket-sports-society` (badminton, squash, table tennis at the Northern Sport Centre; only 2023-24 schedules found).
 - **Empty:** no 2027 tournament; city winter community-association guide (2026/27 edition not found); no racquetball club (courts lost with the Triad centre, per press).
 - **Recheck next cycle:** princegeorge.ca winter recreation guide 2026/27, Engage Sport North racket programs, pgtennis.ca events (spring 2027).
