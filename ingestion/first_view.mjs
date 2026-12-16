@@ -13,8 +13,8 @@ import crypto from "node:crypto";
 import {createRequire} from "node:module";
 import {fileURLToPath, pathToFileURL} from "node:url";
 
-const VERSION = "6.21.0";
-const SHA384 = "0mROTygmXBsjcEHPDU7sg8K74MmMmhi1kMCSyktJzg6fV8pl821FasFELhWg17ya";
+const VERSION = "6.22.0";
+const SHA384 = "O69Ce0WCbY1QQufbXIVgbbeMTNkKPn3O4p9/NorTFtTgTXuRW4rZxC6me0lX1xEa";
 const ZOOMS = [0, 1, 2, 3, 4];
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const arg = (k, d) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : d; };
