@@ -40,6 +40,18 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Offline test
         run: python ci/test_refresh_checks.py
+      # raw-data release cache (same key as eval-match.yml; ~90 REST calls saved per run, cloud_bootstrap reuses unchanged assets)
+      - id: rawkey
+        run: |
+          key=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/raw-data" --jq '[.assets[] | [.id, .name]]' | sha256sum | cut -c1-16) || key=unknown
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+          echo "RAW_DATA_RELEASE_DIR=$RUNNER_TEMP/raw-data-release" >> "$GITHUB_ENV"
+      - id: rawcache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/raw-data-release
+          key: raw-data-${{ steps.rawkey.outputs.key }}
+          restore-keys: raw-data-
       - name: Check out the open tournament cycle PR
         id: cycle
         run: |
@@ -56,6 +68,12 @@ jobs:
           fi
       - name: Unpack the raw data and build the warehouse
         run: python ingestion/cloud_bootstrap.py   # downloads the raw-data release with the built-in token
+      # Save right after the download, not at job end: a later failing step (e.g. a refused export) must not lose the cache.
+      - if: steps.rawcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/raw-data-release
+          key: raw-data-${{ steps.rawkey.outputs.key }}
       - name: Run the checks
         env:
           CYCLE_BASE: ${{ steps.cycle.outputs.base }}

@@ -116,3 +116,28 @@ Owner ask (2026-12-15): more US cities not yet searched. Public pages only; 8 st
 - **Eugene:** not found. Searches turned up only pickleball and tennis venues. Nearest padel is Portland (Foundry Padel) and Bend, outside this pass.
 - **Adds:** pin The Pad Tucson (300 S Toole Ave, address-level geocode). Leads: The Heights MN, Olympus Padel, Rally for Serve, Padel Alley.
 - **Not done:** Nominatim was unreachable once before a retry worked; no other geocoder used.
+
+## Massachusetts (2026-12-16, stage 2: padel, Pop Tennis, Beach Tennis, coming soon)
+Searches: MA pop tennis, MA beach tennis, MA padel/pickleball opening 2027. Official pages read: openplayppc.com, ballers-us.com (Boston Seaport), mouratogloupadel.com (Malden); bostonbeachtennis.com returned HTTP 500.
+- **Pinned:** Ballers Boston Seaport (3 outdoor padel, 5 outdoor pickleball, seasonal, public booking); Open Play Pickleball & Padel, Hopkinton (Opening soon: 8 padel, 11 pickleball; merges with the Overture "under construction" place).
+- **Leads:** `ma-m-padel-malden` (club page says open daily, but booking is an enquiry form and a directory says not open yet), `ma-boston-beach-tennis-westborough` (directory only).
+- **Empty:** Pop Tennis (no MA court or club page found); Beach Tennis beyond the Westborough lead (Cape Cod "Beach & Tennis" clubs are tennis/pickleball member clubs, not beach tennis).
+- **Recheck:** M Padel Malden and Open Play Hopkinton opening (January 2027), bostonbeachtennis.com.
+## Missouri (2026-12-16, stage 2 other sports and coming soon)
+- **Padel:** Padel + Pickle Club Olivette (#1683) is the only MO padel club found; the KC-area clubs (Overland Park Racquet Club, La Casa del Padel, Padel KC) are in Kansas. Privé Padel's St. Louis plans (Sophisticated St. Louis, Dec 2025) name no site: recheck.
+- **Squash:** Missouri Athletic Club pins (#1692); the Racquet Club of St. Louis hosts the SDA Super Series Finals (#1703).
+- **Pop Tennis, Beach Tennis:** searched, none found (logged in `ci/parity_logged_empty.csv`).
+- **Coming soon:** Lee's Summit Indoor Sports Complex (20 pickleball courts, city pages, late fall 2027) pinned as "Opening soon". Special Olympics Missouri's Back Nine (Jefferson City, pickleball, fall 2027, press only) is a lead in `venue_leads.csv`. Lee's Summit Longview Pickleball Complex shows only as a facility link (no project dates).
+## Louisiana (2026-12-16, stage 2: padel)
+Searches: padel New Orleans; padel Baton Rouge; padel Lafayette/Shreveport; Pickle N Pins official site; New Orleans Padel Club opening. Both clubs' own pages read 2026-12-16 and pinned.
+- **Pickle N Pins, Metairie**: pinned 2026-12-16 (`pickle-n-pins-metairie`, Padel + Pickleball, indoor, public). Own site read: indoor padel and pickleball, booking at book.picklenpins.com, hours Su-Th 9-22, Fr-Sa 9-01; no court counts on the site, so none shown (directories said 2 or 4 padel).
+- **New Orleans Padel Club, Lower Garden District**: pinned 2026-12-16 (`new-orleans-padel-club`). Own site (neworleanspadelclub.com) says "NOW OPEN": 421 1st St, four outdoor padel courts, daily 7-23, Playtomic booking; no pickleball mentioned. Pin approximate at First St / Tchoupitoulas.
+- **Empty:** Baton Rouge, Lafayette, Shreveport/Bossier: no padel club found; padeldir lists tennis centers (LTA Siegen Lane, Querbes, Independence Park) with 0-1 "padel" courts, which look like tennis or pickleball mislabelled.
+- **Not done:** Pop Tennis, Beach Tennis and Squash in LA (parity shows no pins) are still to search.
+## Wyoming other sports (2026-12-16, stage 2 gap 4)
+Three web searches (padel in Wyoming; badminton open gym in Cheyenne, Casper and Laramie; Wyoming courts opening 2027) plus the official rec pages read for the WY social pass (Casper Rec Center, Teton County open gym).
+- **Padel:** none. padeldir.com lists the UW Indoor Tennis Complex and a Laramie "Tennis Courts" entry as padel, calls them outdoor, and no UW page confirms padel: not pinned.
+- **Pop tennis, beach tennis, badminton:** none found. Teton County's Red Ball Tennis open gym is starter tennis, not pop tennis.
+- **Squash:** UW Half Acre squash court is a hand-added venue (#1682); no other squash court found.
+- **Coming soon:** none confirmed by an owner or city page. A ConstructConnect bid listing for a 4-court indoor pickleball facility (Cody area) and a Greybull multipurpose court project have no date or official page: recheck the Cody and Greybull town pages.
+- Padel, pop tennis, beach tennis and badminton logged empty in `ci/parity_logged_empty.csv`.
