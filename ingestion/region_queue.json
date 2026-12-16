@@ -6,6 +6,14 @@
     {"region": "NY", "since": "2026-12-16", "overture": false, "osm": true, "geocode": true},
     {"region": "MT", "since": "2026-12-16", "overture": true, "osm": true, "geocode": true},
     {"region": "SD", "since": "2026-12-16", "overture": true, "osm": true, "geocode": true},
-    {"region": "ND", "since": "2026-12-16", "overture": true, "osm": true, "geocode": true}
+    {"region": "ND", "since": "2026-12-16", "overture": true, "osm": true, "geocode": true},
+    {"region": "LA", "since": "2026-12-16", "overture": false, "osm": false, "geocode": true},
+    {"region": "MO", "since": "2026-12-16", "overture": true, "osm": true, "geocode": true},
+    {"region": "AR", "since": "2026-12-16", "overture": true, "osm": true, "geocode": true},
+    {"region": "KS", "since": "2026-12-16", "overture": true, "osm": true, "geocode": true},
+    {"region": "NE", "since": "2026-12-16", "overture": true, "osm": true, "geocode": true},
+    {"region": "OK", "since": "2026-12-16", "overture": true, "osm": true, "geocode": true},
+    {"region": "GL", "since": "2026-12-16", "overture": true, "osm": true, "geocode": true},
+    {"region": "IS", "since": "2026-12-16", "overture": true, "osm": true, "geocode": true}
   ]
 }
