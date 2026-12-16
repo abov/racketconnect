@@ -29,3 +29,12 @@ GoatCounter event names are unchanged. Steps are now step 1 (the goals) and step
 
 ## Later map ideas (not built)
 Who's playing filter; level filter and free-to-watch flag on watch events; Opening soon filter; list view for watch and join; sourced yearly participation figures.
+
+## Note 2026-12-16 (later): find people and join in widen instead; numbers match the map
+Owner-approved phone walk (390x844, Fresno and Los Angeles). Changes to the zero rule above and to the count (start page only; `app/index.html` unchanged):
+- Find people and Join in (every `lead=games` pick) no longer fall back to one far venue. With nothing in range the link keeps every key (sport, offer, lead, open, date) and widens to the map's next distance with anything in it (up to 50 mi), then drops `mi`: "None within 25 miles. Show all 175 pickleball places to join in"; find people: "No tennis groups within 25 miles. Partner apps and the nearest groups" (partner apps are not tied to a place). Rules in `Scope.zeroRule` / `widen` / `zeroParams`, tested in `ci/test_scope.py`.
+- Courts, lessons and walls still open the closest place, and that link now keeps the filters (offer, on, sport); only `mi`, `near` and `q` go.
+- The button's number and noun are what the map's "Your picks" line shows for the link: Watch counts tournaments only, by the picked day ("Show 7 tournaments"); Join in counts places ("Show 16 places to join in"), with the map's league-to-venue link mirrored. Series alone in range: no number.
+- The distance in force shows under the place ("Within 25 mi of you · change"); a 50 mi chip is added (the map already reads `mi=50`).
+- "Most places to play" leaves out hitting-wall sports (`ws`) as well as sports played on another sport's court. Panel rows are 40 px tall, not 44: at 44 screen 1 no longer fits 390x844 without scrolling.
+

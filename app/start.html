@@ -47,28 +47,28 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
   .back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; }
   .brand { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; font-size: 17px; color: var(--text); text-decoration: none; margin-right: auto; }
   .skip { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-  main { flex: 1; padding: 0 16px 16px; }
-  .head { padding: 8px 4px 0; text-align: center; }
+  main { flex: 1; padding: 0 16px 8px; }
+  .head { padding: 2px 4px 0; text-align: center; }
   h1 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -.3px; }
   .sub { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
-  .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 8px; }
   .act { text-align: left; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; gap: 2px; min-height: 104px; }
   .act:hover { border-color: var(--accent); }
   .act svg { width: 22px; height: 22px; fill: none; stroke-width: 2; flex: none; }
   .act b { font-size: 16px; line-height: 1.25; }
   .act small { font-size: 13px; line-height: 1.3; color: var(--muted); }
   .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
-  .panel { border-radius: 12px; border: 1px solid var(--line); background: var(--panel); padding: 8px 4px 4px; min-height: 160px; }
+  .panel { border-radius: 12px; border: 1px solid var(--line); background: var(--panel); padding: 6px 4px 2px; }
   .panel h2 { margin: 0 8px 2px; font-size: 13px; font-weight: 800; }
   .panel ol { list-style: none; margin: 0; padding: 0; }
-  .panel button { width: 100%; min-height: 26px; padding: 0 8px; border: none; border-radius: 6px; background: none; display: flex; align-items: center; gap: 6px; font-size: 13px; text-align: left; }
+  .panel button { width: 100%; min-height: 40px; padding: 0 8px; border: none; border-radius: 6px; background: none; display: flex; align-items: center; gap: 6px; font-size: 13px; text-align: left; }
   .panel button:hover, .panel button:focus-visible { background: var(--tint); }
   .panel .rk { width: 10px; color: var(--muted); flex: none; }
   .panel .up { width: 10px; color: var(--ok); font-weight: 800; flex: none; }
   .panel .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .panel .ct { color: var(--muted); font-variant-numeric: tabular-nums; }
-  .pnote { margin: 6px 4px 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
-  .quiet { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 4px; font-size: 15px; font-weight: 700; text-decoration: none; }
+  .pnote { margin: 4px 4px 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  .quiet { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 15px; font-weight: 700; text-decoration: none; }
   details.fold { border-top: 1px solid var(--soft); }
   details.fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 4px; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
   details.fold > summary::-webkit-details-marker { display: none; }
@@ -100,7 +100,8 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
   .sugg button:hover, .sugg button:focus-visible { background: var(--tint); }
   .sugg small { font-size: 13px; color: var(--muted); white-space: nowrap; }
   .dist { display: flex; gap: 8px; margin-top: 8px; }
-  .dist .chip { flex: 1; justify-content: center; }
+  .dist .chip, .dist .chip[aria-pressed=true] { flex: 1; justify-content: center; padding: 0 4px; }
+  .miline { margin: 0; }
   .switches { border-radius: 12px; border: 1px solid var(--line); overflow: hidden; margin-top: 12px; }
   .row { width: 100%; min-height: 54px; padding: 6px 14px; border: none; border-top: 1px solid var(--soft); background: var(--panel); display: flex; align-items: center; gap: 12px; text-align: left; }
   .row:first-child { border-top: none; }
@@ -159,7 +160,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
         <section class="panel" aria-labelledby="topH"><h2 id="topH">Most places to play</h2><ol id="topList"></ol></section>
         <section class="panel" aria-labelledby="riseH"><h2 id="riseH">On the rise</h2><ol id="riseList"></ol></section>
       </div>
-      <p class="pnote">Counts are places on our map. "On the rise" is how our sports list labels them, not measured growth.</p>
+      <p class="pnote">Counts are places with courts for that sport on our map. "On the rise" is how our sports list labels them, not measured growth.</p>
       <a class="quiet" id="skip1" href="./#all">Just show me the map</a>
       <details class="fold" id="moreWays">
         <summary>More <span>walls, lessons, court sizes, vacations, all sports</span></summary>
@@ -212,6 +213,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
         <ul class="sugg" id="sugg" hidden></ul>
         <p class="note" id="locNote" aria-live="polite">Your location only centers the map. It is never stored or sent anywhere.</p>
         <p class="note" id="wqNote" aria-live="polite"></p>
+        <p class="note miline" id="miLine" hidden><span id="miTxt"></span> · <button type="button" class="link" id="miChange" aria-controls="moreOpts">change</button></p>
       </div>
 
       <div class="blk" data-f="date">
@@ -230,7 +232,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
         <div class="blk" data-f="where" data-more>
           <p class="q" id="distQ" style="margin-top:4px">How far will you go?</p>
           <div class="dist" role="group" aria-labelledby="distQ">
-            <button type="button" class="chip" data-mi="5" aria-pressed="false">5 mi</button><button type="button" class="chip" data-mi="10" aria-pressed="false">10 mi</button><button type="button" class="chip" data-mi="25" aria-pressed="false">25 mi</button><button type="button" class="chip" data-mi="0" aria-pressed="true">Any</button>
+            <button type="button" class="chip" data-mi="5" aria-pressed="false">5 mi</button><button type="button" class="chip" data-mi="10" aria-pressed="false">10 mi</button><button type="button" class="chip" data-mi="25" aria-pressed="false">25 mi</button><button type="button" class="chip" data-mi="50" aria-pressed="false">50 mi</button><button type="button" class="chip" data-mi="0" aria-pressed="true">Any</button>
           </div>
           <p class="note" id="distNote" hidden>The distance limit needs your location or a city or ZIP.</p>
         </div>
@@ -283,7 +285,7 @@ const FROM = location.hash === "#first" ? "first-visit" : location.hash === "#ch
 const KINDS = Scope.JOIN_KINDS;
 const oldKinds = (Array.isArray(saved.kd) ? saved.kd : []).map(k => k in KINDS ? k : Object.keys(KINDS).find(g => typeof k === "string" && k.length === 1 && KINDS[g].offer.includes(k))).filter(Boolean);   // ADR 0051 saved offer letters
 const A = {sc: FROM === "change" && Scope.find(oldScope) ? Scope.find(oldScope).id : "",   // the saved pick comes back only for "Change my answers"; sport, place, day and distance always do
-  s: Array.isArray(saved.s) ? saved.s.filter(x => typeof x === "string") : [], loc: false, q: typeof saved.q === "string" ? saved.q : "", mi: [5, 10, 25].includes(saved.mi) ? saved.mi : 0, ms: [5, 10, 25].includes(saved.mi) || (saved.mi === 0 && saved.ms === true), d: savedDay(saved.d),   // ms: the visitor chose a distance, "Any" included; an older saved `mi: 0` without it counts as not chosen
+  s: Array.isArray(saved.s) ? saved.s.filter(x => typeof x === "string") : [], loc: false, q: typeof saved.q === "string" ? saved.q : "", mi: Scope.MI_STEPS.includes(saved.mi) ? saved.mi : 0, ms: Scope.MI_STEPS.includes(saved.mi) || (saved.mi === 0 && saved.ms === true), d: savedDay(saved.d),   // ms: the visitor chose a distance, "Any" included; an older saved `mi: 0` without it counts as not chosen
   kd: new Set(oldKinds), st: ["indoor", "outdoor"].includes(saved.st) ? saved.st : "", sf: ["hard", "clay", "grass", "sand"].includes(saved.sf) ? saved.sf : "", lit: !!saved.lit, fr: !!saved.fr};
 const save = () => store.set({sc: A.sc, s: A.s, q: A.q, mi: A.mi, ms: A.ms, d: A.d, kd: [...A.kd], st: A.st, sf: A.sf, lit: A.lit, fr: A.fr});
 let view = null;   // null | {k:"sports", only?} | {k:"closest", sport}: the sports list (or one sport of it) and "closest venue"
@@ -341,7 +343,7 @@ function trackEnd(how, intent) {   // how: "show-on-map", "closest-venue", "lear
 }
 
 // ---------- the map link: Scope.params(the pick) + the filters that fit it, same hash keys as writeHash/readHash in index.html ----------
-function link() {
+function linkParams() {
   const sc = scopeNow(), p = new URLSearchParams(Scope.params(sc) || {}), on = [];
   if (has("sport") && !wall()) { if (A.s.length) p.set("sport", A.s.join("|")); }   // no tier filter: the start page never narrows by the inferred tier (ADR 0051, 2026-12-12)
   if (has("kind") && A.kd.size) p.set("offer", kindOffer());   // the picked kinds' offer letters win over the scope's
@@ -355,19 +357,25 @@ function link() {
   if (has("lit") && A.lit) on.push("lit");
   if (has("free") && A.fr) on.push("free");
   if (on.length) p.set("on", on.join(","));
+  return p;
+}
+function href(p) {
   if (!p.toString()) return "./#all";   // always a hash, so index.html never sends the visitor back here
   p.set("from", "start");   // the map opens its simpler results view (ADR 0045 phase 3); the map never writes this key back, so shared links look as before
   return "./#" + p;
 }
+const link = () => href(linkParams());
 
-// ---------- live count: a preview from the same data; the map applies the real filters (it does not preview surface or the day) ----------
+// ---------- live count: a preview from the same data; the map applies the real filters (it does not preview surface, or the day outside Watch) ----------
+// The number is what the map's "Your picks" line will say for the same link: tournaments in Watch (the map counts events only, by the picked day), places elsewhere.
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const distKm = (p, c) => Math.hypot((p.x - c.lng) * Math.cos(c.lat * Math.PI / 180) * 111.32, (p.y - c.lat) * 110.57);
 const SERIES = {O: ["open_play", "match_play"], D: ["open_play"], E: ["league"], S: ["social_night", "meetup", "mixer", "club_night"]};   // social series kinds per offer letter
-function matcher(limit) {   // the filters the count applies; limit false = the same ones without the distance
+const ZONE = (() => { try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch { return ""; } })();
+function matcher(mi = miNow()) {   // the filters the count applies, within `mi` miles of the place (0 = any distance)
   const f = filters(), solo = wall(), prm = mp();
   const names = f.includes("sport") && A.s.length && !solo ? new Set(A.s) : null;
-  const mi = miNow(), c = limit && f.includes("where") && mi ? radius() : null, near = p => !c || distKm(p, c) <= mi * 1.609344;   // as inRadius on the map
+  const c = f.includes("where") && mi ? radius() : null, near = p => !c || distKm(p, c) <= mi * 1.609344;   // as inRadius on the map
   const sOk = n => !names || names.has(n);
   const idx = names ? new Set(sports.map((s, i) => names.has(s.n) ? i : -1)) : null;
   const of = new Set(f.includes("kind") && A.kd.size ? kindOffer() : prm.offer || "");
@@ -376,48 +384,65 @@ function matcher(limit) {   // the filters the count applies; limit false = the 
     && !(lit && !(v.f & 1)) && !(fee && !(v.f & 4)) && !(st && !v.p.some(p => (!idx || idx.has(p[0])) && (p[2] & (st === "indoor" ? 1 : 2))));
   return {names, sOk, near, of, prm, vOk, narrowed: !!(lit || fee || st || (f.includes("kind") && A.kd.size))};
 }
-function count(limit = true) {
+// {n, any}: n = what the map's picks line counts; any = n plus the series the lead=games picks list first (ADR 0048), so "nothing here" means nothing at all.
+function count(mi = miNow()) {
   if (!D) return null;
-  const {names, sOk, near, of, prm, vOk} = matcher(limit), m = mode();
-  if (m === "trips") return (D.vacations || []).filter(t => (!names || t.sp.some(x => names.has(x))) && near(t)).length;
-  if (m === "watch") {
-    const t = today();
-    return (D.events || []).filter(e => (!e.e || e.e >= t) && sOk(e.sp) && near(e)).length + (D.social || []).filter(s => (!s.ll || s.ll >= t) && sOk(s.sp) && near(s)).length;
+  const {names, sOk, near, of, prm, vOk} = matcher(mi), m = mode();
+  if (m === "trips") { const n = (D.vacations || []).filter(t => (!names || t.sp.some(x => names.has(x))) && near(t)).length; return {n, any: n}; }
+  if (m === "watch") {   // as eventsFiltered on the map: upcoming, the sport, the picked day on the event's own calendar (no dates listed = stays), the distance
+    const t = today(), now = new Date(), pick = dayOn() ? DatePick.dayOnly(DatePick.parse(DatePick.serialize(DatePick.dayOnly(A.d)), now, ZONE), now, ZONE) : null;
+    const n = (D.events || []).filter(e => (!e.e || e.e >= t) && sOk(e.sp) && (!pick || DatePick.eventStatus(e, pick, ZONE, now) !== "no") && near(e)).length;
+    return {n, any: n};
   }
-  let n = 0;
+  let n = 0, any = 0;
   for (const v of venues) if (vOk(v) && near(v)) n++;
-  if (prm.lead === "games") {   // the map lists series and leagues first (ADR 0048), then the venues counted above
+  if (prm.lead === "games") {
     const ks = new Set([...of].flatMap(k => SERIES[k] || [])), t = today();
-    n += (D.social || []).filter(s => (!s.ll || s.ll >= t) && ks.has(s.k) && sOk(s.sp) && near(s)).length;
+    any = (D.social || []).filter(s => (!s.ll || s.ll >= t) && ks.has(s.k) && sOk(s.sp) && near(s)).length;
   }
-  return n;
+  return {n, any: n + any};
 }
-// Zero within the distance limit (ADR 0058 note 2026-12-16, owner: "when the count is zero, show the closest place instead"): never a dead "Show 0" link.
-// {k:"venue"}: the closest named, non-members place that passes the same filters, at any distance, straight-line from the place centre (venue counts only);
-// {k:"all", n}: matches exist but the map has no "open this event" key (events, vacations, series), so the link drops `mi`; {k:"none"}: nothing matches anywhere.
-function zeroCase(n) {
-  if (n !== 0 || view) return null;
-  const c = has("where") && miNow() ? radius() : null;
+// As linkLeagueSeries on the map: a current league series whose own point is a venue pin marks the venue within 25 m of it as offering leagues (E), so both pages count the same places.
+function linkLeagues() {
+  const t = today(), rad = Math.PI / 180;
+  for (const s of D.social || []) {
+    if (s.k !== "league" || (s.ll && s.ll < t) || !/^venue\b/.test(s.pr || "")) continue;
+    for (const v of venues) {
+      if (Math.abs(v.y - s.y) > 0.0005 || Math.abs(v.x - s.x) > 0.0005 || (v.o || "").includes("E")) continue;
+      const dy = (v.y - s.y) * 111320, dx = (v.x - s.x) * 111320 * Math.cos(s.y * rad);
+      if (dx * dx + dy * dy <= 625) v.o = (v.o || "") + "E";
+    }
+  }
+}
+const exact = () => !dayOn() || mode() === "watch";   // a picked day is previewed for Watch only; elsewhere the number is dropped
+// Zero within the distance limit (ADR 0058 notes 2026-12-16): never a dead "Show 0" link. Scope.zeroRule picks the fallback:
+// {k:"wide", mi, n} (find people, join in): the next wider distance with anything in it (50 mi, then no limit), every filter kept; never one far venue;
+// {k:"venue"} (courts, lessons, walls): the closest named, non-members place that passes the same filters, at any distance, straight-line from the place centre; its link keeps the filters;
+// {k:"all", n} (watch, vacations): the map has no "open this event" key, so the link drops `mi`; {k:"none"}: nothing matches anywhere.
+function zeroCase(c0) {
+  if (!c0 || c0.any !== 0 || view) return null;
+  const c = has("where") && miNow() ? radius() : null, rule = Scope.zeroRule(scopeNow());
   if (!c) return {k: "none"};
-  if (mode() === "play") {
-    const {vOk} = matcher(false); let best = null, bd = Infinity;
+  if (rule === "widen") { const w = Scope.widen(miNow(), m => count(m).any); return w ? {k: "wide", mi: w.mi, n: count(w.mi).n} : {k: "none"}; }
+  if (rule === "venue") {
+    const {vOk} = matcher(0); let best = null, bd = Infinity;
     for (const v of venues) {
       if (!v.n || v.q === "u" || (v.f & 8) || !vOk(v)) continue;
       const d = distKm(v, c); if (d < bd) { bd = d; best = v; }
     }
     if (best) return {k: "venue", v: best, mi: aboutMi(bd / 1.609344, miNow())};
   }
-  const all = count(false);
+  const all = count(0).n;
   return all ? {k: "all", n: all} : {k: "none"};
 }
 const aboutMi = (d, limit) => Math.max(limit + 1, d < 50 ? Math.round(d) : Math.round(d / 5) * 5);   // straight-line, so rounded; never at or under the limit it is outside of
 function zeroLink(z) {
-  if (z.k === "venue") return z.v.i ? "./#" + new URLSearchParams({...(has("sport") && !wall() && A.s.length ? {sport: A.s.join("|")} : {}), venue: z.v.i, from: "start"}) : link();   // no id yet (map.json core): the click loads details.json first
-  if (z.k === "all") return link().replace(/([#&])mi=\d+&?/, "$1");   // the place stays, so the map still centres there
+  if (z.k === "venue") return z.v.i ? href(Scope.zeroParams(linkParams(), {venue: z.v.i})) : link();   // no id yet (map.json core): the click loads details.json first
+  if (z.k === "wide") return href(Scope.zeroParams(linkParams(), {mi: z.mi}));
+  if (z.k === "all" || scopeNow() === "set.players") return href(Scope.zeroParams(linkParams(), {}));   // the place stays, so the map still centres there; partner apps are not tied to a place, so that pick keeps its keys even with no group anywhere
   const p = new URLSearchParams(["watch", "trips"].includes(mode()) ? {mode: mode()} : {});   // nothing matches: the map without the dead filters
   if (has("where")) { if (A.loc) p.set("near", "1"); else if (A.q) p.set("q", A.q); }
-  if (!p.toString()) return "./#all";
-  p.set("from", "start"); return "./#" + p;
+  return href(p);
 }
 
 // Hitting alone, as soloWallCount in index.html: only walls of a known type one person can hit against count.
@@ -429,32 +454,39 @@ function soloWallCount(v) {
 }
 // The zero-case button as two lines of [before, name, after]: only the name (venue or sport) may truncate on screen; the full sentence is the link's aria-label and title.
 function zeroLines(z, sp) {
-  const m = mode(), sc = scopeNow(), within = "None within " + miNow() + " miles", A1 = dayOn() ? "" : z.n === 1 ? "the 1 " : "all " + (z.n || 0).toLocaleString("en-US") + " ";
-  const noun = m === "watch" ? ["event or group", "events and groups"] : m === "trips" ? ["racket vacation", "racket vacations"] : sc === "join" ? ["thing to join", "things to join"] : ["place", "places"];
-  const s = sp.trim(), gap = s ? " " : "";
-  if (z.k === "venue") return [[within, "", ""], ["Closest: ", z.v.n, ", about " + z.mi.toLocaleString("en-US") + " mi"]];
-  if (z.k === "all") return [[within, "", ""], ["Show " + (A1 || "all "), s, gap + noun[z.n === 1 && A1 ? 0 : 1]]];
-  return [["No ", s, gap + (m === "watch" ? "events or groups" : noun[1]) + (z.narrowed || (m === "play" && sc !== "set.book" && sc !== "join") ? " match this yet" : " listed yet")], ["Show the map", "", ""]];
+  const m = mode(), sc = scopeNow(), ppl = sc === "set.players", s = sp.trim(), gap = s ? " " : "", num = x => x.toLocaleString("en-US");
+  const within = ppl ? ["No ", s, gap + "groups within " + miNow() + " miles"] : ["None within " + miNow() + " miles", "", ""], A1 = !exact() ? "" : z.n === 1 ? "the 1 " : "all " + num(z.n || 0) + " ";
+  const noun = m === "watch" ? ["tournament", "tournaments"] : m === "trips" ? ["racket vacation", "racket vacations"] : sc === "join" ? ["place to join in", "places to join in"] : ["place", "places"];
+  if (z.k === "venue") return [within, ["Closest: ", z.v.n, ", about " + num(z.mi) + " mi"]];
+  if (z.k === "wide") {   // wider, said plainly: the distance now used, or that it is everything further away
+    if (ppl) return [within, [z.mi ? "Partner apps and groups within " + z.mi + " mi" : "Partner apps and the nearest groups", "", ""]];
+    const N = exact() && z.n ? num(z.n) + " " : "";
+    if (z.mi) return [within, [N ? "Show " + N + "within " + z.mi + " miles" : "Show what is within " + z.mi + " miles", "", ""]];
+    return [within, N ? ["Show " + A1, s, gap + noun[z.n === 1 ? 0 : 1]] : ["Show what is further away", "", ""]];
+  }
+  if (z.k === "all") return [within, ["Show " + (A1 || "all "), s, gap + noun[z.n === 1 && A1 ? 0 : 1]]];
+  if (ppl) return [["No ", s, gap + "groups listed yet"], ["Show partner apps", "", ""]];
+  return [["No ", s, gap + noun[1] + (z.narrowed || (m === "play" && sc !== "set.book" && sc !== "join") ? " match this yet" : " listed yet")], ["Show the map", "", ""]];
 }
-// The one button: what the map will show, with the count inside. A picked day drops the number (the preview does not apply days), so it never overstates.
-function showText(n, z) {
+// The one button: what the map will show, with the count inside (the same number and noun as the map's "Your picks" line). Outside Watch a picked day drops the number (the preview does not apply days there), so it never overstates.
+function showText(c, z) {
   if (view) return "Open the closest " + view.sport + " venue";
   const sc = scopeNow(), node = Scope.find(sc), sp = has("sport") && !wall() && A.s.length === 1 ? A.s[0].toLowerCase() + " " : "";
-  const N = n === null || dayOn() ? "" : n.toLocaleString("en-US") + " ", one = N && n === 1;
+  const n = c ? c.n : 0, N = !c || !exact() || (!n && !z && mode() === "play") ? "" : n.toLocaleString("en-US") + " ", one = N && n === 1;   // series but no place in range: no "0 places"
   if (!node) return "Show the map";
-  if (z) return zeroLines(z, sp).map(l => l.join("")).join(". ");   // zero: say so, then the closest place, everything further away, or that nothing is listed; never a far place as a nearby one
+  if (z) return zeroLines(z, sp).map(l => l.join("")).join(". ");   // zero: say so, then the wider search, the closest place, or that nothing is listed; never a far place as a nearby one
   if (sc === "set.book") return "Show " + N + (one ? "place" : "places") + " to play" + (sp ? " " + sp.trim() : "");
   if (sc === "set.players") return "Show ways to find " + sp + "players";
-  if (mode() === "watch") return "Show " + N + sp + (one ? "event or group" : "events and groups");
+  if (mode() === "watch") return "Show " + N + sp + (one ? "tournament" : "tournaments");
   if (mode() === "trips") return "Show " + N + sp + (one ? "racket vacation" : "racket vacations");
-  if (sc === "join") return "Show " + N + sp + (one ? "thing" : "things") + " to join";
+  if (sc === "join") return N ? "Show " + N + sp + (one ? "place" : "places") + " to join in" : "Show " + sp + "things to join";
   return "Show " + (node.short || node.label.toLowerCase()) + (N ? " (" + N + (one ? "place" : "places") + ")" : "");
 }
 const where = () => A.loc ? "near you" : A.q ? (centre && centre.label) || A.q : "";
 
 
 // ---------- screen 1: the two small panels ----------
-// "Most places to play": the five sports with the most places of their own on the map (a sport played on another sport's court, a `b` list, is left out). One number each, no chart: tennis has about 90 times the places of the fifth.
+// "Most places to play": the five sports with the most places with courts of their own on the map. Left out: a sport played on another sport's court (a `b` list) and the hitting-wall sports (`ws`, ADR 0032: their count is mostly walls, not courts; they are under More > Hitting walls). One number each, no chart: tennis has about 90 times the places of the fifth.
 // "On the rise": Scope.RISING, the sheet's Growing sports. No numbers (owner 2026-12-16): the label is the sheet's classification, not measured growth.
 function panelRow(mark, cls, name, extra, fn) {
   const li = document.createElement("li"), b = document.createElement("button"), m = document.createElement("span"), n = document.createElement("span");
@@ -463,7 +495,7 @@ function panelRow(mark, cls, name, extra, fn) {
   b.addEventListener("click", fn); li.append(b); return li;
 }
 function renderPanels() {
-  const top = sports.filter(s => !(s.b || []).length && s.v > 0).sort((a, b) => b.v - a.v).slice(0, 5);
+  const top = sports.filter(s => !(s.b || []).length && !s.ws && s.v > 0).sort((a, b) => b.v - a.v).slice(0, 5);
   $("topList").replaceChildren(...top.map((s, i) => panelRow(String(i + 1), "rk", s.n, s.v.toLocaleString("en-US"), () => { A.sc = "set.book"; A.s = [s.n]; go(2); })));
   const rise = Scope.RISING.filter(n => !D || sports.some(s => s.n === n)).slice(0, 5);
   $("riseList").replaceChildren(...rise.map(n => panelRow("↑", "up", n, "", () => openView({k: "sports", only: n}))));
@@ -601,6 +633,7 @@ $("sugg").addEventListener("keydown", e => {
   if (e.key === "Escape") { hideSugg(); $("wq").focus(); }
 });
 for (const b of document.querySelectorAll("[data-mi]")) b.addEventListener("click", () => { A.mi = +b.dataset.mi; A.ms = true; update(); });
+$("miChange").addEventListener("click", () => { $("moreOpts").open = true; const b = document.querySelector("[data-mi][aria-pressed=true]"); if (b) { b.focus(); b.scrollIntoView({block: "center"}); } });
 
 // "Or ask in your own words" (ADR 0046): keyword routing on this page only, onto scopes. The text is never stored; it leaves the page only if the visitor opens the chat.
 const ROUTES = [   // first match wins: [scope id, pattern]
@@ -708,11 +741,14 @@ function update() {
   $("useLoc").setAttribute("aria-pressed", A.loc); $("locTxt").textContent = A.loc ? "Using your location" : "Use my location";
   $("whereQ").textContent = mode() === "trips" ? "Where from, or where to?" : "Where?";
   $("distNote").hidden = !(A.mi && !radius());
+  { const on = two && !view && f.includes("where") && !!radius();   // the distance in force, next to the place it is measured from (the chips are under "More options")
+    $("miLine").hidden = !on;
+    if (on) $("miTxt").textContent = miNow() ? "Within " + miNow() + " mi of " + (A.loc ? "you" : centre.label) : "Any distance from " + (A.loc ? "you" : centre.label); }
   $("wqNote").textContent = !A.q || A.loc || !A.mi || radius() ? "" : centre ? "A venue opens on the map; the distance limit needs a city, ZIP or your location." : "Pick a city or ZIP to use the distance limit; otherwise the map zooms to what you typed.";
   $("prev").hidden = step === 1 && !view; $("skip").hidden = step === 1 && !view; $("foot").hidden = !two;
   const n = two ? count() : null;
   zero = two ? zeroCase(n) : null;
-  if (zero && zero.k === "none") zero.narrowed = matcher(false).narrowed;
+  if (zero && zero.k === "none") zero.narrowed = matcher(0).narrowed;
   if (zero && zero.k === "venue" && !zero.v.i && !idsAsked) { idsAsked = true; loadDetails().then(() => update()); }   // once: the link gets its venue id
   $("now").href = zero ? zeroLink(zero) : link();
   const txt = two ? showText(n, zero) : "";
@@ -800,7 +836,7 @@ function renderSports2() {   // every sport of the map data (or the one tapped u
 
 // Data: map.json + pins.json on the live site (or locally after make app-data), else the full venues.json, as on the map.
 Promise.all([window.CC_CORE, window.CC_PINS]).then(([core, pins]) => core && core.vc && (core.vc.dy || pins) ? VenueData.decodeCore(core, pins) : fetch("data/venues.json", {cache: "no-cache"}).then(r => r.json()))
-  .then(d => { D = d; sports = d.sports || []; venues = d.venues || []; renderPanels(); draw(); update(); })
+  .then(d => { D = d; sports = d.sports || []; venues = d.venues || []; linkLeagues(); renderPanels(); draw(); update(); })
   .catch(() => {});
 $("wq").value = A.q; if (A.q) matchTyped();
 renderPanels(); renderSports(); update();
