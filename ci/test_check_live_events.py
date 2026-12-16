@@ -1,8 +1,8 @@
 """Offline test for ci/check_live_events.py: the 2026-12 case (seeded event absent from the live export) is caught."""
-import csv, sys, tempfile
+import csv, subprocess, sys, tempfile
 from pathlib import Path
 sys.path.insert(0, "ci")
-from check_live_events import compare, report, upcoming_seed_rows
+from check_live_events import age_hours, compare, report, upcoming_seed_rows
 
 COLS = ["event_key", "event_name", "sport", "city", "start_date", "end_date"]
 ROWS = [
@@ -34,4 +34,17 @@ bad = dict(r26, start_date="2026-12-05")
 m, c = compare([bad, r27], two)
 assert m == [] and [(r["event_key"], e["s"]) for r, e in c] == [("a-2026", "2026-12-04")], c
 assert compare([r26, r27], two[1:])[1][0][1]["s"] == "2027-12-03"   # 2026 edition absent live: reported against the nearest edition
+# row age (issue 1758): a key added in a LATER commit than the file itself is dated by that commit, so the grace period applies
+with tempfile.TemporaryDirectory() as d:
+    git = lambda *a, when: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@example.invalid", *a], cwd=d, check=True, capture_output=True,
+                                          env={"GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when, "PATH": __import__("os").environ["PATH"]})
+    seed = Path(d) / "transform" / "seeds" / "watch_events.csv"
+    seed.parent.mkdir(parents=True)
+    git("init", "-q", when="")
+    for line, when in (("old-key,x\n", "2026-01-01T00:00:00Z"), ("new-key,x\n", "@%d +0000" % (__import__("time").time() - 3600))):
+        with open(seed, "a", encoding="utf-8", newline="") as f:
+            f.write(line)
+        git("add", "-A", when=when)
+        git("commit", "-qm", "row", when=when)
+    assert 0.9 < age_hours("new-key", d) < 1.5 and age_hours("old-key", d) > 1000 and age_hours("no-such-key", d) is None
 print("check_live_events: ok")

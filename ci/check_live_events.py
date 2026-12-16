@@ -47,9 +47,11 @@ def compare(rows, live_events):
 
 
 def age_hours(event_key, root=ROOT):
-    """Hours since the row's key first appeared in watch_events.csv; None when git cannot say (shallow clone), treated as old."""
+    """Hours since the row's key first appeared in watch_events.csv; None when git cannot say (shallow clone), treated as old.
+    No --diff-filter=A: that keeps only the commit that added the FILE, so every later row read as old and the grace never applied
+    (2026-12-16, issue 1758: 19 same-day rows reported)."""
     try:
-        out = subprocess.run(["git", "log", "--diff-filter=A", "-S" + event_key, "--format=%ct", "--", "transform/seeds/watch_events.csv"],
+        out = subprocess.run(["git", "log", "-S" + event_key + ",", "--format=%ct", "--", "transform/seeds/watch_events.csv"],
                              capture_output=True, text=True, cwd=root, timeout=60).stdout.split()
         return (time.time() - int(out[-1])) / 3600 if out else None
     except Exception:
