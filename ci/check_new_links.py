@@ -105,7 +105,7 @@ def compare(base: set[str], head: set[str], reviewed: set[str]) -> tuple[list[st
     """(domains the base never linked to, [(new link, why it is risky)]), reviewed domains left out of both."""
     known = {host_of(u) for u in base} | reviewed
     added = head - base
-    domains = sorted({host_of(u) for u in added} - known - {""})
+    domains = sorted({host_of(u) for u in added if u not in reviewed} - known - {""})   # an exact reviewed link clears its domain too
     risky = sorted((u, why) for u in added if u not in reviewed and host_of(u) not in reviewed and (why := risk(u)))
     return domains, risky
 
