@@ -176,4 +176,6 @@ jobs:
           [ -n "$PR_TOKEN" ] || gh workflow run ci.yml --ref "$branch"
       - name: Fail when an OSM extract stayed incomplete
         if: steps.osm.outputs.incomplete != ''
-        run: echo "::error::OSM extracts failed after 2 tries: ${{ steps.osm.outputs.incomplete }}. Finished files were pushed; rerun with overture off." && exit 1
+        run: |
+          echo "::error::OSM extracts failed after 2 tries: ${{ steps.osm.outputs.incomplete }}. Finished files were pushed; rerun with overture off."
+          exit 1
