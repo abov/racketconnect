@@ -22,6 +22,7 @@ Rows that assert a fact keep `evidence` (quoted from the page) and `verified_on`
 - `closed_places.csv`: Overture places that no longer exist but are still listed open (`place_id` + `evidence` + `verified_on`).
 - `venue_court_counts.csv`: a person's court count for one sport at a venue where OSM's is wrong (`venue_id` + pin `lat`/`lon`).
 - `venue_setting.csv`: indoor/outdoor/covered/both as stated on the venue's own page, for OSM/Overture pins (app id or `venue_id` + pin `lat`/`lon`, optional `sport`). `venue_days.csv`: only the days of the week the venue's own page says it is open, no times (`days` = `Tu-Su`, `Mo,We,Sa`; ADR 0053; never for a venue that has a `venue_hours` row). `venue_hours.csv`: weekly hours the venue's own page states, in the OSM subset `ingestion/opening_hours.py` parses, https `source`, wins over OSM hours (same keys, venue level; never Google hours). `venue_surface.csv`: hard/clay/grass/turf/sand, same keys.
+- Days and hours while adding (owner 2026-12-16): when adding a venue or event, record `venue_days` (or `venue_hours`) if the page you are already reading states them; do not open extra pages just for hours.
 
 ## Standing rules after data work
 - Street addresses: after every extract run `ingestion/reverse_geocode_blanks.py` (+ build, `make app-data`); run `extract_osm_parents.py` after each OSM refresh. Home-like pins never get an inferred street.
