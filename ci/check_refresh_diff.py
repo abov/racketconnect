@@ -24,6 +24,7 @@ ALLOW = [  # files an R0 refresh may touch (generated outputs, the trend line, t
     "app/data/build_stats.json",                # make stats (numbers on the How it's built page)
     "docs/data_quality.md",
     "docs/data_quality_trend.csv",
+    "docs/setting_buckets_trend.csv",           # written by the scorecard step next to data_quality_trend.csv
     "docs/coverage_snapshot.md",
     "docs/sport_name_review.md",
     "docs/agent_log.csv",
