@@ -1,12 +1,13 @@
 """Set up a fresh cloud checkout (scheduled routines, docs/cloud_routines.md): deps, raw CSVs, racketconnect.duckdb.
 
 The raw extract CSVs are gitignored (655 MB), so cloud sessions and GitHub Actions get them from the `raw-data` release of
-this repo (gzipped assets, big files split in `.partNN` chunks; refreshed by `make push-data`), fetched from the public download URLs via the release's manifest.json (no API quota), `gh api` (REST) as the fallback.
+this repo (gzipped assets, big files split in `.partNN` chunks; refreshed by `make push-data`), downloaded with `gh api` (REST, so it also works in Claude Code sessions).
 
-    python ingestion/cloud_bootstrap.py [--data-repo PATH] [--no-build]
+    python ingestion/cloud_bootstrap.py [--data-repo PATH] [--release-dir DIR] [--no-build]
 
 Uses <folder>/raw when given (--data-repo or $RACKETCONNECT_DATA_REPO (old name: $COURTCONNECT_DATA_REPO), e.g. a checkout of the old data repo); otherwise downloads the
-release. No sibling-folder guessing any more: a stale old copy must not be picked up silently (2026-11-15). Unpacks it into the default raw folder (ingestion/rawdir.py, so no env var is needed afterwards); installs
+release (`gh api`, REST; retries 403/429/5xx and waits out an exhausted rate limit up to $RAW_DATA_MAX_WAIT s, default 600,
+and prints gh's error and HTTP status on failure; --release-dir / $RAW_DATA_RELEASE_DIR keeps the assets between runs). No sibling-folder guessing any more: a stale old copy must not be picked up silently (2026-11-15). Unpacks it into the default raw folder (ingestion/rawdir.py, so no env var is needed afterwards); installs
 requirements.txt if dbt is missing; then runs ingestion/fresh_db.py (~1-2 min) unless --no-build.
 """
 from __future__ import annotations
@@ -15,6 +16,7 @@ import argparse
 import gzip
 import importlib.util
 import os
+import re
 import hashlib
 import io
 import json
@@ -29,12 +31,70 @@ from pathlib import Path
 from rawdir import ROOT, raw_dir
 
 
-def find_data_repo(arg: str | None) -> Path:
+def find_data_repo(arg: str | None, release_dir: str | None = None) -> Path:
     cands = [arg, os.environ.get("RACKETCONNECT_DATA_REPO") or os.environ.get("COURTCONNECT_DATA_REPO")]
     for c in cands:
         if c and (Path(c) / "raw").is_dir():
             return Path(c) / "raw"
-    return download_release()
+    return download_release(release_dir)
+
+
+RETRY_STATUS = {403, 429, 500, 502, 503, 504}
+MAX_WAIT = int(os.environ.get("RAW_DATA_MAX_WAIT", "600"))   # total seconds to wait out rate limits / outages per call
+
+
+def _http_status(stderr: str) -> int | None:
+    """`gh api` reports failures as e.g. "gh: API rate limit exceeded ... (HTTP 403)"; pull the status out."""
+    m = re.search(r"HTTP (\d{3})", stderr)
+    return int(m.group(1)) if m else None
+
+
+def _rate_limit_wait() -> tuple[str, float | None]:
+    """Describe the core REST rate limit and how long until it resets (the /rate_limit call itself is free)."""
+    r = subprocess.run(["gh", "api", "rate_limit", "--jq", ".resources.core | \"\\(.remaining) \\(.limit) \\(.reset)\""],
+                       capture_output=True, text=True)
+    try:
+        remaining, limit, reset = (int(x) for x in r.stdout.split())
+    except ValueError:
+        return "rate limit unknown", None
+    wait = max(0.0, reset - time.time()) + 2 if remaining == 0 else None
+    return f"rate limit {remaining}/{limit} left, resets {time.strftime('%H:%M:%SZ', time.gmtime(reset))}", wait
+
+
+def gh_api(path: str, *args: str, stdout=None, what: str = "") -> subprocess.CompletedProcess:
+    """`gh api` with stderr kept: retries 403/429/5xx with backoff (waiting for the rate-limit reset when it is exhausted),
+    up to MAX_WAIT seconds in all; a non-retryable failure or a spent budget is returned for the caller to report."""
+    waited, delay, tries = 0.0, 5.0, 0
+    while True:
+        tries += 1
+        r = subprocess.run(["gh", "api", path, *args], stdout=stdout if stdout is not None else subprocess.PIPE,
+                           stderr=subprocess.PIPE, text=stdout is None)
+        if r.returncode == 0:
+            return r
+        err = r.stderr if isinstance(r.stderr, str) else r.stderr.decode("utf-8", "replace")
+        r.stderr = err.strip()
+        status = _http_status(err)
+        if status is not None and status not in RETRY_STATUS:
+            return r
+        limit_info, reset_wait = _rate_limit_wait()
+        wait = reset_wait if reset_wait is not None else delay
+        print(f"  gh api {path} {what}failed (HTTP {status or '?'}): {r.stderr.splitlines()[-1] if r.stderr else 'no message'}; "
+              f"{limit_info}")
+        if waited + wait > MAX_WAIT or (reset_wait is None and tries >= 5):
+            r.stderr += f"\n[{limit_info}; gave up after waiting {waited:.0f}s, RAW_DATA_MAX_WAIT={MAX_WAIT}]"
+            return r
+        print(f"  retrying in {wait:.0f}s")
+        if stdout is not None:
+            stdout.seek(0)
+            stdout.truncate()
+        time.sleep(wait)
+        waited += wait
+        delay = min(delay * 3, 120)
+
+
+def _fail(msg: str, r: subprocess.CompletedProcess) -> None:
+    sys.exit(f"{msg}\n  exit {r.returncode}, HTTP {_http_status(r.stderr) or '?'}; gh said:\n    "
+             + (r.stderr or "(nothing)").replace("\n", "\n    "))
 
 
 UA = {"User-Agent": "racketconnect/0.1 (+https://github.com/abov/racketconnect)"}
@@ -54,9 +114,8 @@ def _fetch(url: str, path: Path) -> bool:
 
 
 def _download_by_manifest(repo: str, dest: Path) -> bool:
-    """No API calls: read the release's manifest.json from its public download URL, then fetch `name.gz`, or its
-    `name.gz.partNN` chunks until the first 404. The GITHUB_TOKEN's 1,000 requests/hour per-repo limit ran out on a busy
-    CI day when every eval-match run made 90 `gh api` calls (2026-12-16)."""
+    """Fallback with no API calls, for when the token's quota is spent: read the release's manifest.json from its public
+    download URL, then fetch `name.gz`, or its `name.gz.partNN` chunks until the first 404 (public repo only)."""
     base = f"https://github.com/{repo}/releases/download/raw-data/"
     if not _fetch(base + "manifest.json", dest / "manifest.json"):
         return False
@@ -72,35 +131,61 @@ def _download_by_manifest(repo: str, dest: Path) -> bool:
     return True
 
 
-def download_release() -> Path:
-    """Fetch the `raw-data` release of this repo into a temp folder: public download URLs first, `gh api` as the fallback."""
+def download_release(dest: Path | None = None) -> Path:
+    """Fetch the `raw-data` release of this repo (needs `gh`, logged in or GH_TOKEN).
+
+    dest: a folder kept between runs (eval-match.yml caches it); assets whose id matches the one recorded there are reused,
+    so a warm cache costs one API call instead of ~90. Default: a fresh temp folder.
+    """
     import tempfile
     repo = os.environ.get("GITHUB_REPOSITORY", "abov/racketconnect")
-    dest = Path(tempfile.mkdtemp(prefix="raw-data-"))
-    print(f"downloading the raw-data release of {repo} -> {dest}", flush=True)
-    try:
-        if _download_by_manifest(repo, dest):
-            return dest
-    except Exception as e:  # e.g. a proxy that blocks the download host
-        print(f"direct download failed ({e}); trying gh api", file=sys.stderr, flush=True)
-    # Fallback, REST only: `gh release download` goes through GraphQL, which Claude Code sessions block (403). Assets come with the
-    # release object (up to 100 per release), each fetched by id as an octet stream. Costs 1 + one API call per asset.
-    r = subprocess.run(["gh", "api", f"repos/{repo}/releases/tags/raw-data", "--jq", r'.assets[] | "\(.id) \(.name)"'],
-                       capture_output=True, text=True)
+    dest = Path(dest) if dest else Path(tempfile.mkdtemp(prefix="raw-data-"))
+    dest.mkdir(parents=True, exist_ok=True)
+    print(f"downloading the raw-data release of {repo} -> {dest}")
+    # REST only: `gh release download` goes through GraphQL, which Claude Code sessions block (403). Assets come with the release
+    # object (up to 100 per release), each fetched by id as an octet stream.
+    r = gh_api(f"repos/{repo}/releases/tags/raw-data", "--jq", r'.assets[] | "\(.id) \(.name)"', what="(release) ")
+    if r.returncode != 0 and _http_status(r.stderr) != 404:
+        import tempfile as _t
+        alt = Path(_t.mkdtemp(prefix="raw-data-direct-"))
+        print(f"  API unavailable; trying the public download URLs (manifest.json) -> {alt}", flush=True)
+        try:
+            if _download_by_manifest(repo, alt):
+                return alt
+        except Exception as e:
+            print(f"  direct download failed too: {e}", file=sys.stderr, flush=True)
     if r.returncode != 0:
-        print(f"listing the release failed (gh exit {r.returncode}): {r.stderr.strip()}", file=sys.stderr, flush=True)
+        if _http_status(r.stderr) == 404:
+            _fail(f"raw-data release not found in {repo}: run `make push-data ARGS=--push` once from the checkout that holds "
+                  "data/raw, or pass --data-repo PATH", r)
+        _fail(f"could not read the raw-data release of {repo} (the release itself may be fine: a 403/429 is usually the "
+              "token's API rate limit or permissions, not missing data; do NOT re-push data)", r)
     assets = [ln.split(" ", 1) for ln in r.stdout.splitlines() if " " in ln]
-    ok = r.returncode == 0 and any(".gz" in n for _, n in assets)
-    for aid, name in assets if ok else []:
+    if not any(".gz" in n for _, n in assets):
+        sys.exit(f"raw-data release of {repo} has no .gz assets ({len(assets)} assets): refresh it with "
+                 "`make push-data ARGS=--push`")
+    ids_file = dest / ".asset_ids.json"
+    have = json.loads(ids_file.read_text()) if ids_file.exists() else {}
+    keep = {n for _, n in assets} | {ids_file.name}
+    for stale in dest.iterdir():   # assets dropped from the release must not be unpacked from an old cache
+        if stale.name not in keep:
+            stale.unlink()
+    fetched = 0
+    for aid, name in assets:
+        if have.get(name) == aid and (dest / name).exists():
+            continue
+        have.pop(name, None)
         with open(dest / name, "wb") as f:
-            g = subprocess.run(["gh", "api", f"repos/{repo}/releases/assets/{aid}", "-H", "Accept: application/octet-stream"],
-                               stdout=f, stderr=subprocess.PIPE, text=True)
-        if g.returncode != 0:
-            print(f"  {name}: gh api failed (exit {g.returncode}): {g.stderr.strip()}", file=sys.stderr, flush=True)
-            ok = False
-    if not ok:
-        sys.exit("raw-data release not available: run `make push-data ARGS=--push` once from the checkout that holds data/raw, "
-                 "or pass --data-repo PATH")
+            r = gh_api(f"repos/{repo}/releases/assets/{aid}", "-H", "Accept: application/octet-stream", stdout=f,
+                       what=f"(asset {name}) ")
+        if r.returncode != 0:
+            (dest / name).unlink(missing_ok=True)
+            ids_file.write_text(json.dumps(have))
+            _fail(f"could not download asset {name} of the raw-data release of {repo} (release exists; not a data problem)", r)
+        have[name] = aid
+        fetched += 1
+    ids_file.write_text(json.dumps(have))
+    print(f"  {len(assets)} assets: {fetched} downloaded, {len(assets) - fetched} reused from {dest}")
     return dest
 
 
@@ -192,9 +277,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--data-repo")
     ap.add_argument("--no-build", action="store_true")
+    ap.add_argument("--release-dir", default=os.environ.get("RAW_DATA_RELEASE_DIR"),
+                    help="keep downloaded release assets here and reuse unchanged ones (CI cache); default: temp folder")
     a = ap.parse_args()
 
-    src, dest = find_data_repo(a.data_repo), raw_dir()
+    src, dest = find_data_repo(a.data_repo, a.release_dir), raw_dir()
     print(f"unpacking {src} -> {dest}")
     unpack(src, dest)
     missing = missing_region_files(dest)
