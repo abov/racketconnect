@@ -149,3 +149,9 @@ Searches (3): Louisiana padel (New Orleans, Baton Rouge, Lafayette), New Orleans
 - **Logged empty:** Pop Tennis, Beach Tennis.
 - **Not used:** padel directory pages listing BREC tennis centers as padel venues (no padel on BREC pages).
 - **Recheck next cycle:** Hilton Riverside health club page for squash, Tulane/LSU rec centers, more padel openings in Baton Rouge and Lafayette.
+## Louisiana (2026-12-16, stage 2: Pop Tennis, Beach Tennis, Squash wider sweep)
+Follows the New Orleans/Baton Rouge pass (#1725). Searches (5, standard): LSU squash; squash in Shreveport, Lafayette, Lake Charles; New Orleans/Metairie club squash; beach tennis and pop tennis in Lafayette, Shreveport, Lake Charles. Sources read: lsu.edu/urec (rec center, reservations, hours, membership pages).
+- **Added (squash):** LSU Student Recreation Center (UREC), Baton Rouge: 1 squash court, members (students; paid part-time, faculty/staff, alumni, affiliate memberships; guests with a member); reservation link-out; open Mo-Su in the semester schedule (`venue_days`).
+- **Squash, none found:** Shreveport, Lafayette (Red Lerille's lists racquetball), Lake Charles; Metairie Country Club lists tennis and golf only.
+- **Pop Tennis, Beach Tennis:** none found outside New Orleans/Baton Rouge either (regular tennis and pickleball only); the logged-empty rows from #1725 stand.
+- **Recheck next cycle:** US Squash club finder for Louisiana, Shreveport and Lafayette country clubs.
