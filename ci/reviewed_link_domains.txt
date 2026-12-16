@@ -409,3 +409,36 @@ zingtt.com
 goarmywestpoint.com   # Army West Point Athletics official site (read 2026-12-16)
 latechsports.com      # LA Tech Athletics, LA Tech Tennis Complex facility page (read 2026-12-16)
 nyc.gov               # NYC Parks department (nyc.gov/parks, redirects to nycgovparks.org; read 2026-12-16)
+# Export #1663 new-links review (2026-12-16): homepage fetched, live official site of the listed venue/operator/owner.
+ampupactionpark.com  # Amp Up Action Park, St. Louis
+archpickleballmo.com  # Arch Pickleball & Badminton
+arcisgolf.com  # Arcis Golf, operator of The Highlands Golf and Tennis Center
+bluespringsgov.com  # City of Blue Springs MO (redirects to bluespringsmo.gov), Fieldhouse
+chesterfield.mo.us  # City of Chesterfield MO, Chesterfield Valley Athletic Complex
+cooldell.com  # Cool Dell Swim and Tennis Club
+dwightdavistennis.com  # Dwight Davis Tennis Center
+empowherpickleball.com  # Empowher Pickleball
+forestparkforever.org  # Forest Park Forever (Forest Park, St. Louis)
+gocrimson.com  # Harvard Athletics, Palmer Dixon courts
+gptennis.com  # Gerald Perry Tennis
+harborpickleballli.com  # Harbor Pickleball Long Island
+highlandsgolfandtennis.com  # The Highlands Golf & Tennis Center (redirects to arcisgolf.com)
+hvpickleball.com  # Hudson Valley Pickleball and Golf Center, Poughkeepsie
+indepmo.org  # City of Independence MO parks (redirects to independencemo.gov)
+joindropshots.com  # Dropshots Pickleball and Coffee
+missouri.edu  # University of Missouri (Epple tennis courts)
+monettpickleballhub.com  # Monett Pickleball Hub
+nevadamo.gov  # City of Nevada MO, community center
+nyjtl.org  # New York Junior Tennis & Learning
+parkboard.org  # Springfield-Greene County Park Board
+ping2t.com  # Ping T Table Tennis Club
+ramapoparks.org  # Town of Ramapo Parks & Recreation (Ramapo Rustic)
+southernhillspool.com  # Southern Hills Swim Club
+sportsmenstennisclub.org  # Sportsmen's Tennis & Enrichment Center (redirects to sportsmenstennis.org)
+stlouis-mo.gov  # City of St. Louis parks
+supremeindoorpickleballclub.com  # Supreme Indoor Pickleball Club
+tennisinnovators.com  # Tennis Innovators, NYC
+thenationalgolfclub.com  # The National Golf Club, Parkville MO (private club, Invited)
+tiacademies.com  # Tennis Innovators Academy
+towergrovepark.org  # Tower Grove Park (Henry Shaw Tennis Center)
+vettasports.com  # Vetta Sports
