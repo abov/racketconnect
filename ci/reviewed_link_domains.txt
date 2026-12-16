@@ -516,3 +516,27 @@ https://groupme.com/join_group/99193166/CACD156X?customId=66175  # Rowdy Hog Pic
 indiancreekracquetclub.com  # redirects to midtown.com (Midtown Athletic Club)
 riversidetenniscenter.com  # redirects to wichita.gov Riverside Tennis Center
 lrrcfc.com  # Little Rock Racquet Club (site now "The Athletic Clubs", 4610 Sam Peck Rd); checked 2026-12-16
+
+# Owner review 2026-12-16 (export PR #1719, AR/KS loads): checked against the pin; Rowdy Hog approved as its exact GroupMe link only
+arkansastenniscamps.com
+bellavistapoa.com
+bodyfirst.com
+burnsparktennis.com
+fayac.com
+hotspringscc.com
+hotspringspickleball.com
+hsfamilyfitness.com
+ks-shawneecountyparksandrec.civicplus.com
+lakewoodtennisacademy.com
+maumelleparksandrec.com
+mbrportal.genesishealthclubs.com
+mountsequoyah.org
+obu.edu
+parks.snco.us
+salinasouthathletics.com
+scottenge.usptapro.com
+texarkanacountryclub.com
+thetrimgym.com
+wichita.gov
+wichitatabletennis.com
+https://groupme.com/join_group/99193166/CACD156X?customId=66175
