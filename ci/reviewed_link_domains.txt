@@ -75,3 +75,40 @@ courtorderinc.com  # Court Order Inc, court builder
 covenecktennis.com  # Cove Neck Tennis
 crosscourtsquash.com  # Cross Courts Squash (redirects to its CourtReserve portal)
 crosscourttennis.com  # Cross Court Tennis Club
+# Export #1650 new-links review, batch 3 (2026-12-16): page opened, live site of the listed venue/operator.
+cstclub.com  # Chestnut Oaks Swim and Tennis (redirects to its ClubExpress site)
+ctpball.com  # Clock Tower Pickleball, Ashland MA
+ctsquash.com  # CT Squash Academy, at Club At 800
+cunninghamtennis.com  # Cunningham Tennis, Queens
+cunninghamtenniscenter.com  # Cunningham Tennis (redirects to cunninghamtennis.com)
+dextersouthfield.org  # Dexter Southfield school athletics (Kraft Fieldhouse)
+dinkerspb.com  # Dinkers Pickleball
+doversquash.com  # Dover Squash Academy
+downtowntennisnyc.com  # Downtown Tennis Club NYC
+dutchessracquet.com  # Dutchess Racquet Club
+eastlakerecreation.com  # Eastlake Recreation Center
+edgartownyc.org  # Edgartown Yacht Club
+edgewoodclub.org  # Edgewood Pool and Tennis Club (redirects to its CourtReserve portal)
+ehit.club  # East Hampton Indoor Tennis (redirects to ehindoortennis.com)
+ehpresort.com  # EHP Resort & Marina
+ehtc.org  # East Hampton Tennis Club
+elmwoodpickleball.com  # Elmwood Pickleball (redirects to operator Adventure Quest's pickleball page)
+empiretennisacademy.com  # Empire Tennis Academy
+entt.org  # East Northport Table Tennis Club
+eptatennis.com  # Ed Perpetua Tennis Academy
+eriecanalpickleball.com  # Erie Canal Pickleball Center, DeWitt NY
+evolutiontennisacademy.com  # Evolution Tennis Academy, Westchester
+farmnecktennis.net  # Farm Neck Tennis (redirects to its CourtReserve portal)
+field-club.com  # The Field Club of Longmeadow
+fitnessloco.com  # Fitness Loco, Willsboro NY
+flxpickleballclub.com  # FLX Pickleball Club
+forestlakepickleball.com  # Forest Lake Area Pickleball club (plays at Fenway Park)
+fortgreenetennis.org  # Fort Greene Tennis Association
+framesnyc.com  # Frames Bowling Lounge NYC
+francosmandeville.com  # Franco's Health Club, Mandeville LA
+fscamps.com  # Future Stars camps (Westhampton and East Hampton sites)
+futuretennis.com  # Future Tennis (Abrie du Plooy)
+fwtec.org  # Fred Wells Tennis & Education Center
+gamepointsports-syr.com  # Game Point Sports, Syracuse area
+glensfallsymca.org  # Family YMCA of the Glens Falls Area
+gnparks.org  # Great Neck Park District (redirects to gnparksny.gov)
