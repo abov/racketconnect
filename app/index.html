@@ -416,7 +416,7 @@ window.CC_PINS = fetch("data/pins.json", {cache: "no-cache"}).then(r => r.ok ? r
   window.CC_HOLD_BASEMAP = early;
   window.CC_CORE_GO = () => go && go();
   window.CC_CORE = (early ? new Promise(r => { go = r; setTimeout(r, 10000); }) : Promise.resolve())
-    .then(() => fetch("data/map.json", {cache: "no-cache"})).then(r => r.ok ? r.json() : null).catch(() => null); }
+    .then(() => fetch("data/map.json", {cache: "no-cache"})).then(r => r.ok ? r.text() : null).catch(() => null); }   // text: parsed only once the early pins are drawn (loadVenueData)
 // "Popular on RacketConnect" (ADR 0048): city / sport-in-city venue-open counts over the last 30 days, written by ingestion/popular_views.py with only the
 // entries at or above its threshold, rounded down. Empty or missing = no tag anywhere. Views of a place, not play and not "busy".
 window.CC_POPULAR = null;
@@ -2910,8 +2910,12 @@ function loadDetails() {
   return detailsP;
 }
 // map.json (started in <head>) when the split files are there: the live site, or locally after make app-data. Otherwise the full venues.json, which has everything.
+// map.json comes as text and is parsed only after the early pins are drawn: its parse and decode (~0.5 s of main thread at 4x CPU) had held up the worker's
+// clustered pins by as long (fast 4G, docs/scale.md part 3). The download itself still runs alongside the clustering.
+let earlyDrawn = Promise.resolve();
 function loadVenueData() {
-  return Promise.all([window.CC_CORE, window.CC_PINS]).then(([core, pins]) => {
+  return Promise.all([window.CC_CORE, window.CC_PINS, earlyDrawn]).then(([raw, pins]) => {
+    let core = null; try { core = raw && JSON.parse(raw); } catch (e) { /* bad file: venues.json below */ }
     if (core && core.vc && window.VenueData && (core.vc.dy || pins)) return VenueData.decodeCore(core, pins);
     detailsDone = true; detailsP = Promise.resolve();
     return fetch("data/venues.json", {cache: "no-cache"}).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
@@ -2921,14 +2925,15 @@ try { createMap(); } catch (e) { /* the map library did not load; initMap() trie
 // Early pins: on an unfiltered map (#all, what Skip opens, or no link and no saved search) every venue is a pin, so pins.json alone can draw them
 // before map.json arrives. Any filter, search, shared place or saved search waits for the full data, so a pin a filter would hide never shows.
 { const h = location.hash.slice(1);
-  if ((h === "all" || (!h && store.get("hash", "") === "")) && styleReady && window.CC_PINS && window.VenueData)
+  if ((h === "all" || (!h && store.get("hash", "") === "")) && styleReady && window.CC_PINS && window.VenueData) {
+    let drawn; earlyDrawn = new Promise(r => { drawn = r; });
     Promise.all([window.CC_PINS, styleReady]).then(([p]) => {
-      if (!p || map.getSource("v") || !$("loading")) { window.CC_CORE_GO(); return; }
+      if (!p || map.getSource("v") || !$("loading")) { window.CC_CORE_GO(); drawn(); return; }
       const e = VenueData.decodePins(p);
-      addPinLayers(earlyGeojson(e)); earlyPins = e.list.length; window.CC_CORE_GO();
+      addPinLayers(earlyGeojson(e)); earlyPins = e.list.length; window.CC_CORE_GO(); pinsDrawn().then(drawn);
       $("loading").classList.add("early"); $("loadmsg").textContent = "Loading the list and filters..."; $("panel").inert = true;   // the map is usable; the panel waits for map.json
-    }).catch(() => window.CC_CORE_GO());
-  else window.CC_CORE_GO();
+    }).catch(() => { window.CC_CORE_GO(); drawn(); });
+  } else window.CC_CORE_GO();
 }
 loadVenueData().then(async d => {
   DATA = d; sports = d.sports; venues = d.venues; HAS_UNLIT = venues.some(v => v.f & 16); HAS_PAID = venues.some(v => v.f & 32); events = d.events || []; socials = d.social || []; platforms = d.platforms || []; gear = d.gear || []; /* d.hours stays in DATA */
