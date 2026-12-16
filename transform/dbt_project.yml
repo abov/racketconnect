@@ -488,7 +488,7 @@ vars:
     QC: {south: 44.99, west: -79.77, north: 62.59, east: -57.1}
     GL: {south: 59.4, west: -74.2, north: 83.9, east: -10.0}
     IS: {south: 63.0, west: -25.1, north: 67.4, east: -12.7}
-  hide_unverified_regions: ['QC']   # QC: owner 2026-12-16, Quebec's automatic pins stay hidden until the owner approves the extract (ADR 0057); remove QC then. Otherwise off (owner 2026-11-12: one rule for every region, automatic pins show labelled inferred). List a region code here to show only seed-backed pins there (mart_venue_finder; docs/mexico_metro_trial.md)
+  hide_unverified_regions: []   # off by default (owner 2026-11-12: one rule for every region, automatic pins show labelled inferred; QC was listed for a few hours on 2026-12-16 until the owner approved the Quebec extract, ADR 0057). List a region code here to show only seed-backed pins there (mart_venue_finder; docs/mexico_metro_trial.md)
   expected_racket_sports: 84  # the sheet should list 84 racket sports (no sport is excluded by the sync script now); a warn-level test flags any gap
   manual_match_radius_m: 150   # a hand-added venue within this distance of a known court/place is merged into it
   place_match_radius_m: 100    # an Overture place within this distance of an OSM court is part of that venue
