@@ -455,7 +455,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 175bd5c9ded29062f9dd52426ae8c6a1,33.88262,-118.329956,street_only,West Redondo Beach Boulevard,Torrance,,way/1416779484,2026-10-16
 179f245d28d0a07933686cbc2133ba17,42.266008,-71.844756,street_only,Zenith Drive,Worcester,,way/1329691200,2026-12-16
 17a84c6e877ae8f3eb2eaa1551885726,39.485659,-119.842654,city_only,,Reno,,,2026-10-17
-17aee80843a91a5574fb7d2e6c2da5cf,42.298701,-73.06564,street_only,Goodwin Road,Becket,,way/710765945,2026-12-16
+17aee80843a91a5574fb7d2e6c2da5cf,42.297603,-73.067567,street_only,Goodwin Road,Becket,,way/710765945,2026-12-16
 17c17c06a3fa2a9a5e4cc05475a6752d,50.022179,-119.435088,street_only,Benchland Drive,Lake Country,,way/1103047831,2026-12-07
 17c3061b0d131d0ba303e5cae5479082,32.96457,-96.64811,address,5602 Naaman Forest Boulevard,Garland,0,way/317004545,2026-11-18
 17c76a193b7784d599242f437072b347,50.661662,-120.260089,street_only,Coyote Crossing,Kamloops,,way/1528553988,2026-12-07
@@ -3380,6 +3380,7 @@ b28205bae33bb2b18ee0f8bd97d3ae76,42.241371,-71.874601,street_only,Olney Street,L
 b284d0d33fb46c73caf22e8209c51b16,45.648978,-95.393616,street_only,1st Avenue Southwest,Glenwood,,way/329070198,2026-12-15
 b28f219394071f0c65b1535000e6a39c,36.200231,-115.335485,street_only,Lauren Drive,Las Vegas,,way/1432655841,2026-10-16
 b29276b898ee58a46e28466e65c0de3c,19.43421,-155.23008,address,19-4030 Wright Road,Volcano,1,node/5457818036,2026-11-04
+b2970eb28ece15d0404c29813200089b,42.299955,-73.063438,street_only,Main Street,Becket,,way/894433511,2026-12-16
 b29dcb39991dce962c8220843c35ed48,25.43076,-100.977815,street_only,Ciclovía Oriente-Poniente,Saltillo,,way/181462734,2026-11-10
 b2c09ae86f618f4af40aae816207b5f2,44.933813,-93.291254,street_only,West 38th Street,Minneapolis,,way/921469060,2026-12-15
 b2e5767cfbca3c0a10e69bc07494a6b5,20.696965,-103.392106,street_only,Calle Pablo Neruda,Guadalajara,,node/1463055420,2026-11-10
@@ -3905,7 +3906,7 @@ cfa4748f9d97c6175b758b7a7a43e1a5,45.164056,-113.868558,street_only,ID 28,Salmon,
 cfa7620bf8b3fb1330dd296d36243ae6,40.584881,-105.120284,street_only,Impala Circle,Fort Collins,,way/1470279986,2026-12-15
 cfb22af228035015f5a6aa996ba0b6cd,36.033795,-115.127664,address,8625 East Ford Avenue,Las Vegas,118,way/131695836,2026-10-16
 cfb415da6ebad5facfd8be874141cb57,43.99547,-92.479605,street_only,Oak Ledge Drive Southwest,Rochester,,way/945648892,2026-12-15
-cfbc97768acc68b7be982130b6f47a92,42.693397,-71.091911,street_only,Brentwood Circle,,,way/1273169365,2026-12-16
+cfbc97768acc68b7be982130b6f47a92,42.694837,-71.092067,street_only,Country Club Circle,,,way/1273169365,2026-12-16
 cfde57111839d114fce3e94d98e569ba,44.897593,-93.332758,street_only,West 58th Street,Edina,,way/1293719481,2026-12-15
 cfea142dd7901c8324b471fd30f3cbf8,49.275895,-122.857083,street_only,Saint George Street,Port Moody,,way/1382383354,2026-12-07
 cfed7eaa496a4395c2db1b5eb10af2fe,49.277132,-123.245275,street_only,Acadia Road,Electoral Area A,,way/950240274,2026-12-07
