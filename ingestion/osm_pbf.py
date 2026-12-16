@@ -26,6 +26,11 @@ from useragent import HEADERS
 
 BASE = os.environ.get("GEOFABRIK_URL", "https://download.geofabrik.de")
 MAX_AGE_DAYS = float(os.environ.get("PBF_MAX_AGE_DAYS", "7"))   # Geofabrik rebuilds each extract daily; a week matches `make extract`'s skip
+# Download backoff (seconds between tries). add-region-raw runs KS 49804943908 and NE 49817397644 (2026-12-16) lost every OSM
+# extract to "[Errno 101] Network is unreachable" on download.geofabrik.de: the workflow's 2 quick tries per extract all fell in
+# the same short outage. ~7.5 min of waits covers a blip; a longer outage still fails and is rerun with overture off.
+RETRY_WAITS = [int(x) for x in os.environ.get("PBF_RETRY_WAITS", "30,60,120,240").split(",") if x.strip()]
+RETRYABLE_STATUS = {429, 500, 502, 503, 504}
 
 
 def geofabrik_path(code: str) -> str:
@@ -47,6 +52,24 @@ def ensure(code: str, max_age_days: float = MAX_AGE_DAYS) -> Path:
     url = f"{BASE}/{geofabrik_path(code)}-latest.osm.pbf"
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".part")
+    for attempt, wait in enumerate([*RETRY_WAITS, None], 1):
+        try:
+            _download(url, tmp)
+            break
+        except (requests.ConnectionError, requests.Timeout, requests.HTTPError) as e:
+            tmp.unlink(missing_ok=True)
+            status = getattr(getattr(e, "response", None), "status_code", None)
+            if wait is None or (status is not None and status not in RETRYABLE_STATUS):
+                raise
+            print(f"  try {attempt} failed ({type(e).__name__}{f' {status}' if status else ''}): retrying in {wait}s", flush=True)
+            time.sleep(wait)
+    tmp.replace(dest)
+    print(f"  {dest.stat().st_size / 1e6:,.0f} MB -> {dest}", flush=True)
+    return dest
+
+
+def _download(url: str, tmp: Path) -> None:
+    """One try: stream url to tmp and check it against Geofabrik's .md5 (a mismatch is not retried)."""
     print(f"downloading {url}", flush=True)
     md5 = hashlib.md5()
     with requests.get(url, headers=HEADERS, stream=True, timeout=(30, 300)) as r:
@@ -59,9 +82,6 @@ def ensure(code: str, max_age_days: float = MAX_AGE_DAYS) -> Path:
     if want.ok and want.text.split()[0] != md5.hexdigest():
         tmp.unlink(missing_ok=True)
         raise RuntimeError(f"{url}: md5 mismatch, download dropped")
-    tmp.replace(dest)
-    print(f"  {dest.stat().st_size / 1e6:,.0f} MB -> {dest}", flush=True)
-    return dest
 
 
 def elements(pbf: Path, want, geom: str = "center", keys: tuple[str, ...] = (), types: str = "nwr") -> list[dict]:
