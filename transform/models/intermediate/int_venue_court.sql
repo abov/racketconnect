@@ -22,6 +22,16 @@ best_parent as (
                row_number() over (partition by venue_id order by parent_area asc, parent_name) as rn
         from courts
         where parent_name is not null
+          -- one or two bare courts (no name, access unknown) inside a large golf course / resort bbox are most likely home
+          -- courts between the fairways: they are not named after the club, so they stay unnamed and the home-like rule applies
+          and venue_id not in (
+              select venue_id from courts
+              group by venue_id
+              having count(*) <= 2
+                 and max(case when court_name is not null or coalesce(access_type, 'unknown') <> 'unknown' then 1 else 0 end) = 0
+                 and max(case when parent_kind = 'resort_or_other' and parent_area > {{ var('large_resort_parent_area_deg2') }} then 1 else 0 end) = 1
+                 and max(case when parent_kind is distinct from 'resort_or_other' and parent_name is not null then 1 else 0 end) = 0
+          )
     ) x
     where rn = 1
 ),
