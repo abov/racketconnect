@@ -125,7 +125,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 08e49253784b17e0573e6d70824e1226,44.489908,-92.920738,Goodhue County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 08f5acdad1f97c829353eb3487c55c74,48.601064,-123.424136,Central Saanich,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 0900ba7f60b2127cbc3ac098538219c9,18.924578,-96.997912,Fortín de las Flores,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
-0901cb9be5cfe64c1c5b533165bde8ba,21.257805,-86.814017,Isla Mujeres,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
+0901cb9be5cfe64c1c5b533165bde8ba,21.258186,-86.814452,Isla Mujeres,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 0911f6418fac371e78e16fafdf6eb62e,20.662177,-105.252373,Puerto Vallarta,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 0914efd5cec31d428d2c8cacb52ae1a6,44.920163,-123.300365,Dallas,place,US Census cartographic boundary files 2023 (1:500k),2026-11-12
 09413ff523d04371b831b4a91ece2d8c,19.030663,-98.196476,Puebla,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -206,7 +206,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 0e3a32a5bb1487b6fe4e88e54a5b7d97,22.977433,-109.773641,Los Cabos,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-13
 0e4c950414b0561b3c2ffd3b06802264,19.396458,-99.269968,Huixquilucan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 0e517b38f13b35747cedbb893f91dde0,20.689023,-156.365725,Maui County,county,US Census cartographic boundary files 2023 (1:500k),2026-11-02
-0e8de6e065bda0341757c4706e984c09,19.568833,-155.960878,Kahaluu-Keauhou,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
+0e8de6e065bda0341757c4706e984c09,19.569332,-155.9601,Kahaluu-Keauhou,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0e9a1d45d2b8fd754323f137697a276f,18.257747,-93.213232,Comalcalco,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 0e9b7c401e455cdf2ba34f71d97368d0,23.297704,-106.476745,Mazatlán,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 0e9ceb5aab8cefea5674c500bb4b96ef,20.608511,-87.08933,Playa del Carmen,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -319,7 +319,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 153cedde65de9b3c9f7ccba0a197e136,19.407861,-99.269169,Huixquilucan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 154cbb7182ae505b2b8f60ad828dae14,17.951971,-102.199623,Lázaro Cárdenas,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 155dc2784247ee146718ec46cfbe90a8,44.897785,-123.028218,Salem,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
-15876ef20e919f693447e07960439ce9,19.407076,-99.284558,Huixquilucan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
+15876ef20e919f693447e07960439ce9,19.406186,-99.283405,Huixquilucan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 15a55208c1b15c2b94a8c7edb3da1944,20.507766,-100.39796,Corregidora,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 15ab63e961410845b6c00c075f5d83d8,21.364763,-157.935909,Halawa,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 15bce66bf42e0731be229b681d88608b,27.742118,-97.371809,Corpus Christi,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
@@ -619,7 +619,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 2a0327076b83135ad29e09fa24c05289,27.641367,-97.325361,Corpus Christi,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 2a1e765b2f51f7d22a7bdd2a1b364952,19.196067,-104.683103,Cihuatlán,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 2a2faf064eb358df8fcd0bb9358b8ed0,21.928425,-159.522792,Kalaheo,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
-2a3a384eb85711b70675d1df4672bc08,23.034976,-109.71767,Los Cabos,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
+2a3a384eb85711b70675d1df4672bc08,23.034359,-109.718502,Los Cabos,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 2a3a4787fbed09f264146e5445999ca7,46.448133,-94.364275,Cass County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 2a40c242babb284f684998065b4f5617,20.659603,-98.697522,Zacualtipán de Ángeles,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 2a46e99a247376103b607ca033dd48e6,19.156545,-100.123104,Valle de Bravo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -712,6 +712,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 2fd9a59b47ae6e2b0d7bf163ac3d1bac,20.748073,-105.327888,Bucerías,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 301bdf9ed9cbbfff2add7e3ef99028d0,50.873871,-119.388469,Area C (Blind Bay/Sorrento),place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 30284bcc3f08ee3d28eb2ffa288c29de,30.556485,-100.639407,Sutton County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-11
+3029d0e41e223c8c93dec16e8533213a,31.778506,-116.616234,Ensenada,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 3036862fb106863b2e5617f05cacb399,40.422121,-105.102493,Loveland,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 3048f241aecd210874765a4894ba12ee,47.675736,-116.747104,Coeur d'Alene,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 305effd95157a78c3bd0448cf9a00784,16.788863,-99.813076,Acapulco de Juárez,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -917,7 +918,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 3efa6147732ff09522aacbf0d3bbabe6,21.334725,-157.87169,Urban Honolulu,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 3f05f6cf15a439211ad20b1cfd01ddcc,19.031485,-98.243683,San Andrés Cholula,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 3f0a9aa0e51002be13ae43633db11bcc,47.46631,-94.550773,Beltrami County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
-3f1ac57363aacde02ab218213292b167,19.158027,-100.140001,Valle de Bravo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
+3f1ac57363aacde02ab218213292b167,19.156999,-100.139159,Valle de Bravo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 3f2bb1ef806db163376478a1cc63ec82,19.410423,-98.132694,Apizaco,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 3f389f0777f8d5bb8060f338ace8c042,25.521288,-100.206719,Monterrey,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-12
 3f52b2449c5533142df893bab4d69535,46.188177,-92.783215,Askov,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -970,7 +971,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 4426df9ceaa22d43c4fbd016c53e0bf3,39.702076,-105.265022,Genesee,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 4431783c35f185821206897f47e8768c,20.507058,-105.350135,Cabo Corrientes,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 44347c7b95a607e189e087f4fcb11b25,49.337196,-123.08578,District of North Vancouver,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
-444aff68d55fa7a4880b51e216a09799,19.9239,-155.882593,Waikoloa Beach Resort,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
+444aff68d55fa7a4880b51e216a09799,19.922872,-155.883082,Waikoloa Beach Resort,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 444e70c12d5b21813878e4ddeb526380,40.157742,-105.98483,Grand County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 445b4dfba156d7145af5fe36b32c38c8,27.702618,-97.364211,Corpus Christi,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 447d1df6c0d858b054d7daca5168cd81,19.173558,-100.120134,Valle de Bravo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -987,7 +988,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 450ae83c3f75d53f23b6dfc42bbdf28f,48.463515,-123.293973,Saanich,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 45243dbe32ed16b2b3fbe82937333e72,30.718593,-109.594077,Fronteras,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 4534c137c7a0dd04eccffe9d209f3d72,19.172466,-100.105514,Valle de Bravo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
-4546ae92d392c8d4db069806028f5767,48.009977,-117.000669,Blanchard,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
+4546ae92d392c8d4db069806028f5767,48.010479,-116.99948,Blanchard,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 45497631c64c4d9984d0d5c14a3ac15c,19.563891,-99.307822,Atizapán de Zaragoza,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 455e60c49e5e0bd8ad4cf6d790c55c5c,43.969984,-111.685536,St. Anthony,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 45611177d7118b835c8361279ab44cee,20.599581,-100.381766,Santiago de Querétaro,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -1415,7 +1416,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 6354632c663db232835c6ec85652364c,49.16533,-122.595846,Township of Langley,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 636064b51e94548f051259d618c46a8b,48.522355,-123.433157,Saanich,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 639824065fee26b34efdbab67d641b5d,20.5585,-100.435914,Corregidora,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
-63a690bde3e379b2b4e32d7ce281209d,20.666377,-105.260858,Puerto Vallarta,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
+63a690bde3e379b2b4e32d7ce281209d,20.665357,-105.260065,Puerto Vallarta,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 63b820d44c8d75d3ff4dbd2a0ede7685,21.493184,-104.893168,Tepic,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 63ce57c09bbd9fea0d4107dfa010f020,38.737782,-121.07892,El Dorado Hills,place,US Census cartographic boundary files 2023 (1:500k),2026-10-17
 63d43e7d40627686445459ac0c022478,21.108793,-89.653844,Komchén,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -1473,6 +1474,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 68de4fe9655c3ca7f3c30d8f843ad414,34.382783,-102.109329,Hart,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 68e5dc464d33fe3f4479b9f2bb7292e9,19.401441,-99.231667,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 690bb91ef8f317bc29811d8786809e14,20.123198,-98.756767,Pachuca de Soto,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+690c99b40cbe010e11ef1eaec168eb0e,48.009223,-117.002452,Blanchard,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6925a6870820ee6250528c365067cfeb,19.739536,-98.988512,Zumpango,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 69491309217c374c17302b8ea1a530dd,36.202278,-115.245718,Las Vegas,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 69646e6cdc3d5fe386f8036e3ecd45cc,39.991637,-105.927306,Grand County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -2255,6 +2257,7 @@ a3c02fd4a2233c80780a15a9afea58da,49.029262,-119.449721,Osoyoos,place,"Overture M
 a3c0426b37a907087aef649de3d43d2d,39.407366,-107.157861,Mulford,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a3c31e50f963ab20b29f4f6b5443fc18,49.149929,-122.799719,Surrey,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 a3d0e65b39bfeb3a31f870b9717547d9,20.703238,-103.417248,Zapopan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+a403b93a715d939d972096a6bf95b862,44.942507,-93.592002,Minnetonka Beach,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a45ce2ae051eb308189c41bbf8780b87,45.571883,-96.177792,Chokio,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a4875b93afa95e0d85c5d5e12c44d90d,49.400061,-123.360753,Bowen Island Municipality,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 a4b29ccf119b4050b82a9c365b7c8e14,31.30245,-95.470024,Crockett,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
@@ -2280,6 +2283,7 @@ a67bbee435e28b1042a0e6c28d8eeaec,39.569094,-106.09377,Frisco,place,US Census car
 a69d2f136823ce0a85d196b8a555f9ec,21.266059,-157.780824,Urban Honolulu,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 a71fd79b57a637659cf236a01f8b85f3,38.908265,-106.991812,Gunnison County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a7224890826039500854712568cad449,37.649729,-106.652223,South Fork,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+a750dac1a833a5410d029b25837b8064,19.924929,-155.882104,Waikoloa Beach Resort,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a76adc4f84617384acbba54bd1c88289,31.165861,-96.682663,Bremond,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 a771a2ec0030d54e928f9658b21051d7,49.352724,-123.416841,Bowen Island Municipality,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 a794f1e090de082e09a73d380d7870a4,45.780542,-95.695284,Kensington,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -2693,6 +2697,7 @@ c6f7e6318f3e257ec17717ba6ae959ba,47.60848,-96.813086,Climax,place,US Census cart
 c72ddaa8996511e647ab4265348a063a,32.020448,-116.869761,Ensenada,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 c736e03df6df70558ef188afbe3d1fbf,19.3886,-99.290074,Jesús del Monte,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 c7438a9bea4d6e56f2f0c2ae9cace835,19.556687,-98.866489,Chiautla,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+c758ab53fe988e6543275fa51d5eadb2,19.568334,-155.961657,Kahaluu-Keauhou,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c775297a7ea17f17b3d3b03ec4ddfc66,20.674676,-87.083582,Playa del Carmen,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 c779277064f533de193055823fd2c9e9,45.203156,-95.411214,Swift County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c79a1fb773780f85f6ebb8a0d915b52d,49.284057,-122.794014,Coquitlam,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
@@ -3056,7 +3061,7 @@ e182b346c1ef33363309ed4f572b0c9e,19.69229,-101.146049,Morelia,county,"Overture M
 e186c59ba3606c2ebd55803889388602,19.425349,-99.179917,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 e1d1d1074c27f52eb9475eb5053a6b0f,45.176493,-93.873758,Buffalo,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 e2341f294150a7aaadff6b44b5c1db4b,32.543828,-94.375535,Marshall,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
-e235ba12217891eea2d04e4732f981a3,32.017855,-116.874041,Ensenada,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
+e235ba12217891eea2d04e4732f981a3,32.017429,-116.873479,Ensenada,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 e246a1b6b0640fb268072ab01bb2d9f3,21.330041,-89.384448,Dzemul,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 e250f05f34132cd94743ca2b67537e0a,20.698531,-87.059258,Playa del Carmen,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 e27c32d8bace7cc682b0b0cf4074fbc0,22.771493,-102.539319,Guadalupe,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -3071,7 +3076,7 @@ e33598a2db9b6540997b86a2d74cfeb8,45.217327,-93.400736,Anoka,place,US Census cart
 e335df0f526667c286067510329ab6ad,44.852083,-123.221399,Monmouth,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 e34518088f145e5106f01a5d88dccc17,20.653999,-87.049922,Playa del Carmen,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 e35607e033d8ca39381a053e22619b0d,28.191157,-105.453027,Delicias,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
-e36631fc9fbb19bc9c748fe1907b7b64,19.564784,-99.308495,Atizapán de Zaragoza,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
+e36631fc9fbb19bc9c748fe1907b7b64,19.565677,-99.309169,Atizapán de Zaragoza,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 e38f877427f189595c7cc5fb06fb83e2,46.966757,-94.84478,Nevis,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 e3bf7f6a446c1f860409801800deb1d6,48.364312,-124.622555,Neah Bay,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 e3d969c6edde6bd5e3651d3f3eb4c2aa,38.981308,-104.574171,El Paso County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3226,7 +3231,7 @@ ee774ca4e31765208cbaa53baee63cb2,20.604417,-103.406439,San Pedro Tlaquepaque,cou
 ee824aef62a80af08865ebfdf7bd943a,15.765214,-96.099616,Santa María Huatulco,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 ee85dc0629ccf4982777c4a811367c6c,29.617432,-99.528506,Utopia,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 ee8a0c4ce7fd7d6658752c4ae2164843,44.946579,-123.022804,Salem,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
-ee9af77dd88a1fe5085bac02140db89f,16.77043,-99.787938,Acapulco de Juárez,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
+ee9af77dd88a1fe5085bac02140db89f,16.770554,-99.788762,Acapulco de Juárez,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 eeac15805b4bc06792c64d434227c7aa,45.05338,-93.552308,Medina,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 eebbfa793f561331a44040b62147c4dd,40.038591,-105.359288,Crisman,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 eebfafe48637b411dedad4041a22d42c,20.733893,-156.454425,Kihei,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
@@ -3299,7 +3304,7 @@ f433803c6d3ad0fe65f7c6e09a7186f9,36.2842,-115.263508,Las Vegas,place,US Census c
 f4480d06b457498831f9a2ecca6699e0,38.958683,-119.885206,Kingsbury,place,US Census cartographic boundary files 2023 (1:500k),2026-10-17
 f44b6cf4a99516d802a109f25c008e9d,48.272384,-116.576528,Sandpoint,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 f45f42ab1d0508250840d7c81d3d6826,24.826654,-99.596141,Linares,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
-f466279767d2b0a2c742fd7539501dc2,20.759275,-86.965522,Playa del Carmen,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
+f466279767d2b0a2c742fd7539501dc2,20.758246,-86.966745,Playa del Carmen,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 f477545b068efa2c2570b35549abec73,21.251961,-89.573996,Progreso,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 f4a45e7e0dd0dc38aba31804dc3d0dc3,49.207148,-117.699251,Area B (Lower Columbia/Old Glory),place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 f4a8a8c3b76a6d9a8fb7f47bbc471faa,49.06321,-120.788114,Area H (Manning Park/Tulameen/Siwash),place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
@@ -3325,7 +3330,7 @@ f62c0ac65be22dd3f84e15275ad8e9c5,31.920271,-94.6866,Mount Enterprise,place,US Ce
 f65734bb5f1a664f3be1a8ae1dd92c5e,49.05513,-122.75727,Surrey,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 f660d7199b7c4350e946b60d1f2307fb,50.121675,-122.958549,Whistler,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 f668611e384b1aba0addfbb864fb6511,31.958446,-111.596139,Pima County,county,US Census cartographic boundary files 2023 (1:500k),2026-11-02
-f66f6528310eee5234a22d12b98684e4,19.159493,-100.128202,Valle de Bravo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
+f66f6528310eee5234a22d12b98684e4,19.157306,-100.126483,Valle de Bravo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 f68176e3dd2b99892a7c283a54c06a87,49.321756,-123.109207,District of North Vancouver,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 f6c8bfcc69245f477ea521fa9c592a40,19.057962,-96.068414,Alvarado,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 f6ca3d5b198393c21d4df55a904064ad,23.035712,-109.710255,Los Cabos,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-13
@@ -3369,14 +3374,14 @@ f9fae78d70adc02368498be0d90fe908,21.013044,-89.573967,Mérida,county,"Overture M
 fa0a713973c5a3b4e156b46340f36020,19.298371,-98.419147,San Martín Texmelucan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 fa2dcb76235af85f3bdce55c06aac599,19.147967,-100.146694,Valle de Bravo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 fa3804ee799d5a208c99bc28b7a2b6b0,38.078728,-102.613801,Lamar,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
-fa555fb08c2708a5964df59eecce8c61,16.777392,-99.792919,Acapulco de Juárez,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
+fa555fb08c2708a5964df59eecce8c61,16.776134,-99.796737,Acapulco de Juárez,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 fa758f0c8bc06bef6dc587bd54b64fa0,29.899877,-99.159783,Kerr County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 fa86a5be0194ae5c7aa7e095e0a5f7b3,22.91082,-109.863754,Los Cabos,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-13
 faa9da5a2f5f9528df6482a3bcc0c2d5,20.917042,-100.777649,San Miguel de Allende,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 fab933ebbbe1eb5470e7b7712e5ed672,19.426131,-99.07415,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 facb5d1fe7555b7a07c11bbecd78713f,49.156255,-122.657762,Township of Langley,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 facc80c8d394a1e86fa2d6c2a8d2f375,19.174287,-100.123379,Valle de Bravo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
-fad5e49d7a21021e262cd2a32871299c,19.43279,-99.287025,Huixquilucan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
+fad5e49d7a21021e262cd2a32871299c,19.433633,-99.287785,Huixquilucan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 fb1cd5a59ef52e0e55d4b2d5f803d374,44.096705,-92.317133,Olmsted County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 fb1e01eee4179401394ab37d430cad5a,36.151895,-115.422999,Clark County,county,US Census cartographic boundary files 2023 (1:500k),2026-10-17
 fb23f3afa228050968fc24fc050de271,19.158997,-100.083587,Valle de Bravo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
