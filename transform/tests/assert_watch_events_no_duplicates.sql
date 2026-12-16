@@ -7,7 +7,8 @@ with reviewed(a, b) as (
         ('socal-open-tour-finals-2026', 'socal-ntrp-tour-finals-singles-2026'),
         ('national-40s-hardcourts-2026', 'national-father-son-hardcourts-2026'),
         ('btsm-winter-kickoff-classic-2026', 'btsm-vision-bt10-nov-20-2026'),
-        ('btsm-winter-kickoff-classic-2026', 'btsm-vision-bt10-nov-22-2026')
+        ('btsm-winter-kickoff-classic-2026', 'btsm-vision-bt10-nov-22-2026'),
+        ('iowa-wten-vs-butler-2027-01-18', 'iowa-wten-vs-omaha-2027-01-18')
 )
 select x.event_key as event_a, y.event_key as event_b, 'possible duplicate event (same place, overlapping dates)' as problem
 from {{ ref('stg_watch_events') }} x
