@@ -15,6 +15,9 @@ only what draws pins, the list, search and filters; addresses, website links, no
   first sport with the most courts, the map's pin glyph rule; -1 none), `up`/`ul` = indexes of not-yet-open / directory-only
   venues, `ha` = {index: wall access} for hitting-wall venues (kd "w"; "" = not known).
 - details.json: the DETAIL fields the same way (`i` ids, `a`, `w` website URLs, `s`, ... ).
+- first_view.json (2026-12-16, PR #1647): then ingestion/first_view.mjs (node) writes the clusters of tile zooms 0-4 from pins.json with
+  MapLibre's own clustering code, so an unfiltered first load draws them before the 32k-point source is clustered. If node or the
+  MapLibre download fails, the file is removed (not left stale) and the map clusters the pins itself, as before.
 app/venue-data.js turns them back into venue objects; ci/test_split_data.js checks the round trip equals venues.json exactly.
 
 None of them is committed (.gitignore): venues.json stays the one source. `make app-data` and the Pages workflow run this.
@@ -22,6 +25,8 @@ Usage: python ingestion/split_app_data.py [--src app/data/venues.json] [--out ap
 """
 import argparse
 import json
+import shutil
+import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -103,6 +108,11 @@ def main() -> None:
     (out / "details.json").write_text(j(det), encoding="utf-8")
     print(f"pins.json {(out / 'pins.json').stat().st_size:,} bytes, map.json {(out / 'map.json').stat().st_size:,} bytes, details.json {(out / 'details.json').stat().st_size:,} bytes "
           f"({len(doc['venues']):,} venues; from {Path(a.src).name}, {Path(a.src).stat().st_size:,} bytes)")
+    if shutil.which("node"):
+        subprocess.run(["node", str(ROOT / "ingestion" / "first_view.mjs"), "--data", str(out)], check=False)
+    else:
+        (out / "first_view.json").unlink(missing_ok=True)
+        print("first_view.json skipped: node not found (the map clusters the pins itself)")
 
 
 if __name__ == "__main__":

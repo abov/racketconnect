@@ -25,6 +25,8 @@ data/website_proposals/
 # map's split of venues.json, made by make app-data and the Pages deploy (ingestion/split_app_data.py); venues.json is the committed source
 app/data/map.json
 app/data/pins.json
+app/data/first_view.json
 app/data/details.json
 app/architecture.svg
 .ops_cache/
+.cache/

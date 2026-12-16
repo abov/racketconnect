@@ -97,7 +97,7 @@ jobs:
       - if: steps.changes.outputs.code == 'true'
         run: python ci/test_aggregate_setting_reports.py  # players' indoor/outdoor reports: agreement threshold, conflicts, no override of tags (ADR 0008), offline
       - if: steps.changes.outputs.code == 'true'
-        run: python ingestion/split_app_data.py && node ci/test_split_data.js --measure  # the map's two data files rebuild venues.json exactly; prints the phone download size
+        run: python ingestion/split_app_data.py && node ci/test_split_data.js --measure --strict  # the map's two data files rebuild venues.json exactly; prints the phone download size
       - if: steps.changes.outputs.code == 'true'
         run: python ci/test_opening_hours.py  # posted-hours parser, time zones and the browser evaluator, offline
       - if: steps.changes.outputs.code == 'true'

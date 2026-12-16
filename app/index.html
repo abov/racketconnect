@@ -414,6 +414,7 @@ window.CC_PINS = fetch("data/pins.json", {cache: "no-cache"}).then(r => r.ok ? r
 { const h = location.hash.slice(1); let early = h === "all", go;
   if (!h) try { const s = localStorage.getItem("cc.hash"); early = s === null || s === '""'; } catch (e) { /* storage blocked: map.json now */ }
   window.CC_HOLD_BASEMAP = early;
+  window.CC_FV = early ? fetch("data/first_view.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).catch(() => null) : Promise.resolve(null);
   window.CC_CORE_GO = () => go && go();
   window.CC_CORE = (early ? new Promise(r => { go = r; setTimeout(r, 10000); }) : Promise.resolve())
     .then(() => fetch("data/map.json", {cache: "no-cache"})).then(r => r.ok ? r.text() : null).catch(() => null); }   // text: parsed only once the early pins are drawn (loadVenueData)
@@ -1338,7 +1339,20 @@ function createMap() {
 let earlyPins = 0;   // venues drawn from pins.json before map.json arrived (0 = none, or replaced since)
 // Every venue shown = the early pins already (same features): skip the setData. Each setData re-clusters 32k points in the worker (~0.6 s on a slow phone) and delays the first draw.
 function setPins(list) { if (earlyPins && list.length === earlyPins) { earlyPins = 0; return; } earlyPins = 0; map.getSource("v").setData(geojson(list)); }
-function addPinLayers(data) {   // outlines, the "v" source and the pin layers, once: from pins.json (early pins) or from the full data, whichever is first
+function addPinCoreLayers(src, pre, hidden) {   // clusters, counts and pins of one source
+    map.addLayer({id: pre + "clusters", type: "circle", source: src, filter: ["has", "point_count"],
+      paint: {"circle-color": "#cfe0f1", "circle-opacity": hidden ? 0 : 0.78, "circle-opacity-transition": {duration: 0}, "circle-stroke-color": "#6f95bd", "circle-stroke-width": 1.5, "circle-stroke-opacity": hidden ? 0 : 0.9, "circle-stroke-opacity-transition": {duration: 0},
+              "circle-radius": ["step", ["get", "point_count"], 14, 25, 18, 150, 23, 600, 29]}});
+    map.addLayer({id: pre + "cluster-count", type: "symbol", source: src, filter: ["has", "point_count"],
+      layout: {"text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Regular"], "text-size": 12, ...(pre ? {"text-allow-overlap": true, "text-ignore-placement": true} : {})},
+      paint: {"text-opacity": hidden ? 0 : 1, "text-opacity-transition": {duration: 0}, "text-color": "#1f3d5c", "text-halo-color": "rgba(255,255,255,0.7)", "text-halo-width": 1}});
+    map.addLayer({id: pre + "pts", type: "circle", source: src, filter: ["!", ["has", "point_count"]],
+      paint: {"circle-opacity": hidden ? 0 : 1, "circle-opacity-transition": {duration: 0}, "circle-stroke-opacity": hidden ? 0 : 1, "circle-stroke-opacity-transition": {duration: 0}, "circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 4, 14, 8, 16, 12],
+              "circle-stroke-color": ["case", ["==", ["get", "up"], 1], ["match", ["get", "q"], "c", "#1a7f37", "p", "#0969da", "i", "#d4a72c", "#8c959f"], ["==", ["get", "up"], 2], "#57606a", "#fff"],
+              "circle-stroke-width": ["case", ["==", ["get", "up"], 1], 3, ["==", ["get", "up"], 2], 3, 1.5],
+                            "circle-color": ["case", ["==", ["get", "h"], 1], "#b45309", ["==", ["get", "h"], 2], "#6e7781", [">=", ["get", "up"], 1], "#fff", ["match", ["get", "q"], "c", "#1a7f37", "p", "#0969da", "i", "#d4a72c", "#8c959f"]]}});   // h 1 / 2 = a hitting-wall venue (orange; grey when access is restricted), one pin layer for both kinds; up 1 = confirmed but not open yet: hollow ring; up 2 = only reported by a directory: lighter, grey ring
+}
+function addOutlines() {
     map.resize();                                                  // the grid may not have settled when the map was created
     map.fitBounds(HOME_BOUNDS, {padding: 20, animate: false});
     map.addSource("state-outline", {type: "geojson", data: "data/state_outline.json"});   // covered-state lines (US Census, simplified); drawn under the pins
@@ -1353,18 +1367,17 @@ function addPinLayers(data) {   // outlines, the "v" source and the pin layers, 
     map.addSource("is-gl-outline", {type: "geojson", data: "data/is_gl_outline.json"});   // Iceland's 8 regions and Greenland's 5 municipalities (Overture divisions, simplified); outline only, no pins; same light line
     map.addLayer({id: "is-gl-outline-line", type: "line", source: "is-gl-outline",
                   paint: {"line-color": "#2f6f5e", "line-width": 0.5, "line-opacity": 0.35}});
+}
+function swapPre() {   // the real "v" layers are drawn (hidden): show them and drop the precomputed ones in the same frame
+  map.setPaintProperty("clusters", "circle-opacity", 0.78); map.setPaintProperty("clusters", "circle-stroke-opacity", 0.9);
+  map.setPaintProperty("cluster-count", "text-opacity", 1); map.setPaintProperty("pts", "circle-opacity", 1); map.setPaintProperty("pts", "circle-stroke-opacity", 1);
+  for (const l of ["pre-clusters", "pre-cluster-count", "pre-pts"]) map.removeLayer(l);
+  map.removeSource("pre");
+}
+function addPinLayers(data, hidden) {   // outlines, the "v" source and the pin layers, once: from pins.json (early pins) or from the full data, whichever is first
+    if (!map.getSource("state-outline")) addOutlines();
     map.addSource("v", {type: "geojson", data, cluster: true, clusterRadius: 38, clusterMaxZoom: 13});
-    map.addLayer({id: "clusters", type: "circle", source: "v", filter: ["has", "point_count"],
-      paint: {"circle-color": "#cfe0f1", "circle-opacity": 0.78, "circle-stroke-color": "#6f95bd", "circle-stroke-width": 1.5, "circle-stroke-opacity": 0.9,
-              "circle-radius": ["step", ["get", "point_count"], 14, 25, 18, 150, 23, 600, 29]}});
-    map.addLayer({id: "cluster-count", type: "symbol", source: "v", filter: ["has", "point_count"],
-      layout: {"text-field": ["get", "point_count_abbreviated"], "text-font": ["Noto Sans Regular"], "text-size": 12},
-      paint: {"text-color": "#1f3d5c", "text-halo-color": "rgba(255,255,255,0.7)", "text-halo-width": 1}});
-    map.addLayer({id: "pts", type: "circle", source: "v", filter: ["!", ["has", "point_count"]],
-      paint: {"circle-radius": ["interpolate", ["linear"], ["zoom"], 8, 4, 14, 8, 16, 12],
-              "circle-stroke-color": ["case", ["==", ["get", "up"], 1], ["match", ["get", "q"], "c", "#1a7f37", "p", "#0969da", "i", "#d4a72c", "#8c959f"], ["==", ["get", "up"], 2], "#57606a", "#fff"],
-              "circle-stroke-width": ["case", ["==", ["get", "up"], 1], 3, ["==", ["get", "up"], 2], 3, 1.5],
-                            "circle-color": ["case", ["==", ["get", "h"], 1], "#b45309", ["==", ["get", "h"], 2], "#6e7781", [">=", ["get", "up"], 1], "#fff", ["match", ["get", "q"], "c", "#1a7f37", "p", "#0969da", "i", "#d4a72c", "#8c959f"]]}});   // h 1 / 2 = a hitting-wall venue (orange; grey when access is restricted), one pin layer for both kinds; up 1 = confirmed but not open yet: hollow ring; up 2 = only reported by a directory: lighter, grey ring
+    addPinCoreLayers("v", "", hidden);
     // Sport glyph inside the pin from zoom ~15 (polish PR 6). Pin colour still carries the status; the glyph is a second, redundant cue.
     // Dark glyph (#1f2328) on gold, grey and hollow rings, white only on green and blue: every pin colour has the glyph at >= 4.5:1 (white on grey was 3.04, dark on grey is 5.2).
     map.addLayer({id: "pts-glyph", type: "symbol", source: "v", minzoom: 15.5, filter: ["!", ["has", "point_count"]],
@@ -1379,10 +1392,10 @@ function addPinLayers(data) {   // outlines, the "v" source and the pin layers, 
 }
 function initMap() {
   if (!styleReady) createMap();
-  styleReady.then(() => {                                          // as soon as the style is ready (and the data), without waiting for every basemap tile
+  styleReady.then(() => earlyV).then(() => {                                          // as soon as the style is ready (and the data), without waiting for every basemap tile
     if (!map.getSource("v")) { current = filtered(); addPinLayers(geojson(current)); earlyPins = current.length; }   // the pins now, not an empty source refilled after the list (a second copy to the worker and a second clustering)
     else if (!earlyPins) setPins(current);                          // early pins up: refresh() below (applyMode) sets the full list, once
-    return state.mode === "play" ? pinsDrawn() : null;
+    return state.mode === "play" && !map.getSource("pre") ? pinsDrawn() : null;   // precomputed clusters up: the list waits only for "v" posted, not clustered
   }).then(() => {
     map.on("click", "clusters", e => {
       const f = map.queryRenderedFeatures(e.point, {layers: ["clusters"]})[0];
@@ -1435,6 +1448,7 @@ function initMap() {
 }
 // Pins first (2026-12-15): the list, counts and the other layers (~0.3-0.5 s of main thread at 4x CPU slowdown) wait until the pin source is
 // clustered and drawn, so they do not hold up the worker's first pin tiles (docs/scale.md part 3). At most 3 s; Play mode only (other modes hide the pins).
+// With the precomputed clusters (first_view.json) drawn, initMap skips this: the list waits only for "v" posted (earlyV), 0.2-0.4 s sooner.
 function pinsDrawn() {
   return new Promise(res => {
     let t;
@@ -2912,7 +2926,7 @@ function loadDetails() {
 // map.json (started in <head>) when the split files are there: the live site, or locally after make app-data. Otherwise the full venues.json, which has everything.
 // map.json comes as text and is parsed only after the early pins are drawn: its parse and decode (~0.5 s of main thread at 4x CPU) had held up the worker's
 // clustered pins by as long (fast 4G, docs/scale.md part 3). The download itself still runs alongside the clustering.
-let earlyDrawn = Promise.resolve();
+let earlyDrawn = Promise.resolve(), earlyV = null;
 function loadVenueData() {
   return Promise.all([window.CC_CORE, window.CC_PINS, earlyDrawn]).then(([raw, pins]) => {
     let core = null; try { core = raw && JSON.parse(raw); } catch (e) { /* bad file: venues.json below */ }
@@ -2926,13 +2940,25 @@ try { createMap(); } catch (e) { /* the map library did not load; initMap() trie
 // before map.json arrives. Any filter, search, shared place or saved search waits for the full data, so a pin a filter would hide never shows.
 { const h = location.hash.slice(1);
   if ((h === "all" || (!h && store.get("hash", "") === "")) && styleReady && window.CC_PINS && window.VenueData) {
-    let drawn; earlyDrawn = new Promise(r => { drawn = r; });
-    Promise.all([window.CC_PINS, styleReady]).then(([p]) => {
-      if (!p || map.getSource("v") || !$("loading")) { window.CC_CORE_GO(); drawn(); return; }
+    let drawn, preOn = false, preDrawn = null, vAdded = () => {}; earlyDrawn = new Promise(r => { drawn = r; });
+    const preP = Promise.all([window.CC_FV, styleReady]).then(([fv]) => {   // precomputed first-view clusters (data/first_view.json): drawn before the 32k pins are clustered
+      if (!fv || map.getSource("v") || !$("loading")) return;
+      addOutlines();
+      const z = fv.z[Math.floor(map.getZoom())]; if (!z) return;
+      map.addSource("pre", {type: "geojson", data: z}); addPinCoreLayers("pre", "pre-", false);
+      preOn = true; window.CC_CORE_GO(); earlyV = new Promise(r => { vAdded = r; });
+      preDrawn = new Promise(res => { const chk = () => { if (map.isSourceLoaded("pre")) { map.off("sourcedata", chk); map.once("render", () => setTimeout(res)); } }; map.on("sourcedata", chk); chk(); });
+      preDrawn.then(drawn);
+    }).catch(() => {});
+    // The 32k-point "v" source goes to the worker with "pre", not after its frame: its clustering (~1 s at 4x CPU) runs while "pre" draws, so the
+    // real pins and the basemap come no later than without first_view.json. The list waits only for "v" posted (earlyV), not for its clustering.
+    Promise.all([window.CC_PINS, styleReady, preP]).then(([p]) => {
+      if (!p || map.getSource("v") || !$("loading")) { window.CC_CORE_GO(); drawn(); vAdded(); return; }
       const e = VenueData.decodePins(p);
-      addPinLayers(earlyGeojson(e)); earlyPins = e.list.length; window.CC_CORE_GO(); pinsDrawn().then(drawn);
+      addPinLayers(earlyGeojson(e), preOn); earlyPins = e.list.length;
+      if (preOn) { vAdded(); pinsDrawn().then(swapPre); } else { window.CC_CORE_GO(); pinsDrawn().then(drawn); }   // map.json's parse waits for the precomputed frame (or the early pins)
       $("loading").classList.add("early"); $("loadmsg").textContent = "Loading the list and filters..."; $("panel").inert = true;   // the map is usable; the panel waits for map.json
-    }).catch(() => { window.CC_CORE_GO(); drawn(); });
+    }).catch(() => { window.CC_CORE_GO(); drawn(); vAdded(); });
   } else window.CC_CORE_GO();
 }
 loadVenueData().then(async d => {
