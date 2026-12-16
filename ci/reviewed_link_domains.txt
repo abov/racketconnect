@@ -515,3 +515,4 @@ vanburenathletics.com  # Van Buren High School athletics, AR
 https://groupme.com/join_group/99193166/CACD156X?customId=66175  # Rowdy Hog Pickleball group invite (exact link only)
 indiancreekracquetclub.com  # redirects to midtown.com (Midtown Athletic Club)
 riversidetenniscenter.com  # redirects to wichita.gov Riverside Tennis Center
+lrrcfc.com  # Little Rock Racquet Club (site now "The Athletic Clubs", 4610 Sam Peck Rd); checked 2026-12-16
