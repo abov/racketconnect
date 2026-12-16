@@ -3,11 +3,11 @@
 The raw extract CSVs are gitignored (655 MB), so cloud sessions and GitHub Actions get them from the `raw-data` release of
 this repo (gzipped assets, big files split in `.partNN` chunks; refreshed by `make push-data`), downloaded with `gh api` (REST, so it also works in Claude Code sessions).
 
-    python ingestion/cloud_bootstrap.py [--data-repo PATH] [--release-dir DIR] [--no-build]
+    python ingestion/cloud_bootstrap.py [--data-repo PATH] [--release-dir DIR] [--skip GLOB ...] [--no-build]
 
 Uses <folder>/raw when given (--data-repo or $RACKETCONNECT_DATA_REPO (old name: $COURTCONNECT_DATA_REPO), e.g. a checkout of the old data repo); otherwise downloads the
 release (`gh api`, REST; retries 403/429/5xx and waits out an exhausted rate limit up to $RAW_DATA_MAX_WAIT s, default 600,
-and prints gh's error and HTTP status on failure; --release-dir / $RAW_DATA_RELEASE_DIR keeps the assets between runs). No sibling-folder guessing any more: a stale old copy must not be picked up silently (2026-11-15). Unpacks it into the default raw folder (ingestion/rawdir.py, so no env var is needed afterwards); installs
+and prints gh's error and HTTP status on failure; --release-dir / $RAW_DATA_RELEASE_DIR keeps the assets between runs; --skip GLOB, repeatable, leaves matching assets out). No sibling-folder guessing any more: a stale old copy must not be picked up silently (2026-11-15). Unpacks it into the default raw folder (ingestion/rawdir.py, so no env var is needed afterwards); installs
 requirements.txt if dbt is missing; then runs ingestion/fresh_db.py (~1-2 min) unless --no-build.
 """
 from __future__ import annotations
@@ -31,12 +31,12 @@ from pathlib import Path
 from rawdir import ROOT, raw_dir
 
 
-def find_data_repo(arg: str | None, release_dir: str | None = None) -> Path:
+def find_data_repo(arg: str | None, release_dir: str | None = None, skip: list[str] | None = None) -> Path:
     cands = [arg, os.environ.get("RACKETCONNECT_DATA_REPO") or os.environ.get("COURTCONNECT_DATA_REPO")]
     for c in cands:
         if c and (Path(c) / "raw").is_dir():
             return Path(c) / "raw"
-    return download_release(release_dir)
+    return download_release(release_dir, skip)
 
 
 RETRY_STATUS = {403, 429, 500, 502, 503, 504}
@@ -113,13 +113,16 @@ def _fetch(url: str, path: Path) -> bool:
         raise
 
 
-def _download_by_manifest(repo: str, dest: Path) -> bool:
+def _download_by_manifest(repo: str, dest: Path, skip: list[str] | None = None) -> bool:
     """Fallback with no API calls, for when the token's quota is spent: read the release's manifest.json from its public
     download URL, then fetch `name.gz`, or its `name.gz.partNN` chunks until the first 404 (public repo only)."""
     base = f"https://github.com/{repo}/releases/download/raw-data/"
     if not _fetch(base + "manifest.json", dest / "manifest.json"):
         return False
+    import fnmatch
     for name in json.loads((dest / "manifest.json").read_text(encoding="utf-8")):
+        if any(fnmatch.fnmatch(n, g) for n in (name, name + ".gz") for g in skip or []):
+            continue
         if _fetch(base + name + ".gz", dest / (name + ".gz")):
             continue
         n = 0
@@ -131,12 +134,15 @@ def _download_by_manifest(repo: str, dest: Path) -> bool:
     return True
 
 
-def download_release(dest: Path | None = None) -> Path:
+def download_release(dest: Path | None = None, skip: list[str] | None = None) -> Path:
     """Fetch the `raw-data` release of this repo (needs `gh`, logged in or GH_TOKEN).
 
     dest: a folder kept between runs (eval-match.yml caches it); assets whose id matches the one recorded there are reused,
     so a warm cache costs one API call instead of ~90. Default: a fresh temp folder.
+    skip: fnmatch globs of asset names to leave out (eval-match skips the ~580 MB `overture_addresses.*` chunks, borders and
+    census polygons it does not read: fewer REST calls on a cold cache and a smaller cache); skipped files are also dropped from dest.
     """
+    import fnmatch
     import tempfile
     repo = os.environ.get("GITHUB_REPOSITORY", "abov/racketconnect")
     dest = Path(dest) if dest else Path(tempfile.mkdtemp(prefix="raw-data-"))
@@ -150,7 +156,7 @@ def download_release(dest: Path | None = None) -> Path:
         alt = Path(_t.mkdtemp(prefix="raw-data-direct-"))
         print(f"  API unavailable; trying the public download URLs (manifest.json) -> {alt}", flush=True)
         try:
-            if _download_by_manifest(repo, alt):
+            if _download_by_manifest(repo, alt, skip):
                 return alt
         except Exception as e:
             print(f"  direct download failed too: {e}", file=sys.stderr, flush=True)
@@ -164,6 +170,8 @@ def download_release(dest: Path | None = None) -> Path:
     if not any(".gz" in n for _, n in assets):
         sys.exit(f"raw-data release of {repo} has no .gz assets ({len(assets)} assets): refresh it with "
                  "`make push-data ARGS=--push`")
+    total = len(assets)
+    assets = [(aid, n) for aid, n in assets if not any(fnmatch.fnmatch(n, g) for g in skip or [])]
     ids_file = dest / ".asset_ids.json"
     have = json.loads(ids_file.read_text()) if ids_file.exists() else {}
     keep = {n for _, n in assets} | {ids_file.name}
@@ -185,7 +193,8 @@ def download_release(dest: Path | None = None) -> Path:
         have[name] = aid
         fetched += 1
     ids_file.write_text(json.dumps(have))
-    print(f"  {len(assets)} assets: {fetched} downloaded, {len(assets) - fetched} reused from {dest}")
+    print(f"  {len(assets)} assets: {fetched} downloaded, {len(assets) - fetched} reused from {dest}"
+          + (f"; {total - len(assets)} skipped ({', '.join(skip)})" if skip else ""))
     return dest
 
 
@@ -279,9 +288,11 @@ def main() -> None:
     ap.add_argument("--no-build", action="store_true")
     ap.add_argument("--release-dir", default=os.environ.get("RAW_DATA_RELEASE_DIR"),
                     help="keep downloaded release assets here and reuse unchanged ones (CI cache); default: temp folder")
+    ap.add_argument("--skip", action="append", default=[], metavar="GLOB",
+                    help="release asset names not to download (fnmatch glob, repeatable), e.g. 'overture_addresses.*'")
     a = ap.parse_args()
 
-    src, dest = find_data_repo(a.data_repo, a.release_dir), raw_dir()
+    src, dest = find_data_repo(a.data_repo, a.release_dir, a.skip), raw_dir()
     print(f"unpacking {src} -> {dest}")
     unpack(src, dest)
     missing = missing_region_files(dest)
