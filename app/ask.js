@@ -15,7 +15,7 @@
   const PLACE_ALIASES = {"la": ["Los Angeles", 12, "Los Angeles"], "vegas": ["Las Vegas", 12, "Las Vegas"], "sf": ["San Francisco", 12, "San Francisco"], "san fran": ["San Francisco", 12, "San Francisco"],
     "bay area": ["San Francisco", 60, "the Bay Area", 1], "silicon valley": ["San Jose", 30, "Silicon Valley", 1], "orange county": ["Santa Ana", 25, "Orange County", 1],
     "inland empire": ["Riverside", 40, "the Inland Empire", 1], "lake tahoe": ["South Lake Tahoe", 30, "Lake Tahoe", 1], "tahoe": ["South Lake Tahoe", 30, "Lake Tahoe", 1]};
-  const SKIP_CITY = new Set(["industry", "commerce", "mesa", "alpine", "orange", "bell", "mount", "live oak", "acme", "hope", "wall", "washington", "many", "mexico"]);   // "Washington" means the state, not the small Arizona town; "many" is Many, LA ("how many ..."); "mexico" means the country, not Mexico MO/NY
+  const SKIP_CITY = new Set(["industry", "commerce", "mesa", "alpine", "orange", "bell", "mount", "live oak", "acme", "hope", "wall", "washington", "many", "mexico", "california", "nevada"]);   // "California" and "Nevada" mean the states, not the Missouri towns; "Washington" means the state, not the small Arizona town; "many" is Many, LA ("how many ..."); "mexico" means the country, not Mexico MO/NY
   const GEAR = / (buy|shop|shops|store|stores|rent|rental|rentals|restring|restrung|stringing|deals|cheapest|discount) /;
   const EVENTS = / (watch|tournament|tournaments|event|events|spectate|spectators|big screen|this weekend|tonight|this week|what s on) /;
   const WALLS = / (wall|walls|backboard|backboards|hit against|hitting wall) /;
