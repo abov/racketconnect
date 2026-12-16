@@ -118,6 +118,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 05b9f9156cc7312486124a3c754e9f04,19.20747,-103.743447,Colima,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 05bb4682264541d5e72dafd57d684246,33.079047,-106.009882,Tularosa,place,US Census cartographic boundary files 2023 (1:500k),2026-11-12
 05bb6bce0d5852f9376ae8f22bfd87a5,48.816729,-123.614612,North Cowichan,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
+05c7c227ca953dfb1509fb07d2c54c84,36.044847,-94.253326,Farmington,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 05ccb213f9424487979cc54bba888d6e,39.334495,-94.225257,Excelsior Springs,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 05d97bea47cc1f8df0a33870236fe6b8,44.883524,-94.39167,Hutchinson,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 05dd3484995694114fb92193b0503e87,42.668005,-79.059661,Angola on the Lake,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -144,6 +145,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 06b27ca69d8e8c213a3bc16a4b7e68d8,21.147549,-86.790258,Cancún,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 06b86baa0bdcf525b6d8b17f9856011b,42.96812,-73.794471,Saratoga County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 06b88bbfeb312db82992aa77a426cbde,48.594345,-123.464706,Central Saanich,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
+06d18e4f12db7fcfb4af9673b5a5d394,36.300887,-92.221206,Baxter County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 06f4177b37a7094dc33cea5a3bf2ff8f,18.917508,-96.956488,Córdoba,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 06f67f5d3f208cda702e3e4b128be235,50.051777,-119.415014,Lake Country,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 070350293a24a8e6313030c4c851afe4,43.036279,-78.886385,North Tonawanda,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -220,6 +222,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 09eb6dd30387381eeacab2ead3942a23,42.161191,-77.790508,Andover,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 09f293f2bd179c2650dca657bfe08082,19.530878,-99.305332,Atizapán de Zaragoza,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 09f7d01f7be9a254975dc97e6b363b71,48.611989,-93.215111,Koochiching County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+0a0347698c7aafb930162138e2e08696,35.023763,-90.789105,Forrest City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0a11298f69fad3c1f2f1162518a8815c,44.944608,-123.13461,Polk County,county,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 0a14ff9b595d95c03e2fbbe57ddb17a3,30.245078,-92.650511,Jennings,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0a235210a976dcc1abe7cfa70d963e99,27.478563,-99.491141,Nuevo Laredo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -247,6 +250,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 0aec2294a6ba0acfeb4cc05a9178b206,30.497371,-92.391294,Eunice,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0af9690fa85bb389606ef28f347b7a89,30.497671,-90.134475,Covington,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0afdae817ba79d24663186072f15226f,40.891154,-72.511126,Hampton Bays,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+0b16ba51b01c2e02a9a96917d8d56690,35.817983,-90.452709,Lake City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0b222c24ba0a0ccaf72612f094d479b7,40.514261,-104.89771,Weld County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0b59cd33eb7a3cb72dcd3327e9b06dc8,20.102368,-98.752831,Pachuca de Soto,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 0b67d672edd26c4cb73dcb9d63ae1913,43.032588,-108.393883,Riverton,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -265,6 +269,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 0c2b532a231bb58804e981c6a7834e14,44.845152,-93.465911,Eden Prairie,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0c2bee2278cf91540ae7cdbd18da0f64,44.04331,-75.829579,Fort Drum,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0c453878fdde950d07eecb071a6a0e3d,38.593181,-90.326167,Shrewsbury,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+0c4e62f3f55a816d4170e6f90e180383,35.083366,-92.195345,Vilonia,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0c58294f684affbc1af67a0369e14b32,38.961017,-119.884354,Kingsbury,place,US Census cartographic boundary files 2023 (1:500k),2026-10-17
 0c6da48e6b1978f581eed185598ed2ed,19.605983,-155.055352,Keaau,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 0c6f9e183a7d58a4aff76288b07ba335,41.766936,-74.658418,Loch Sheldrake,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -304,6 +309,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 0ddaf08f72ab000e5da2df09031b10ef,47.854856,-92.680525,St. Louis County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0ddc6376ab00b16827f5cf8155379cc5,39.544613,-107.783,Rifle,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0ddfdfd45ca390c6fe896ffa5e514a95,47.520648,-92.147773,Hoyt Lakes,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+0de0c32fdb0d89eecfcdf0476fc2ea08,35.288906,-93.726169,Paris,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0de8d87f87dc7c157d1b0835553f136d,43.029272,-74.088388,Saratoga County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0deaa17734348047373bc711f91e8adb,31.489525,-100.392266,San Angelo,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 0e154b19ead5a83b70ff6ff7514020ec,43.42846,-73.715852,Lake George,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -339,6 +345,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 0f40e564567bba80b47cbcd82d359588,41.768276,-74.651302,Loch Sheldrake,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0f45130ad57db60f6ce95d6563e45199,50.100624,-119.460087,Lake Country,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 0f49156bbed98e95fd59334f372e9262,40.883565,-73.547778,Mill Neck,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+0f4a01906d80146bf44c6ecfd9d4a27d,34.530371,-92.656315,Haskell,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0f4a93caa03e6bff9d6e8f85d1b407a8,45.447349,-95.000807,Belgrade,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0f514dc768163250e954c0b94e13220b,39.737752,-94.829095,St. Joseph,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 0f5b764cfd80c658e3b74d2f10a8824d,20.760304,-86.964299,Playa del Carmen,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -391,9 +398,11 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 10e6f8306952638dae15a919e6ec0f75,19.406753,-99.69024,Toluca,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 10ef021e0a7d6348780552e1342a2219,42.148862,-74.340195,Greene County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 10ef267cc0d75c836bcb1e4a4e8a841e,41.319476,-73.853343,Lake Mohegan,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+10f245af412ba16b079684a919f552a6,36.388075,-93.901455,Lost Bridge Village,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 110521e44df4576e926d7688052762f0,38.738793,-90.28882,Ferguson,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 110bb6e0ff4b61bd75dee99056a6f0cf,39.10623,-94.523262,Kansas City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 111a65f6a0e78cc397726830bb122789,38.143271,-92.681454,Osage Beach,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+111cab0eeb5ef38f3fb4723596ee9df4,35.624505,-92.051455,Cleburne County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 1131d673aa7c243a09935e2fa76c605f,43.620347,-116.694254,Caldwell,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 11444bdacca3150b39785cb40b113fd5,34.54439,-102.099844,Nazareth,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 1144ec9ad81be57cf8ab9ae80c23a45e,29.110935,-110.940274,Hermosillo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-04
@@ -413,6 +422,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 11b462fce3876de98239f22d4a90a3f4,29.694906,-91.183896,Morgan City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 11c701592c104a597e9afe2db7eb80e0,19.365684,-99.583505,Toluca,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 11c9e57eea145df61d03ff6053bbad55,31.477455,-100.25786,Tom Green County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-11
+11ccb209569af0009e083c75ba7c1d43,36.099527,-94.248869,Washington County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 11cf39f0539b8b614387ce3fac657a3f,42.938043,-75.860322,Cazenovia,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 11df8eff47f8bcfe6219db8dea6b444a,20.692534,-100.444303,Juriquilla,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 11ea3f54f52d30a804e43f2ab8784107,19.301465,-99.707977,Zinacantepec,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -434,6 +444,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 128ab5ad799945887d18fff23d750fa8,22.090909,-159.309835,Kapaa,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 12999c8b61c5de647280898a858bd65d,38.032711,-107.314889,Lake City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 12a3b2ea56e6f1933b6b3369a11373d7,44.915364,-92.765899,St. Marys Point,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+12a3f317097d5030ec90c764775396cb,35.889081,-90.347477,Monette,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 12b68945e1d92ff1bfdc02a811c73ad8,43.188676,-78.387964,Orleans County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 12d6cac9e288298c06f3356bb95a0451,40.521563,-105.029417,Fort Collins,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 12d70a7ac2e87ffe69754ec132bccd56,39.212252,-94.6246,Kansas City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -448,6 +459,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 131e1b7cb3475bf598ccb1016b56df5e,49.286269,-122.759668,Coquitlam,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 1325c55637e5e3b85d7d747f03cc05b1,44.910228,-123.063121,Salem,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 13347f93734f72d5ab3fc175da9bd550,40.408823,-105.138364,Larimer County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+1349b0c41deeb9d4c82b564fb771e3fc,35.237002,-91.767114,Searcy,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 1349b87a568873c14e862d7c6dff3075,38.79984,-90.573227,St. Peters,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 1367b35eabdae291b2cb9cc9e68997de,43.826457,-94.433445,Truman,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 136a9e044d5d9c064beccb6080de15bf,30.227915,-92.821986,Welsh,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -514,6 +526,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 15fef039f8c51345b48c6ef598cd590c,30.297987,-92.028341,Carencro,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 1601836f434eb801f5d620f1ead4ced5,46.824147,-94.512842,Backus,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 160cdf9f5b42b99f8774ebb72413fe8f,20.394861,-98.20668,San Bartolo Tutotepec,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+16184f64825af5368316774ff5d1e97b,35.949567,-91.552515,Cave City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 162cb58b09155ef6af9bade7713cdc10,48.469383,-123.368163,Saanich,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 1649b0dcadd8b1284f54c234a1bed64f,54.514146,-128.53709,Area E (Thornhill),place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 164a0c8188e981cd491ea71b1af05c7f,39.138867,-94.287092,Jackson County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -535,6 +548,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 16df39882ac1fd5f4d48698975b3fd03,43.710773,-106.640146,Kaycee,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 16e683767107f83646526bdd3220b528,19.285787,-97.918945,Huamantla,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 16f457e86c254963db1a676faf769d82,38.734427,-106.162472,Chaffee County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+1719bbc5d29f2b50e9e502e9c8a3585f,35.982152,-94.312533,Prairie Grove,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 1729be326e8ea245b71ae72a4cdf24f8,48.260189,-116.574727,Sandpoint,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 1731f4fa6a21a32e59bf89aed1455644,38.221907,-90.400005,Festus,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 17338f1e2b6bff1c0e03a75b121b0a80,42.569309,-73.825937,Albany County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -549,6 +563,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 1786d69b630f1d1cfe6167d335ed3968,44.13021,-74.717155,St. Lawrence County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 178c149f1650527520cc1b6eaf672e9a,39.287596,-94.443953,Kansas City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 1794404455454e9574310572f7d0242b,37.331847,-108.057309,La Plata County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+179c49c592e811dd3f93843f7976f479,35.582031,-90.037518,Mississippi County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 17a24eb4c39a4f9f3dc291abe81e066e,23.234665,-106.433323,Mazatlán,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 17a58876b4cbdca40ee589da5ad9dba9,30.286928,-91.251916,Plaquemine,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 17af0843c23fa4c06fe6d5bfda8ff5d5,21.171851,-89.799159,Progreso,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -622,6 +637,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 1b1b1da6983b6919ba81257b68c29a72,35.693942,-100.632982,Miami,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 1b39cdf66fcc17f29befc1fb2ce1765c,41.476241,-73.911989,Putnam County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 1b41434c8121167265ee6bd6b5631c2c,19.797175,-99.887684,Atlacomulco,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+1b51b8f0704a50290ff9af7555e916ee,35.720145,-91.443958,Newark,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 1b5230be7fde61c25f682538141fb9ab,21.421602,-157.799701,Kaneohe,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 1b582b0e91321558ac318038fb13e81a,35.662583,-101.396157,Borger,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 1b61462beef21c6910104b2e6d9070e8,39.200841,-106.952468,Snowmass Village,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -696,6 +712,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 1ea5d39a5757a2a9253e16e392e61616,39.3556,-94.772998,Platte City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 1ec4e204a714c92ea90ac49abf5f9434,18.500236,-88.310082,Othón P. Blanco,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 1ee0cb4e8b7c963de4c1abbda1506231,49.445804,-117.537396,Area H (The Slocan Valley),place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
+1ee3d9633d10b17e029ca9fdf37e2c71,36.258768,-94.144714,Lowell,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 1eea46ccc399f104f952b11633111dbf,38.190215,-92.652326,Camden County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 1f0d7e03d55fa56f496405ebac2b84ad,44.807172,-93.392295,Bloomington,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 1f0f032368aa0109fc754626a4ab1038,45.017041,-93.503712,Plymouth,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -732,6 +749,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 2012c0eab58d890de97e593b14edb711,39.355272,-107.014596,Basalt,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 201d2d7847a0be1cf3854976fc375e1c,40.626193,-74.087955,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 20350ca47bc520bfb3f3a159fbeaecad,50.692947,-119.211398,Salmon Arm,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
+20367b66f53cbc5fa1122921bc180368,36.252336,-92.465912,Baxter County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 204ea3c48c35f1202ecbf448d02f7206,27.762094,-97.428045,Corpus Christi,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 2058dab270e3bc456c18cf5491645a97,50.081342,-123.040101,Whistler,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 2058ef9a00d0d409a530bfb3011625d6,49.05078,-122.219203,Abbotsford,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
@@ -775,6 +793,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 2246690228ba35f4f5a9c0bfce0aa564,49.813807,-125.114088,Area C (Puntledge/Black Creek),place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 22679692cc9aee8f3004c71714297021,42.807488,-74.881495,Otsego County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 2267d8759749502700eb8e7fbd0e3b23,27.959873,-110.983772,Guaymas,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+22695f98fed6e3e4e80a873237e73d67,36.331825,-94.007837,Benton County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 22845faf99d81b1f74862fe3d712e270,20.370674,-87.020779,Cozumel,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 22894611470fcad5171c9cfbef6cd0d7,49.225466,-123.138838,Vancouver,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 228d1b0290ed0eefe6f2f7fa91e6cbce,50.092701,-123.011374,Whistler,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
@@ -830,6 +849,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 24f1beab0602400a3e0b7b64306f54d3,38.850144,-120.858497,El Dorado County,county,US Census cartographic boundary files 2023 (1:500k),2026-10-17
 24f21cca6266ac4b618e1683d7295b57,21.311088,-157.854734,Urban Honolulu,place,US Census cartographic boundary files 2023 (1:500k),2026-11-12
 24fb480f16b2ee135f1f7fc067840a4c,19.347405,-99.047805,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+25118da3981fbeae6e0815e8f1e4ca00,35.582634,-92.447552,Clinton,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 2513fb522bdb288c3af3559641986107,20.610094,-100.441739,Santiago de Querétaro,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 2514738724be1cddea19f9f556f11105,49.214047,-122.817627,Surrey,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 2521e127661ef11058b7f541ed4e3faf,49.338724,-123.202856,West Vancouver,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
@@ -842,6 +862,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 254b77820b9dc9116e5b4c62d32e9c4b,28.804817,-106.483751,Chihuahua,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 254f61c545f9cd32c779f46f1f7d7d69,47.876992,-94.240911,Northome,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 2558c5f1455fccd452656f227f8c078e,32.534867,-92.14629,West Monroe,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+25616fab2539d25e0e4d543c39a88b08,33.602087,-91.351657,McGehee,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 256967fcc062aff68fd2869bd80ec82d,19.558673,-99.236037,Atizapán de Zaragoza,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 2572793643d7784bd55d169762545a42,19.163666,-100.126479,Valle de Bravo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 2578b495b1529eacbd4b75590949948a,27.945461,-111.087944,Guaymas,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -935,6 +956,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 28c01e1f19f0ce3d1a10c9a36e1fc65f,25.612262,-103.40878,Torreón,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 28ca0c587518e5e42c4e5c075b6b5a21,49.269678,-123.15851,Vancouver,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 28ce4ef91dc7c93296abc2c8833868fa,43.232082,-108.121811,Shoshoni,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+28e1c9a1235754fb515cbcd884f3ac8c,35.297784,-94.029429,Charleston,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 28f1da3e41aa2bfc59419b4c001a9cbc,38.107963,-92.787576,Camden County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 28facab6f7a7a5cf5c26eb2a503354e3,19.622909,-105.1839,La Huerta,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 28fc04228176f7b08a6072a7acb9196c,42.098045,-76.074902,Broome County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -981,6 +1003,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 2aad67d881d30d133c524d753494756c,40.849588,-72.453593,Southampton,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 2ab7384799603471af23f20501019798,21.906684,-159.465397,Koloa,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 2abb6efed4a1f98fe3063af1c0a3a2e1,40.061217,-105.922802,Grand County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+2ac9ec15aa2a9b7df81dd3aad9f400ac,35.231009,-90.774427,Wynne,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 2aca1839ca5e4898ec2d0b299257b044,21.309162,-157.856086,Urban Honolulu,place,US Census cartographic boundary files 2023 (1:500k),2026-11-12
 2accbaa3835f18111e0ed3689ecddb17,36.032446,-115.164646,Enterprise,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 2ad4d0e3a44d275ffaab8396ec808d4f,42.749012,-77.340763,Ontario County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -993,6 +1016,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 2b2ab138826e6831b346f07ba0dec28b,42.18216,-74.199137,Greene County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 2b2bbde6d09967bab70973fd2b8a5e45,42.284112,-78.672554,Cattaraugus County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 2b2c86b7b951f81c8a61010659a0e88c,42.257263,-79.515806,Mayville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+2b2e10638313e86f2f25c68d841b46b2,36.160286,-93.610155,Madison County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 2b30da95b61eb52d9972f21581404b99,45.229777,-122.832532,Marion County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 2b31cac7b983020aac118632228bd033,37.348199,-108.591443,Cortez,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 2b34497f2b860ad1ce0036dcaf0c09d2,36.514104,-91.537127,Thayer,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -1058,6 +1082,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 2dc4c8ccc6401b07a928b741391535ce,42.678757,-76.879886,Seneca County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 2dc75f4296c0ab6e52a5c2a93cb7dd72,19.402704,-99.276674,Huixquilucan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 2dc92c1a43134259ce6bf659981deabe,39.635667,-106.071024,Silverthorne,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+2dd80e4c35d5f78043c8e247c95e6e87,36.493879,-94.263139,Bella Vista,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 2de6f751922e525a6dbd3337f9bff7a4,51.740092,-121.339308,Area G (Lac La Hache/108 Mile Ranch),place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 2deb236748037eff44316fe6c4084dad,40.990783,-72.48104,New Suffolk,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 2def0eca72455f76e87a667a1160e562,39.064892,-93.728346,Higginsville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -1129,6 +1154,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 30cd8e863ee1d365b227cdcb56da393b,30.515016,-90.915057,Livingston County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 30cf8393dc9eeb12b9bc8ec666af2517,20.933423,-156.685992,Kaanapali,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 30d047076b7c9894dacfddf5095977af,41.518941,-74.006271,Orange County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+30d1a66de5c2af312c037b979217e3cc,33.626217,-92.068528,Warren,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 30d65a9aa02d682d50ea759f65681ab1,49.154968,-122.677539,Township of Langley,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 30e6ec2894a390eeb43b7d6c03497e79,19.437054,-99.245649,Naucalpan de Juárez,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 30ed0882977afd09ae704d339a7c6ff3,49.377041,-123.415965,Bowen Island Municipality,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
@@ -1185,6 +1211,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 32c8ee2fc0f9b62fa71910b0f7feb30c,28.726251,-106.091884,Chihuahua,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 32ca9ba85d1485cda8219db0a4aae0d5,41.281676,-71.939944,Fishers Island,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 32d64d3241d3da452b2cd302daddf827,42.017104,-74.784025,Delaware County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+32e3ac7d2658ffc12eb5f29eda94b81a,34.07126,-93.688004,Murfreesboro,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 32e9714ae50635c6ab0608c5a593cb15,42.225905,-79.43646,Chautauqua County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 32f078d808967c271546eb34e536707e,22.042985,-159.336896,Kauai County,county,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 32f1678b37038efddf516e2e26978c1b,30.421938,-92.086758,St. Landry County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -1273,6 +1300,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 36ad2b03952e25ff3ad356a620251a74,45.152479,-122.849834,Woodburn,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 36b07adb8b4a6bf96a35cc7092e3d23a,19.355322,-99.146664,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 36b770c6852b3406f156bd4ef4f7a3b4,30.934547,-95.333189,Westwood Shores,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
+36fc9c56c97de706b429d003cddd7932,33.938676,-94.361528,Horatio,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 36fe55feb3bcb975ff99c0262928a7a0,38.558238,-106.935684,Gunnison,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 37096042b4015b5c0a513fd213bf48dc,31.417338,-100.494771,San Angelo,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 3715d7aee958f5cfa374f01dd00d021e,19.447504,-103.72219,Comala,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -1286,6 +1314,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 375a7cda890c828586af5fd94fac526d,38.029697,-92.837526,Camden County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 375d7bf509f7cfabb6942ce2a234b9d2,40.403037,-106.922775,Routt County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 375ea6ba881749b40a89a96bc865ea6b,36.608651,-92.405864,Gainesville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+37674f228ab0237929a1e4d78a8bcb0a,36.240646,-94.138377,Lowell,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 3768127c3090b6cb706176b37b3b56b8,20.108367,-101.186301,Moroleón,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 377239c4aacdf618af4fc14308804ad6,27.492382,-109.97275,Cajeme,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 378b67a0dd9d7bf2030a35fba227f834,23.309678,-106.481195,Mazatlán,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -1357,6 +1386,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 3aa0b391df913290b1691ce46b5ac1d2,39.25096,-94.663798,Kansas City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 3aaa55f89fab8a5481d55222c7510995,25.054629,-105.422347,Santiago Papasquiaro,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 3aab1c04c55738bd3cd29b8d6fe0ce06,24.799074,-107.413667,Culiacán Rosales,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+3ab288711573258f7c707f37ce0ce8a7,35.168291,-90.713272,Cross County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 3acccfd8d68f4f217bb7feaa8ad924d4,40.867676,-72.884818,Suffolk County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 3aead694f9c5928e9e0759b855dab32a,19.925826,-155.794349,Waikoloa Village,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 3af26a5634b7d3004c1d2a6b1b674acf,32.492973,-93.735665,Shreveport,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -1365,6 +1395,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 3b4a39f264f9e7528c958209e294ce79,40.987587,-72.608977,Northville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 3b5a02b48f7094c8ce8583f9e1bff8d9,39.256619,-94.631359,Kansas City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 3b6d270ed4feac9734aff99372fade36,42.527807,-75.51093,Norwich,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+3b7a875d189199287d180b94fd73b906,34.780904,-92.475758,Little Rock,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 3b7bac041e2424761fab74e1cb8f34e3,40.590914,-73.938262,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 3b7e7c7a5d14d838d33cfd92a439838a,40.71513,-73.964567,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 3b8b3e0bbcda5be952b79354b0621830,40.986755,-72.117081,Amagansett,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -1472,6 +1503,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 400918587245c4eb564b37791faa46c6,18.979992,-99.068529,Tepoztlán,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 40247f27d11da5e5dfac89bf322bf4d1,49.303891,-121.791783,Harrison Hot Springs,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 40296ae17da24a4ea8bcaad5bf2e9bb0,39.204549,-94.657568,Kansas City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+402b85f626a0f0a6493339dd7f36bc62,35.230665,-90.784394,Wynne,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 4039cad669d2754be8145f96945965db,21.452981,-158.018617,Mililani Town,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 4052ff6d923e51b13a5cad74e10f00aa,19.108455,-96.106574,Boca del Río,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 405f33665d5b5eb21a368a8808c06ef7,42.650772,-73.943031,Voorheesville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -1603,6 +1635,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 45f6756c6850e6351585b41ea907645c,38.156873,-92.679997,Camden County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 45f98e5846ebedf094368c760cb95cbc,49.222726,-123.025134,Vancouver,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 4602820d8b7390145fe349b4a57acb8d,42.651672,-73.927273,Voorheesville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+460af4fa5c61dd6046ecfd4ff6d34975,33.217157,-91.79102,Hamburg,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 460e22fc81e0a9706ab2915b189d3d7e,49.224581,-123.174625,Vancouver,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 46164098bf752648c1bd94db55722d66,18.807,-98.950484,Cuautla,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 4616fcb9c401e113b50543853ac904e4,42.97483,-75.885728,Madison County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -1642,6 +1675,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 479dd4e6b3dcb2eafe636d70c32ca90e,29.896037,-98.656685,Kendall County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 47a29ea368f700deb04816e9b6b3d6c5,18.901983,-96.993105,Fortín de las Flores,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 47a326af67269c420003279f15cbf2a2,25.534844,-103.413478,Torreón,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
+47a57ef4f116691b7ace8fff5f699a3f,33.915193,-93.16751,Gurdon,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 47a7cd0207c27f5b1c9184153f86794b,19.120036,-104.366347,Manzanillo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 47a9f42abe174b7a7115ba835b753aa8,20.689529,-103.434775,Zapopan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 47cd33e475473b18b4f1ebf2edb213c9,38.779899,-90.286937,Florissant,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -1710,6 +1744,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 4a126bdfeb286abd62f1b00481e8fe0e,19.432369,-99.286645,Huixquilucan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 4a13f9cde2a6228d08e389ccc390356f,20.28907,-103.238598,Chapala,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 4a174cca2aa8829955d7682dd3a699d8,19.051448,-96.05916,Alvarado,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+4a1fb5f1b3363f02638b2fb2fe5b2825,35.292608,-93.177484,Russellville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 4a21335ffa8af5b1f7465760d8d86e9a,39.594066,-105.282169,Jefferson County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 4a309647b9d0d27bd0384000f68db914,38.353502,-92.574838,Eldon,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 4a37a1e3b927657b9d724e2b8a6669f0,43.552637,-73.376929,Washington County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -1817,6 +1852,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 4ecc96250f141a5f129cb4fb17b07d11,38.929714,-94.298537,Jackson County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 4edf5f1eb3d1c52d89c8c0e77653d698,39.639661,-106.044004,Summit County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 4eea6619fbec3ed4451c181e60cfd787,43.871891,-74.451456,Hamilton County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+4efa86d601f81cfac73f576323259d0a,34.636788,-94.207939,Acorn,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 4efe341f49bad5f868ce2c26ae07c923,36.790335,-89.978619,Dexter,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 4efe9a0e24915056fbda127a0e433eda,20.742618,-103.431551,Zapopan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 4f0043c2391e3c66c0ce25a45a866cf5,36.604143,-93.28221,Branson,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -1849,6 +1885,8 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 505ca27c0ae07feb55f56aac8a216ffd,30.487576,-90.460257,Hammond,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 50744a26f1b6e008e497f30b81580ffd,40.908259,-73.520534,Centre Island,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 507eb588ebd9ae36ccb003b7c3fb5d38,28.61101,-106.124694,Chihuahua,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+508a0622d0c009c6bff32b52276c624c,35.008603,-90.777877,Forrest City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+508d044096664645139459ccf5899224,36.279564,-94.480547,Gentry,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 5093c85063956af58d4a62ce7911f453,49.04578,-122.521951,Township of Langley,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 50bfd6014d4d2a82f1077130a4acbcf4,36.229206,-115.247931,Las Vegas,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 50d3afe59a748fcfc4ee31dcb18338ea,42.943967,-73.907003,Saratoga County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -1885,6 +1923,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 52547a97c9a30c7d620b4d4683ea7640,39.210523,-94.728063,Platte County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 5267dd6a43bd5b72db68e241f0074e2d,44.296281,-73.985824,Lake Placid,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 526ad043a4adc35c8955587f369458d5,49.146734,-122.628693,Township of Langley,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
+5273b1983b4850d3626c310dfc86006f,35.159135,-90.724078,Cross County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 5279fbd76b3547320f3bb6f05ae277c9,45.013713,-122.789539,Silverton,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 528aed8fe7ebdde4629fc8692f2d5911,48.747031,-123.546741,Salt Spring Island Electoral Area,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 528feba6a81b61fc0cf48a8a7b393264,41.376652,-73.750435,Mahopac,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -1901,6 +1940,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 5312c22a0dad90299efacec90de45322,40.731411,-73.851728,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 531c152977ad6c3201762bfa5bebfb46,40.092225,-105.151331,Niwot,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 53202196dea1e940415f5df5c6a4e639,39.020097,-94.319539,Lake Tapawingo,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+5335aaae1dcbe126497264d3f3abc06c,35.227296,-90.774005,Wynne,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 53494a08e8955aa4c8ee8cc60c380d17,49.104519,-123.931027,Nanaimo,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 5353ae9b12a854fb333f2c243746f13d,40.890774,-72.512287,Hampton Bays,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 5354fcb20e36b0a452e6bc8ecea47b15,29.693474,-90.556144,Mathews,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -1928,7 +1968,9 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 53f8d4ebb70d9e494960188b9143e7e4,22.898693,-109.889847,Los Cabos,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-13
 53fc1f899f6697e18065a93953d3e4e8,21.315025,-157.809633,Urban Honolulu,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 540c958b32857b6d4a3a32c7bf65c6d1,40.90395,-73.518469,Centre Island,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+541238f58014520d806a41c456863572,35.26695,-93.157031,Russellville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 54132b7e9dd487caf16023f265ef12a5,49.201375,-124.014221,Nanaimo,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
+54359cedd2a3967362b998712ee19fee,35.542162,-92.15606,Greers Ferry,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 543ef6f29d65521220163f6a4a868c93,49.178398,-122.979892,Richmond,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 544e73d1f040c8cfad0e70f14903467f,31.095062,-108.008552,Ascensión,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 5457b220a6fc1c256721aa0e2e6087b4,27.684848,-97.404005,Corpus Christi,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
@@ -1997,6 +2039,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 57d51029a3ceac4c855864983d36b90b,41.209515,-74.376207,Orange County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 57dd5ca2fcc5c1804fae2f3b2b03d382,49.163319,-122.288698,Mission,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 57ed7d294ab766d89e63901799b02876,44.772906,-93.482613,Shakopee,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+57f32169c2cf529c7e60fac32c7ec80a,34.802552,-92.463412,Little Rock,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 580cdfbd7921e38e44c35a6781a61e5a,50.458624,-116.242115,Area F (Columbia Lake/Windermere Lake),place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 5811ae3cf502d7b07d1fdd4cf046e51a,42.704587,-74.928608,Cooperstown,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 5813e996d54d699c2659ed8a55639f10,39.939773,-104.956819,Thornton,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -2090,6 +2133,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 5ba71e4b86b8ea29dfa793b9b8bd90f7,19.404866,-99.240867,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 5bae5bef3c0d09c7507f7ddf45e2d9bb,26.013971,-111.352469,Loreto,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-13
 5bbddd5e67d40e31c8420eb9b4c10d2f,39.643053,-106.036422,Summit County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+5bc3fb9a616a470594837f52e69a8395,35.294326,-94.412224,Fort Smith,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 5bcb217fd56d636729ad048fcec9a0c6,49.214086,-122.52248,Maple Ridge,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 5bccc9af7dd0c12f822dfcca21001024,21.506199,-104.900926,Tepic,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 5bdf55934b989f8932b82b4bf4b83562,42.218344,-78.277604,Cuba,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -2119,6 +2163,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 5d0581af2cf68da0d76f69437e77f9ee,30.266077,-91.082375,St. Gabriel,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 5d0d94e2dcca1b42af924ca486d6f02b,31.403336,-95.589368,Houston County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 5d2d7bb6ac5377313b486beb9a146fcc,40.86088,-72.544806,Hampton Bays,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+5d3ff5f40e37604541c80c96345c869f,34.876528,-91.197441,Brinkley,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 5d49b830ff9916cc621cddcc5b9db436,31.57824,-91.471046,Minorca,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 5d4fd83da3eff4af0111b532417630bb,41.753554,-74.783981,Swan Lake,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 5d56947a02dd6a5dca78e24b576a709e,17.951591,-102.19868,Lázaro Cárdenas,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -2238,6 +2283,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 62b7651f415816413fd9e8a6a8f7e79a,19.296384,-99.695576,Toluca,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 62c69a67b5c3de24269a9f9e75a2be00,49.138821,-122.624949,Township of Langley,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 62e69c9abc9288d08fcec69feb0b1361,44.297732,-115.039082,Custer County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-11
+62e9cd267bc8972d76289b03fc3434ec,35.641647,-94.125717,Crawford County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 62fb950f2caf53243e6e5ec64c9449cb,50.503996,-116.042269,Invermere,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 62feaef123be44dd5ff00cb6555391b2,38.870233,-107.585749,Paonia,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6307fec834b6c807d659bc0f53a92577,40.516797,-104.882436,Weld County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -2316,6 +2362,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 6713ad3a784e4648c3625e3e828bb5a4,42.049355,-104.954778,Wheatland,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 67203a8e83e28a2b0bd40b89b576bf7d,19.309221,-99.203511,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 67256fe26bb20a78d9f599f10df48a41,36.262154,-115.270363,Las Vegas,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
+672865b4304cb69e77a8d9624b4e08c5,35.602181,-91.272853,Newport,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6756f02dc854126f16a0f5903e9f50ad,40.60698,-105.043843,Larimer County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6764b443aae9133763261826aa5f349e,41.002237,-72.451026,Cutchogue,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6769ae591497d8315433c4f1e73d6525,39.364475,-94.527181,Clay County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -2330,6 +2377,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 67ed751e8f43cabdb7b24409204d3f45,39.187985,-94.682341,Parkville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 67f49ff9e917405f16e5a7c3113c23e7,32.467643,-93.687568,Shreveport,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 680b30a78dad43c9f46de34cff65c651,41.331076,-73.553046,Westchester County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+68122387bf57ab5e656b7948ce602d3a,35.514753,-94.053279,Mulberry,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 681e1db70ce19f38df2f03add4827423,30.016043,-91.83318,New Iberia,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 682184795a042fed238f9f690422e314,42.685798,-73.869643,Westmere,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6831f5e1211b7d3a00d1321345e5a8e9,50.332533,-115.861013,Area F (Columbia Lake/Windermere Lake),place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
@@ -2381,6 +2429,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 6a6811e9b0222b213d8a9c50eb33e10b,19.09516,-104.35204,Manzanillo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 6a6994ba0329f68ff9056478c8581c36,32.537961,-117.022711,Tijuana,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-04
 6a69d3bc8bd1ff021eef286e961a276a,43.851415,-92.497217,Stewartville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+6a72c2180ff2623ad8b0b5c341d0d6ec,35.581653,-92.167842,Greers Ferry,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6a7b5e87302f07f3f17d0f75beb42277,39.43162,-91.667791,Perry,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6aa731b3b0e14e26d910eda54d79b944,43.209729,-78.397563,Medina,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6aac59252b8e6b842382d1f3b64c411b,38.699215,-90.257384,St. Louis,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -2396,6 +2445,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 6b1549ec8dd3f1cb60a9f91c880af387,31.457906,-96.078462,Buffalo,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 6b25c36deca4de9b9e030ec657c39880,43.214874,-79.013166,Niagara County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6b366d49f806246b97b1e3ab3076bf5a,40.800103,-73.95069,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+6b40387dee10f128116f443d3b345950,35.241706,-91.786571,Searcy,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6b471a482b0616e1b11be1e81f19f0a2,39.195707,-94.712039,Platte County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6b4c6e7796289d45e7b3033408829ee4,36.00993,-121.239845,Fort Hunter Liggett,place,US Census cartographic boundary files 2023 (1:500k),2026-10-17
 6b547ca2096f4a7df750844cb1143dd3,49.247002,-123.150108,Vancouver,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
@@ -2418,6 +2468,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 6bef555ae98b9d60093c25cdd244a15f,38.548845,-90.35581,Grantwood Village,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6bff2e375cc55526e0a2540da779bc39,20.983349,-89.649947,Mérida,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 6c101e9039aedb83a4a65f36d723d3a0,36.620964,-93.23968,Taney County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+6c2dd03ce691374eda89b4c71e4f9322,36.399205,-94.073103,Avoca,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6c2e018c612be950b54e0615133b69a8,23.762941,-99.130857,Victoria,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 6c30b87d89234376b95de1f7c8a4d8a2,37.389162,-89.670401,Jackson,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 6c3d4a44f2ce06de04ae685dfd2e2af7,20.739959,-86.971004,Playa del Carmen,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -2583,6 +2634,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 72a465d8d17620fa171b54177fba7932,38.869494,-106.980465,Crested Butte,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 72a4b7a018f6f113fe023ceb428a6103,50.70351,-119.271627,Salmon Arm,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 72b1d33c6c16718f5b4b7a0c62239ccd,32.511124,-116.999372,Tijuana,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-04
+72b851484001f2341a030faaf3911a8e,35.618143,-91.252767,Newport,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 72c31af9a938cf35991b761611662aa0,43.663379,-73.783869,Warren County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 72c4c6808119f139fa7b55e33ff61bda,15.766525,-96.101078,Santa María Huatulco,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 72d403c9ac93c7bae718cba77797be39,20.772357,-105.52014,Bahía de Banderas,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -2592,6 +2644,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 730d4e94b92b28803a8f55444f4aa53d,40.85247,-72.444505,Southampton,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 7315527ac02842c701e704e7b3f517a0,48.338424,-123.538086,Metchosin,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 731cc8e1df7338b81aacc64d4af90c33,44.735265,-93.373035,Savage,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+731fb1b3373cabe0eefb4198e22fdbb8,36.489884,-93.775605,Holiday Island,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 7328e4c74bee970d72aebb4b29ee366d,43.066156,-75.320376,Oneida County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 732bbcccb41e85fcca111806a82f1310,39.227127,-94.728587,Platte County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 732f6b9096c61792a84ab57bbb3870e5,49.156204,-123.094918,Richmond,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
@@ -2600,6 +2653,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 73523ff0f4b3185ee2cd1cf112b331df,38.790163,-90.586278,St. Peters,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 737a93d2e39513eb9f458b5c97462173,41.676383,-73.820558,Dutchess County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 737d074ab0a88a87b7b184a6024ad30a,19.381242,-100.077365,Villa de Allende,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+737e37992db4cdeba46a623e65542b3b,33.808969,-92.431635,Fordyce,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 73818cf7d1d437e3d155e3f189f255d7,43.084217,-74.354509,Fulton County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 738ad51ad8a74a4eff67b87e59e065dd,40.644683,-74.023351,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 738bf9d7ace2961ed486fa4ca8411df4,40.867342,-73.516614,Oyster Bay Cove,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -2607,6 +2661,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 73a38b46ceec4e65be8406371e083a8e,20.285145,-103.33177,Jocotepec,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 73af773f4f9fea6a2db8bc11a047c147,25.486767,-107.92639,Mocorito,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 73b262b82f50d0484302c682809160ec,44.807093,-93.402429,Eden Prairie,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+73c37b2bda6ded94452624c1e6f8b285,36.21041,-93.976228,Benton County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 73c5efaede458272c7f710e7590200fa,42.632773,-76.925512,Yates County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 73d0a2cf6a71dd509fdb08a4e9bedb00,48.181839,-116.907914,Priest River,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 73d371fb80f0e8c78be7afb7fe2884d4,20.627768,-105.230232,Puerto Vallarta,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -2672,6 +2727,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 7630117fc56a8257a190b73adffbe2c5,45.641863,-95.44675,Long Beach,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 763f413ae179b50d2d31769046cb7157,41.577987,-74.424692,Sullivan County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 7641b43b294fca5c6bb821b9f06dfdce,20.856615,-105.456821,Bahía de Banderas,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+764c8b040c641e65bde4442b73c871de,34.604496,-92.52619,Bryant,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 7651a820393ca97ce013bbf5220622da,21.478489,-158.225985,Makaha,place,"US Census cartographic boundary files 2023 (1:500k), nearest shape (pin just offshore of the simplified coastline)",2026-11-02
 765e2e3ad173a5172123935713d74fe1,48.272817,-116.541023,Sandpoint,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 766b1c78a255b122079dcec3296cba94,19.951726,-104.273027,Unión de TVLA,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -2696,6 +2752,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 775239d27606b343aa55f6a570acaee2,42.871786,-109.86082,Pinedale,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 775a29c934533d98ea9433e45b243bb3,43.01892,-78.139551,Genesee County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 7768d48d68ba2d135e778e22db051d9b,36.813413,-89.836061,Stoddard County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+776a2c8dd4004c66150b1bb85ce967d4,35.50829,-94.079201,Mulberry,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 777024be053813157f64627419ab9888,27.971214,-111.111573,Guaymas,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 7772eb278bbdd21d3ebd0b79e1fab2d4,39.465767,-107.321,Garfield County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 7779d6412fdc36f952546a60a2908419,20.767156,-86.953851,Playa del Carmen,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -2745,6 +2802,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 796840cbb8d54f3e8364eaa3498bd814,42.632387,-79.081486,Lake Erie Beach,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 796cafe854f4f562720ddff4f7e594bc,49.251914,-122.85373,Coquitlam,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 796f7d00fb0c3379860d3197ef8d7a5f,42.535158,-114.362159,Kimberly,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
+7974f9644eff481648f8fed9a620d153,35.630523,-91.258582,Newport,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 79797519b086443623d71b680084b370,20.564788,-103.468182,Tlajomulco de Zúñiga,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 79896705d36915f734e388af203025ee,49.987567,-119.436315,Kelowna,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 799b6e41f8e4c5f7cf7e5941ae953677,38.540563,-90.976108,Washington,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -2804,6 +2862,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 7d0f1aa22a3e9941aa0cba555d6b32d3,47.435685,-92.502664,St. Louis County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 7d0fc69a59f4d60e5259eb15da84e47c,21.174484,-89.804382,Progreso,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 7d1a66fbd5abde0c22fe7179131d3a9d,38.450136,-107.86165,Montrose,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+7d202e5d845078594d93335bec081386,34.800257,-92.463778,Little Rock,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 7d2176ee61152fa3d53aa432d71f0fca,21.664215,-158.050284,Pupukea,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 7d3323d75461903ab6762012ed6f9c01,42.13368,-74.235679,Greene County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 7d37ccdfad4280933a1a926d5a66b494,45.0257,-93.474461,Plymouth,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -2985,6 +3044,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 863b2fdba2cd44e9b6ceb4c274b9305f,43.562674,-116.594635,Nampa,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 864ea3173a177bbc7d7d929f12a4c5a3,41.507631,-74.342489,Orange County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 8661156be13a23f84eff8aa537c4d9a3,40.991901,-72.439023,Cutchogue,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+866199247e57161544c11364989435ba,34.26519,-92.088539,White Hall,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 8661efbb625b6b1f473c42eb475ffd9b,37.337008,-94.304942,Jasper,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 8667ef91f6f6df6c153f7f861ff44887,42.896804,-77.424707,Bloomfield,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 8668bd6c258d6fbcaf0dc9366dfc8118,39.439537,-107.183277,Garfield County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -2995,10 +3055,12 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 86aef707313b542381a0b093e3c04c6a,44.442211,-73.376757,Willsboro Point,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 86af59587bbf699f2c5147f079f3fb1c,42.575005,-112.872857,Rockland,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 86c01ce6ff3b76a51a554d985c4c525a,42.447912,-74.21168,Preston-Potter Hollow,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+86c1be80996a6755c005c9922b2585db,34.543614,-91.953692,England,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 86cac9a8c69c25dfaa63abee3c4ceff7,19.320402,-99.205544,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 86cb8f160cdc7b2a2ff9e535db9f247e,44.838072,-122.997957,Marion County,county,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 86cda787e4f3f4b494762c679ec69e42,40.790055,-73.970147,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 86d16aae56be18ea03ca740865041685,23.05277,-109.696279,Los Cabos,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-13
+86d25a94c27dd080b1aa57ec0ac2678f,33.232837,-92.680082,El Dorado,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 86d31f8a6d8a5c42a53b6a30ffd49cdc,21.139246,-88.167433,Tizimin,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 86e1e927634e44cbb57b0bab1034e3bd,41.526853,-74.084225,Orange Lake,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 86e812942f0baf9eb839e83e9c29dca7,42.120006,-75.988542,Broome County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3029,6 +3091,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 88a2a0b7a9e590373ac2216db9c1dd42,21.02491,-101.875447,Purísima del Rincón,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 88b43792b03b0e7db607e78a5d278b4e,43.230612,-74.198867,Fulton County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 88bcd57fe1511a2a985707b3510edefe,32.222082,-101.507436,Big Spring,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
+88bd543203c9ab717ed79e5f7bb69ed3,36.168841,-91.775717,Franklin,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 88c769630169cb9cf0fb85c47468979d,43.642382,-73.50963,Washington County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 88cb1eb98aeabfd52caf2aab5e7fc95c,22.034938,-159.337308,Kauai County,county,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 88dac08c7fffd5b0e2ccce9ae5fd73a1,21.501864,-103.085353,Apozol,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -3075,6 +3138,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 8a60153782f0fc6abcf2e5497b4a012d,35.682121,-109.052806,Window Rock,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 8a611cfb2edb00dba8c81ae66fe74222,21.139934,-86.771102,Cancún,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 8a658820a0cc7c3da816aeeecb4caddd,49.148636,-122.651783,Township of Langley,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
+8a68c5bac25fcb3b0585b117229f8af6,35.93118,-94.187657,West Fork,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 8a696e5fc3de10bca6d9deaf57844f17,49.890501,-119.452846,Kelowna,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 8a71a95fff9ed9f3f10450f1d3f4d4fc,38.987164,-94.37124,Lee's Summit,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 8a87ca032543e5b26b799b2124d106d9,39.196577,-94.670264,Parkville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3128,6 +3192,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 8d0fb467c66c485488003aaaf93ba98b,42.90211,-76.523333,Melrose Park,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 8d22d5310d6f3b556ff972f7724c8a8a,41.687143,-73.795208,Dutchess County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 8d2f63e4e1b045e30243adcbceef13dd,29.973874,-91.193545,Pierre Part,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+8d3c38b1d7d8bdcebbc152b004c9870b,36.35645,-94.257235,Centerton,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 8d4c5afb14833005becaf7db40b65591,32.405658,-116.920301,Tijuana,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-04
 8d6a99bd5d417a1de952b6bb2f04dc6c,44.913249,-116.12169,McCall,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 8d7b2dee6371654494f3349a15441f63,23.03328,-109.714778,Los Cabos,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-13
@@ -3174,6 +3239,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 8f13d63ac5f14fa07bb9abf96b0b7f24,31.758026,-106.466684,Juárez,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 8f1dfb3e1b8f93f18d236e235eda1247,42.383233,-79.450569,Brocton,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 8f22caa0a37ffa57711ed9966c55fd06,41.299686,-74.114614,Woodbury,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+8f2d701cf30207887cc1376d69aefe0a,34.659114,-92.544455,Saline County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 8f390bcac3471df2ba5a113abc92bd10,44.738398,-120.171935,Wheeler County,county,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 8f3eb4aa8866de5eda70b4791f9c0afa,29.575071,-90.378552,Larose,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 8f3eb96730cda05d27a933476db24cc3,42.24185,-74.576322,Delaware County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3193,6 +3259,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 8fee7558b74f56644c704afd460210d6,20.255436,-87.404992,Tulum,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 8ff2c13cfcf0e611dd4fb7171aee3c95,20.483247,-86.970312,San Miguel de Cozumel,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 90143af0c3424f7e37f8f65cb95e436c,19.224274,-99.154732,Tlalpan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+9014bf551bd8f01f0fce7308cc43103e,36.056657,-90.506408,Paragould,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 9018e240a8d40e9bf53dadfde25fcb32,20.089975,-99.12172,Ajacuba,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 902525e8fa34958b675b24dfeecce847,42.439515,-76.033593,Marathon,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 903123fb163469053d3bd83dea6da2a3,48.413543,-123.33436,Victoria,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
@@ -3225,6 +3292,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 918d4d31a11891ad9b2f6002095a1d77,45.618302,-94.212618,Sartell,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 91993a570be1dc2a03756d750e45ee60,40.714262,-106.917161,Routt County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 91a26145aa8c1f39e6259e4fc418a5e1,20.622962,-103.445879,Zapopan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+91abc092ec2da636deae2899b0c93c56,35.705109,-91.632638,Southside,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 91d3406119b490626cccc02d3fe98bf9,38.50982,-90.64186,Eureka,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 91d53559c34192776263355c799ce754,42.04862,-104.953523,Wheatland,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 91d7d027b668149a99627b974c74b8e9,20.566307,-103.481983,Tlajomulco de Zúñiga,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -3246,6 +3314,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 9286f76998f83aa5b3eef94971a6dc4c,28.62809,-106.149439,Chihuahua,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 92a19ff1e31a19f6389bdf1b16e0ab05,50.913265,-119.435825,Area F (Scotch Creek/Seymour Arm),place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 92a76249b65a4158beabf059424f9f06,41.469117,-74.017131,New Windsor,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+92afdb10eb184ae21bd87315c0a82a12,35.57722,-90.039236,Mississippi County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 92b6246c639698e03d24f1516cf0c4fb,43.067271,-76.472324,Jordan,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 92c4fa2e5ca1271bdebd00a7dd66c584,40.101026,-105.95303,Granby,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 92cccf9556b15c5560a1790c797cf3fc,25.536615,-100.220027,Monterrey,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-12
@@ -3285,6 +3354,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 943a5cf8e951b40000fcc5ff71831bdb,38.787132,-90.371737,Hazelwood,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 94447adb9897cbf6c0ff3a3b100c0e28,37.104861,-120.152933,Chowchilla,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 94656a30c3550b797ecee9c5dc54689d,41.4542,-73.958542,Putnam County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+9465dba7873392964b0c788c457926f5,35.305864,-94.292197,Fort Smith,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 946abde356bd83a84197a728b76ca24b,42.01752,-75.458169,Broome County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 949010861b958e6edab0aac83d62aa8b,49.492139,-119.624752,Area F (Trout Creek Valley),place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 9492367d0ffc4d96ff2c4f29c9950ade,31.325115,-113.582115,Puerto Peñasco,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -3342,6 +3412,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 96d61511ba02cbbe7674b3e8baa6bd64,40.578195,-105.118332,Fort Collins,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 96ea53a5bbfb80e7a817c40d085b41dc,19.790996,-99.08227,Zumpango,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 96ec24eef48c82070e228fb6280ea56f,18.651231,-91.809636,Carmen,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+96fba89a17c48993a6f28a6c9a687d6c,36.392385,-90.198062,Clay County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 970176896947ab9a99bb8c6eb634b14d,48.431005,-123.319321,Oak Bay,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 9701f381064634529b1647e9a4c47e09,41.91937,-75.183801,Delaware County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 970535ecfce38b3bcdf7a0ecf43e6fba,20.394344,-87.320496,Tulum,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -3396,6 +3467,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 9912103474e08b3f6fd6f83f88aa8f0c,41.434418,-74.01484,Cornwall-on-Hudson,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 9917aeef9396d0d24ceb09236bff6a08,19.170703,-99.449254,Tianguistenco,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 991f04f24222e13e78990db43c0142c8,32.620448,-93.284463,Minden,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+992b5eda6237a7d5caaa16d8cf185e86,35.197057,-90.205272,Marion,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 992bc0716ef4918870aa00246bbb71e1,40.712595,-120.724389,Stones Landing,place,US Census cartographic boundary files 2023 (1:500k),2026-10-17
 992c01a10c818856383be98f884084d0,19.034573,-98.194215,Puebla,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 99369ea8cad50745e9654e510b14caa3,47.761179,-96.573931,Polk County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3514,6 +3586,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 9ea8719ac9e0dcef9098de4047b6b985,49.629945,-124.078782,Area A (Egmont/Pender Harbour),place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 9ebf19d212749c578628b4b000f847b9,39.74957,-122.157641,Glenn County,county,US Census cartographic boundary files 2023 (1:500k),2026-10-17
 9ec80c23361f5b5a05f566b1fd3e9ef7,23.653384,-109.689314,Los Cabos,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-13
+9ecb892d476e1f4d03ae8afc2c8ea34d,33.713617,-94.010407,Yarborough Landing,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 9ed0f9ef755ac37d5d314fd28ca408e5,38.147576,-92.702657,Camden County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 9ee4beb3b4c1e080ed6218d269d939de,42.977503,-73.740397,Saratoga County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 9ef318e6ff61683d741e3bca8b51fd1d,19.447906,-99.222188,Naucalpan de Juárez,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -3522,13 +3595,18 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 9f3aaf16fca0d3f248e775fea95389b1,47.184104,-93.600739,Itasca County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 9f4710af252e9deff197b557441455e7,42.814452,-77.28962,Ontario County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 9f47579253cf9a386a52410d1bd3acd5,40.605581,-74.0975,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+9f4ab95164c209c1924268e4d38f8edd,33.877794,-91.47242,Dumas,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 9f4f62cb23c91d3c06f8c751fe17061c,49.322634,-124.309397,Parksville,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 9f733e3c67fb6505a6c5c25732c2ab0a,43.877314,-76.178964,Jefferson County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 9f7590c5cdaa156116cc48c20e0ab571,56.252939,-120.852666,Fort St. John,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 9f7de9491eb84573bdef55941b07d422,18.397647,-93.210402,Paraíso,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 9f817b7e44f39c03bd18082ea4c5967f,22.909125,-109.861646,Los Cabos,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-13
 9fba7fce4440db9bda3099ad4f2ec4a5,31.488912,-100.447447,San Angelo,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
+9fd2a25e6c26581294e52e6613818bdd,35.956298,-89.957439,Blytheville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a000d26e84a14ab3833e5cc80738788f,19.406142,-99.239506,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+a003ede3127f84b55bec0a2c539eac23,35.212457,-94.263094,Greenwood,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+a004425313bf686fc5110aca2bba4c11,33.728651,-92.621251,Bearden,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+a030d44192223b300e3eacbd8e559c28,35.033051,-92.067991,Cabot,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a031d749a9e42f100a8477a8b50744b4,40.409078,-95.509792,Atchison County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a03ac6b70683afb626b88f986a176ded,46.142357,-94.57558,Morrison County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a042bd8ed6a3ce6660112f21b5b19e34,41.70036,-74.692527,Sullivan County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3538,10 +3616,12 @@ a05550d82cb5fc53625585b90a534629,50.378423,-125.960021,Sayward,place,"Overture M
 a057beba69ab02b4c71d135a317b9fd8,43.788161,-75.494907,Lowville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a05cb4ce38139bc02bfab3d093523960,35.95837,-115.184415,Enterprise,place,US Census cartographic boundary files 2023 (1:500k),2026-10-17
 a05d8a5d19c3bebe7f79eb3a352f253d,21.295515,-157.846507,Urban Honolulu,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
+a065aa28cfa33d78649f2ed1f9e6918d,36.069112,-94.019437,Washington County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a0756cb8ac87a248786a552a24341183,19.361962,-99.202026,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 a0a22010e8506962d484de4e1958b002,50.228421,-119.261482,Coldstream,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 a0ac6887f19e8d6c194853c3ec4a5ebe,40.586045,-73.806524,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a0b0093c137d9b120caa8c7340644f52,39.008651,-94.314846,Blue Springs,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+a0cba13b19ea1a26587e1ba238d8cb0e,36.380638,-91.8423,Salem,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a0d6cd3a58045bfdd9d9988667bc2331,39.469959,-107.31791,Garfield County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a0d7166036925def7eb5b71c8707ea6f,19.680534,-101.202368,Morelia,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 a0ec0d0236dbb552d106452e03887680,46.860661,-116.397753,Latah County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-11
@@ -3665,6 +3745,7 @@ a6748a992fc9b0a5a25f524e9a0df636,42.052821,-73.801222,Columbia County,county,US 
 a6770f0e6f13388b2a53235529a56f7a,38.831695,-90.900898,Wentzville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a67bbee435e28b1042a0e6c28d8eeaec,39.569094,-106.09377,Frisco,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a69d2f136823ce0a85d196b8a555f9ec,21.266059,-157.780824,Urban Honolulu,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
+a6ed2f606379c4716c0905c1358cf4f0,33.319956,-91.293816,Chicot County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a6f732714e44faa4fca70a654a1af0ef,42.644808,-78.539792,Holland,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a71a7fdcdc11e6eedef4c2f852c94efe,42.383055,-76.858086,Watkins Glen,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a71fd79b57a637659cf236a01f8b85f3,38.908265,-106.991812,Gunnison County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3690,6 +3771,7 @@ a81d0a5c7d8e3fce833f240ba5998148,36.586394,-89.537791,New Madrid,place,US Census
 a82cd781776ad7beef1404d555e95a54,40.802071,-72.790614,Center Moriches,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a851e8dff60975e1ef8ecb36a3baa7ee,19.80735,-155.998981,Hawaii County,county,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 a858f43f25698d1c9647bcb41cf1c48a,38.734861,-107.035282,Gunnison County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+a86dc83bc8fd3342bae33e9113d68a6d,34.560856,-90.914908,Marvell,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 a873459553909ca0850836a704b922a0,49.006015,-122.566359,Whatcom County,county,"US Census cartographic boundary files 2023 (1:500k), nearest shape (pin just offshore of the simplified coastline)",2026-12-11
 a8745ee58647f27004b53e254399f5c2,20.479611,-87.2549,Playa del Carmen,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 a87817fafcb3a4adf8555db137600a9b,49.018057,-122.217956,Abbotsford,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
@@ -3717,6 +3799,7 @@ a9ed461d45d36cf096e49ae4fa76431c,21.199589,-101.721281,León,county,"Overture Ma
 a9f4779ae2cf57f91b3206c03a1780d1,17.543714,-99.501275,Chilpancingo de los Bravo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 aa3eee1a0a8e17c5feacc94c1dbc3064,30.410832,-91.929996,St. Landry County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 aa401f089db3b55d627809552c5c2e74,40.498407,-105.057645,Fort Collins,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+aa403d3e52567d042045b19a11ca1f11,34.86491,-92.130135,Jacksonville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 aa55e11a54b2bdbc3fa407f969bb877a,40.820271,-73.952766,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 aa5ce1e8867130ac73476fe859dd5e5c,37.627182,-104.786866,Walsenburg,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 aa72665fc2c49d27e573ed41bb89679a,47.372671,-93.163877,Nashwauk,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3729,6 +3812,7 @@ aacaacad0c67ed87d0ae36dc047bfe64,28.257169,-97.689071,Skidmore,place,US Census c
 aad3ea2742a5178ad7f4f9f8f8402e4c,36.953363,-92.67062,Ava,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 aad40a771379945af51581b601549fce,45.055641,-93.043988,Gem Lake,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 aad68e0da152946e76af0e55e979a756,21.264518,-157.782641,Urban Honolulu,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
+aad8ce3974205997c88f4f9bd68ddd18,36.348898,-94.269538,Centerton,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 aadc21cad789244c7c09f609c5908b8e,25.535054,-103.414017,Torreón,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 aaeb9af1847da785ed40cede4298a1ab,38.476678,-90.749436,Pacific,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 aaf21bba58141ff017007be8b47da828,36.04998,-102.503195,Dalhart,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
@@ -3793,6 +3877,7 @@ add16069ef08c2de1c0f40bbc86a1713,39.580722,-105.301669,Jefferson County,county,U
 add3c22e3bc87e38bc9e951f4752f568,20.660438,-156.440581,Wailea,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 adea7ace6832cafb8d5e7a8c1f85e295,48.976417,-123.533293,Southern Gulf Islands Electoral Area,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 adeb8436d43d5e3c218318fbc51c5c5b,41.64835,-74.705018,Monticello,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+adefe856f4e220554eef01d9d0c806da,36.379938,-91.991938,Fulton County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 ae1e026bc9ecbb63c866822e7f363ed7,20.480372,-86.972563,San Miguel de Cozumel,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 ae25586af7eb16b362d07c68a1f56903,20.4832,-99.221048,Ixmiquilpan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 ae2c9d2d8d25e41d00f76f331bc7db64,39.226708,-94.726306,Platte County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3818,6 +3903,7 @@ af23b88c371d574a6cbf606ae340f9df,20.85499,-105.457688,Bahía de Banderas,county,
 af3145efaa2e29eff5a6abca588113b8,31.261024,-100.825294,Mertzon,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 af6384fc23ad89bc3fe2b21d8b3bcf3c,49.130386,-122.671969,Township of Langley,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 af89dac711205a279e756e8941cd645e,30.218863,-92.822389,Welsh,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+af93816ff71c9b84de8991dbea930a11,36.430481,-94.330518,Gravette,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 af963fdf1de2cd8d4afd2032ecf40727,37.500124,-94.281739,Lamar,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 afa161a2687d8b0a6be323f020777cfa,21.313677,-157.850998,Urban Honolulu,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 afa3e33849467df7c3ca1cfc6734c510,40.667224,-73.807177,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3830,6 +3916,7 @@ b01a3a380c5a95faf1d22a18feba19f1,29.544083,-99.974684,Uvalde County,county,US Ce
 b01cb6f2928e7630887d85997957d818,21.263285,-157.791499,Urban Honolulu,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 b0223a74d55ff2e1b1824d5600162fc3,43.398201,-73.263551,Granville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b02518d1c6876d01ce98f4da6ecf834f,42.981295,-78.608964,Erie County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+b060a7c98fef425768d2ad53e6a301dc,36.239052,-94.497522,Gentry,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b0746aa9b3f49a5ec0b92e2234ec8eea,21.205264,-99.452191,Jalpan de Serra,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 b077ddaf29a09a111d07a1e94d62fef7,38.049681,-105.491218,Custer County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b07ad1b32bdd9056705f4cf2e94ce908,19.334763,-99.220921,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -3871,6 +3958,7 @@ b24dd266a076b6180a919d07fc4ed6d5,41.569216,-73.565185,Dutchess County,county,US 
 b2518ef1dd310428b88437c2780ece92,49.463468,-119.582797,Penticton,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 b253da47967d90b8216a3bc7df3fa53f,30.012687,-90.275364,Kenner,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b26365b8a242754ad2c2769eecf63229,21.957826,-102.340119,Jesús María,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+b267e4300a280ebe0915c3ba8479fd86,34.447662,-92.576553,Tull,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b26ede761cdf98807bbfee91c68cce05,44.101213,-91.81881,Rollingstone,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b26fc0b8c045f3d331877d52d3c2badd,43.233406,-78.027997,Holley,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b27785077144d159ba54294cb71de0cb,47.927349,-91.788802,Lake County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3900,6 +3988,7 @@ b345a1fddad90091d89fca40bf05de9e,49.055302,-122.456614,Abbotsford,place,"Overtur
 b3685e6296736dd94ef9fb28728972dc,40.916646,-73.522994,Centre Island,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b36a8564ccb32a2fb20d24fb455549b5,48.23667,-116.549217,Bonner County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 b377319640449d51a41e9c79d1407bd7,43.216027,-75.402067,Rome,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+b37889f290755c7c5ce63fe5dad45018,35.237529,-92.927163,Atkins,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b37ffa9994707ed9fd210573bd46bd8e,16.74124,-93.143914,Tuxtla Gutiérrez,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 b385cc643f55b4ba6423f17ec1f97d5a,43.613684,-75.357447,Lyons Falls,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b38b11d31f6d65095aa47b5feec789a9,21.975834,-99.003938,Ciudad Valles,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -3911,6 +4000,7 @@ b3b7d8c08a1a51c766c54e25e7a66e8b,40.88899,-73.016423,Coram,place,US Census carto
 b3bc8a401016780257d0a310698d9d73,44.842296,-93.479923,Eden Prairie,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b3bf4bf1e3d9dca38b0246003c843af0,30.228183,-92.370358,Crowley,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b3e105524f79c0f30bf216a2f796c3a3,43.58035,-116.633802,Canyon County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-11
+b3eb10567319e6722ba65d97063e74dc,33.364662,-92.730943,Smackover,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b3f1d10b4de6bdb1b090dd20bf203953,19.061683,-98.327856,San Pedro Cholula,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 b3f8d0c5c649f2923064180caab527c5,44.537411,-109.126501,Park County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b40680cf7d7a070fb6f238204889ffa0,30.860257,-93.289404,DeRidder,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3920,6 +4010,7 @@ b43d9229ec5cabdd61eccfa05f48eaf3,21.873495,-159.444297,Poipu,place,US Census car
 b44792c0f785f48978086999e9d9a8d2,32.950896,-93.134178,Haynesville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b44aa07fa311a10b1137569ba9b2f31a,19.403923,-99.2341,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 b44bd8ee4829c7285d59ae962434feb5,30.29514,-89.719693,St. Tammany County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+b45647a9c345c253175df316502c9560,34.742419,-92.472169,Pulaski County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b45f8ae62091195bcd2bc545721e868c,27.689101,-97.376772,Corpus Christi,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 b46a2ecd15151e8d029f581d90d77ad3,19.927316,-99.144818,Tequixquiac,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 b4825600be158b07eb276f4c0d45b6fd,44.383873,-108.044613,Basin,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3946,6 +4037,7 @@ b573650ed0a6ba8aefc5c19b7f01cc80,19.158369,-100.140281,Valle de Bravo,county,"Ov
 b57cdd3cc99bda284db284c12e57a324,42.873219,-78.740753,Cheektowaga,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b583dcd700ba0db5c71868a55942be3b,30.51713,-90.467739,Hammond,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b5850d0adfff3527318f815e4ff82975,40.359484,-105.162193,Larimer County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+b586c6d545da996854e2ce94d513bf9a,35.217208,-93.251867,Yell County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b587a2b03ace52a52f0670ce90dd9fdc,49.316569,-122.855417,Anmore,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 b58c04139447b2d9a2b4cfb5e90b701f,49.752792,-114.894018,Sparwood,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 b5a443a96d443c9297647e7834deaf9e,44.664991,-93.409082,Scott County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3960,6 +4052,7 @@ b5f40243e69c793bcd437440589f8232,42.875622,-78.848998,Buffalo,place,US Census ca
 b5f604f3b951aedc10ed763e1fb84e2f,27.757569,-97.383395,Corpus Christi,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 b613c9354b74e824d3ec6c3bf5feca36,20.674719,-103.462603,Zapopan,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 b61e1f4711b462a610dc50b9a4934968,30.239904,-92.099204,Scott,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+b62a0f777b7595a7172da836daa0b62b,35.773306,-91.663097,Batesville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b63389365e1d6a2a99615809ad893c85,21.136195,-86.752865,Cancún,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 b63c80417d8e2c97087fb377d0366723,44.727447,-93.463789,Prior Lake,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b6520064fc56ff550cea9fdba0904187,43.171879,-77.189475,Wayne County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -3979,6 +4072,7 @@ b700aa035c5bde32f7805cc1f5144c5e,43.663345,-96.213395,Luverne,place,US Census ca
 b708ef1cb918ab5d0fb3191a0e4d2854,48.456789,-123.35566,Saanich,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 b718968fb2dec784d44f7295c0e990e2,42.966405,-110.971996,Lincoln County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b71c039dfe9c3eaedcad962f1901d761,39.203554,-94.746799,Parkville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+b7267b2db1a976447fb873ef55f3a3f4,33.620439,-91.798037,Monticello,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b72a688765a6db78e80bbe059419d938,30.079353,-90.492062,Laplace,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b72cde9d6930ab5a8d46941db8063463,48.331754,-96.82299,Argyle,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b730aecde6e56746145a611b1394b46e,42.427614,-73.685951,Columbia County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -4011,10 +4105,12 @@ b83358ce96814a6b2cf0884f09f1975e,44.989463,-92.809861,Washington County,county,U
 b836446c5908f4db8c591e18cedb506d,25.551367,-100.230432,Monterrey,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-12
 b84fea08623c417553a098f522481846,44.939055,-123.006553,Salem,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 b84ff7ee14b31092dceb8f26597cde05,49.287085,-123.122605,Vancouver,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
+b85b2dc01490586ad1dbde1a107f5cf2,35.068022,-91.894602,Beebe,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b86b2aa5059ff898685364baeeda0000,40.896863,-73.552745,Mill Neck,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b87271742e84f446a08a5e288e3abadd,30.716919,-94.967906,Livingston,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 b872c21fda98277e040b595138b56c5e,43.667147,-73.512593,Warren County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b874fe21d0e608d58ca2cdf5207779aa,28.585972,-106.119351,Chihuahua,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+b875f9de922beef12595b915be93fa7f,36.400984,-93.918285,Lost Bridge Village,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b88219f9dbfa2449f9ad1e45c09a9c51,44.416163,-73.43812,Essex County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b8b6f257474529c65e21cd6c4582f786,19.623664,-155.037342,Keaau,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 b8c1c411305c5ad127ae7d1277692242,42.893179,-76.521927,Cayuga County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -4039,6 +4135,7 @@ b98ab541a5349907996016a2c1cc119c,20.729739,-103.317632,Guadalajara,county,"Overt
 b98ae81bd111494f9fcec1c245bdb5fe,20.625433,-156.44054,Makena,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 b99172bc2fbf1797e0143ee254b6e5a0,20.663134,-105.252999,Puerto Vallarta,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 b998df22eecb0856fe815b1376e6fd9b,41.849922,-74.618167,Sullivan County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+b9a2f2191cb57d466e5598410048de80,36.226547,-92.464591,Baxter County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b9ac9ab3c03c5599261d2023da329dd8,39.603808,-104.728175,Aurora,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 b9aebe1127571d1fdcb0728add03764d,49.329712,-123.124635,West Vancouver,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 b9b386bf9ffc92fafb469e60b45346c9,16.754116,-93.142638,Tuxtla Gutiérrez,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -4090,6 +4187,7 @@ bc74af6ba6cdf88dc70a026c4e9c4dc5,31.838199,-116.603485,Ensenada,place,"Overture 
 bc82148c5577d0f8af60d2ae65616a18,42.799138,-74.759965,Otsego County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 bc8c2343d228c90c24530ffcef5a1f3c,41.886902,-74.962167,Sullivan County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 bc8d916e5babe5d946fa39ce57220c4e,41.786589,-74.163114,Ulster County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+bc906f99908332acf850f0b99497bd2e,36.162373,-93.735096,Madison County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 bc90cad2a3397ae71c3708b6b65b535a,43.974275,-92.141386,Dover,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 bc93c45ac947d3912b744da22e148757,21.003038,-156.657688,Kapalua,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 bc97569b42b2da0f2f3a872b9a63f0f5,41.743294,-74.077776,New Paltz,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -4233,11 +4331,13 @@ c28719b164bf7f455b7bf9444b899fbc,40.585828,-73.807594,New York,place,US Census c
 c2ae0f2542451e92ec5801f400dbe622,44.512317,-92.887641,Cannon Falls,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c2afe0e4ca7f1de92add5a432c2b2d38,42.40265,-77.219604,Hammondsport,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c2b08ac23bf2f5fa1933442815e94063,18.998505,-98.179067,Puebla,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+c2e819c63383830fe28ceb6df4bfe536,34.877177,-92.103177,Jacksonville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c2f361f7be2216bf826acc5f162f43e6,49.052171,-122.384189,Abbotsford,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 c31a78b025565157c17492b4e74776be,43.462423,-76.235024,Mexico,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c31dcfe1d7fdcd603d91ce5b282eda22,44.29507,-93.261716,Faribault,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c31dda2f237a016f11601396c0247ced,48.414756,-123.363111,Victoria,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 c329aa538da826958db92cfdef3a74f7,44.493013,-93.627755,Heidelberg,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+c33035e117163ccd5993c8b35b3247d6,34.224465,-93.000653,Friendship,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c333088d40a4d55b3ad3a6cfc6bb562b,27.903562,-97.32103,Portland,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 c334b8ded7b4d10b6430b0be300a2567,36.786772,-89.977814,Dexter,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c3419767eb37e72696f733d908b1495f,43.876959,-111.747525,Sugar City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
@@ -4256,6 +4356,7 @@ c3c11c62f7fb32bc8253011594236266,31.283196,-113.446757,Puerto Peñasco,county,"O
 c3efa4093b18dd68158e8e2228440166,42.090497,-76.827075,Elmira,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c3f64bd3ccc6e94ced766489245e95fc,38.911742,-106.960114,Mount Crested Butte,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c404702f7cca8f86bbc127835a99b9ec,44.893013,-93.688288,Minnetrista,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+c40f2e99e47ed0555bb6bc465a6c485d,35.222167,-94.251581,Greenwood,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c4192bc5f4f6b71ec14cfd791950e0c3,42.133671,-74.080744,Greene County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c42e491a33c576bcc9fd9f79b9a45374,40.529861,-74.239656,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c430e4e645667794be417eff200fb979,42.099709,-74.267288,Ulster County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -4313,6 +4414,7 @@ c65c27f215d630f347d1cbc580c8615c,44.958656,-108.263718,Big Horn County,county,US
 c681df00cb446283ec6d01b466914e4b,37.868544,-90.52957,Desloge,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c68e268c6214f63e5485af86a38dc39e,19.320495,-99.401582,Lerma,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 c6904f1329fcff7a17250c2a36d4954e,40.728895,-73.958178,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+c69e489877bc6067cc77bd90c1c59e86,34.544916,-90.648768,Helena-West Helena,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c6a5a3e8d3dbb3860ad934b2fb751849,43.639414,-94.100197,Blue Earth,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 c6c45731d17323e2a17e001bea2bb38c,38.745383,-122.493311,Lake County,county,US Census cartographic boundary files 2023 (1:500k),2026-10-17
 c6c8264b9ac992a3eb49648bad84cfc1,30.371448,-109.558305,Nacozari de García,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -4424,6 +4526,7 @@ cb4245a27d6b1d23777f36ae343ef212,49.245856,-122.712179,Pitt Meadows,place,"Overt
 cb59378224e24b026deb7da65b7e7869,49.225445,-123.162804,Vancouver,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 cb6071843f5c138a1939976a9922822f,35.909017,-100.380274,Canadian,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 cb717419491142ac1545e2a6758c3389,39.077781,-94.525999,Kansas City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+cb89bf86dc9d5953ac74a8fa00c27484,35.339719,-93.13795,Pope County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 cb8c8743e3254e69e7febcaa4352090f,49.749745,-123.931264,Area A (Egmont/Pender Harbour),place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 cb94ce8b40294c533344b4a724906030,30.701995,-94.93948,Livingston,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 cb9ec4f2abccaaf31edd81c2b5b4f3b6,40.709462,-73.95703,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -4477,6 +4580,7 @@ cd8422ff2c239c221d07402589c396e6,19.22576,-100.214811,Valle de Bravo,county,"Ove
 cd88d8b1ccefa5e46f5c00468661a2e0,21.090949,-101.606509,León,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 cd996638b42300edfa6360312366a49e,43.118461,-77.371608,Wayne County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 cda44b4eeb522bdb99c7edc2bd33e7ed,47.731914,-116.89098,Post Falls,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
+cdabd1d1b0cb897a4a96cb69c297e828,34.252048,-93.144811,Hot Spring County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 cdad88dda38d5b4eedbb528d20f3029c,44.846749,-123.190109,Independence,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 cdae087404c5c42c10518f57a0cd95b6,42.084243,-76.042681,Broome County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 cdb2ed20756690deb0d509b9d65f1883,40.922259,-73.49422,Lloyd Harbor,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -4523,6 +4627,7 @@ d0030975ce19f9ef2bed73908fe31b66,19.594174,-99.227338,Atizapán de Zaragoza,coun
 d005234715eeb85deeea62cfc0c9412c,21.343117,-157.869903,Urban Honolulu,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 d01061adae301d1eac3a02f1d38dc28f,19.166593,-100.129903,Valle de Bravo,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 d02275a01579b376975c6e180bfa789c,42.705959,-77.359589,Ontario County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+d03694e1cde7a203d8e98340ddcb701c,36.329614,-94.004198,Benton County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d0456a2df6f63717047177073b65f583,19.183413,-96.156919,Veracruz,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 d04b00b520f0d2144e3268b202d715b3,39.327234,-94.787363,Platte County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d0636851ae11e12c57ebd3a6f935ac65,38.666041,-90.226158,St. Louis,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -4562,6 +4667,7 @@ d18391d791190661ecabacc8d8f7fd57,38.797393,-90.556904,St. Charles,place,US Censu
 d19f46e432fe7d3318cfa185930c00a5,39.469045,-107.274448,Cattle Creek,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d1b3156ba8b555f4e38cba567f3f46b8,19.331385,-99.203233,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 d1d1f879c21ca0fa439a39f269d39fde,39.80446,-91.535135,Palmyra,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+d1da74ab97732333d01a379b3c2842d7,33.606264,-91.375442,McGehee,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d1dad85dd51aaa1bf47a0f2bca21703f,40.715721,-106.308504,Jackson County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d1db74efd53be46dff7301049eff44d6,21.07577,-86.776026,Cancún,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 d1e9b5a447bd7362a034f76ea8d6234d,19.41203,-99.231612,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -4594,6 +4700,7 @@ d3265190e531775de645afea65df8a56,42.092538,-73.580356,Columbia County,county,US 
 d34f93d4f9591642d17b0867f8315f0e,40.752204,-73.824226,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d3571b30d5e72be8bdb8055ab1fd7330,37.941645,-104.831653,Colorado City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d368a807152e8b53c2a3e5b699c0f438,30.141031,-92.066233,Lafayette,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+d371fd983ce704bd4ff4f0f7c2f245c9,33.986178,-91.556217,Gould,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d376139b42f78b5ec43166a8cf5dce4f,42.990496,-75.255999,Oneida County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d383cc70fa1506cb037b9fd80e9970d5,40.45463,-106.804687,Steamboat Springs,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d39312e0e31a08b53545a62af321cf27,40.851399,-72.50456,Hampton Bays,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -4626,6 +4733,7 @@ d4e33910914cf5f3f73a931389e37f6b,42.699642,-77.362234,Ontario County,county,US C
 d50943ba76343cd41dffc6774f9f1e8c,43.034006,-74.985319,Herkimer,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d50f1723f61bd65f2553f97003e2585c,40.601731,-74.087489,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d514a475fdb911102e0acffc60867df4,49.046654,-122.256486,Abbotsford,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
+d515ae4fe5d47e83e10ed930bb061e34,34.99807,-90.791696,Forrest City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d522d45588aeba2a9db8d0cdb312fe6e,20.613161,-87.085425,Playa del Carmen,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 d535ed943ec62666b54540a4875f3e36,32.957369,-105.736931,Cloudcroft,place,US Census cartographic boundary files 2023 (1:500k),2026-11-12
 d5514b800b01029ec6cac923b657eb7f,40.789159,-73.938239,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -4665,6 +4773,7 @@ d6e66473a3a16c75658e3d368a1ff569,21.05261,-86.844595,Cancún,place,"Overture Map
 d6eaf5c9ebe8d980d502146c0aed2f41,19.307218,-104.833849,La Huerta,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 d6fa4fb5eb6fd728926fdc552ef7f7c5,23.042272,-109.713047,Los Cabos,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-13
 d6fda042667204e754b6a2c98b3050c7,49.070899,-122.375929,Abbotsford,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
+d70731b1f1de60a651f19416d4eef5c3,36.261679,-91.533547,Highland,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d729987a99a67bf866c1118ecccd6d1f,41.627757,-74.575633,Rock Hill,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d72fa99a1f980e9eaa0823f15055df0c,43.310434,-73.66934,West Glens Falls,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d7393d99439dcbcc8869000e21885153,46.424835,-95.557983,Ottertail,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -4704,6 +4813,7 @@ d8d5e0f2e39a246b3e92100ca0aae9f7,49.261527,-122.812026,Coquitlam,place,"Overture
 d8e2a3660bf517a8016c194394cb813b,42.878315,-76.377985,Onondaga County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d8e9d63a91d132d3a53960ff4d4f8de9,45.377217,-92.688286,Chisago County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d8f3e5466b6c9a9a55092542a79575f0,19.346692,-99.047828,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+d8fd5ce334c5f7fcc754f72c3147a32d,36.224757,-91.605548,Ash Flat,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d913e7f4a4c66b44eb65ccbf133f4ecd,20.676326,-100.45526,Santiago de Querétaro,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 d92a971f47d220f6fccc8be677062808,40.516004,-92.517691,Schuyler County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d938941e4cae713756cb3ff2c1dde34f,32.553115,-93.724213,Bossier City,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -4713,6 +4823,7 @@ d97b235bfc8c6f73f5121d045775a7b4,19.49883,-99.140652,Ciudad de México,place,"Ov
 d97e410b2ca9c0ccd2b2811628b86168,37.788244,-94.366159,Vernon County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d98fd646c71878e5281cf84d428c8aa7,42.798735,-74.881804,Otsego County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d992cbf838077ddfd9655e37eaecf7c1,20.044132,-99.265887,Atitalaquia,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+d993917ffbe1f641b7a6a7bc36fe0376,35.543922,-92.056791,Cleburne County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d99e340811f9356d82e50cc4a83f1deb,43.024865,-108.415722,Riverton,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d9a1e940b87c35223af73db1091697e2,23.966085,-104.659038,Durango,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-16
 d9a3a7757d71695b08d8c5be80a23149,36.447402,-100.541064,Lipscomb County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-11
@@ -4722,6 +4833,7 @@ d9daefd44a01291ea8875ecda159be39,31.720196,-106.409942,Juárez,county,"Overture 
 d9e743a6382328d6e50fea8b7f8d165e,31.115777,-114.907163,San Felipe,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 d9ee41dfeddbd5858849d8a6dc707ad2,46.465337,-94.310323,Nisswa,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d9f2586249491eac0a89c6880195c90b,40.560541,-74.183939,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+d9fb8a946b0d9f7314c6c54f6de6ebe6,34.546705,-93.01221,Hot Springs,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d9fc47563c2bedc8fc76f2a7c93b98da,19.538798,-105.081769,La Huerta,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 d9fd42f7207f7048de43f3d96ad1e41f,30.499699,-90.089875,Covington,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 d9ff2986778e34d138cc898ef67a8ef7,49.065692,-117.805418,Area B (Lower Columbia/Old Glory),place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
@@ -4737,6 +4849,7 @@ da4e97cbb763734671844bc3e69f4dfe,37.145941,-94.484911,Webb City,place,US Census 
 da8660701ed6c0cdba0ef7ec16612262,19.13468,-155.510652,Hawaii County,county,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 da870cd44fa3c6f3b50da6dc51a6576b,20.564562,-103.482724,Tlajomulco de Zúñiga,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 da883fc35e33c82ea571aa412ac65178,49.597231,-119.720123,Summerland,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
+da9f5330deee47bad9edad7112af2aa3,34.620279,-92.527052,Benton,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 daa27664a2860fb9fabb3b8c6c9ad37f,42.404756,-74.152214,Greene County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 dab3413cf76e0dd63088111e5cbe4041,40.65191,-73.882012,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 dac66dc831e1fe2b45db421f7643dc32,19.502705,-96.879801,Xalapa,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
@@ -4770,6 +4883,7 @@ dbf08aefb428dab150463fcd8654d32a,19.427602,-99.294674,Huixquilucan,county,"Overt
 dc1d4046b02caaff446121dc3e7fd9ba,42.810547,-112.403031,Bannock County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 dc1fa6b64f09f5263aa358739793f8db,18.186211,-94.600601,Coatzacoalcos,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 dc21ae9d2c138f6f989678a3e9fba258,19.992159,-105.487836,Tomatlán,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+dc269fffe1575e5582cd8320f615743c,36.252831,-93.137935,Harrison,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 dc2b62b0f053a0b59086802ca47d8ae7,38.279763,-104.34741,Pueblo County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 dc3370730f0d45b30d6b514ec01ddc38,45.21091,-122.798029,Marion County,county,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 dc35e1524d8c2c400bc4d2fc1e9639ab,44.054488,-75.78416,Fort Drum,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -4854,6 +4968,7 @@ df8319f64c150ce057d7d4974d56b705,40.783264,-72.810877,Center Moriches,place,US C
 df865149c4a5a7087579b3f0ac80024e,48.775167,-123.279845,Southern Gulf Islands Electoral Area,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 df8b6e964eabd7330a5cf8e9262776c5,42.159659,-75.173529,Delaware County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 df8d7f7898c69e63d74b748295b26ff0,42.24465,-74.378641,Greene County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+df98b0ba587b6c1d80f934bdfffe650c,35.405551,-90.995647,Hickory Ridge,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 dfa204b16f7f57336bc79a5474ab0711,43.531522,-110.845374,Moose Wilson Road,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 dfa2ee90550d7c0a6dc7b32bbc664d78,19.734108,-98.988606,Zumpango,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 dfa462944ca1b23fb6d2bfe0609fac10,49.598068,-119.663299,Summerland,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
@@ -4906,6 +5021,7 @@ e236c7b446ff4e8172948bcb4a9f707c,43.558626,-73.646497,Bolton Landing,place,US Ce
 e240d24e93f9b839950a5db635602218,42.114202,-79.386282,Chautauqua County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 e246a1b6b0640fb268072ab01bb2d9f3,21.330041,-89.384448,Dzemul,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 e250f05f34132cd94743ca2b67537e0a,20.698531,-87.059258,Playa del Carmen,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+e2722d5af41f85c764c84b4ecf950436,36.313282,-93.016866,Bergman,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 e27c32d8bace7cc682b0b0cf4074fbc0,22.771493,-102.539319,Guadalupe,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 e2852b7e16b64a51437e3c9d2c970bb2,42.661371,-78.88942,Eden,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 e28dc9142d3c1477bb527fbf17eefe30,40.736157,-73.981462,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -4913,6 +5029,7 @@ e294ce84a35ad327174f7be68b27e5ae,17.769086,-91.298389,Balancán,county,"Overture
 e29bdc2d2d2a898b993a16b4cbdc4224,29.424082,-110.403058,Ures,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 e2a10ee954baee7c89fee5aa7dab9748,49.834213,-119.575533,West Kelowna,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 e2a154ea92251251b7ccbef17b887375,21.10069,-86.765393,Cancún,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+e2a34646ad20958540bfaa721f5f6f0c,34.601036,-92.494425,Bryant,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 e2ea5746c6224fa88a609a251e39a657,42.652156,-73.553495,Rensselaer County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 e2ecee7c0b77052b0ed77ab9954324da,44.85751,-93.488559,Eden Prairie,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 e2f40f400fac8f22ff0bee1e9806ebde,40.838123,-73.890682,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -5170,6 +5287,7 @@ ee524b349a743614b3ffd4527661d0b7,50.128196,-122.948646,Whistler,place,"Overture 
 ee525ec66734c45b50a2ec4c3b5ca5f1,19.317217,-99.144498,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 ee646bb00cb008a8b184d7abbaf644e8,43.032154,-74.960778,East Herkimer,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 ee67068c5044a0d29fca850c0e780cf8,37.775281,-90.432023,Farmington,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+ee71d3d558665dfc007b252eb7a8f00f,33.611518,-91.812742,Monticello,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 ee774ca4e31765208cbaa53baee63cb2,20.604417,-103.406439,San Pedro Tlaquepaque,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 ee824aef62a80af08865ebfdf7bd943a,15.765214,-96.099616,Santa María Huatulco,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 ee85dc0629ccf4982777c4a811367c6c,29.617432,-99.528506,Utopia,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
@@ -5222,6 +5340,7 @@ f0aa86d96426f779a0f2cbe296fde21a,36.731912,-91.845165,West Plains,place,US Censu
 f0b1f0e198f6ec29f463afc94c6120b4,49.166901,-123.081432,Richmond,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 f0b6e6fe16d3bc56a9a2df86215858ab,42.960102,-77.60176,Honeoye Falls,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f0bb2254f2e0ca3a9fa0bf7cada1957b,19.05338,-98.287648,San Andrés Cholula,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+f0c867d8775c32847115d04fb9b71220,35.287768,-93.111558,Russellville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f0cb2bc7c987cfcd27034f9041e4a3f9,32.777831,-92.480934,Union County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f0d7c5574de73d31d51a9fa2e80a63f5,21.278744,-157.747548,East Honolulu,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 f0ec1a1de7c74a9f2f2fdff98e0866f5,47.262244,-96.264208,Twin Valley,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -5240,6 +5359,7 @@ f18a089c82aad86f81e6a8f3d9b29350,19.686266,-101.157025,Morelia,county,"Overture 
 f192ceb02011731b864afe1dc0a453b0,43.102956,-73.38522,Washington County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f1a696009677251303c7c4cb210a060f,43.632541,-73.738955,Warren County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f1a835f078c3d98045daa6ff9da7efa1,47.09224,-91.570941,Lake County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+f1c8980d23097db8ed8182bfc531a33b,35.259892,-93.118207,Russellville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f1ce8bebde737995e117feb6eb359d60,50.045719,-123.131655,Whistler,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 f1d0feb4cb64ed7c1e74691768652c22,43.694807,-73.989538,North Creek,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f1fd1abd037452ac23183a5f30111b99,44.285679,-93.283455,Faribault,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -5282,6 +5402,7 @@ f37cb4ddb9d22662ab943cd0e9c4c5f9,49.119776,-123.146003,Richmond,place,"Overture 
 f37d3bc984d7d737144f8e3ef8936379,42.332107,-75.969473,Whitney Point,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f3807a12da81083b9ae278efc019bfad,19.924083,-155.889147,Waikoloa Beach Resort,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 f380c0766aeb7895f3b8616a55e1863c,18.884137,-98.985771,Yautepec,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+f398b48cf2d17f4d5cbd74fe12579ed4,36.033969,-90.591306,Greene County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f3b0e399fea6d8ce35f9b9b0838c3ed3,38.249486,-104.515512,Pueblo County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f3daf5da4f9817c099f20d93904d7448,37.139916,-92.766785,Seymour,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f3fc6f4620fd3c011dffb1f6164b2770,40.692927,-73.935622,New York,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -5347,7 +5468,10 @@ f66f6528310eee5234a22d12b98684e4,19.157306,-100.126483,Valle de Bravo,county,"Ov
 f67d6784bd466d18205c7fac596b1ca9,37.171759,-94.547839,Carl Junction,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f68176e3dd2b99892a7c283a54c06a87,49.321756,-123.109207,District of North Vancouver,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 f6967a8ce057e182f14daf6c33c3e004,29.949297,-90.369388,Destrehan,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+f6c6fa160bbe9312bfd7db9b9aacf951,35.333588,-93.246182,London,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+f6c6ff1d366745988effa4db3b91bec2,34.770628,-92.450496,Little Rock,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f6c8bfcc69245f477ea521fa9c592a40,19.057962,-96.068414,Alvarado,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
+f6c98bd4ab627a8ab27119527777df79,34.548687,-90.609508,Helena-West Helena,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f6ca3d5b198393c21d4df55a904064ad,23.035712,-109.710255,Los Cabos,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-11-13
 f6ceb0f097eec82f76533fdd708848c3,40.577174,-104.993611,Larimer County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f6dfa710aba3965684b9d748bd093a81,43.017667,-76.278424,Onondaga County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -5374,6 +5498,7 @@ f7cece2a6edf33026dc714bcf7e40b62,22.379664,-97.903046,Altamira,county,"Overture 
 f7d930214ed7114891788d814ad0dcad,43.076594,-74.344874,Fulton County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f80b5488efb500c1dbccb200f55e2557,40.546299,-105.104797,Fort Collins,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f81931b5606f85f0024c765ab6790d63,39.894431,-104.995154,Northglenn,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+f82171fa877a0baf9ca3d65c27bfe68f,34.612363,-92.535382,Benton,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f832994f75ab7d1cc31f6738b02fc6af,49.132742,-123.156432,Richmond,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 f8373a478c5e3265dfc7e736736613e6,19.667673,-155.998417,Kailua,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 f846886fa5762d7a7f24c838190855c2,21.398109,-157.979255,Pearl City,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
@@ -5404,6 +5529,7 @@ f94b831d57b80e69d7689ebcfe3c60d0,39.675058,-105.272313,Genesee,place,US Census c
 f95be889f04abf6c4cb37d4323bfa59a,32.422615,-91.187451,Madison County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f997167425f6d6572528005b5433607a,35.584483,-100.285642,Wheeler County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 f9999db99559b9ba212bb6a6098c06c0,38.889222,-106.974368,Gunnison County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+f99a998564a9379471336f3631d8f9d0,35.876808,-92.123777,Mountain View,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f99b01b7cda542f0dd087f4245a2da10,38.130583,-92.718168,Camden County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f9a4f5d62be5688c113e5f8ac654ee0b,41.137428,-72.320508,East Marion,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 f9aa09878d62ec95926e749b877a472a,40.351739,-94.890495,Maryville,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -5459,10 +5585,12 @@ fbda6fefe2f436464d5dcaf46f009140,37.919961,-90.779133,Washington County,county,U
 fbdcab482816f41f2985072f6c940ea4,49.087784,-123.086552,Delta,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 fc0475ec4fbc487a96bf01af48c83e3d,49.350582,-124.435509,Qualicum Beach,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 fc13457efca8482df865be7639f26d90,43.019626,-74.981727,Herkimer,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+fc1bd035bf4c4cd28a381ece0924e1a0,34.318472,-92.094824,Jefferson County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 fc21700fc80921797edc2a561036ec20,31.469699,-100.463862,San Angelo,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
 fc22f0366b75daf5bff193cc8cc42770,43.294239,-75.473757,Lake Delta,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 fc2c208c618a42a893e2a23e64f68e7c,46.621069,-92.387974,Wrenshall,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 fc3cacc1f663d55c167ea2182df7ecac,40.987336,-72.103128,Amagansett,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+fc44f600079ab56040ba1d4fe8782bba,35.061432,-94.251189,Mansfield,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 fc4bd6a3a7aba705d197bebe5ffc51a1,24.735646,-107.402967,Culiacán Rosales,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 fc59952713a7b9d3a9863adbf55b8bcf,32.418576,-93.71764,Shreveport,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 fc70b60566165a900620627e3ba8488e,41.640641,-104.167302,LaGrange,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -5472,6 +5600,7 @@ fc82774f06d0f6d6e3ef3599217efcfa,28.322983,-112.87437,San Quintín,county,"Overt
 fcae7718df9ef3987f6f2e85e3e73463,38.627922,-92.564841,California,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 fcb65a0d0f6eaefa434c6519713abf06,41.651429,-73.735699,Dutchess County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 fcbe2e76e95b168d27fdc6444101a851,34.634434,-102.736862,Parmer County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-11
+fcbf02ae1ad13874b8fbd9f68397ec47,33.122937,-91.961741,Crossett,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 fce8f7802f726d895aee18b3b71afd7c,19.331476,-99.111113,Ciudad de México,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 fcf4bf83f49bc2e03da4a2a290673bbc,20.688515,-88.184288,Valladolid,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 fd0944117dbee476d791c1a2598efbee,41.613741,-73.747191,Chelsea Cove,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -5545,6 +5674,7 @@ ff3040f56b1a66825b15f98c5b033d0d,36.240789,-90.071762,Kennett,place,US Census ca
 ff3ce5733cff2fc336c661894b673de8,42.345079,-77.345005,Steuben County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 ff3de4516add172634e864cd8d815a83,21.290922,-86.819812,Isla Mujeres,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 ff467d7151373738c7555a1a349954df,42.011957,-74.788208,Sullivan County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+ff4eaab85b8bb6b01b84ae171cc060e5,34.574053,-92.994748,Garland County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 ff5033fc00c3124a918c0788d4120050,42.880155,-73.720857,Saratoga County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 ff5ecd0d10532a2db3beb2208aedb110,46.828701,-119.159901,Othello,place,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 ff62ee257e02a1846f3aa5788faa3814,43.837011,-73.758148,Schroon Lake,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
