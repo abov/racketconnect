@@ -1395,7 +1395,7 @@ function initMap() {
   styleReady.then(() => earlyV).then(() => {                                          // as soon as the style is ready (and the data), without waiting for every basemap tile
     if (!map.getSource("v")) { current = filtered(); addPinLayers(geojson(current)); earlyPins = current.length; }   // the pins now, not an empty source refilled after the list (a second copy to the worker and a second clustering)
     else if (!earlyPins) setPins(current);                          // early pins up: refresh() below (applyMode) sets the full list, once
-    return state.mode === "play" && !map.getSource("pre") ? pinsDrawn() : null;
+    return state.mode === "play" && !map.getSource("pre") ? pinsDrawn() : null;   // precomputed clusters up: the list waits only for "v" posted, not clustered
   }).then(() => {
     map.on("click", "clusters", e => {
       const f = map.queryRenderedFeatures(e.point, {layers: ["clusters"]})[0];
@@ -1448,6 +1448,7 @@ function initMap() {
 }
 // Pins first (2026-12-15): the list, counts and the other layers (~0.3-0.5 s of main thread at 4x CPU slowdown) wait until the pin source is
 // clustered and drawn, so they do not hold up the worker's first pin tiles (docs/scale.md part 3). At most 3 s; Play mode only (other modes hide the pins).
+// With the precomputed clusters (first_view.json) drawn, initMap skips this: the list waits only for "v" posted (earlyV), 0.2-0.4 s sooner.
 function pinsDrawn() {
   return new Promise(res => {
     let t;
@@ -2948,17 +2949,14 @@ try { createMap(); } catch (e) { /* the map library did not load; initMap() trie
       preOn = true; window.CC_CORE_GO(); earlyV = new Promise(r => { vAdded = r; });
       preDrawn = new Promise(res => { const chk = () => { if (map.isSourceLoaded("pre")) { map.off("sourcedata", chk); map.once("render", () => setTimeout(res)); } }; map.on("sourcedata", chk); chk(); });
       preDrawn.then(drawn);
-      const base = Object.entries(map.getStyle().sources).filter(([, s]) => s.type === "vector").map(([k]) => k);
-      return new Promise(res => { const t = setTimeout(go, 3000), seen = new Set(); function go() { map.off("sourcedata", chk); clearTimeout(t); res(); }
-        function chk(e) { if (e && e.tile && base.includes(e.sourceId)) seen.add(e.sourceId); try { if (map.isSourceLoaded("pre") && base.every(k => seen.has(k) && map.isSourceLoaded(k))) go(); } catch (x) { go(); } } map.on("sourcedata", chk); });
     }).catch(() => {});
-    // The 32k-point "v" source goes to the worker at once, not after the precomputed frame: its clustering (~1 s at 4x CPU) runs while "pre"
-    // draws, so the real pins, the list (which waits for them) and the basemap come no later than without first_view.json.
+    // The 32k-point "v" source goes to the worker with "pre", not after its frame: its clustering (~1 s at 4x CPU) runs while "pre" draws, so the
+    // real pins and the basemap come no later than without first_view.json. The list waits only for "v" posted (earlyV), not for its clustering.
     Promise.all([window.CC_PINS, styleReady, preP]).then(([p]) => {
       if (!p || map.getSource("v") || !$("loading")) { window.CC_CORE_GO(); drawn(); vAdded(); return; }
       const e = VenueData.decodePins(p);
       addPinLayers(earlyGeojson(e), preOn); earlyPins = e.list.length;
-      if (preOn) { vAdded(); pinsDrawn().then(swapPre); } else { window.CC_CORE_GO(); pinsDrawn().then(drawn); }   // map.json's parse waits for the precomputed frame
+      if (preOn) { vAdded(); pinsDrawn().then(swapPre); } else { window.CC_CORE_GO(); pinsDrawn().then(drawn); }   // map.json's parse waits for the precomputed frame (or the early pins)
       $("loading").classList.add("early"); $("loadmsg").textContent = "Loading the list and filters..."; $("panel").inert = true;   // the map is usable; the panel waits for map.json
     }).catch(() => { window.CC_CORE_GO(); drawn(); vAdded(); });
   } else window.CC_CORE_GO();
