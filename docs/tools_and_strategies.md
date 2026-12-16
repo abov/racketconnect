@@ -17,7 +17,7 @@ The long version is the owner's Google Sheet [RacketConnect tool dictionary](htt
 - DuckDB as the only warehouse (ADR 0018); `fresh_db.py` rebuilds a worktree database in about a minute.
 
 ## Transformation (dbt)
-- dbt-core + dbt-duckdb; staging, intermediate, core (star schema) and marts; about 28 CSV seeds as the knowledge layer; `adapter.dispatch` macros kept.
+- dbt-core + dbt-duckdb; staging, intermediate, core (star schema) and marts; about 59 CSV seeds as the knowledge layer; `adapter.dispatch` macros kept.
 - Proximity clustering of courts into venues, Overture-to-OSM place matching, rules-based confidence score (`rules_v2`), sport-fit reference table.
 - dbt tests and dbt docs (lineage and data dictionary); dbt model contracts enforced on the five marts the app export reads (`transform/models/schema.yml`).
 
@@ -54,13 +54,13 @@ The long version is the owner's Google Sheet [RacketConnect tool dictionary](htt
 
 ## Front end
 - Static MapLibre page (`app/index.html`) over one `venues.json`, served as `pins.json` + `map.json` (columnar, `ingestion/split_app_data.py`; an unfiltered map draws from pins.json first) then `details.json`; size budgets in `ci/test_split_data.js --measure` (pins.json + map.json warn 1.5 MB, fail 3 MB gzip; pins.json warn 500 KB, fail 1 MB; PMTiles is the planned next step, `docs/scale.md`); Play / Watch / Social modes; filters in the URL; link-outs; suggest-a-change form; GoatCounter analytics (ADR 0013); GitHub Pages hosting.
-- `ingestion/build_us_ca_outline.py`: Overture division polygons -> `app/data/us_ca_outline.json`, the light state and province lines for every US state and Canadian province not yet covered (Greenland and Iceland: `greenland_iceland_plan.md`). Dictionary Sheet row to add by the owner.
-- `ingestion/build_is_gl_outline.py`: Overture division polygons -> `app/data/is_gl_outline.json`, the light outline of Iceland's 8 regions and Greenland's 5 municipalities (13 features, outline only, no pins; count check `check_is_gl_outline` in `ci/check_regions.py`). Dictionary Sheet row to add by the owner.
-- `ingestion/first_view.mjs` (node, run by `split_app_data.py`): `app/data/first_view.json`, the map's clusters at tile zooms 0-4 computed with MapLibre 6.22's own clustering code (pinned worker bundle from unpkg, cached in `.cache/`), so an unfiltered first load draws them before the 32k-point source is clustered (PR #1647); uncommitted, checked by `ci/test_split_data.js --strict`. Bump `VERSION`/`SHA384` with MapLibre. Dictionary Sheet row to add by the owner.
-- `ingestion/popular_views.py`: usage events CSV -> `app/data/popular.json` for the "Popular on RacketConnect" tag (20+ city opens in 30 days, rounded down, views only; ADR 0048). Dictionary Sheet row to add by the owner.
+- `ingestion/build_us_ca_outline.py`: Overture division polygons -> `app/data/us_ca_outline.json`, the light state and province lines for every US state and Canadian province not yet covered (Greenland and Iceland: `greenland_iceland_plan.md`).
+- `ingestion/build_is_gl_outline.py`: Overture division polygons -> `app/data/is_gl_outline.json`, the light outline of Iceland's 8 regions and Greenland's 5 municipalities (13 features, outline only, no pins; count check `check_is_gl_outline` in `ci/check_regions.py`).
+- `ingestion/first_view.mjs` (node, run by `split_app_data.py`): `app/data/first_view.json`, the map's clusters at tile zooms 0-4 computed with MapLibre 6.22's own clustering code (pinned worker bundle from unpkg, cached in `.cache/`), so an unfiltered first load draws them before the 32k-point source is clustered (PR #1647); uncommitted, checked by `ci/test_split_data.js --strict`. Bump `VERSION`/`SHA384` with MapLibre.
+- `ingestion/popular_views.py`: usage events CSV -> `app/data/popular.json` for the "Popular on RacketConnect" tag (20+ city opens in 30 days, rounded down, views only; ADR 0048).
 
 ## Workflow and agentic strategies
 - Twice-monthly runbook; git worktrees per session; one task per session with hand-off in the PR description (`docs/sessions/` is only for the automated routines); `CLAUDE.md` and memory files as persistent guidance.
 - Cost control: cheapest path first, narrowest check first, no scheduled tasks or extracts unasked.
-- Observe, propose, verify, merge loop; automated gates in place of pre-approval; staged autonomy (ADR 0019): agents open PRs, humans merge, a class auto-merges only after it earns it and the owner switches it on; kill switch and spend cap ($20/month) ([`self_service_plan.md`](self_service_plan.md)).
+- Observe, propose, verify, merge loop; automated gates in place of pre-approval; staged autonomy (ADR 0019, merge gate retired 2026-12-01): agents and sessions merge their own PR once `dbt-build` is green (never bypassing a failing check) and the rule-based Weekly audit reviews merges afterwards; kill switch and spend cap ($20/month) ([`self_service_plan.md`](self_service_plan.md)).
 - Honesty over polish: label inferred data, never present guesses as confirmed.
