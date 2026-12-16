@@ -177,5 +177,5 @@ No accounts, bookings or payments. No rating-provider APIs, data or partnership 
 ## Open questions for the owner
 1. Reverse "don't ask skill on the start page" once filtering works?
 2. Playtomic and NPRP: will the owner report the labels the apps show, or stay pick/self-check only?
-3. "New" as a fourth choice, or folded into Beginner? (Folding changes labels only: the data keeps `new` so nothing is re-banded.)
-4. Reading rules 3 and 4 (a beginner session takes first-timers; "beginners welcome" means open to all): agreed?
+3. Decided (owner 2026-12-16: "keep new as a fourth choice"): New stays a fourth choice beside Beginner, Intermediate and Advanced; it is not folded into Beginner.
+4. Decided (owner 2026-12-16: "agree on rules 3 and 4"): reading rules 3 and 4 stand (a beginner session takes first-timers; "beginners welcome" means open to all).
