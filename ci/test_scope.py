@@ -1,6 +1,6 @@
-"""Offline test of the map's `scope` value (app/scope.js, ADR 0051): every start-page pick maps onto existing link keys.
+"""Offline test of the map's `scope` value (app/scope.js, ADR 0051): every start-page pick maps onto existing link keys; the "On the rise" list matches the sports seed (ADR 0058).
     python ci/test_scope.py"""
-import subprocess, sys
+import csv, json, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -35,8 +35,20 @@ assert.strictEqual(q.get("offer"), "CG"); assert.strictEqual(q.get("sport"), "Te
 q = S.expand(new URLSearchParams("scope=practice.group&offer=L")); assert.strictEqual(q.get("offer"), "L");
 q = S.expand(new URLSearchParams("scope=bogus&mi=10")); assert.strictEqual(q.toString(), "scope=bogus&mi=10");
 q = S.expand(new URLSearchParams("sport=Padel")); assert.strictEqual(q.toString(), "sport=Padel");
-console.log("ok " + ids.length + " scopes");
+// the four start-page goals (ADR 0058) and the kind chips: existing keys and letters only
+assert.deepStrictEqual(S.GOALS, {court: "set.book", people: "set.players", watch: "spectate", join: "join"});
+for (const id of Object.values(S.GOALS)) assert.ok(S.find(id), id);
+assert.deepStrictEqual(S.params("join"), {lead: "games", offer: "ODCLGETS"}); assert.deepStrictEqual(S.params("set.book"), {});
+assert.deepStrictEqual(S.filtersFor("join"), ["kind", "sport", "where", "date"]);
+assert.strictEqual(Object.values(S.JOIN_KINDS).map(k => k.offer).join(""), "ODCLGETS");
+q = S.expand(new URLSearchParams("scope=join&offer=S")); assert.strictEqual(q.get("offer"), "S"); assert.strictEqual(q.get("lead"), "games");
+// "On the rise" = the seed's Growing sports, exactly (no hand-kept list)
+const growing = JSON.parse(process.argv[2]);
+assert.deepStrictEqual(S.RISING.slice().sort(), growing, "scope.js RISING must be the Growing sports of all_racquet.csv: " + JSON.stringify(growing));
+console.log("ok " + ids.length + " scopes, " + growing.length + " growing sports");
 """
-r = subprocess.run(["node", "-e", js, str(ROOT)], capture_output=True, text=True)
+with open(ROOT / "transform/seeds/all_racquet.csv", encoding="utf-8", newline="") as f:
+    growing = sorted(row["sport"] for row in csv.DictReader(f) if row["popularity_class"].strip() == "Growing")
+r = subprocess.run(["node", "-e", js, str(ROOT), json.dumps(growing)], capture_output=True, text=True)
 print(r.stdout.strip() or r.stderr.strip())
 sys.exit(r.returncode)

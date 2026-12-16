@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Find my court · RacketConnect</title>
-<meta name="description" content="Welcome to RacketConnect. Play or spectate, pick what you want, and see a map of just the racket-sport places that fit.">
+<meta name="description" content="RacketConnect: find a court, find people to play with, watch a match or join in. Pick one and see a map of the racket-sport places that fit.">
 <link rel="canonical" href="https://abov.github.io/racketconnect/start.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
 <link rel="apple-touch-icon" href="icon-180.png">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10151c" media="(prefers-color-scheme: dark)">
-<!-- Start pages (ADR 0051, built on ADR 0045/0046): Welcome, then Play or Spectate, then one dropdown and only the filters that fit. They only build a link: the map (index.html) does all the filtering. The counts here are a preview from the same data. -->
+<!-- Start page (ADR 0058, replacing the Play / Spectate pages of ADR 0051): four goals, then one screen per goal (sport, place, the rest under "More options"). It only builds a link: the map (index.html) does all the filtering. The counts here are a preview from the same data. -->
 <!-- Warm the map (2026-12-15, docs/scale.md part 3): while the visitor answers, fetch the MapLibre module, worker and CSS and the basemap style into the HTTP cache (map.json: the fetch below) (same URLs and integrity as index.html); and the map page itself (./, the same URL and cache entry as the first visit; the first-visit redirect often leaves before it finishes downloading). -->
 <link rel="prefetch" href="./">
 <link rel="prefetch" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs" integrity="sha384-b/+WndgAfRx18rL8sxDgBQxaX8wwW5DoPPgbnWVjMsnTEEEIQYduyRhrDkAJRZmj" crossorigin="anonymous">
@@ -28,7 +28,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
   :root {
     --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     --bg: #fbfaf7; --panel: #ffffff; --text: #1f2328; --muted: #59636e; --line: #d6d1c4; --soft: #ece8de; --accent: #1F5FA8; --on-accent: #ffffff;
-    --tint: #e6eefa; --ok: #1a7f37; --warn: #855700; --ev: #8250df; --soc: #0a7d6e; --casual: #b45309; --hi: #F2B134; --on-hi: #3a2a00; --off: #c4bfb2;
+    --tint: #e6eefa; --ok: #1a7f37; --warn: #855700; --ev: #8250df; --soc: #0a7d6e; --casual: #b45309; --off: #c4bfb2;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #10151c; --panel: #171e27; --text: #e6edf3; --muted: #9aa3ad; --line: #3a424d; --soft: #232b35; --accent: #6aa5ee; --on-accent: #0d1117;
@@ -40,218 +40,214 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
   a { color: var(--accent); }
   button { font: inherit; color: inherit; cursor: pointer; }
   :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+  h1:focus { outline: none; }
   .wrap { max-width: 560px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
-  header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 16px; }
-  .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; color: var(--text); text-decoration: none; }
-  .skip { font-size: 13px; font-weight: 600; text-decoration: none; padding: 12px 0; }
-  .stepper { display: flex; align-items: center; padding: 4px 32px 0; list-style: none; margin: 0; }
-  .stepper li { display: contents; }
-  .dot { width: 32px; height: 32px; border-radius: 16px; border: 2px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--muted); flex: none; }
-  .dot.cur { border-color: var(--accent); background: var(--tint); color: var(--accent); font-weight: 800; }
-  .dot.done { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
-  .bar { flex: 1; height: 2px; background: var(--line); }
-  .bar.done { background: var(--accent); }
-  .dot svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
-  .dot.done svg { stroke-width: 3; }
+  header { display: flex; align-items: center; gap: 4px; padding: 4px 16px; min-height: 52px; }
+  .back { width: 44px; height: 44px; margin-left: -10px; border: none; background: none; border-radius: 22px; display: flex; align-items: center; justify-content: center; flex: none; }
+  .back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+  .brand { display: flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; font-size: 17px; color: var(--text); text-decoration: none; margin-right: auto; }
+  .skip { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; text-decoration: none; white-space: nowrap; }
   main { flex: 1; padding: 0 16px 16px; }
-  .head { padding: 18px 4px 0; text-align: center; }
+  .head { padding: 8px 4px 0; text-align: center; }
   h1 { margin: 0; font-size: 25px; font-weight: 800; letter-spacing: -.3px; }
-  .sub { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
-  .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
-  .act { text-align: left; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; gap: 2px; min-height: 84px; }
-  .act.wide { grid-column: span 2; flex-direction: row; align-items: center; gap: 10px; min-height: 0; }
-  .act[aria-pressed=true] { border: 2px solid var(--accent); background: var(--tint); padding: 11px; }
+  .sub { margin: 4px 0 0; font-size: 14px; color: var(--muted); }
+  .acts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+  .act { text-align: left; padding: 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; gap: 2px; min-height: 104px; }
+  .act:hover { border-color: var(--accent); }
   .act svg { width: 22px; height: 22px; fill: none; stroke-width: 2; flex: none; }
-  .act b { font-size: 15px; }
-  .act small, .row small { font-size: 12px; color: var(--muted); }
-  .q { font-size: 14px; font-weight: 700; margin: 18px 0 0; }
+  .act b { font-size: 16px; line-height: 1.25; }
+  .act small { font-size: 13px; line-height: 1.3; color: var(--muted); }
+  .panels { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+  .panel { border-radius: 12px; border: 1px solid var(--line); background: var(--panel); padding: 8px 4px 4px; min-height: 160px; }
+  .panel h2 { margin: 0 8px 2px; font-size: 13px; font-weight: 800; }
+  .panel ol { list-style: none; margin: 0; padding: 0; }
+  .panel button { width: 100%; min-height: 26px; padding: 0 8px; border: none; border-radius: 6px; background: none; display: flex; align-items: center; gap: 6px; font-size: 13px; text-align: left; }
+  .panel button:hover, .panel button:focus-visible { background: var(--tint); }
+  .panel .rk { width: 10px; color: var(--muted); flex: none; }
+  .panel .up { width: 10px; color: var(--ok); font-weight: 800; flex: none; }
+  .panel .nm { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .panel .ct { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .pnote { margin: 6px 4px 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
+  .quiet { display: flex; align-items: center; justify-content: center; min-height: 44px; margin-top: 4px; font-size: 15px; font-weight: 700; text-decoration: none; }
+  details.fold { border-top: 1px solid var(--soft); }
+  details.fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 4px; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
+  details.fold > summary::-webkit-details-marker { display: none; }
+  details.fold > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 6px 4px; }
+  details.fold[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
+  details.fold > summary span { font-weight: 400; color: var(--muted); }
+  .q { font-size: 14px; font-weight: 700; margin: 16px 0 0; }
   .q span { font-weight: 400; color: var(--muted); }
-  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .chip { font-size: 14px; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--line); background: var(--panel); display: inline-flex; align-items: center; }
+  .chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .chip { font-size: 14px; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--line); background: var(--panel); display: inline-flex; align-items: center; }
   .chip[aria-pressed=true] { border: 2px solid var(--accent); padding: 0 13px; background: var(--tint); color: var(--accent); font-weight: 600; }
   .chip.more { border: 1px dashed var(--accent); background: transparent; color: var(--accent); }
-  .note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
-  .locbtn { width: 100%; min-height: 56px; border-radius: 12px; border: none; background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 22px; }
+  .chips .brk { flex-basis: 100%; height: 0; }
+  .chips .lbl { font-size: 13px; font-weight: 700; color: var(--muted); }
+  .note { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+  .locbtn { width: 100%; min-height: 48px; border-radius: 12px; border: none; background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
   .locbtn[aria-pressed=true] { background: var(--ok); }
   .locbtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
-  .or { display: flex; align-items: center; gap: 10px; font-size: 12px; font-weight: 700; color: var(--muted); margin: 16px 0 12px; }
-  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   label.q { display: block; margin-top: 0; }
-  .field { display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); margin-top: 6px; }
+  .field { display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); margin-top: 8px; }
   .field:focus-within { border-color: var(--accent); }
   .field svg { width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2; flex: none; }
-  .field input { font: inherit; font-size: 16px; border: none; outline: none; flex: 1; min-width: 0; background: transparent; color: var(--text); }
+  .field input { font: inherit; font-size: 16px; border: none; outline: none; flex: 1; min-width: 0; min-height: 44px; background: transparent; color: var(--text); }
   .dayrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .dayrow select, .dayrow input { font: inherit; font-size: 16px; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); color: var(--text); }
-  .dayrow select { flex: 1; min-width: 150px; }
-  .dayrow input[hidden] { display: none; }
+  .dayrow input { font: inherit; font-size: 16px; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); color: var(--text); }
   .sugg { list-style: none; margin: 6px 0 0; padding: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); overflow: hidden; }
   .sugg button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border: none; border-top: 1px solid var(--soft); background: none; text-align: left; font-size: 15px; }
   .sugg li:first-child button { border-top: none; }
   .sugg button:hover, .sugg button:focus-visible { background: var(--tint); }
-  .sugg small { font-size: 12px; color: var(--muted); white-space: nowrap; }
-  .dist { display: flex; gap: 8px; margin-top: 10px; }
-  .dist .chip { flex: 1; justify-content: center; min-height: 44px; border-radius: 22px; }
-  .switches { border-radius: 12px; border: 1px solid var(--line); overflow: hidden; margin-top: 16px; }
+  .sugg small { font-size: 13px; color: var(--muted); white-space: nowrap; }
+  .dist { display: flex; gap: 8px; margin-top: 8px; }
+  .dist .chip { flex: 1; justify-content: center; }
+  .switches { border-radius: 12px; border: 1px solid var(--line); overflow: hidden; margin-top: 12px; }
   .row { width: 100%; min-height: 54px; padding: 6px 14px; border: none; border-top: 1px solid var(--soft); background: var(--panel); display: flex; align-items: center; gap: 12px; text-align: left; }
   .row:first-child { border-top: none; }
   .row > span:first-child { flex: 1; display: flex; flex-direction: column; }
   .row b { font-size: 15px; font-weight: 600; }
+  .row small { font-size: 13px; color: var(--muted); }
   .tog { width: 48px; height: 28px; border-radius: 14px; background: var(--off); position: relative; flex: none; transition: background .15s; }
   .tog::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 11px; background: #fff; transition: left .15s; }
   .row[aria-checked=true] .tog { background: var(--accent); }
   .row[aria-checked=true] .tog::after { left: 23px; }
-  .filling { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 16px; }
-  .filling .k { font-size: 12px; font-weight: 800; letter-spacing: .5px; color: var(--warn); }
   .seg { display: flex; gap: 4px; padding: 4px; border-radius: 12px; background: var(--soft); margin-top: 6px; }
   .seg button { flex: 1; min-height: 44px; border-radius: 10px; border: none; background: transparent; font-size: 14px; }
   .seg button[aria-pressed=true] { background: var(--panel); box-shadow: 0 1px 3px rgba(0,0,0,.15); font-weight: 700; color: var(--accent); }
-  footer { position: sticky; bottom: 0; padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--panel); display: flex; flex-direction: column; gap: 8px; }
-  .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; color: var(--muted); }
-  .count { font-weight: 700; color: var(--ok); }
-  .btns { display: flex; gap: 10px; }
-  .btn { flex: 2; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 12px; border: none; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 16px; text-decoration: none; }
-  .btn.prev { flex: 1; border: 1px solid var(--accent); background: transparent; color: var(--accent); }
-  .btn.gold { width: 100%; background: var(--hi); color: var(--on-hi); font-weight: 800; }
-  .btn.gold svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; }
-  .go { border: none; background: var(--accent); color: var(--on-accent); font-weight: 700; border-radius: 8px; min-height: 36px; padding: 0 14px; }
-  .link { border: none; background: none; padding: 0; color: var(--accent); text-decoration: underline; font-size: inherit; }
-  .hint { margin-top: -4px; text-align: center; font-size: 12px; color: var(--muted); }
+  footer { position: sticky; bottom: 0; padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--panel); }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 4px 12px; border-radius: 12px; border: none; background: var(--accent); color: var(--on-accent); font-weight: 700; font-size: 16px; line-height: 1.2; text-align: center; text-decoration: none; }
+  .btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; flex: none; }
+  .go { border: none; background: var(--accent); color: var(--on-accent); font-weight: 700; border-radius: 8px; min-height: 44px; min-width: 48px; padding: 0 14px; margin-right: -8px; }
+  .link { border: none; background: none; padding: 0 2px; min-height: 44px; color: var(--accent); text-decoration: underline; font-size: inherit; }
   [hidden] { display: none !important; }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .act.big { min-height: 96px; }
-  .tripq { text-align: center; margin: 14px 0 0; font-size: 14px; }
-  .optsel { display: block; width: 100%; font: inherit; font-size: 16px; min-height: 48px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); color: var(--text); margin-top: 8px; }
   .blk { margin-top: 4px; }
-  .side { position: relative; margin: 22px 0 0; padding: 12px 34px 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--tint); font-size: 13px; }
-  .side b { display: block; font-size: 14px; margin-bottom: 2px; }
-  .side .x { position: absolute; top: 4px; right: 4px; width: 32px; height: 32px; border: none; background: none; font-size: 20px; line-height: 1; color: var(--muted); border-radius: 16px; }
-  .side .sbtns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .side .sbtns button, .srow button { min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--accent); background: var(--panel); color: var(--accent); font-size: 14px; font-weight: 600; }
-  @media (min-width: 940px) { .side { position: fixed; top: 150px; left: calc(50% + 296px); width: 260px; margin: 0; } }   /* wide screens: right of the column; phones: under the choices */
   .sportlist { list-style: none; margin: 14px 0 0; padding: 0; }
   .srow { padding: 12px 4px; border-top: 1px solid var(--soft); display: flex; flex-direction: column; gap: 2px; }
   .srow:first-child { border-top: none; }
-  .srow small { font-size: 12px; color: var(--muted); }
+  .srow small { font-size: 13px; color: var(--muted); }
   .srow .racts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
-  .srow .racts a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px; border-radius: 20px; border: 1px solid var(--accent); background: var(--panel); font-size: 14px; font-weight: 600; text-decoration: none; }
-  .srow .none { font-size: 12px; color: var(--muted); }
+  .srow .racts a, .srow .racts button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--accent); background: var(--panel); color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; }
+  .srow .none { font-size: 13px; color: var(--muted); }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
+    <button type="button" class="back" id="prev" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <a class="brand" href="./#all"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1F5FA8"/><circle cx="12" cy="12" r="4" fill="#F2B134"/></svg>RacketConnect</a>
-    <a class="skip" id="skip" href="./#all">Skip, show me everything</a>
+    <a class="skip" id="skip" href="./#all" hidden>Just show me the map</a>
   </header>
-  <ol class="stepper" id="stepper" aria-label="Steps"></ol>
   <main>
-    <!-- Page 1: Welcome (ADR 0051) -->
+    <!-- Screen 1: four goals, two small panels, the quiet ways out (ADR 0058) -->
     <section id="s1">
-      <div class="head"><h1 tabindex="-1">Welcome to RacketConnect.</h1><p class="sub">Do you want to play or spectate?</p></div>
-      <div class="acts" role="group" aria-label="Play or spectate">
-        <button type="button" class="act big" data-top="play"><svg viewBox="0 0 24 24" stroke="var(--accent)" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 20 20"/><circle cx="18" cy="6" r="2"/></svg><b>Play</b><small>Practice, set games, new games &amp; events</small></button>
-        <button type="button" class="act big" data-top="spectate"><svg viewBox="0 0 24 24" stroke="var(--ev)" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Spectate</b><small>Watch tournaments</small></button>
+      <div class="head"><h1 tabindex="-1">What are you up for?</h1><p class="sub">Pick one and we'll show you the map.</p></div>
+      <div class="acts" role="group" aria-label="What are you up for?">
+        <button type="button" class="act" data-goal="court"><svg viewBox="0 0 24 24" stroke="var(--accent)" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14M3 12h18"/></svg><b>Find a court</b><small>Tennis, padel, pickleball and 80 more</small></button>
+        <button type="button" class="act" data-goal="people"><svg viewBox="0 0 24 24" stroke="var(--soc)" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2.7 6 6"/></svg><b>Find people to play with</b><small>Partners, groups and apps near you</small></button>
+        <button type="button" class="act" data-goal="watch"><svg viewBox="0 0 24 24" stroke="var(--ev)" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Watch a match</b><small>Tournaments and games, good for a family day out</small></button>
+        <button type="button" class="act" data-goal="join"><svg viewBox="0 0 24 24" stroke="var(--casual)" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 20 20"/><circle cx="18" cy="6" r="2"/></svg><b>Join in</b><small>Open play, clinics, leagues and social nights</small></button>
       </div>
-      <p class="tripq">Planning a trip? <button type="button" class="link" data-top="trips">See racket vacations</button></p>
+      <div class="panels">
+        <section class="panel" aria-labelledby="topH"><h2 id="topH">Most places to play</h2><ol id="topList"></ol></section>
+        <section class="panel" aria-labelledby="riseH"><h2 id="riseH">On the rise</h2><ol id="riseList"></ol></section>
+      </div>
+      <p class="pnote">Counts are places on our map. "On the rise" is how our sports list labels them, not measured growth.</p>
+      <a class="quiet" id="skip1" href="./#all">Just show me the map</a>
+      <details class="fold" id="moreWays">
+        <summary>More <span>walls, lessons, court sizes, vacations, all sports</span></summary>
+        <div class="chips" style="margin:0 0 10px">
+          <button type="button" class="chip" data-sc="practice.wall">Hitting walls</button>
+          <button type="button" class="chip" data-sc="practice">Lessons</button>
+          <button type="button" class="chip" data-sc="set.size">Court sizes</button>
+          <button type="button" class="chip" data-sc="trips">Racket vacations</button>
+          <button type="button" class="chip" id="allSports">All sports</button>
+        </div>
+      </details>
       <form id="askF" autocomplete="off">
-        <label class="q" for="tq" style="margin-top:20px">Or ask in your own words</label>
-        <div class="field"><input id="tq" type="search" enterkeyhint="go" aria-describedby="tqNote" placeholder="e.g. Where can I hit against a wall?"><button type="submit" class="go">Go</button></div>
+        <div class="field" style="margin-top:4px"><input id="tq" type="search" enterkeyhint="go" aria-label="Or ask in your own words" aria-describedby="tqNote" placeholder="Or ask in your own words"><button type="submit" class="go">Go</button></div>
       </form>
       <p class="note" id="tqNote" aria-live="polite"></p>
     </section>
 
-    <!-- Page 1, "Show me them all": every sport on the map's sports list -->
+    <!-- Every sport on the map's sports list, or one of them (a tap on "On the rise") -->
     <section id="sv" hidden>
-      <div class="head"><h1 tabindex="-1">All the sports</h1><p class="sub">Pick one to learn about it or to find the closest venue.</p></div>
+      <div class="head"><h1 tabindex="-1" id="svH">All the sports</h1><p class="sub" id="svSub">Pick one to learn about it or to find the closest venue.</p></div>
       <ul class="sportlist" id="sportList"></ul>
-      <p class="note" id="svNote" aria-live="polite"></p>
+      <p class="note" id="svAll" hidden><button type="button" class="link" id="svAllBtn">See all 80+ sports</button></p>
     </section>
 
-    <!-- Page 2: Play only -->
+    <!-- Screen 2: one screen per goal. Sport first, then place; the rest under "More options". Only the blocks that fit the pick are shown. -->
     <section id="s2" hidden>
-      <div class="head"><h1 tabindex="-1">What kind of play?</h1><p class="sub">Pick one. The map shows only what you pick.</p></div>
-      <div class="acts" role="group" aria-label="What kind of play?">
-        <button type="button" class="act wide" data-sub="practice"><svg viewBox="0 0 24 24" stroke="var(--casual)" aria-hidden="true"><path d="M4 3v18M4 12h6"/><circle cx="16" cy="12" r="4"/></svg><span><b>Practice</b><br><small>Lessons, clinics, hitting walls</small></span></button>
-        <button type="button" class="act wide" data-sub="set"><svg viewBox="0 0 24 24" stroke="var(--accent)" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14M3 12h18"/></svg><span><b>Play a set game</b><br><small>Players, courts to book, court sizes</small></span></button>
-        <button type="button" class="act wide" data-sub="new"><svg viewBox="0 0 24 24" stroke="var(--soc)" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2.7 6 6"/></svg><span><b>Find new games &amp; events</b><br><small>Meetups, events, open play, leagues</small></span></button>
-      </div>
-    </section>
+      <div class="head"><h1 tabindex="-1" id="h2">Which sport, and where?</h1><p class="sub" id="scopeNote" aria-live="polite"></p></div>
 
-    <!-- Page 3: one dropdown for the card, and only the filters that fit the last choice -->
-    <section id="s3" hidden>
-      <div class="head"><h1 tabindex="-1" id="h3">Narrow it down</h1><p class="sub" id="sum3"></p></div>
-      <div id="optBox" hidden>
-        <label class="q" for="optSel" id="optQ">Which one?</label>
-        <select id="optSel" class="optsel"></select>
-      </div>
-      <p class="note" id="scopeNote"></p>
-
-      <div class="blk" data-f="where">
-        <p class="q" id="whereQ">Where?</p>
-        <button type="button" class="locbtn" id="useLoc" aria-pressed="false" style="margin-top:8px"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span id="locTxt">Use my location</span></button>
-        <p class="note" style="text-align:center" id="locNote">Used only to center the map. Never stored or sent anywhere.</p>
-        <div class="or">OR</div>
-        <label class="q" for="wq">City, ZIP or venue name</label>
-        <div class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
-          <input id="wq" type="search" autocomplete="off" enterkeyhint="search" aria-describedby="wqNote" aria-controls="sugg" placeholder="e.g. Fresno, 97214, Bay Padel"></div>
-        <ul class="sugg" id="sugg" hidden></ul>
-        <p class="note" id="wqNote"></p>
-        <p class="q" id="distQ">How far will you go?</p>
-        <div class="dist" role="group" aria-labelledby="distQ">
-          <button type="button" class="chip" data-mi="5" aria-pressed="false">5 mi</button><button type="button" class="chip" data-mi="10" aria-pressed="false">10 mi</button><button type="button" class="chip" data-mi="25" aria-pressed="false">25 mi</button><button type="button" class="chip" data-mi="0" aria-pressed="true">Any</button>
-        </div>
-        <p class="note" id="distNote" hidden>The distance limit needs your location or a city or ZIP.</p>
+      <div class="blk" data-f="kind">
+        <div class="chips" role="group" aria-label="What sounds fun? None picked means all of these" id="kinds"></div>
       </div>
 
       <div class="blk" data-f="sport">
-        <p class="q" id="sportQ">Which sport? <span>Pick any, or none for all</span></p>
+        <p class="q" id="sportQ">Which sport?</p>
         <div class="chips" id="sports" role="group" aria-labelledby="sportQ"></div>
-        <label class="q" for="sq" style="margin-top:14px">Or type your sport</label>
-        <div class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
-          <input id="sq" type="search" autocomplete="off" enterkeyhint="done" aria-describedby="sqNote" aria-controls="sportSugg" placeholder="e.g. Squash, Racquetball, Pickleball"></div>
-        <ul class="sugg" id="sportSugg" hidden></ul>
+        <div id="sportMore" hidden>
+          <div class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+            <input id="sq" type="search" autocomplete="off" enterkeyhint="done" aria-label="Type your sport" aria-describedby="sqNote" aria-controls="sportSugg" placeholder="Type a sport, e.g. Beach Tennis"></div>
+          <ul class="sugg" id="sportSugg" hidden></ul>
+          <p class="note"><button type="button" class="link" id="browseAll">Browse all 80+ sports</button></p>
+        </div>
         <p class="note" id="sqNote" aria-live="polite"></p>
-        <p class="note">Not sure which sport? <button type="button" class="link" id="browseAll">Browse all 80+ sports</button> (what each one is, how to learn it, the closest venue)</p>
+      </div>
+
+      <div class="blk" data-f="where">
+        <p class="q" id="whereQ">Where?</p>
+        <button type="button" class="locbtn" id="useLoc" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span id="locTxt">Use my location</span></button>
+        <div class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
+          <input id="wq" type="search" autocomplete="off" enterkeyhint="search" aria-label="City, ZIP or venue name" aria-describedby="wqNote locNote" aria-controls="sugg" placeholder="or a city, ZIP or venue name"></div>
+        <ul class="sugg" id="sugg" hidden></ul>
+        <p class="note" id="locNote" aria-live="polite">Your location only centers the map. It is never stored or sent anywhere.</p>
+        <p class="note" id="wqNote" aria-live="polite"></p>
       </div>
 
       <div class="blk" data-f="date">
-        <p class="q" id="dayQ">Which day? <span>Optional, days only</span></p>
-        <div class="dayrow" role="group" aria-labelledby="dayQ">
-          <select id="dpMode" aria-label="Day"><option value="any" selected>Any day</option><option value="today">Today</option><option value="weekend">This weekend</option><option value="date">A date</option><option value="range">A date range</option></select>
+        <p class="q" id="dayQ">Which day?</p>
+        <div class="chips" role="group" aria-labelledby="dayQ">
+          <button type="button" class="chip" data-day="any" aria-pressed="true">Any day</button><button type="button" class="chip" data-day="today" aria-pressed="false">Today</button><button type="button" class="chip" data-day="weekend" aria-pressed="false">This weekend</button><button type="button" class="chip" data-day="date" aria-pressed="false">Pick a date</button>
+        </div>
+        <div class="dayrow">
           <input type="date" id="dpFrom" aria-label="Date (today or later)" hidden>
           <input type="date" id="dpTo" aria-label="Last day of the range" hidden>
         </div>
       </div>
 
-      <div class="blk" data-f="kind">
-        <p class="q" id="kindQ">What kind? <span>None picked = all of these</span></p>
-        <div class="chips" role="group" aria-labelledby="kindQ" id="kinds"></div>
-      </div>
-
-      <div class="blk" data-f="setting">
-        <p class="q" id="setQ">Indoor or outdoor?</p>
-        <div class="seg" role="group" aria-labelledby="setQ"><button type="button" data-st="" aria-pressed="true">Any</button><button type="button" data-st="indoor" aria-pressed="false">Indoor</button><button type="button" data-st="outdoor" aria-pressed="false">Outdoor</button></div>
-      </div>
-      <div class="blk" data-f="surface" id="surfBlk">
-        <p class="q" id="surfQ">Surface <span>Tennis and all-sport searches</span></p>
-        <div class="seg" role="group" aria-labelledby="surfQ"><button type="button" data-sf="" aria-pressed="true">Any</button><button type="button" data-sf="hard" aria-pressed="false">Hard</button><button type="button" data-sf="clay" aria-pressed="false">Clay</button><button type="button" data-sf="grass" aria-pressed="false">Grass</button><button type="button" data-sf="sand" aria-pressed="false">Sand</button></div>
-      </div>
-
-      <div class="blk switches" data-f="lit" id="litBlk">
-        <button type="button" class="row" role="switch" aria-checked="false" data-tog="lit"><span><b>Lights for night play</b><small>Only where it's listed</small></span><span class="tog" aria-hidden="true"></span></button>
-      </div>
-      <div class="blk switches" data-f="free" id="freeBlk">
-        <button type="button" class="row" role="switch" aria-checked="false" data-tog="fr"><span><b>Free to play</b><small>Only where it's listed</small></span><span class="tog" aria-hidden="true"></span></button>
-      </div>
-      <p class="note" id="stillNote">Many places don't list lights, cost, setting or surface yet, so these filters can hide places that would fit.</p>
+      <details class="fold" id="moreOpts" style="margin-top:16px">
+        <summary>More options <span id="moreSum"></span></summary>
+        <div class="blk" data-f="where" data-more>
+          <p class="q" id="distQ" style="margin-top:4px">How far will you go?</p>
+          <div class="dist" role="group" aria-labelledby="distQ">
+            <button type="button" class="chip" data-mi="5" aria-pressed="false">5 mi</button><button type="button" class="chip" data-mi="10" aria-pressed="false">10 mi</button><button type="button" class="chip" data-mi="25" aria-pressed="false">25 mi</button><button type="button" class="chip" data-mi="0" aria-pressed="true">Any</button>
+          </div>
+          <p class="note" id="distNote" hidden>The distance limit needs your location or a city or ZIP.</p>
+        </div>
+        <div class="blk" data-f="setting" data-more>
+          <p class="q" id="setQ">Indoor or outdoor?</p>
+          <div class="seg" role="group" aria-labelledby="setQ"><button type="button" data-st="" aria-pressed="true">Any</button><button type="button" data-st="indoor" aria-pressed="false">Indoor</button><button type="button" data-st="outdoor" aria-pressed="false">Outdoor</button></div>
+        </div>
+        <div class="blk" data-f="surface" data-more>
+          <p class="q" id="surfQ">Surface <span>Tennis and all-sport searches</span></p>
+          <div class="seg" role="group" aria-labelledby="surfQ"><button type="button" data-sf="" aria-pressed="true">Any</button><button type="button" data-sf="hard" aria-pressed="false">Hard</button><button type="button" data-sf="clay" aria-pressed="false">Clay</button><button type="button" data-sf="grass" aria-pressed="false">Grass</button><button type="button" data-sf="sand" aria-pressed="false">Sand</button></div>
+        </div>
+        <div class="blk switches" data-f="lit" data-more>
+          <button type="button" class="row" role="switch" aria-checked="false" data-tog="lit"><span><b>Lights for night play</b><small>Only where it's listed</small></span><span class="tog" aria-hidden="true"></span></button>
+        </div>
+        <div class="blk switches" data-f="free" data-more>
+          <button type="button" class="row" role="switch" aria-checked="false" data-tog="fr"><span><b>Free to play</b><small>Only where it's listed</small></span><span class="tog" aria-hidden="true"></span></button>
+        </div>
+        <p class="note" id="stillNote" style="margin-bottom:10px">Many places don't list lights, cost, setting or surface yet, so these filters can hide places that would fit.</p>
+      </details>
     </section>
-    <aside class="side" id="aside" aria-label="Side note" hidden></aside>
+    <p class="sr" id="live" aria-live="polite"></p>
   </main>
-  <footer>
-    <a class="btn gold" id="now" href="./#all"><span id="nowTxt">Show everything on the map</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-    <div class="meta"><span id="stepTxt"></span><span class="count" id="count" aria-live="polite">Counting…</span></div>
-    <div class="btns"><button type="button" class="btn prev" id="prev" hidden>Back</button></div>
+  <footer id="foot" hidden>
+    <a class="btn" id="now" href="./#all"><span id="nowTxt">Show the map</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </footer>
 </div>
 <script src="venue-data.js"></script>
@@ -267,32 +263,27 @@ const store = {
   set(v) { try { localStorage.setItem("cc.start", JSON.stringify(v)); } catch { /* storage blocked */ } },
 };
 const saved = store.get() || {};
-const closed = new Set(Array.isArray(saved.bl) ? saved.bl.filter(x => typeof x === "string").slice(0, 20) : []);   // side notes the visitor closed
 // The day pick (ADR 0047 ruling 6, owner 2026-12-10): days only. A saved date that has passed expires back to "any day".
 function savedDay(d) {
   if (!d || !["today", "weekend", "date", "range"].includes(d.mode)) return {mode: "any", from: "", to: ""};
   if ((d.mode === "date" || d.mode === "range") && !(typeof d.from === "string" && d.from >= DatePick.todayIn(null).iso)) return {mode: "any", from: "", to: ""};
   const c = DatePick.dayOnly(d); return {mode: c.mode, from: c.from, to: c.to};
 }
-// Saved answers from the five/six cards (ADR 0046) map onto scopes (ADR 0051).
-const OLD_CARD = {join: "new.circuit", players: "set.players", practice: saved.pr === "wall" ? "practice.wall" : "practice.group", watch: "spectate", group: "set.book", trips: "trips"};
-function splitScope(id) {   // "practice.wall" -> {top: "play", sub: "practice", opt: "wall"}; "spectate" -> {top: "spectate"}; "" -> nothing picked
-  const n = Scope.find(id); if (!n) return {top: "", sub: "", opt: ""};
-  const [a, b] = n.id.split(".");
-  return n.id === "spectate" || n.id === "trips" ? {top: n.id, sub: "", opt: ""} : n.id === "play" ? {top: "play", sub: "", opt: ""} : {top: "play", sub: a, opt: b || ""};
-}
+// Older saved answers still open on their pick: the five/six cards of ADR 0046 (`a`), then Play / Spectate with a card and a dropdown (ADR 0051: `top`, `sub`, `opt`); since ADR 0058 the scope id itself (`sc`).
+const OLD_CARD = {join: "join", players: "set.players", practice: saved.pr === "wall" ? "practice.wall" : "practice.group", watch: "spectate", group: "set.book", trips: "trips"};
+const oldScope = typeof saved.sc === "string" ? saved.sc : saved.top !== undefined ? (saved.top === "play" ? (saved.sub ? saved.sub + (saved.opt ? "." + saved.opt : "") : "play") : saved.top) : OLD_CARD[saved.a] || "";
 const FROM = location.hash === "#first" ? "first-visit" : location.hash === "#change" ? "change" : "link";   // index.html: #first on a first visit, #change from "Change my answers"
-const oldScope = saved.top !== undefined ? (saved.top === "play" ? (saved.sub ? saved.sub + (saved.opt ? "." + saved.opt : "") : "play") : saved.top) : OLD_CARD[saved.a] || "";
-const A = Object.assign(FROM === "change" ? splitScope(oldScope) : {top: "", sub: "", opt: ""},   // the saved path comes back only for "Change my answers"; sport, place, day and distance always do
-  {s: Array.isArray(saved.s) ? saved.s : [], loc: false, q: saved.q || "", mi: [5, 10, 25].includes(saved.mi) ? saved.mi : 0, d: savedDay(saved.d),
-   kd: new Set(Array.isArray(saved.kd) ? saved.kd.filter(k => k in Scope.OPT_OFFERS) : []), st: ["indoor", "outdoor"].includes(saved.st) ? saved.st : "", sf: ["hard", "clay", "grass", "sand"].includes(saved.sf) ? saved.sf : "", lit: !!saved.lit, fr: !!saved.fr});
-const save = () => store.set({top: A.top, sub: A.sub, opt: A.opt, s: A.s, q: A.q, mi: A.mi, d: A.d, kd: [...A.kd], st: A.st, sf: A.sf, lit: A.lit, fr: A.fr, bl: [...closed]});
-const STEPS = ["Welcome", "What kind of play", "Narrow it down"];
-let view = null;   // null | {k:"near"} | {k:"sports"} | {k:"closest", sport}: the page-1 side-note buttons (ADR 0051)
-let step = FROM === "change" && A.top ? (A.top === "play" && !A.sub ? 2 : 3) : 1;
+const KINDS = Scope.JOIN_KINDS;
+const oldKinds = (Array.isArray(saved.kd) ? saved.kd : []).map(k => k in KINDS ? k : Object.keys(KINDS).find(g => typeof k === "string" && k.length === 1 && KINDS[g].offer.includes(k))).filter(Boolean);   // ADR 0051 saved offer letters
+const A = {sc: FROM === "change" && Scope.find(oldScope) ? Scope.find(oldScope).id : "",   // the saved pick comes back only for "Change my answers"; sport, place, day and distance always do
+  s: Array.isArray(saved.s) ? saved.s.filter(x => typeof x === "string") : [], loc: false, q: typeof saved.q === "string" ? saved.q : "", mi: [5, 10, 25].includes(saved.mi) ? saved.mi : 0, d: savedDay(saved.d),
+  kd: new Set(oldKinds), st: ["indoor", "outdoor"].includes(saved.st) ? saved.st : "", sf: ["hard", "clay", "grass", "sand"].includes(saved.sf) ? saved.sf : "", lit: !!saved.lit, fr: !!saved.fr};
+const save = () => store.set({sc: A.sc, s: A.s, q: A.q, mi: A.mi, d: A.d, kd: [...A.kd], st: A.st, sf: A.sf, lit: A.lit, fr: A.fr});
+let view = null;   // null | {k:"sports", only?} | {k:"closest", sport}: the sports list (or one sport of it) and "closest venue"
+let step = A.sc && A.sc !== "play" ? 2 : 1;   // 1 = the four goals, 2 = the goal's one screen
 let D = null, sports = [], venues = [], pos = null, centre = null, places = null, zips = null;   // pos: this tab only, never stored or sent
-// The scope the map follows: the LAST choice made, and only that (ADR 0051). Going back widens it; page 1 is everything.
-const scopeNow = () => view || step === 1 || !A.top ? "" : A.top !== "play" ? A.top : step === 2 || !A.sub ? "play" : A.sub + (A.opt ? "." + A.opt : "");
+// The scope the map follows: the pick on screen 2, and only that. Screen 1 is everything.
+const scopeNow = () => view || step === 1 ? "" : A.sc;
 const filters = () => view ? (view.k === "sports" ? [] : ["where"]) : Scope.filtersFor(scopeNow());
 const has = f => filters().includes(f);
 const mp = () => Scope.params(scopeNow()) || {};
@@ -300,11 +291,13 @@ const mode = () => mp().mode || "play";
 const wall = () => mp().solo === "1";   // hitting alone: the map's solo=1 ignores sport
 const radius = () => A.loc ? pos : centre && centre.kind !== "venue" ? centre : null;   // as on the map: a city or ZIP (or Near me) is a centre; a venue name only zooms there
 const surfOk = () => !A.s.length || (A.s.length === 1 && A.s[0] === "Tennis");   // surface chips only for tennis and all sports, as on the map
+const dayOn = () => has("date") && A.d.mode !== "any";
+const kindOffer = () => [...A.kd].map(k => KINDS[k].offer).join("");
 
 
 // ---------- anonymous usage counts (ADR 0013, ADR 0045 phase 4): same GoatCounter site, rules and owner flag as index.html ----------
-// Events: start-open/<first-visit|change|link>, start-step/step-N (first time a page is reached), start-finish/step-N + start-finish-via/<button>,
-// start-skip/step-N, start-intent/<scope id> once on finish (e.g. practice.wall, none; ADR 0051; near-me, all-sports and closest-venue for the page-1 side-note buttons), start-typed/<scopes|chatbot|none>
+// Events: start-open/<first-visit|change|link>, start-step/step-N (first time a screen is reached: 1 = goals, 2 = a goal's screen), start-finish/step-N + start-finish-via/<button>,
+// start-skip/step-N, start-intent/<scope id> once on finish (e.g. set.book, set.players, spectate, join, practice.wall, none; all-sports and closest-venue from the sports list), start-typed/<scopes|closest|chatbot|none>
 // for the "ask in your own words" field (never the text), start-date/<kind> and start-sport/<sport> on finish. Never the place typed, the distance or the location.
 const GOATCOUNTER_CODE = "courts";
 const ANALYTICS_ON = !!GOATCOUNTER_CODE && navigator.doNotTrack !== "1" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -328,23 +321,22 @@ if (ANALYTICS_ON) {
 const reached = new Set([1]);
 function trackStep(n) { if (!reached.has(n)) { reached.add(n); trackD("start-step", "step-" + n); } }
 let intentSent = false;
-const viewIntent = () => !view ? "" : view.k === "near" ? "near-me" : view.k === "closest" ? "closest-venue" : "all-sports";
+const viewIntent = () => !view ? "" : view.k === "closest" ? "closest-venue" : "all-sports";
 function trackEnd(how, intent) {   // how: "show-on-map", "closest-venue", "learn-more" or "skip"
   if (how === "skip") { trackD("start-skip", "step-" + step); return; }
   trackD("start-finish", "step-" + step); trackD("start-finish-via", how);
   if (!intentSent) { intentSent = true; trackD("start-intent", intent || viewIntent() || scopeNow() || "none"); }   // the scope id only, never a place or text
-  if (A.d.mode !== "any" && has("date")) trackD("start-date", A.d.mode);   // only the kind, never the date
+  if (dayOn()) trackD("start-date", A.d.mode);   // only the kind, never the date
   if (has("sport") && !wall()) A.s.forEach(s => trackD("start-sport", s));
 }
 
-// ---------- the map link: Scope.params(last choice) + the filters that fit it, same hash keys as writeHash/readHash in index.html ----------
+// ---------- the map link: Scope.params(the pick) + the filters that fit it, same hash keys as writeHash/readHash in index.html ----------
 function link() {
   const sc = scopeNow(), p = new URLSearchParams(Scope.params(sc) || {}), on = [];
-  if (has("sport") && !wall()) { if (A.s.length) p.set("sport", A.s.join("|")); }   // no tier filter: the wizard never narrows by the inferred tier (ADR 0051, 2026-12-12)
-  if (has("kind") && A.kd.size) p.set("offer", [...A.kd].join(""));
-  if (has("date") && A.d.mode !== "any") p.set("date", DatePick.serialize(DatePick.dayOnly(A.d)));   // days only
+  if (has("sport") && !wall()) { if (A.s.length) p.set("sport", A.s.join("|")); }   // no tier filter: the start page never narrows by the inferred tier (ADR 0051, 2026-12-12)
+  if (has("kind") && A.kd.size) p.set("offer", kindOffer());   // the picked kinds' offer letters win over the scope's
+  if (dayOn()) p.set("date", DatePick.serialize(DatePick.dayOnly(A.d)));   // days only
   if (has("where")) {
-    if (view && view.k === "near" && !A.mi && (A.loc || radius())) p.set("mi", 25);   // "near me" always has a radius
     if (A.mi && (A.loc || radius())) p.set("mi", A.mi);   // distance limits every path (ADR 0046)
     if (A.loc) p.set("near", "1"); else if (A.q) p.set("q", A.q);
   }
@@ -358,9 +350,10 @@ function link() {
   return "./#" + p;
 }
 
-// ---------- live count: a preview from the same data; the map applies the real filters (it does not preview surface) ----------
+// ---------- live count: a preview from the same data; the map applies the real filters (it does not preview surface or the day) ----------
 const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 const distKm = (p, c) => Math.hypot((p.x - c.lng) * Math.cos(c.lat * Math.PI / 180) * 111.32, (p.y - c.lat) * 110.57);
+const SERIES = {O: ["open_play", "match_play"], D: ["open_play"], E: ["league"], S: ["social_night", "meetup", "mixer", "club_night"]};   // social series kinds per offer letter
 function count() {
   if (!D) return null;
   const f = filters(), solo = wall(), m = mode(), prm = mp();
@@ -373,7 +366,7 @@ function count() {
     return (D.events || []).filter(e => (!e.e || e.e >= t) && sOk(e.sp) && near(e)).length + (D.social || []).filter(s => (!s.ll || s.ll >= t) && sOk(s.sp) && near(s)).length;
   }
   const idx = names ? new Set(sports.map((s, i) => names.has(s.n) ? i : -1)) : null;
-  const of = new Set(f.includes("kind") && A.kd.size ? [...A.kd] : prm.offer || "");
+  const of = new Set(f.includes("kind") && A.kd.size ? kindOffer() : prm.offer || "");
   const lit = f.includes("lit") && A.lit, fee = f.includes("free") && A.fr, st = f.includes("setting") ? A.st : "";
   let n = 0;
   for (const v of venues) {
@@ -386,6 +379,10 @@ function count() {
     if (!near(v)) continue;
     n++;
   }
+  if (prm.lead === "games") {   // the map lists series and leagues first (ADR 0048), then the venues counted above
+    const ks = new Set([...of].flatMap(k => SERIES[k] || [])), t = today();
+    n += (D.social || []).filter(s => (!s.ll || s.ll >= t) && ks.has(s.k) && sOk(s.sp) && near(s)).length;
+  }
   return n;
 }
 
@@ -396,36 +393,63 @@ function soloWallCount(v) {
   if (v.kd === "w") return v.hw && soloType(v.hw.t.join(";")) ? (v.hw.wn || 1) : 0;
   return (v.wl || []).filter(w => soloType(w[0])).reduce((s, w) => s + w[1], 0);
 }
-const noun = n => mode() === "watch" ? (n === 1 ? "event or group" : "events and groups") : mode() === "trips" ? (n === 1 ? "vacation" : "vacations") : (n === 1 ? "place" : "places");
+// The one button: what the map will show, with the count inside. A picked day drops the number (the preview does not apply days), so it never overstates.
+function showText(n) {
+  if (view) return "Open the closest " + view.sport + " venue";
+  const sc = scopeNow(), node = Scope.find(sc), sp = has("sport") && !wall() && A.s.length === 1 ? A.s[0].toLowerCase() + " " : "";
+  const N = n === null || dayOn() ? "" : n.toLocaleString("en-US") + " ", one = N && n === 1;
+  if (!node) return "Show the map";
+  if (sc === "set.book") return "Show " + N + (one ? "place" : "places") + " to play" + (sp ? " " + sp.trim() : "");
+  if (sc === "set.players") return "Show ways to find " + sp + "players";
+  if (mode() === "watch") return "Show " + N + sp + (one ? "event or group" : "events and groups");
+  if (mode() === "trips") return "Show " + N + sp + (one ? "racket vacation" : "racket vacations");
+  if (sc === "join") return "Show " + N + sp + (one ? "thing" : "things") + " to join";
+  return "Show " + (node.short || node.label.toLowerCase()) + (N ? " (" + N + (one ? "place" : "places") + ")" : "");
+}
 const where = () => A.loc ? "near you" : A.q ? (centre && centre.label) || A.q : "";
 
 
-// ---------- step 1 ----------
-const TOP = ["Tennis", "Padel"];   // always the first two chips (owner 2026-12-08)
-const TIERS = [[1, 2], [2, 3], [3, 2]];   // then 7 at random, mixed by the inferred tier (2/3/2) so the chips show some variety; the tier is never shown or filtered on here
-let shown = [];
+// ---------- screen 1: the two small panels ----------
+// "Most places to play": the five sports with the most places of their own on the map (a sport played on another sport's court, a `b` list, is left out). One number each, no chart: tennis has about 90 times the places of the fifth.
+// "On the rise": Scope.RISING, the sheet's Growing sports. No numbers (owner 2026-12-16): the label is the sheet's classification, not measured growth.
+function panelRow(mark, cls, name, extra, fn) {
+  const li = document.createElement("li"), b = document.createElement("button"), m = document.createElement("span"), n = document.createElement("span");
+  b.type = "button"; m.className = cls; m.textContent = mark; m.setAttribute("aria-hidden", "true"); n.className = "nm"; n.textContent = name; b.append(m, n);
+  if (extra) { const c = document.createElement("span"); c.className = "ct"; c.textContent = extra; b.append(c); b.setAttribute("aria-label", name + ", " + extra + " places"); }
+  b.addEventListener("click", fn); li.append(b); return li;
+}
+function renderPanels() {
+  const top = sports.filter(s => !(s.b || []).length && s.v > 0).sort((a, b) => b.v - a.v).slice(0, 5);
+  $("topList").replaceChildren(...top.map((s, i) => panelRow(String(i + 1), "rk", s.n, s.v.toLocaleString("en-US"), () => { A.sc = "set.book"; A.s = [s.n]; go(2); })));
+  const rise = Scope.RISING.filter(n => !D || sports.some(s => s.n === n)).slice(0, 5);
+  $("riseList").replaceChildren(...rise.map(n => panelRow("↑", "up", n, "", () => openView({k: "sports", only: n}))));
+}
+
+// ---------- sport chips: the same seven first, then two lesser-known ones that change per visit, then "Any sport" and "More sports" ----------
+const FIXED = ["Tennis", "Padel", "Pickleball", "Table Tennis", "Badminton", "Squash", "Racquetball"];   // fixed order (owner 2026-12-16)
+let fresh = [];   // the two "New to you?" chips: sports with places of their own, one per family
+const byName = n => sports.find(s => s.n === n);
 function draw() {
-  const pool = sports.filter(s => !(s.b || []).length && s.v > 0 && [1, 2, 3].includes(s.t) && !A.s.includes(s.n) && !TOP.includes(s.n));   // sports with venues of their own
-  const take = (xs, n) => { xs = xs.slice(); for (let i = xs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [xs[i], xs[j]] = [xs[j], xs[i]]; } return xs.slice(0, n); };
-  const byName = n => sports.find(s => s.n === n);
-  const kept = A.s.filter(n => !TOP.includes(n)).map(byName).filter(Boolean);   // picks stay on screen
-  const fam = s => s.n.split(":")[0], one = xs => xs.filter((s, i) => xs.findIndex(x => fam(x) === fam(s)) === i);   // one chip per family, e.g. a single "Basque Pelota: ..."
-  shown = [...TOP.map(byName).filter(Boolean), ...kept, ...take(TIERS.flatMap(([t, n]) => one(take(pool.filter(s => s.t === t), 99)).slice(0, n)), 7)];
+  const pool = sports.filter(s => !(s.b || []).length && s.v > 0 && !FIXED.includes(s.n));
+  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
+  const fam = s => s.n.split(":")[0];
+  fresh = pool.filter((s, i) => pool.findIndex(x => fam(x) === fam(s)) === i).slice(0, 2);
   renderSports();
 }
+function mk(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
+function sportChip(name) {
+  const b = mk("button", "chip", name); b.type = "button"; b.dataset.n = name;
+  b.addEventListener("click", () => { A.s = A.s.length === 1 && A.s[0] === name ? [] : [name]; update(); });   // one sport at a time; a second tap clears it
+  return b;
+}
 function renderSports() {
-  const box = $("sports");
-  box.replaceChildren(...shown.map(s => {
-    const b = document.createElement("button"), on = A.s.includes(s.n);
-    b.type = "button"; b.className = "chip"; b.setAttribute("aria-pressed", on);
-    b.textContent = s.n;
-    b.addEventListener("click", () => { A.s = on ? A.s.filter(x => x !== s.n) : [...A.s, s.n]; renderSports(); update(); });
-    return b;
-  }));
-  const more = document.createElement("button");
-  more.type = "button"; more.className = "chip more"; more.textContent = "Show other sports";
-  more.addEventListener("click", () => { draw(); $("sports").querySelector(".more").focus(); });
-  box.append(more);
+  const extra = A.s.filter(n => !FIXED.includes(n) && !fresh.some(s => s.n === n) && byName(n));   // a typed or saved pick gets its own chip
+  const any = mk("button", "chip", "Any sport"), more = mk("button", "chip more", "More sports");
+  any.type = more.type = "button"; any.id = "anySport"; more.id = "moreSports"; more.setAttribute("aria-expanded", String(!$("sportMore").hidden)); more.setAttribute("aria-controls", "sportMore");
+  any.addEventListener("click", () => { A.s = []; update(); });
+  more.addEventListener("click", () => { const open = $("sportMore").hidden; $("sportMore").hidden = !open; more.setAttribute("aria-expanded", String(open)); if (open) $("sq").focus(); else hideSportSugg(); });
+  $("sports").replaceChildren(...[...FIXED.filter(byName), ...extra].map(sportChip),
+    ...(fresh.length ? [mk("span", "brk"), mk("span", "lbl", "New to you?"), ...fresh.map(s => sportChip(s.n))] : []), mk("span", "brk"), any, more);
 }
 // Typed sport: any sport in the data by part of its name, or one of the other names below (from seeds/sport_aliases.csv).
 const ALIASES = {"ping pong": "Table Tennis", "tenis de mesa": "Table Tennis", "tenis": "Tennis", "speedminton": "Crossminton", "frescobol": "Frescoball", "matkot": "Smashball", "kadima": "Smashball", "raketa": "Smashball"};
@@ -438,9 +462,9 @@ function sportMatches(raw) {
 }
 function hideSportSugg() { $("sportSugg").hidden = true; $("sportSugg").replaceChildren(); }
 function pickSport(name) {
-  if (!A.s.includes(name)) A.s = [...A.s, name];
-  if (!shown.some(s => s.n === name)) shown.splice(TOP.length, 0, sports.find(s => s.n === name));   // its chip lands right after Tennis and Padel
-  $("sq").value = ""; $("sqNote").textContent = name + " added."; hideSportSugg(); renderSports(); update(); $("sq").focus();
+  A.s = [name];
+  $("sq").value = ""; $("sqNote").textContent = name + " picked."; hideSportSugg(); renderSports(); update();
+  const chip = [...$("sports").querySelectorAll("[data-n]")].find(b => b.dataset.n === name); if (chip) chip.focus();
 }
 function suggestSport() {
   const raw = $("sq").value.trim(), out = sportMatches(raw), ul = $("sportSugg");
@@ -466,8 +490,10 @@ $("sportSugg").addEventListener("keydown", e => {
   if (e.key === "Escape") { hideSportSugg(); $("sq").focus(); }
 });
 $("browseAll").addEventListener("click", () => openView({k: "sports"}));
+$("allSports").addEventListener("click", () => openView({k: "sports"}));
+$("svAllBtn").addEventListener("click", () => openView({k: "sports"}));
 
-// ---------- step 2 ----------
+// ---------- place ----------
 $("useLoc").addEventListener("click", () => {
   if (A.loc) { A.loc = false; pos = null; update(); return; }
   if (!navigator.geolocation) { $("locNote").textContent = "This browser cannot share a location. Type a city or ZIP instead."; return; }
@@ -506,7 +532,7 @@ async function suggest() {
   ul.replaceChildren(...out.map(s => {
     const li = document.createElement("li"), b = document.createElement("button"), k = document.createElement("small");
     b.type = "button"; b.append(s.label); k.textContent = s.kind; b.append(k);
-    b.addEventListener("click", () => { A.q = s.q; A.loc = false; pos = null; centre = {lat: s.c.lat, lng: s.c.lng, label: s.label, kind: s.kind}; $("wq").value = s.label; hideSugg(); update(); });
+    b.addEventListener("click", () => { A.q = s.q; A.loc = false; pos = null; centre = {lat: s.c.lat, lng: s.c.lng, label: s.label, kind: s.kind}; $("wq").value = s.label; hideSugg(); update(); $("wq").focus(); });
     li.append(b); return li;
   }));
   ul.hidden = !out.length;
@@ -530,19 +556,19 @@ $("sugg").addEventListener("keydown", e => {
 });
 for (const b of document.querySelectorAll("[data-mi]")) b.addEventListener("click", () => { A.mi = +b.dataset.mi; update(); });
 
-// "Or ask in your own words" (ADR 0046): keyword routing on this page only, now onto scopes (ADR 0051). The text is never stored; it leaves the page only if the visitor opens the chat.
+// "Or ask in your own words" (ADR 0046): keyword routing on this page only, onto scopes. The text is never stored; it leaves the page only if the visitor opens the chat.
 const ROUTES = [   // first match wins: [scope id, pattern]
-  ["set.players", /\b(need|find|finding|looking for|short|short of|missing)\b.*\b(players?|partners?|fourth|4th|subs?|people|opponents?)\b|\bplayers? (wanted|needed)\b/],
+  ["set.players", /\b(partners?|opponents?|my level|same level|someone to (play|hit)|people to (play|hit)|play(ing)? with (someone|somebody|people|others)|players? (wanted|needed))\b|\b(need|find|finding|looking for|short|short of|missing)\b.*\b(players?|fourth|4th|subs?|people)\b/],
   ["practice.wall", /\b(wall|walls|backboard|rebound\w*|hit(ting)? alone|by myself|on my own|solo)\b/],
-  ["practice", /\b(practi[cs]e|drills?|lessons?|clinics?|coach\w*|learn\w*|teach\w*|instruct\w*)\b/],
-  ["spectate", /\b(watch\w*|spectat\w*|tickets?|pros?|professional|see a (match|game|tournament))\b/],
+  ["practice", /\b(practi[cs]e|drills?|lessons?|coach\w*|learn\w*|teach\w*|instruct\w*)\b/],
   ["trips", /\b(vacation\w*|resorts?|holiday\w*|getaway|retreat|camps?)\b/],
-  ["new.circuit", /\b(join\w*|open play|drop.?ins?|pick.?up|leagues?|ladders?|tournaments?|meetups?|social|someone to play|people to play|find a game|get a game|play with others)\b/],
-  ["set.book", /\b(friends|my group|our group|family|kids|team|book\w*|reserv\w*|rent\w*|private court|a court for|court for (us|me|my|our|\d+))\b/],
+  ["spectate", /\b(watch\w*|spectat\w*|tickets?|pros?|professional|see a (match|game|tournament)|family|families|kids?|children|day out)\b/],   // a family day out is watching, never court booking
+  ["join", /\b(join\w*|open play|drop.?ins?|pick.?up|leagues?|ladders?|tournaments?|meetups?|socials?|clinics?|find a game|get a game|something to do|things? to do|what'?s on|this weekend|weekend|tonight|today)\b/],
+  ["set.book", /\b(friends|my group|our group|team|book\w*|reserv\w*|rent\w*|private court|find a court|courts?)\b/],
 ];
 const RACKET = /\b(rackets?|racquets?|paddles?|courts?|balls?|shuttle\w*|strings?|grips?|shoes?|nets?|rules?|scor\w*|sports?|play\w*|game)\b/;
-function pickScope(id) { Object.assign(A, splitScope(id)); go(A.top === "play" && !A.sub ? 2 : A.top === "play" || A.top ? 3 : 1); }
-// "nearest padel courts in 90245", "closest pickleball near Fresno": a sport plus a ZIP or a place opens the closest venue, as the side note does
+function pickScope(id) { A.sc = id; go(id && id !== "play" ? 2 : 1); }
+// "nearest padel courts in 90245", "closest pickleball near Fresno": a sport plus a ZIP or a place opens the closest venue, as the sports list does
 const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 function typedSport(t) {   // the longest sport name (or alias) the text names as whole words
   const names = [...sports.map(s => [fold(s.n), s.n]), ...Object.entries(ALIASES)].filter(([k]) => new RegExp("\\b" + esc(k) + "\\b").test(t));
@@ -552,7 +578,7 @@ async function typedPlace(t) {   // a 5-digit ZIP, or the words after "in" / "ne
   const z = t.match(/\b(\d{5})\b/);
   if (z) { const zs = await loadZips(); return zs[z[1]] ? {q: z[1], c: {lat: zs[z[1]][0], lng: zs[z[1]][1], label: "ZIP " + z[1], kind: "ZIP"}} : {q: z[1], c: null}; }
   const m = t.match(/\b(?:in|near|around)\s+(.+?)[\s?.!]*$/);
-  if (!m) return null;
+  if (!m || /^(me|here|my area)\b/.test(m[1])) return null;
   const pl = await loadPlaces(), words = m[1].replace(/,.*$/, "").trim();
   const hit = pl.find(p => fold(p[0]) === words);
   return hit ? {q: hit[0], c: {lat: hit[2], lng: hit[3], label: hit[0] + ", " + hit[1], kind: "city"}} : {q: m[1], c: null};
@@ -563,7 +589,8 @@ $("askF").addEventListener("submit", async e => {
   const raw = $("tq").value.trim(), t = fold(raw), note = $("tqNote");
   if (!raw) { note.textContent = ""; return; }
   note.replaceChildren();
-  const sport = D && CLOSEST.test(t) ? typedSport(t) : "";
+  const hit = ROUTES.find(([, re]) => re.test(t)), named = D ? typedSport(t) : "";
+  const sport = named && CLOSEST.test(t) && (!hit || hit[0] === "set.book") ? named : "";   // "closest venue" only for a plain court question
   const place = sport ? await typedPlace(t) : null;
   if (place) {
     trackD("start-typed", "closest");
@@ -572,136 +599,95 @@ $("askF").addEventListener("submit", async e => {
     else { openView({k: "closest", sport}); say("We couldn't find " + place.q + ". Pick a city or ZIP from the list, or use your location."); }
     return;
   }
-  const hit = ROUTES.find(([, re]) => re.test(t));
-  if (hit) { trackD("start-typed", "scopes"); pickScope(hit[0]); }   // lands on that pick's page; the dropdown and Back change it
-  else if (RACKET.test(t) || sports.some(s => t.includes(fold(s.n))) || Object.keys(ALIASES).some(k => t.includes(k))) {
+  if (hit) {   // lands on that pick's screen with what the words already said: the sport, and the day for watch / join
+    trackD("start-typed", "scopes");
+    A.s = named ? [named] : []; A.kd.clear();   // only what these words said, not an earlier visit's sport or kinds
+    if (Scope.filtersFor(hit[0]).includes("date")) { if (/\bweekend\b/.test(t)) A.d = {mode: "weekend", from: "", to: ""}; else if (/\b(today|tonight)\b/.test(t)) A.d = {mode: "today", from: "", to: ""}; }
+    pickScope(hit[0]); renderSports(); update();
+  } else if (named) { trackD("start-typed", "scopes"); A.s = [named]; pickScope("set.book"); renderSports(); update(); }   // just a sport: its courts
+  else if (RACKET.test(t)) {
     trackD("start-typed", "chatbot");
     const a = document.createElement("a"); a.href = "ask.html#q=" + encodeURIComponent(raw.slice(0, 300)); a.textContent = "Ask it in the chat";   // the # part never reaches a server
     note.append("That isn't one of the options above. ", a, " (answers from our own listings).");
   } else { trackD("start-typed", "none"); note.textContent = "We can't answer that here. Pick one of the options above."; }
 });
 
-// ---------- pages ----------
-for (const b of document.querySelectorAll("[data-top]")) b.addEventListener("click", () => { A.top = b.dataset.top; A.sub = A.opt = ""; go(A.top === "play" ? 2 : 3); });
-for (const b of document.querySelectorAll("[data-sub]")) b.addEventListener("click", () => { A.sub = b.dataset.sub; A.opt = ""; go(3); });
-$("optSel").addEventListener("change", () => { A.opt = $("optSel").value; update(); });
-const KIND_NAME = {O: "Open play", D: "Drop-in", E: "Leagues", T: "Tournaments"};
-$("kinds").replaceChildren(...Object.keys(Scope.OPT_OFFERS).map(k => {
-  const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.dataset.kd = k; b.textContent = Scope.OPT_OFFERS[k]; b.setAttribute("aria-pressed", "false");
+// ---------- screens ----------
+for (const b of document.querySelectorAll("[data-goal]")) b.addEventListener("click", () => pickScope(Scope.GOALS[b.dataset.goal]));
+for (const b of document.querySelectorAll("[data-sc]")) b.addEventListener("click", () => pickScope(b.dataset.sc));
+$("kinds").replaceChildren(...Object.keys(KINDS).map(k => {
+  const b = mk("button", "chip", KINDS[k].label); b.type = "button"; b.dataset.kd = k; b.setAttribute("aria-pressed", "false");
   b.addEventListener("click", () => { A.kd.has(k) ? A.kd.delete(k) : A.kd.add(k); update(); }); return b;
 }));
 for (const b of document.querySelectorAll("[data-st]")) b.addEventListener("click", () => { A.st = b.dataset.st; update(); });
 for (const b of document.querySelectorAll("[data-sf]")) b.addEventListener("click", () => { A.sf = b.dataset.sf; update(); });
 for (const b of document.querySelectorAll("[data-tog]")) b.addEventListener("click", () => { A[b.dataset.tog] = !A[b.dataset.tog]; update(); });
-for (const id of ["dpMode", "dpFrom", "dpTo"]) $(id).addEventListener("change", () => {
-  const c = DatePick.dayOnly({mode: $("dpMode").value, from: $("dpFrom").value, to: $("dpTo").value});
+for (const b of document.querySelectorAll("[data-day]")) b.addEventListener("click", () => {
+  const m = b.dataset.day;
+  A.d = m === "date" ? {mode: "date", from: A.d.from || DatePick.todayIn(null).iso, to: ""} : {mode: m, from: "", to: ""};
+  update(); if (m === "date") $("dpFrom").focus();
+});
+for (const id of ["dpFrom", "dpTo"]) $(id).addEventListener("change", () => {
+  const c = DatePick.dayOnly({mode: A.d.mode === "range" ? "range" : "date", from: $("dpFrom").value, to: $("dpTo").value});
   A.d = {mode: c.mode, from: c.from, to: c.to}; update();
 });
 
-const ICON_PIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
-const ICON_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>';
-function renderStepper() {
-  const ol = $("stepper"); ol.replaceChildren();
-  STEPS.forEach((name, i) => {
-    const n = i + 1, li = document.createElement("li"), d = document.createElement("span");
-    d.className = "dot" + (n === step ? " cur" : n < step ? " done" : "");
-    d.innerHTML = n < step ? ICON_OK : String(n);
-    d.insertAdjacentHTML("beforeend", '<span class="sr">' + name + (n === step ? " (this step)" : n < step ? " (done)" : "") + "</span>");
-    if (n === step) d.setAttribute("aria-current", "step");
-    li.append(d);
-    if (n < STEPS.length) { const bar = document.createElement("span"); bar.className = "bar" + (n < step ? " done" : ""); li.append(bar); }
-    ol.append(li);
-  });
-}
+// Screen 2 headings for the four goals; any other pick (the "More" row, old saved answers) shows its own name.
+const HEAD = {"set.book": "Which sport, and where?", "set.players": "Who do you want to play with?", spectate: "What would you like to watch?", join: "What sounds fun?"};
+let said = "";
 function update() {
   save();
   if (view && view.msg && view.mk !== A.q + "|" + A.loc) view.msg = "";
-  const sc = scopeNow(), node = Scope.find(sc), f = filters(), sub = view ? null : Scope.find(A.top === "play" ? A.sub : A.top), w = where(), sv = view && view.k === "sports";
-  { const m = A.d.mode, t = DatePick.todayIn(null).iso;
-    $("dpMode").value = m; $("dpFrom").value = A.d.from; $("dpTo").value = A.d.to;
-    $("dpFrom").min = t; $("dpTo").min = A.d.from || t;
-    $("dpFrom").hidden = !(m === "date" || m === "range"); $("dpTo").hidden = m !== "range"; }
-  for (let i = 1; i <= 3; i++) $("s" + i).hidden = i !== step || sv;
-  $("sv").hidden = !sv;
-  for (const b of document.querySelectorAll("[data-f]")) b.hidden = step !== 3 || !f.includes(b.dataset.f) || (b.dataset.f === "surface" && !surfOk());
-  $("stillNote").hidden = !(step === 3 && f.some(k => ["lit", "free", "setting", "surface"].includes(k)));
-  // the dropdown: the options under the chosen card, "All <card>" first
-  const opts = sub && sub.opts ? Object.entries(sub.opts) : [];
-  $("optBox").hidden = step !== 3 || !opts.length;
-  if (opts.length && $("optSel").dataset.for !== sub.id) {
-    $("optSel").dataset.for = sub.id; $("optQ").textContent = sub.label + ": which one?";
-    $("optSel").replaceChildren(...[["", "All: " + sub.label.toLowerCase()], ...opts.map(([k, o]) => [k, o.label])].map(([v, t]) => { const o = document.createElement("option"); o.value = v; o.textContent = t; return o; }));
-  }
-  if (opts.length) $("optSel").value = A.opt;
-  $("h3").textContent = view && view.k === "near" ? "What's near me?" : view ? "Closest " + view.sport + " venue" : node ? node.label : "Narrow it down";
-  $("scopeNote").textContent = view ? view.msg || (view.k === "near" ? "A place is required: your location, a ZIP or a city. The map opens there with no sport picked." : "Tell us where you are. We open the nearest venue we list for " + view.sport + ".") : step === 3 && node && node.note || "";
-  $("sum3").textContent = view ? w : "All optional. " + [A.s.length && f.includes("sport") && !wall() ? A.s.join(", ") : "", f.includes("where") ? w : ""].filter(Boolean).join(" · ");
+  const sc = scopeNow(), node = Scope.find(sc), f = filters(), sv = !!view && view.k === "sports", two = step === 2 && !sv;
+  { const m = A.d.mode, t = DatePick.todayIn(null).iso, dated = m === "date" || m === "range";
+    $("dpFrom").value = A.d.from; $("dpTo").value = A.d.to; $("dpFrom").min = t; $("dpTo").min = A.d.from || t;
+    $("dpFrom").hidden = !dated; $("dpTo").hidden = m !== "range";   // a saved date range keeps its second day
+    for (const b of document.querySelectorAll("[data-day]")) b.setAttribute("aria-pressed", b.dataset.day === (m === "range" ? "date" : m)); }
+  $("s1").hidden = step !== 1 || sv; $("s2").hidden = !two; $("sv").hidden = !sv;
+  for (const b of document.querySelectorAll("[data-f]")) b.hidden = !two || !f.includes(b.dataset.f) || (b.dataset.f === "surface" && !surfOk()) || (!!view && b.hasAttribute("data-more"));
+  const more = [...document.querySelectorAll("[data-more]")].filter(b => !b.hidden).length;
+  $("moreOpts").hidden = !more;
+  $("stillNote").hidden = !f.some(k => ["lit", "free", "setting", "surface"].includes(k));
+  { const on = [A.mi && f.includes("where") ? A.mi + " mi" : "", f.includes("setting") ? A.st : "", f.includes("surface") && surfOk() ? A.sf : "", f.includes("lit") && A.lit ? "lights" : "", f.includes("free") && A.fr ? "free" : ""].filter(Boolean);
+    $("moreSum").textContent = on.length ? on.join(", ") : f.includes("lit") ? "distance, indoor or outdoor, lights, free" : f.includes("setting") ? "distance, indoor or outdoor" : "distance"; }
+  $("h2").textContent = view ? "Closest " + view.sport + " venue" : HEAD[sc] || (node ? node.label : "");
+  $("scopeNote").textContent = view ? view.msg || "Tell us where you are. We open the nearest venue we list for " + view.sport + "." : two && node && node.note || "";
+  for (const b of document.querySelectorAll("[data-n]")) b.setAttribute("aria-pressed", A.s.includes(b.dataset.n));
+  if ($("anySport")) $("anySport").setAttribute("aria-pressed", !A.s.length);
   for (const b of document.querySelectorAll("[data-mi]")) b.setAttribute("aria-pressed", +b.dataset.mi === A.mi);
   for (const b of document.querySelectorAll("[data-kd]")) b.setAttribute("aria-pressed", A.kd.has(b.dataset.kd));
   for (const b of document.querySelectorAll("[data-st]")) b.setAttribute("aria-pressed", b.dataset.st === A.st);
   for (const b of document.querySelectorAll("[data-sf]")) b.setAttribute("aria-pressed", b.dataset.sf === A.sf);
   for (const b of document.querySelectorAll("[data-tog]")) b.setAttribute("aria-checked", !!A[b.dataset.tog]);
   $("useLoc").setAttribute("aria-pressed", A.loc); $("locTxt").textContent = A.loc ? "Using your location" : "Use my location";
-  $("whereQ").textContent = mode() === "watch" ? "Where are you?" : mode() === "trips" ? "Where from, or where to?" : "Where do you want to play?";
+  $("whereQ").textContent = mode() === "trips" ? "Where from, or where to?" : "Where?";
   $("distNote").hidden = !(A.mi && !radius());
   $("wqNote").textContent = !A.q || A.loc || !A.mi || radius() ? "" : centre ? "A venue opens on the map; the distance limit needs a city, ZIP or your location." : "Pick a city or ZIP to use the distance limit; otherwise the map zooms to what you typed.";
-  renderStepper();
-  const n = count();
-  $("count").textContent = view && view.k !== "near" ? "" : n === null ? "Counting…" : n.toLocaleString("en-US") + " " + noun(n) + (sc ? " listed" : " on the map");
-  $("stepTxt").textContent = view ? "" : "Step " + step + " of 3 · " + STEPS[step - 1];
-  $("prev").hidden = step === 1 && !view;
+  $("prev").hidden = step === 1 && !view; $("skip").hidden = step === 1 && !view; $("foot").hidden = !two;
   $("now").href = link();
-  $("nowTxt").textContent = view && view.k === "near" ? "Show sports near here on the map" : view && view.k === "closest" ? "Open the closest " + view.sport + " venue" : sc && node ? "Show " + (node.short || node.label) + " on the map" : "Show everything on the map";
-  renderAside(); if (sv) renderSports2();
+  const txt = two ? showText(count()) : "";
+  $("nowTxt").textContent = txt || "Show the map";
+  if (txt !== said) { said = txt; $("live").textContent = txt ? txt + (where() ? ", " + where() : "") : ""; }   // screen readers hear the button change after each pick
+  if (sv) renderSports2();
 }
 function go(n) { view = null; step = n; trackStep(n); hideSugg(); hideSportSugg(); update(); window.scrollTo(0, 0); const h = $("s" + step).querySelector("h1"); if (h) h.focus({preventScroll: true}); }
 $("now").addEventListener("click", e => {
-  if (view && view.k === "near") {
-    if (!(A.loc || A.q)) { e.preventDefault(); say("Add a place first: use your location, or type a city or ZIP."); return; }
-  } else if (view && view.k === "closest") {
-    e.preventDefault(); openClosest(view.sport); return;
-  }
+  if (view && view.k === "closest") { e.preventDefault(); openClosest(view.sport); return; }
   trackEnd("show-on-map");
 });
-$("skip").addEventListener("click", () => trackEnd("skip"));
+for (const id of ["skip", "skip1"]) $(id).addEventListener("click", () => trackEnd("skip"));
 document.querySelector(".brand").addEventListener("click", () => trackEnd("skip"));   // the logo also opens #all: counted as a skip
 $("prev").addEventListener("click", () => {
-  if (view && view.k === "closest") { openView({k: "sports"}); return; }
-  go(view || (step === 3 && A.top !== "play") ? 1 : step - 1);
-});   // going back widens the map to the earlier choice
+  if (view && view.k === "closest") { openView(view.back || {k: "sports"}); return; }
+  go(1);
+});
 
-// ---------- page-1 side note and its two buttons (ADR 0051 slice 3) ----------
-// Notes state only what we can back: none claims availability, game times or how many people play.
-const BLURBS = {
-  welcome: {t: "Did you know?", x: "RacketConnect covers 80+ racket and paddle sports. See which ones are near you, or browse the full list.", acts: [["What's near me?", () => openView({k: "near"})], ["Browse all sports", () => openView({k: "sports"})]]},
-  practice: {t: "Good to know", x: "Lessons and clinics are listed only where the venue's own page says so. If your sport is missing, try the venue's page or call: we link out and take no bookings."},
-  "practice.wall": {t: "Did you know?", x: "A hitting wall lets you practise alone with no partner and no court booking. Tennis, squash and pickleball all use them."},
-  "set.size": {t: "Did you know?", x: "A tennis court is large enough to be lined for two pickleball courts. That is why so many pickleball players start on tennis courts."},
-  new: {t: "Not sure which sport?", x: "Browse every sport we list: what each one is, how to learn it and the closest venue.", acts: [["Browse all sports", () => openView({k: "sports"})]]},
-  spectate: {t: "Good to know", x: "We list a match or tournament only with a date we have checked on the organiser's page. If a date has nothing listed, we say so rather than show other days."},
-};
-function renderAside() {
-  const box = $("aside"), id = view ? "" : step === 1 ? "welcome" : step === 3 ? scopeNow() : "", B = Object.prototype.hasOwnProperty.call(BLURBS, id) ? BLURBS[id] : null;
-  if (!B || closed.has(id)) { box.hidden = true; box.dataset.id = ""; return; }
-  box.hidden = false;
-  if (box.dataset.id === id) return;
-  box.dataset.id = id;
-  const t = document.createElement("b"), x = document.createElement("span"), c = document.createElement("button");
-  t.textContent = B.t; x.textContent = B.x;
-  c.type = "button"; c.className = "x"; c.setAttribute("aria-label", "Close this note"); c.textContent = "×";
-  c.addEventListener("click", () => { closed.add(id); save(); renderAside(); });
-  box.replaceChildren(t, x, c);
-  if (B.acts) {
-    const row = document.createElement("div"); row.className = "sbtns";
-    for (const [label, fn] of B.acts) { const b = document.createElement("button"); b.type = "button"; b.textContent = label; b.addEventListener("click", fn); row.append(b); }
-    box.append(row);
-  }
-}
+// ---------- the sports list and "closest venue" ----------
 function openView(v) {
-  view = v; step = v.k === "sports" ? 1 : 3;
-  if (v.k !== "sports" && !A.mi) A.mi = 25;   // near me needs a radius (the chips show it)
+  if (v.k === "closest" && view && view.k === "sports") v.back = view;
+  view = v; step = v.k === "sports" ? 1 : 2;
   trackStep(step); hideSugg(); hideSportSugg(); update(); window.scrollTo(0, 0);
-  const h = v.k === "sports" ? $("sv").querySelector("h1") : $("h3"); if (h) h.focus({preventScroll: true});
+  const h = v.k === "sports" ? $("svH") : $("h2"); if (h) h.focus({preventScroll: true});
 }
 const placeCentre = () => A.loc && pos ? pos : centre;   // any place with a position, a venue name included
 function nearestVenue(name, c) {   // the closest named, non-members venue that lists the sport (or the sport it is played on)
@@ -725,18 +711,22 @@ async function openClosest(name) {   // no place yet: ask for one; else open the
   const c = placeCentre();
   if (!c) { if (!view || view.k !== "closest") openView({k: "closest", sport: name}); else say(A.q ? "Pick a city or ZIP from the list, or use your location, so we can measure the distance." : "Add a place first: use your location, or type a city or ZIP."); return; }
   const v = nearestVenue(name, c);
-  if (!v) { if (!view) openView({k: "closest", sport: name}); say("No venue listed yet for " + name + "."); return; }
+  if (!v) { if (!view || view.k !== "closest") openView({k: "closest", sport: name}); say("No venue listed yet for " + name + "."); return; }
   if (!v.i) await loadDetails();   // map.json has no ids: they come with details.json, as on the map
-  if (!v.i) { say("Couldn't load the venue list. Try again, or open the map."); return; }
+  if (!v.i) { if (!view || view.k !== "closest") openView({k: "closest", sport: name}); say("Couldn't load the venue list. Try again, or open the map."); return; }
   trackEnd("closest-venue", "closest-venue");
   location.href = "./#" + new URLSearchParams({sport: name, venue: v.i, from: "start"});
 }
-let listFor = null;
-function renderSports2() {   // every sport of the map data, each with its own blurb; built once the data is in
-  const ul = $("sportList"); if (!D || listFor === sports) return; listFor = sports;
-  ul.replaceChildren(...sports.slice().sort((a, b) => fold(a.n).localeCompare(fold(b.n))).map(s => {
+let listFor = "";
+function renderSports2() {   // every sport of the map data (or the one tapped under "On the rise"), each with its own blurb; built once the data is in
+  const only = view.only || "", key = sports.length + "|" + only;
+  $("svH").textContent = only || "All the sports";
+  $("svSub").textContent = only ? (Scope.RISING.includes(only) ? "Our sports list labels it a growing sport. That is the list's label, not a measured trend." : "") : "Pick one to learn about it or to find the closest venue.";
+  $("svAll").hidden = !only;
+  if (!D || listFor === key) return; listFor = key;
+  $("sportList").replaceChildren(...sports.filter(s => !only || s.n === only).sort((a, b) => fold(a.n).localeCompare(fold(b.n))).map(s => {
     const li = document.createElement("li"), n = document.createElement("b"), d = document.createElement("small"), a = document.createElement("div");
-    li.className = "srow"; a.className = "racts"; n.textContent = s.n; d.textContent = s.d || ""; li.append(n); if (s.d) li.append(d);
+    li.className = "srow"; a.className = "racts"; n.textContent = s.n; d.textContent = s.d || ""; if (!only) li.append(n); if (s.d) li.append(d);
     const url = s.u && /^https:\/\//.test(s.u.l || "") ? s.u.l : "", learn = document.createElement(url ? "a" : "button");   // the About this sport link-out; no link of its own: the map's About panel
     learn.textContent = "Learn more";
     if (url) { learn.href = url; learn.target = "_blank"; learn.rel = "noopener noreferrer"; }
@@ -750,10 +740,10 @@ function renderSports2() {   // every sport of the map data, each with its own b
 
 // Data: map.json + pins.json on the live site (or locally after make app-data), else the full venues.json, as on the map.
 Promise.all([window.CC_CORE, window.CC_PINS]).then(([core, pins]) => core && core.vc && (core.vc.dy || pins) ? VenueData.decodeCore(core, pins) : fetch("data/venues.json", {cache: "no-cache"}).then(r => r.json()))
-  .then(d => { D = d; sports = d.sports || []; venues = d.venues || []; draw(); update(); })
-  .catch(() => { $("count").textContent = ""; });
+  .then(d => { D = d; sports = d.sports || []; venues = d.venues || []; renderPanels(); draw(); update(); })
+  .catch(() => {});
 $("wq").value = A.q;
-update();
+renderPanels(); renderSports(); update();
 </script>
 </body>
 </html>
