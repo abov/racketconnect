@@ -1,0 +1,52 @@
+name: eval-match
+# Gold place-match gate (owner 2026-12-16, docs/gold_set_plan.md): builds the place-match models on the full `raw-data` release
+# (ci/fixtures is a small Pasadena sample where almost every gold pair is stale) and runs `eval_match_gold.py --strict`, which fails on
+# any WRONG or MISSED MERGE among live pairs in ci/gold/place_osm_pairs.csv. Stale pairs (place or court not in the release, e.g. a
+# state added after the last `make push-data`) only warn. ~4-5 min when it runs; the job always reports so it can be a required check.
+on:
+  schedule:
+    - cron: '41 9 * * *'   # daily on main, after ci.yml's run: catches two green PRs that break a pair together, and raw-data refreshes
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: eval-match-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  eval-match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with: {fetch-depth: 2}
+      # Path-aware like ci.yml: on a PR, the heavy steps run only when the match logic, its inputs or the gold file changed.
+      # Scheduled and manual runs, and any diff we cannot read, always run.
+      - id: changes
+        run: |
+          run=true
+          if [ "$GITHUB_EVENT_NAME" = pull_request ] && files=$(git diff --name-only HEAD^1 HEAD); then
+            if ! printf '%s\n' "$files" | grep -qE '^(transform/|ci/gold/|ingestion/(eval_match_gold|load_raw|cloud_bootstrap|dbfile|rawdir)\.py$|ingestion/regions\.json$|requirements\.txt$|\.github/workflows/eval-match\.yml$)'; then
+              run=false
+            fi
+          fi
+          echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "match logic or gold file changed: $run"
+      - if: steps.changes.outputs.run == 'true'
+        uses: actions/setup-python@v7
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: requirements.txt}
+      - if: steps.changes.outputs.run == 'true'
+        run: pip install -r requirements.txt
+      - if: steps.changes.outputs.run == 'true'
+        name: Raw data (raw-data release) and dbt packages
+        run: |
+          python ingestion/cloud_bootstrap.py --no-build
+          python ingestion/load_raw.py
+      # Only what the eval reads (int_place_venue_match, int_court_clusters, dim_place, dim_court) and their upstream seeds/models, no tests:
+      # data tests on the release can fail for rows of states it lacks; the full build is ci.yml's job. ~27 nodes, ~15 s.
+      - if: steps.changes.outputs.run == 'true'
+        name: Build the match models
+        run: dbt build --project-dir transform --profiles-dir transform --select +int_place_venue_match +int_court_clusters +dim_place +dim_court --resource-type model --resource-type seed
+      - if: steps.changes.outputs.run == 'true'
+        name: Score the gold pairs (fails on a wrong or missed merge)
+        run: python ingestion/eval_match_gold.py --strict
