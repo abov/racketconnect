@@ -483,3 +483,36 @@ chesterfieldathleticclub.com  # Chesterfield Athletic Club, home of Apex Tennis 
 picklecape.com  # The Pickleball Factory, Cape Girardeau
 ustastlouis.com  # USTA St. Louis district
 woodsmilltc.com  # Woodsmill Tennis Club, Chesterfield MO
+# KS/AR raw-data links, checked by fetch 2026-12-16 (owner approved, export PR #1713)
+arkansastechsports.com  # Chartwells Women's Sports Complex, Russellville AR
+bermudeztennis.com  # Bermudez Tennis Academy, Little Rock
+buildersports.com  # Southwestern College facilities, Winfield KS
+cabotpanthers.com  # Cabot High School athletics, AR
+cityofsherwood.net  # City of Sherwood AR (redirects to sherwoodar.gov)
+clubwoodside.com  # Woodside Tennis and Health Club, KS
+coachbobtennis.com  # Coach Bob tennis, Hot Springs Village
+conwayarkansas.gov  # City of Conway AR
+conwaytennis.net  # Conway Area Tennis Association
+elitesquadtennis.com  # Elite Tennis, Overland Park (redirects to elitetennisandwellness.com)
+hardscrabblecc.com  # Hardscrabble Country Club, Fort Smith
+hsvpickleball.com  # Hot Springs Village Pickleball Club
+jayhawktenniscenter.com  # Jayhawk Tennis Center, Lawrence
+kstatesports.com  # K-State athletics tennis facilities
+ku.edu  # University of Kansas
+kutenniscamps.com  # KU Tennis Camps
+lenexa.com  # City of Lenexa KS
+liberalfitness.com  # SW Fitness & Racquetball, Liberal KS
+macadvantagetennis.wixsite.com  # MacAdvantage Tennis Club, McPherson
+myupwardfitness.com  # Upward Fitness, Siloam Springs
+opracquetclub.com  # Overland Park Racquet Club
+pinnaclecc.com  # Pinnacle Country Club, Rogers AR
+salinatennis.org  # Salina Tennis Alliance
+summerhillrac.com  # Summerhill Racquet & Athletic Club, Fayetteville
+sw19kc.com  # SW19, Leawood
+thecourthousemh.com  # The Court House, Mountain Home (CourtReserve portal)
+ucasports.com  # University of Central Arkansas athletics
+vanburenathletics.com  # Van Buren High School athletics, AR
+https://groupme.com/join_group/99193166/CACD156X?customId=66175  # Rowdy Hog Pickleball group invite (exact link only)
+indiancreekracquetclub.com  # redirects to midtown.com (Midtown Athletic Club)
+riversidetenniscenter.com  # redirects to wichita.gov Riverside Tennis Center
+lrrcfc.com  # Little Rock Racquet Club (site now "The Athletic Clubs", 4610 Sam Peck Rd); checked 2026-12-16
