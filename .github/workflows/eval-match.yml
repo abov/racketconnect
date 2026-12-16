@@ -40,6 +40,8 @@ jobs:
       # Cache the release assets (~90 REST calls per cold download; GITHUB_TOKEN allows 1,000/h per repo, shared by every PR's CI:
       # 2026-12-16 parallel sessions exhausted it). Key = the release's asset ids (new ids on every `make push-data`); a key read that
       # fails falls back to the newest cache, and cloud_bootstrap re-downloads only assets whose id changed.
+      # Own prefix (raw-data-match-): this cache holds only the --skip subset, and must not be the exact hit for the full-release
+      # cache (raw-data-<ids>) of export-venues / refresh-checks / add-region-raw / parent-outlines, which never re-saves on a hit.
       - if: steps.changes.outputs.run == 'true'
         id: rawkey
         run: |
@@ -49,8 +51,8 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/raw-data-release
-          key: raw-data-${{ steps.rawkey.outputs.key }}
-          restore-keys: raw-data-
+          key: raw-data-match-${{ steps.rawkey.outputs.key }}
+          restore-keys: raw-data-match-
       - if: steps.changes.outputs.run == 'true'
         name: Raw data (raw-data release) and dbt packages
         env:
