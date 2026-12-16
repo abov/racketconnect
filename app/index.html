@@ -1392,10 +1392,10 @@ function addPinLayers(data, hidden) {   // outlines, the "v" source and the pin 
 }
 function initMap() {
   if (!styleReady) createMap();
-  styleReady.then(() => {                                          // as soon as the style is ready (and the data), without waiting for every basemap tile
+  styleReady.then(() => earlyV).then(() => {                                          // as soon as the style is ready (and the data), without waiting for every basemap tile
     if (!map.getSource("v")) { current = filtered(); addPinLayers(geojson(current)); earlyPins = current.length; }   // the pins now, not an empty source refilled after the list (a second copy to the worker and a second clustering)
     else if (!earlyPins) setPins(current);                          // early pins up: refresh() below (applyMode) sets the full list, once
-    return state.mode === "play" ? pinsDrawn() : null;
+    return state.mode === "play" && !map.getSource("pre") ? pinsDrawn() : null;
   }).then(() => {
     map.on("click", "clusters", e => {
       const f = map.queryRenderedFeatures(e.point, {layers: ["clusters"]})[0];
@@ -2925,7 +2925,7 @@ function loadDetails() {
 // map.json (started in <head>) when the split files are there: the live site, or locally after make app-data. Otherwise the full venues.json, which has everything.
 // map.json comes as text and is parsed only after the early pins are drawn: its parse and decode (~0.5 s of main thread at 4x CPU) had held up the worker's
 // clustered pins by as long (fast 4G, docs/scale.md part 3). The download itself still runs alongside the clustering.
-let earlyDrawn = Promise.resolve();
+let earlyDrawn = Promise.resolve(), earlyV = null;
 function loadVenueData() {
   return Promise.all([window.CC_CORE, window.CC_PINS, earlyDrawn]).then(([raw, pins]) => {
     let core = null; try { core = raw && JSON.parse(raw); } catch (e) { /* bad file: venues.json below */ }
@@ -2939,24 +2939,28 @@ try { createMap(); } catch (e) { /* the map library did not load; initMap() trie
 // before map.json arrives. Any filter, search, shared place or saved search waits for the full data, so a pin a filter would hide never shows.
 { const h = location.hash.slice(1);
   if ((h === "all" || (!h && store.get("hash", "") === "")) && styleReady && window.CC_PINS && window.VenueData) {
-    let drawn, preOn = false, preDrawn = null; earlyDrawn = new Promise(r => { drawn = r; });
+    let drawn, preOn = false, preDrawn = null, vAdded = () => {}; earlyDrawn = new Promise(r => { drawn = r; });
     const preP = Promise.all([window.CC_FV, styleReady]).then(([fv]) => {   // precomputed first-view clusters (data/first_view.json): drawn before the 32k pins are clustered
       if (!fv || map.getSource("v") || !$("loading")) return;
       addOutlines();
       const z = fv.z[Math.floor(map.getZoom())]; if (!z) return;
       map.addSource("pre", {type: "geojson", data: z}); addPinCoreLayers("pre", "pre-", false);
-      preOn = true; window.CC_CORE_GO();
+      preOn = true; window.CC_CORE_GO(); earlyV = new Promise(r => { vAdded = r; });
       preDrawn = new Promise(res => { const chk = () => { if (map.isSourceLoaded("pre")) { map.off("sourcedata", chk); map.once("render", () => setTimeout(res)); } }; map.on("sourcedata", chk); chk(); });
+      preDrawn.then(drawn);
+      const base = Object.entries(map.getStyle().sources).filter(([, s]) => s.type === "vector").map(([k]) => k);
+      return new Promise(res => { const t = setTimeout(go, 3000), seen = new Set(); function go() { map.off("sourcedata", chk); clearTimeout(t); res(); }
+        function chk(e) { if (e && e.tile && base.includes(e.sourceId)) seen.add(e.sourceId); try { if (map.isSourceLoaded("pre") && base.every(k => seen.has(k) && map.isSourceLoaded(k))) go(); } catch (x) { go(); } } map.on("sourcedata", chk); });
     }).catch(() => {});
     // The 32k-point "v" source goes to the worker at once, not after the precomputed frame: its clustering (~1 s at 4x CPU) runs while "pre"
     // draws, so the real pins, the list (which waits for them) and the basemap come no later than without first_view.json.
     Promise.all([window.CC_PINS, styleReady, preP]).then(([p]) => {
-      if (!p || map.getSource("v") || !$("loading")) { window.CC_CORE_GO(); drawn(); return; }
+      if (!p || map.getSource("v") || !$("loading")) { window.CC_CORE_GO(); drawn(); vAdded(); return; }
       const e = VenueData.decodePins(p);
       addPinLayers(earlyGeojson(e), preOn); earlyPins = e.list.length;
-      if (preOn) { preDrawn.then(drawn); pinsDrawn().then(swapPre); } else { window.CC_CORE_GO(); pinsDrawn().then(drawn); }   // map.json's parse waits for the precomputed frame
+      if (preOn) { vAdded(); pinsDrawn().then(swapPre); } else { window.CC_CORE_GO(); pinsDrawn().then(drawn); }   // map.json's parse waits for the precomputed frame
       $("loading").classList.add("early"); $("loadmsg").textContent = "Loading the list and filters..."; $("panel").inert = true;   // the map is usable; the panel waits for map.json
-    }).catch(() => { window.CC_CORE_GO(); drawn(); });
+    }).catch(() => { window.CC_CORE_GO(); drawn(); vAdded(); });
   } else window.CC_CORE_GO();
 }
 loadVenueData().then(async d => {
