@@ -204,6 +204,10 @@ def zone_for(region: str, lat: float, lon: float) -> str:
         return "America/Denver" if lon < -105.0 else "America/Chicago"   # El Paso and Hudspeth counties are Mountain
     if region == "BC":
         return "America/Edmonton" if lon > -116.3 else "America/Vancouver"   # Metro Vancouver, Victoria, Okanagan and Kamloops are Pacific; the East Kootenay is Mountain
+    if region == "QC":
+        if lat > 50.0 and lon > -63.7:
+            return "America/Blanc-Sablon"   # the Lower North Shore (Blanc-Sablon) stays on Atlantic Standard Time all year
+        return "America/Moncton" if lat < 48.0 and lon > -62.5 else "America/Toronto"   # Magdalen Islands are Atlantic; the rest of Quebec is Eastern
     if region == "MX":
         if lat > 28.0 and lon <= -114.85:
             return "America/Tijuana"      # Baja California (Tijuana, Mexicali, Ensenada, Tecate): follows US daylight saving
