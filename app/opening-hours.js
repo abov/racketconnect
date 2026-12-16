@@ -33,7 +33,11 @@
   }
   // Days-only venues (ADR 0053): `dw` = weekday bitmask (Monday = bit 0), no times. The venue's zone is inferred from its region and pin exactly as
   // ingestion/opening_hours.py zone_for does (keep the two in step); "" = unknown region, then the weekday is not read at all.
+  const ONE_ZONE = {CO: "America/Denver", MT: "America/Denver", WY: "America/Denver",
+    AR: "America/Chicago", IA: "America/Chicago", LA: "America/Chicago", MN: "America/Chicago", MO: "America/Chicago",
+    OK: "America/Chicago", MA: "America/New_York", NY: "America/New_York", IS: "Atlantic/Reykjavik"};
   function zoneFor(r, lat, lon) {
+    if (Object.prototype.hasOwnProperty.call(ONE_ZONE, r)) return ONE_ZONE[r];
     if (r === "CA" || r === "WA") return "America/Los_Angeles";
     if (r === "NV") return lon > -114.1 && lat > 40.6 ? "America/Boise" : "America/Los_Angeles";
     if (r === "OR") return lat < 44.35 && lon > -117.5 ? "America/Boise" : "America/Los_Angeles";
@@ -48,6 +52,18 @@
       if (lon > -114.85 && lon < -108.4 && ((lat >= 28.0 && lat < 32.6) || (lat > 26.3 && lon > -111.3))) return "America/Hermosillo";
       if (lat < 28.0 && lon < -109.0) return "America/Mazatlan";
       return "America/Mexico_City";
+    }
+    if (r === "KS") {
+      const edge = lat >= 39.13 && lat < 39.57 ? -101.39 : lat >= 38.70 && lat < 39.13 ? -101.48 : lat >= 37.73 && lat < 38.70 ? -101.54 : -999;
+      return lon < edge ? "America/Denver" : "America/Chicago";
+    }
+    if (r === "NE") return lon < (lat >= 42.09 ? -101.0 : lat >= 41.74 ? -100.85 : -101.25) ? "America/Denver" : "America/Chicago";
+    if (r === "SD") return lon < (lat >= 45.0 ? -100.5 : lat >= 44.17 ? -100.36 : lat >= 43.8 ? -101.06 : -101.23) ? "America/Denver" : "America/Chicago";
+    if (r === "ND") return (lat < 46.45 && lon < -100.6) || (lat < 47.6 && lon < -101.85) ? "America/Denver" : "America/Chicago";
+    if (r === "GL") {
+      if (lat > 75.0 && lon < -55.0) return "America/Thule";
+      if (lon > -30.0) return lat >= 73.0 ? "America/Danmarkshavn" : "America/Scoresbysund";
+      return "America/Nuuk";
     }
     return "";
   }

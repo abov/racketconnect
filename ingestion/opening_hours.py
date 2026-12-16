@@ -184,6 +184,8 @@ def days_from_osm(text: str | None):
 def zone_for(region: str, lat: float, lon: float) -> str:
     """IANA time zone of a venue, from its region plus a few known exceptions. A region default, so a venue near a zone line may be wrong
     by an hour (documented in docs/decisions or the data dictionary: 'time zone is inferred from the pin')."""
+    if region in _ONE_ZONE:
+        return _ONE_ZONE[region]
     if region == "CA" or region == "WA":
         return "America/Los_Angeles"
     if region == "NV":
@@ -200,8 +202,6 @@ def zone_for(region: str, lat: float, lon: float) -> str:
         return "Pacific/Honolulu"
     if region == "TX":
         return "America/Denver" if lon < -105.0 else "America/Chicago"   # El Paso and Hudspeth counties are Mountain
-    if region == "LA":
-        return "America/Chicago"
     if region == "BC":
         return "America/Edmonton" if lon > -116.3 else "America/Vancouver"   # Metro Vancouver, Victoria, Okanagan and Kamloops are Pacific; the East Kootenay is Mountain
     if region == "MX":
@@ -212,4 +212,27 @@ def zone_for(region: str, lat: float, lon: float) -> str:
         if lat < 28.0 and lon < -109.0:
             return "America/Mazatlan"     # Baja California Sur: no daylight saving
         return "America/Mexico_City"
+    if region == "KS":   # Sherman, Wallace, Greeley and Hamilton counties (on the Colorado line) keep Mountain time
+        edge = -101.39 if 39.13 <= lat < 39.57 else -101.48 if 38.70 <= lat < 39.13 else -101.54 if 37.73 <= lat < 38.70 else -999
+        return "America/Denver" if lon < edge else "America/Chicago"
+    if region == "NE":   # the Panhandle and the Sandhills west of Hooker / western Cherry County are Mountain (approximate line)
+        edge = -101.0 if lat >= 42.09 else -100.85 if lat >= 41.74 else -101.25
+        return "America/Denver" if lon < edge else "America/Chicago"
+    if region == "SD":   # west river is Mountain, except Jones, Lyman, Mellette, Todd, Tripp and Gregory (approximate line)
+        edge = -100.5 if lat >= 45.0 else -100.36 if lat >= 44.17 else -101.06 if lat >= 43.8 else -101.23
+        return "America/Denver" if lon < edge else "America/Chicago"
+    if region == "ND":   # the southwest (Stark, Dunn, Billings, Golden Valley, Slope, Bowman, Adams, Hettinger, Grant, Sioux) is Mountain (approximate)
+        return "America/Denver" if (lat < 46.45 and lon < -100.6) or (lat < 47.6 and lon < -101.85) else "America/Chicago"
+    if region == "GL":
+        if lat > 75.0 and lon < -55.0:
+            return "America/Thule"          # Pituffik
+        if lon > -30.0:
+            return "America/Danmarkshavn" if lat >= 73.0 else "America/Scoresbysund"   # Northeast Greenland / Ittoqqortoormiit
+        return "America/Nuuk"
     return ""   # unknown region: the app then shows the posted text only
+
+
+# Regions on one zone everywhere covered (the US ones ignore unofficial local practice such as Kenton, OK).
+_ONE_ZONE = {"CO": "America/Denver", "MT": "America/Denver", "WY": "America/Denver",
+             "AR": "America/Chicago", "IA": "America/Chicago", "LA": "America/Chicago", "MN": "America/Chicago", "MO": "America/Chicago",
+             "OK": "America/Chicago", "MA": "America/New_York", "NY": "America/New_York", "IS": "Atlantic/Reykjavik"}

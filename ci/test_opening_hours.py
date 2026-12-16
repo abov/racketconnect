@@ -46,8 +46,23 @@ zones = [("CA", 34.0, -118.2, "America/Los_Angeles"), ("AZ", 33.4, -112.0, "Amer
          ("ID", 43.6, -116.2, "America/Boise"), ("ID", 47.7, -116.8, "America/Los_Angeles"), ("TX", 32.8, -96.8, "America/Chicago"),
          ("TX", 31.8, -106.4, "America/Denver"), ("UT", 40.7, -111.9, "America/Denver"), ("BC", 49.3, -123.1, "America/Vancouver"),
          ("MX", 32.5, -117.0, "America/Tijuana"), ("MX", 29.1, -110.9, "America/Hermosillo"), ("MX", 22.9, -109.9, "America/Mazatlan"), ("OR", 44.0, -116.96, "America/Boise")]
+zones += [("CO", 39.74, -104.99, "America/Denver"), ("NY", 40.71, -74.0, "America/New_York"), ("MA", 42.36, -71.06, "America/New_York"),
+          ("MN", 44.98, -93.27, "America/Chicago"), ("LA", 29.95, -90.07, "America/Chicago"), ("IS", 64.15, -21.94, "Atlantic/Reykjavik"),
+          ("KS", 39.05, -94.6, "America/Chicago"), ("KS", 37.69, -97.34, "America/Chicago"), ("KS", 39.35, -101.71, "America/Denver"),   # Goodland
+          ("KS", 37.99, -101.75, "America/Denver"), ("KS", 39.35, -101.05, "America/Chicago"), ("KS", 39.78, -101.8, "America/Chicago"),  # Syracuse; Colby; St. Francis
+          ("NE", 41.87, -103.66, "America/Denver"), ("NE", 41.13, -101.72, "America/Denver"), ("NE", 41.12, -100.77, "America/Chicago"),  # Scottsbluff; Ogallala; North Platte
+          ("NE", 41.26, -95.94, "America/Chicago"), ("NE", 42.83, -103.0, "America/Denver"), ("NE", 42.87, -100.55, "America/Chicago"),   # Omaha; Chadron; Valentine
+          ("SD", 44.08, -103.23, "America/Denver"), ("SD", 44.37, -100.35, "America/Chicago"), ("SD", 44.36, -100.37, "America/Denver"),  # Rapid City; Pierre; Fort Pierre
+          ("SD", 43.55, -96.73, "America/Chicago"), ("SD", 45.54, -100.43, "America/Chicago"), ("SD", 43.37, -100.88, "America/Chicago"),  # Sioux Falls; Mobridge; Mission
+          ("ND", 46.88, -102.79, "America/Denver"), ("ND", 46.81, -100.78, "America/Chicago"), ("ND", 46.83, -100.89, "America/Chicago"),  # Dickinson; Bismarck; Mandan
+          ("ND", 46.18, -103.4, "America/Denver"), ("ND", 48.23, -103.62, "America/Chicago"), ("ND", 46.88, -96.79, "America/Chicago"),   # Bowman; Williston; Fargo
+          ("GL", 64.18, -51.72, "America/Nuuk"), ("GL", 76.53, -68.7, "America/Thule"), ("GL", 70.48, -21.97, "America/Scoresbysund")]
 for r, y, x, z in zones:
     assert zone_for(r, y, x) == z, (r, y, x, zone_for(r, y, x))
+regions = json.loads((ROOT / "ingestion" / "regions.json").read_text(encoding="utf-8"))["regions"]
+for r, meta in regions.items():   # every covered region has a zone at its bbox centre, so its venues can get `hs` / day status
+    s_, w_, n_, e_ = meta["bbox"]
+    assert zone_for(r, (s_ + n_) / 2, (w_ + e_) / 2), f"no time zone for region {r}: add it to zone_for and app/opening-hours.js zoneFor"
 
 js = r"""
 const O = require(process.argv[1] + "/app/opening-hours.js"), assert = require("assert");
@@ -66,9 +81,10 @@ assert.strictEqual(O.status(null, new Date()), null);
 const night = ["America/Chicago", [[[0, 120]], [], [], [], [], [], [[1080, 1440]]]];   // Sun 18:00 to Mon 02:00
 const s = O.status(night, d("2026-07-20T06:30:00Z"));                              // Sun 01:30 CDT? 06:30Z = Mon 01:30 CDT
 assert.strictEqual(s.open, true);
+for (const [r, y, x, z] of JSON.parse(process.argv[2])) assert.strictEqual(O.zoneFor(r, y, x), z, `${r} ${y} ${x}`);   // keep in step with zone_for
 console.log("opening-hours.js ok");
 """
-out = subprocess.run(["node", "-e", js, str(ROOT)], capture_output=True, text=True)
+out = subprocess.run(["node", "-e", js, str(ROOT), json.dumps(zones)], capture_output=True, text=True)
 print(out.stdout.strip(), out.stderr.strip())
 assert out.returncode == 0
 print("opening hours ok")
