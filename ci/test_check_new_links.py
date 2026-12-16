@@ -22,5 +22,5 @@ domains, risky = c.compare(base, head, set())
 assert domains == ["bit.ly", "other.example"], domains          # a new page on a known site is not a new domain
 assert [u for u, _ in risky] == ["https://bit.ly/x"], risky     # a risky link already on main is not reported again
 assert c.compare(base, head, {"bit.ly", "other.example"}) == ([], [])
-assert c.compare(base, head, {"https://bit.ly/x"})[1] == []   # one checked link
+assert c.compare(base, head, {"https://bit.ly/x"}) == (["other.example"], [])   # one checked link clears its link and domain count
 print("check_new_links: ok")

@@ -540,3 +540,21 @@ thetrimgym.com
 wichita.gov
 wichitatabletennis.com
 https://groupme.com/join_group/99193166/CACD156X?customId=66175
+
+# Export PR #1731 (NE load + AR), checked 2026-12-16 against each pin: own or official page for the courts
+blueskyomaha.com  # Blue Sky Bar & Patio, Omaha: pickleball courts, court booking
+epiclincolnpickleball.com  # EPIC Pickleball, Lincoln: 15 indoor courts
+ernestgrundytenniscenter.com  # redirects to the center's CourtReserve portal, Kearney
+huskers.com  # University of Nebraska athletics (Dillon Tennis Center); pin's path 404s, facility page now /facilities/sid-and-hazel-dillon-tennis-center
+kearneytennis.org  # Kearney Tennis Association
+kozioltennis.net  # Koziol Tennis, Omaha lessons (the pin's own business)
+midwestpickleballclub.com  # Midwest Pickleball Club, Omaha indoor club
+miraclehillgolf.com  # Miracle Hill Golf & Tennis Club, Omaha (8 indoor courts)
+omahaclaycourts.com  # Omaha Clay Courts Association (Dewey Park clay courts)
+omahatabletennisclub.com  # Omaha-Metro Table Tennis Club
+parks.omaha.gov  # City of Omaha Parks (Hanscom, Koch tennis centers); site refuses bots (403)
+pickleballlincoln.com  # Pickleball Lincoln, community org with places to play
+siouxlandtennis.org  # First Serve Tennis Center, South Sioux City
+tennisandsoccer.com  # redirects to Maple Athletic Complex, Omaha (tennis, pickleball courts)
+westside66.org  # Westside Community Schools (District 66), Omaha: official district site; 403 to bots
+woodstenniscenter.com  # Woods Tennis Center, Lincoln (NJTL nonprofit)
