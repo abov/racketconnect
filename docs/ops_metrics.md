@@ -20,7 +20,7 @@ python ingestion/ops_metrics.py --days 7 --only runs    # sections: prs, runs, b
 ## First reading (2026-11-07 to 2026-11-14)
 - **Conflicts:** 42 of 100 merged PRs needed a merge, rebase or regenerate commit; most of those also touched `venues.json`, the one generated file every PR collides on.
 - **CI is not the bottleneck:** ci median 1.3 min, pages 2.7 min, 11 failures in 214 ci runs. The `venues.json` rebuild-after-rebase loop costs more than any workflow.
-- **Local dbt:** a full build is about 2 min; `stg_osm_courts`, `int_venue_pairs_15mi` and Elementary's on-run-end hook are the slowest nodes.
+- **Local dbt:** a full build is about 2 min; `stg_osm_courts`, `int_venue_sport_nearby_15mi` and Elementary's on-run-end hook are the slowest nodes.
 - **Tokens:** cache re-reads dominate (hundreds of millions per day); the heaviest sessions peaked at 200-330k context, past the fresh-session point in `CLAUDE.md`.
 
 ## Baseline 2026-12-04, before the export-release and path-aware-CI changes

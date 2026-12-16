@@ -1,4 +1,7 @@
--- Helper for the market marts: every (venue, sport at ANOTHER venue) pair within 15 miles, straight-line (not drive time).
+-- Helper for the market marts: per (venue, sport listed at ANOTHER venue within 15 miles, straight-line, not drive time) the number of
+-- such venues within 15 and 5 miles and the nearest distance. Aggregated in the join instead of storing every pair (110 M rows at 10x,
+-- docs/scale.md). Plain count(*): the join yields one row per (venue, other venue, sport) because a venue has one location per sport
+-- (assert_venue_pairs_unique).
 -- Only sports a venue is directly listed for count: sports that exist only as an "also played" inference (sport_also_played, e.g. Frescotennis
 -- on every tennis court) would inflate every number, so they are left out here.
 with vs as (
@@ -35,9 +38,10 @@ vs_cells as (
 
 select
     a.venue_id,
-    b.venue_id  as other_venue_id,
     b.sport_name,
-    {{ distance_mi('a.lat', 'a.lon', 'b.lat', 'b.lon') }}  as dist_mi
+    count(*)                                                                          as venues_15mi,
+    count(*) filter (where {{ distance_mi('a.lat', 'a.lon', 'b.lat', 'b.lon') }} <= 5) as venues_5mi,
+    min({{ distance_mi('a.lat', 'a.lon', 'b.lat', 'b.lon') }})                        as nearest_mi
 from probe a
 join vs_cells b
   on b.cy = a.ny
@@ -46,3 +50,4 @@ join vs_cells b
 where abs(b.lat - a.lat) < 0.22      -- 15 miles is ~0.217 degrees of latitude: cheap prefilter before the exact distance
   and abs(b.lon - a.lon) <= a.w      -- 15 miles of longitude at this venue's latitude
   and {{ distance_mi('a.lat', 'a.lon', 'b.lat', 'b.lon') }} <= 15
+group by 1, 2
