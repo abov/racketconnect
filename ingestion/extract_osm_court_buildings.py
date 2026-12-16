@@ -10,13 +10,16 @@ Output: data/raw/osm_court_buildings.csv (osm_court_buildings_<code>.csv for ano
 
 Rules: building=roof / carport (covered, not enclosed), building=no and ruins are left out. Only closed building WAYS are tested:
 multipolygon building relations are rare around courts and skipped (a pitch inside one stays likely_outdoor). The smallest
-containing building wins. Pitches are matched by the same sport list as extract_osm_courts.py. Node locations are held in
-memory while the PBF is read (about 16 bytes a node: ~3 GB for California, ~0.3 GB for Nevada).
+containing building wins. Pitches are matched by the same sport list as extract_osm_courts.py. Node locations go to a
+disk-backed index (a temp .nodeidx file next to the PBF, 16 bytes a node, deleted afterwards) and only buildings that hold a
+pitch are kept, so RAM stays small (Nevada: peak ~0.2 GB, was ~2 GB) and California needs a few GB of free disk instead.
 """
 from __future__ import annotations
 
 import argparse
 import csv
+import os
+import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -45,22 +48,48 @@ def _cell(lat: float, lon: float) -> tuple[int, int]:
     return int(lat // CELL), int(lon // CELL)
 
 
-def buildings(pbf: Path, near: set[tuple[int, int]]) -> list[dict]:
-    """Closed building ways (not roof / carport / no / ruins) whose first node is in one of the `near` grid cells, as
-    Overpass `out geom` elements (type, id, tags, geometry)."""
+def buildings(pbf: Path, pts: list[tuple[float, float]]) -> list[dict]:
+    """Closed building ways (not roof / carport / no / ruins) whose first node is within a grid cell of a pitch and whose
+    outline holds at least one of the pitch points `pts`, as Overpass `out geom` elements (type, id, tags, geometry).
+
+    Node locations go to a disk-backed index (sparse_file_array, 16 bytes a node) in a temp file next to the PBF, not RAM.
+    The scan runs in a child process: libosmium never closes that file, and Windows deletes it only after the child exits."""
+    from concurrent.futures import ProcessPoolExecutor
+    fd, idx = tempfile.mkstemp(prefix=f"{pbf.stem}.", suffix=".nodeidx", dir=pbf.parent)
+    os.close(fd)
+    try:
+        with ProcessPoolExecutor(max_workers=1) as ex:
+            return ex.submit(_scan, str(pbf), idx, pts).result()
+    finally:
+        Path(idx).unlink(missing_ok=True)
+
+
+def _scan(pbf: str, idx: str, pts: list[tuple[float, float]]) -> list[dict]:
     import osmium
     from osmium.osm import NODE, WAY
+    by_cell: dict[tuple[int, int], list] = {}
+    for lat, lon in pts:
+        by_cell.setdefault(_cell(lat, lon), []).append((lat, lon))
+    near = {(cy + dy, cx + dx) for cy, cx in by_cell for dy in (-1, 0, 1) for dx in (-1, 0, 1)}
     out = []
-    fp = osmium.FileProcessor(str(pbf), NODE | WAY).with_locations().with_filter(osmium.filter.KeyFilter("building"))
+    store = osmium.index.create_map("sparse_file_array," + idx)
+    fp = osmium.FileProcessor(pbf, NODE | WAY).with_locations(store).with_filter(osmium.filter.KeyFilter("building"))
     for o in fp:
         if not o.is_way() or o.tags.get("building") in NOT_ENCLOSED or len(o.nodes) < 4:
             continue
         first = o.nodes[0].location
         if not first.valid() or _cell(first.lat, first.lon) not in near:
             continue
-        geom = [{"lat": n.location.lat, "lon": n.location.lon} for n in o.nodes if n.location.valid()]
-        if len(geom) == len(o.nodes):
-            out.append({"type": "way", "id": o.id, "tags": {"building": o.tags.get("building")}, "geometry": geom})
+        ring = [(n.location.lat, n.location.lon) for n in o.nodes if n.location.valid()]
+        if len(ring) != len(o.nodes):
+            continue
+        y0, y1 = min(p[0] for p in ring), max(p[0] for p in ring)
+        x0, x1 = min(p[1] for p in ring), max(p[1] for p in ring)
+        (cy0, cx0), (cy1, cx1) = _cell(y0, x0), _cell(y1, x1)
+        if any(y0 <= lat <= y1 and x0 <= lon <= x1 and inside(lat, lon, ring)   # only buildings holding a pitch are kept
+               for cy in range(cy0, cy1 + 1) for cx in range(cx0, cx1 + 1) for lat, lon in by_cell.get((cy, cx), [])):
+            out.append({"type": "way", "id": o.id, "tags": {"building": o.tags.get("building")},
+                        "geometry": [{"lat": y, "lon": x} for y, x in ring]})
     return out
 
 
@@ -131,20 +160,16 @@ def main() -> None:
 
     ts = datetime.now(timezone.utc).isoformat(timespec="seconds")
     els = pitches(args.area)
-    near = set()
-    for e in els:
-        lat, lon = e.get("lat", e.get("center", {}).get("lat")), e.get("lon", e.get("center", {}).get("lon"))
-        cy, cx = _cell(lat, lon)
-        near |= {(cy + dy, cx + dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1)}
+    pts = [(e.get("lat", e.get("center", {}).get("lat")), e.get("lon", e.get("center", {}).get("lon"))) for e in els]
     for code in overpass.AREA_REGIONS[args.area]:
-        els += buildings(osm_pbf.ensure(code), near)
+        els += buildings(osm_pbf.ensure(code), pts)
     seen: dict[tuple, dict] = {}
     for row in match(els):
         if overpass.keep(row["lat"], row["lon"], args.area):
             row |= {"extracted_at": ts, "region": overpass.region_at(row["lat"], row["lon"])}
             seen[(row["osm_type"], row["osm_id"])] = row
     print(f"{args.area}: {sum(e.get('geometry') is None for e in els):,} untagged pitches, "
-          f"{sum(e.get('geometry') is not None for e in els):,} nearby buildings, {len(seen):,} pitches in buildings", flush=True)
+          f"{sum(e.get('geometry') is not None for e in els):,} buildings holding a pitch, {len(seen):,} pitches in buildings", flush=True)
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
