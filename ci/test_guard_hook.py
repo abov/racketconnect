@@ -11,7 +11,7 @@ HOOK = Path(__file__).resolve().parents[1] / ".claude" / "hooks" / "guard.py"
 
 
 def run(payload, remote="", text=False, project="."):
-    env = {**os.environ, "CC_GUARD_WARN_KB": "1", "CC_GUARD_REPEAT_KB": "1", "CLAUDE_CODE_REMOTE": remote,
+    env = {**os.environ, "CC_GUARD_WARN_K": "1", "CC_GUARD_REPEAT_K": "1", "CLAUDE_CODE_REMOTE": remote,
            "CLAUDE_PROJECT_DIR": project}
     p = subprocess.run([sys.executable, "-I", str(HOOK)], input=json.dumps(payload), capture_output=True, text=True, env=env)
     assert p.returncode == 0, p.stderr
@@ -66,7 +66,17 @@ CASES = [
 
 with tempfile.TemporaryDirectory() as d:
     big = Path(d) / "t.jsonl"
-    big.write_bytes(b"x" * 4096)
+    turn = lambda n, side=False: json.dumps({"type": "assistant", "isSidechain": side, "message": {"usage": {"input_tokens": 5, "cache_read_input_tokens": n}}}) + "\n"
+    big.write_text(turn(2000))   # the hook reads the real token count of the last main-thread turn (test limit: 1k tokens)
+    # A bulky file whose last main-thread turn is small stays quiet (file size alone no longer triggers); a subagent's turn is ignored.
+    small = Path(d) / "s.jsonl"
+    small.write_text("x" * 300_000 + "\n" + turn(400) + turn(9000, True))
+    CASES.append((run({"hook_event_name": "UserPromptSubmit", "transcript_path": str(small), "session_id": "guardtest-small" + str(os.getpid())}), "allow"))
+    # No turn recorded: falls back to an estimate from the file size.
+    raw = Path(d) / "r.jsonl"
+    raw.write_bytes(b"x" * 20_000)
+    CASES.append((run({"hook_event_name": "UserPromptSubmit", "transcript_path": str(raw), "session_id": "guardtest-raw" + str(os.getpid())}), "context"))
+    (Path(tempfile.gettempdir()) / f"cc_guard_guardtest-raw{os.getpid()}.txt").unlink(missing_ok=True)
     sid = "guardtest" + str(os.getpid())
     first = run({"hook_event_name": "UserPromptSubmit", "transcript_path": str(big), "session_id": sid})
     again = run({"hook_event_name": "UserPromptSubmit", "transcript_path": str(big), "session_id": sid})

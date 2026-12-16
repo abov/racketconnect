@@ -7,13 +7,13 @@ PreToolUse (Read/Edit/Write/Grep, shell tools incl. PowerShell, browser tools):
             and of app/index.html (178 KB) without a line range (`limit`)
   - ask   : reading images (screenshots stay in context and are re-read every turn) and taking browser screenshots
 UserPromptSubmit and PostToolUse (so it also fires mid-turn):
-  - warns once when the session transcript gets large (repeats every CC_GUARD_REPEAT_KB): cloud sessions start a successor
+  - warns once when the session context gets large (real tokens read from the transcript; repeats every CC_GUARD_REPEAT_K): cloud sessions start a successor
     session themselves; local ones write .claude/handoff.md and offer a one-click new session (desktop app) or /clear
 SessionStart:
   - loads a fresh .claude/handoff.md (under 24 h old) into the new session once, then renames it to handoff.used.md
 
 Fails open: any error prints nothing and exits 0, so a bug here can never block work.
-Docs: docs/token_efficiency.md. Tune the warning with CC_GUARD_WARN_KB (default 800) and CC_GUARD_REPEAT_KB (default 400).
+Docs: docs/token_efficiency.md. Tune the warning with CC_GUARD_WARN_K (default 250, thousands of tokens) and CC_GUARD_REPEAT_K (default 60).
 """
 import json
 import os
@@ -88,19 +88,47 @@ def pre_tool_use(data):
                 respond("ask", "This batch takes a screenshot. CLAUDE.md: read pages as text unless the owner asked.")
 
 
+def context_tokens(transcript):
+    """Real context size: the token count the newest main-thread assistant turn recorded in the transcript
+    (input + cached input). File size overstates it (attachments, tool results stored twice); None if no turn has one."""
+    with open(transcript, "rb") as f:
+        f.seek(0, os.SEEK_END)
+        f.seek(max(0, f.tell() - 2_000_000))
+        tail = f.read().decode("utf-8", "replace").splitlines()
+    for line in reversed(tail):
+        if '"usage"' not in line:
+            continue
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue   # the first line of the tail may be cut
+        u = (row.get("message") or {}).get("usage") if isinstance(row, dict) else None
+        if row.get("type") != "assistant" or row.get("isSidechain") or not isinstance(u, dict):
+            continue
+        n = sum(int(u.get(k) or 0) for k in ("input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"))
+        if n:
+            return n
+    return None
+
+
 def size_warning(data, event):
     transcript = data.get("transcript_path")
     if not transcript or not os.path.exists(transcript):
         return
-    kb = os.path.getsize(transcript) // 1024
-    warn = int(os.environ.get("CC_GUARD_WARN_KB", "800"))
-    repeat = int(os.environ.get("CC_GUARD_REPEAT_KB", "400"))
+    # Measured in real tokens (owner 2026-12-16): a fresh session already holds ~90k before any work, so the old
+    # 800 KB file-size trigger (~150k real) left ~60k of room and sessions handed off before finishing anything.
+    tokens = context_tokens(transcript)
+    if tokens is None:   # no turn recorded yet (or an unknown transcript format): estimate from the file size
+        tokens = os.path.getsize(transcript) * 190 // 1024   # ~190 tokens per KB, measured 2026-12-16
+    k = tokens // 1000
+    warn = int(os.environ.get("CC_GUARD_WARN_K", "250"))
+    repeat = int(os.environ.get("CC_GUARD_REPEAT_K", "60"))
     state = Path(tempfile.gettempdir()) / f"cc_guard_{re.sub(r'[^A-Za-z0-9_-]', '', str(data.get('session_id', 'x')))}.txt"
     last = int(state.read_text()) if state.exists() else 0
-    if kb < warn or (last and kb - last < repeat):
+    if k < warn or (last and k - last < repeat):
         return
-    state.write_text(str(kb))
-    size = f"Session transcript is about {kb} KB (roughly {kb * 1024 // 4 // 1000}k tokens of history). Every turn re-reads it. "
+    state.write_text(str(k))
+    size = f"Session context is about {k}k tokens. Every turn re-reads it. "
     if os.environ.get("CLAUDE_CODE_REMOTE") == "true":
         # Cloud session: hand off to a successor session automatically (docs/token_efficiency.md).
         msg = size + ("Auto hand-off: finish the current step, commit and push the branch, and put the hand-off "
