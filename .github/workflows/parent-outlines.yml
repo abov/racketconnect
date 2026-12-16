@@ -30,8 +30,26 @@ jobs:
       - uses: actions/setup-python@v7
         with: {python-version: "3.12", cache: pip, cache-dependency-path: requirements.txt}
       - run: pip install -r requirements.txt
+      # raw-data release cache (same key as eval-match.yml; ~90 REST calls saved per run, cloud_bootstrap reuses unchanged assets)
+      - id: rawkey
+        run: |
+          key=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/raw-data" --jq '[.assets[] | [.id, .name]]' | sha256sum | cut -c1-16) || key=unknown
+          echo "key=$key" >> "$GITHUB_OUTPUT"
+          echo "RAW_DATA_RELEASE_DIR=$RUNNER_TEMP/raw-data-release" >> "$GITHUB_ENV"
+      - id: rawcache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/raw-data-release
+          key: raw-data-${{ steps.rawkey.outputs.key }}
+          restore-keys: raw-data-
       - name: Fetch the raw-data release (parents + courts CSVs)
         run: python ingestion/cloud_bootstrap.py --no-build
+      # Save right after the download, not at job end: a later failing step (e.g. a refused export) must not lose the cache.
+      - if: steps.rawcache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/raw-data-release
+          key: raw-data-${{ steps.rawkey.outputs.key }}
       - name: Build outlines from the region PBF and list courts outside them
         run: python ingestion/parent_outlines.py --region "$REGION"
       - name: Keep only the output file
