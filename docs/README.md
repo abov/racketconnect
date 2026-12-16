@@ -65,7 +65,6 @@ Every doc, runbook, monitor and tool, grouped by purpose, with a search box. Doc
 - [`tournament_run_parts.md`](tournament_run_parts.md) (the eight parts), [`tournament_refresh.md`](tournament_refresh.md) (tournament steps), [`tournament_sources.md`](tournament_sources.md) (source list and the table tennis/badminton pass), [`event_group_search.md`](event_group_search.md) (events, leagues, groups per state).
 - [`dependency_watch.md`](dependency_watch.md): what flags outdated dependencies (Dependabot, the weekly `ci/check_outdated.py` issue for CDN pins and held-back majors).
 - [`refresh_agent.md`](refresh_agent.md), [`merge_gate_threat_model.md`](merge_gate_threat_model.md): the agent and the retired merge gate (ADR 0019). The weekly audit digest and the Dependabot config are described in the threat model and [`SECURITY.md`](https://github.com/abov/racketconnect/blob/main/SECURITY.md) (reporting a vulnerability, scope, what is in place).
-- [`region_queue.md`](region_queue.md): the region queue workflow that runs add-region-raw one region at a time, then export-venues (no session check-ins).
 - [`new_region_checklist.md`](new_region_checklist.md), [`fork_guide.md`](fork_guide.md): new regions and forks.
 - Session notes from the automated routines only: [`sessions/`](sessions).
 
