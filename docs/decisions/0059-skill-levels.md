@@ -176,6 +176,6 @@ No accounts, bookings or payments. No rating-provider APIs, data or partnership 
 
 ## Open questions for the owner
 1. Decided (owner 2026-12-16: "yes to start-page chips once filtering works"): the start-page "Your level?" chips reverse 0058's "don't ask skill on the start page", but only once filtering works (slice 6, after the filter slices).
-2. Playtomic and NPRP: will the owner report the labels the apps show, or stay pick/self-check only?
+2. Decided for now (owner 2026-12-16: "playtomic and nprp stay pick/self-check only for now"): no owner report of the apps' labels; Playtomic and NPRP stay pick/self-check only until the owner says otherwise or a public page is read (slice 7).
 3. Decided (owner 2026-12-16: "keep new as a fourth choice"): New stays a fourth choice beside Beginner, Intermediate and Advanced; it is not folded into Beginner.
 4. Decided (owner 2026-12-16: "agree on rules 3 and 4"): reading rules 3 and 4 stand (a beginner session takes first-timers; "beginners welcome" means open to all).
