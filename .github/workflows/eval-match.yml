@@ -56,7 +56,9 @@ jobs:
         env:
           RAW_DATA_RELEASE_DIR: ${{ runner.temp }}/raw-data-release
         run: |
-          python ingestion/cloud_bootstrap.py --no-build
+          # The match models read only the OSM files, overture_places and website_checks: skip the ~580 MB address chunks, borders
+          # and census polygons (load_raw loads absent optional files as empty tables): 34 fewer calls cold, ~11 MB cache instead of ~655.
+          python ingestion/cloud_bootstrap.py --no-build --skip 'overture_addresses.*' --skip '*_border.wkt.gz' --skip 'census_boundaries*'
           python ingestion/load_raw.py
       # Only what the eval reads (int_place_venue_match, int_court_clusters, dim_place, dim_court) and their upstream seeds/models, no tests:
       # data tests on the release can fail for rows of states it lacks; the full build is ci.yml's job. ~27 nodes, ~15 s.
