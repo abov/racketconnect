@@ -113,7 +113,7 @@ def main() -> None:
                 con.execute(f"""create or replace temp table pins as
                     select lat, lon from read_csv_auto('{raw_path("osm_courts.csv")}') where lat is not null and lon is not null
                     union all select lat, lon from read_csv_auto('{raw_path("overture_places.csv")}') where lat is not null and lon is not null
-                    union all select lat, lon from read_csv_auto('transform/seeds/manual_venues.csv') where lat is not null and lon is not null""")
+                    union all select lat, lon from read_csv_auto('transform/seeds/manual_venues/manual_venues_*.csv') where lat is not null and lon is not null""")
                 if Path(raw_path("osm_courts_nv.csv")).exists():
                     con.execute(f"insert into pins select lat, lon from read_csv_auto('{raw_path('osm_courts_nv.csv')}') where lat is not null and lon is not null")
                 con.execute(f"""create or replace temp table cells as

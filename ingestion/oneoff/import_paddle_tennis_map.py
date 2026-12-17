@@ -8,7 +8,7 @@ Public, "?" (access in question) and Private entries are imported (private clubs
 Private HOMES (Rules = "Private Home") are skipped on purpose: their addresses are people's homes. Owner decision 2026-10-14.
 
     python ingestion/oneoff/import_paddle_tennis_map.py            # dry run: print what would be written
-    python ingestion/oneoff/import_paddle_tennis_map.py --write    # replace the 'pt-*' rows in manual_venues.csv
+    python ingestion/oneoff/import_paddle_tennis_map.py --write    # replace the 'pt-*' rows in manual_venues/manual_venues_ca.csv
 
 Needs PADDLE_TENNIS_MAP_ID in .env (the `mid=` value of the map's link). Review the output before committing.
 """
@@ -31,7 +31,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # shared helpers in ingestion/
 from useragent import HEADERS as UA
 from dbfile import db_path
-SEED = "transform/seeds/manual_venues.csv"
+import manual_venues_io as mv  # noqa: E402
+SEED = mv.path_for("CA")   # the pt-* rows are all California
 COLS = ["venue_key", "venue_name", "sport", "city", "lat", "lon", "location_precision", "website", "surface_type", "setting", "offerings",
         "courts", "access", "rules", "confirmation", "confirmed_on", "evidence", "region"]
 # map name -> OpenStreetMap park name, used when the geocoder could only place a street
@@ -129,7 +130,7 @@ def main() -> None:
     with open(SEED, encoding="utf-8", newline="") as f:
         keep = [r for r in csv.DictReader(f) if not r["venue_key"].startswith("pt-")]
     with open(SEED, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=COLS, lineterminator="\r\n")
+        w = csv.DictWriter(f, fieldnames=mv.HEADER, lineterminator="\n", extrasaction="ignore")
         w.writeheader()
         w.writerows(keep + out)
     print("wrote", SEED)
