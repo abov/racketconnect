@@ -104,7 +104,7 @@ jobs:
           when=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/osm-pbf" --jq ".assets[] | select(.name == \"$code.osm.pbf\") | .updated_at" 2>/dev/null || true)
           if [ -n "$when" ] && gh release download osm-pbf -p "$code.osm.pbf" -D data/raw/pbf --clobber; then
             touch -d "$when" "data/raw/pbf/$code.osm.pbf"
-            echo "reused osm-pbf/$code.osm.pbf from $when"
+            echo "reused osm-pbf/$code.osm.pbf from $when"; echo "when=$when" >> "$GITHUB_OUTPUT"
           else
             rm -f "data/raw/pbf/$code.osm.pbf"; echo "no usable copy in the osm-pbf release"
           fi
@@ -130,10 +130,13 @@ jobs:
           [ -z "$incomplete" ] || echo "::warning::OSM extracts failed: $incomplete (not pushed; rerun with overture off)"
       # Upload a freshly downloaded PBF (newer than the copy reused above) so the next run skips Geofabrik; one file per region, replaced.
       - if: always() && steps.osm.outputs.pbf == '1'
+        env:
+          REUSED: ${{ steps.pbfrelease.outputs.when }}
         run: |
           code=$(echo "$REGION" | tr '[:upper:]' '[:lower:]'); f="data/raw/pbf/$code.osm.pbf"
           [ -f "$f" ] || exit 0
-          if [ "$(( $(date +%s) - $(stat -c %Y "$f") ))" -gt 3600 ]; then echo "reused copy, nothing to upload"; exit 0; fi
+          # Same mtime as the reused asset = not re-downloaded; re-uploading it would renew its date and it would never expire.
+          if [ -n "$REUSED" ] && [ "$(stat -c %Y "$f")" = "$(date -d "$REUSED" +%s)" ]; then echo "reused copy, nothing to upload"; exit 0; fi
           gh release view osm-pbf >/dev/null 2>&1 || gh release create osm-pbf --title "OSM PBF copies" \
             --notes "Geofabrik .osm.pbf per region, reused by add-region-raw for up to 14 days. Written by the workflow." --latest=false
           gh release upload osm-pbf "$f" --clobber || echo "::warning::PBF upload failed; the next run downloads from Geofabrik"
