@@ -622,6 +622,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 1830222b361676ca0a38ccb9038226b9,40.809165,-105.881771,Larimer County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 18455ff88c779d59706cbc70edb45655,44.967129,-123.101382,Polk County,county,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 1855463053babbaf70e5576bc1596307,39.412061,-94.901945,Weston,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+1855df7723d17d826569123557bd8b44,49.310321,-123.074258,North Vancouver,place,"Overture Maps divisions 2026-12-16.0 (CDLA-Permissive), simplified to ~100 m",2026-12-17
 185810be8441e4ad13713120f1cede0c,43.295599,-77.691067,Monroe County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 185857c7b77a073e748d74f560a7e0f1,20.583627,-100.377222,Santiago de Querétaro,place,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 1862583e6c43200558626e2f065ddf69,32.16961,-91.721838,Winnsboro,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -2906,6 +2907,7 @@ venue_id,lat,lon,place_name,place_kind,source,checked_on
 772c11beed16bbd90e7e1ea365c73e61,17.919888,-94.092922,Las Choapas,county,"Overture Maps divisions 2026-10-21.0 (CDLA-Permissive), simplified to ~100 m",2026-12-11
 772c49f18590c8be8a8d2129879d1528,42.5786,-75.432084,Chenango County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 7738e01fc12c74436cbb21031303246e,37.768284,-108.909052,Dove Creek,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
+774a3b07dc7413c913f52d1b7228454d,49.225243,-123.170228,Vancouver,place,"Overture Maps divisions 2026-12-16.0 (CDLA-Permissive), simplified to ~100 m",2026-12-17
 775239d27606b343aa55f6a570acaee2,42.871786,-109.86082,Pinedale,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 775a29c934533d98ea9433e45b243bb3,43.01892,-78.139551,Genesee County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 7768d48d68ba2d135e778e22db051d9b,36.813413,-89.836061,Stoddard County,county,US Census cartographic boundary files 2023 (1:500k),2026-12-16
@@ -5231,6 +5233,7 @@ dd9f46f09cfe0bf2f572fb2eacd6aec3,40.993249,-102.265834,Julesburg,place,US Census
 ddacf32dcd1b2888c5e7228987ba4c8e,40.852029,-72.510645,Hampton Bays,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 ddb6877432f21b60093deabd0051694d,30.931504,-90.52117,Kentwood,place,US Census cartographic boundary files 2023 (1:500k),2026-12-16
 ddc53caab9fcf3d864450cc34c6b2714,48.300675,-116.554906,Sandpoint,place,US Census cartographic boundary files 2023 (1:500k),2026-12-11
+ddd0f3ec024c07c670ec6bc4598d8788,49.22367,-123.169302,Vancouver,place,"Overture Maps divisions 2026-12-16.0 (CDLA-Permissive), simplified to ~100 m",2026-12-17
 ddd28954581687a102b2ab04ddce401a,49.459251,-123.240499,Lions Bay,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
 ddd4a6225d2849ac3bf4340185076098,44.833891,-122.9974,Marion County,county,US Census cartographic boundary files 2023 (1:500k),2026-11-02
 dde9548f17e310be96a386ed43bacc5f,49.311255,-123.037665,District of North Vancouver,place,"Overture Maps divisions 2026-11-18.0 (CDLA-Permissive), simplified to ~100 m",2026-12-15
