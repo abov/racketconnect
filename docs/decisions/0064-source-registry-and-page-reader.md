@@ -14,7 +14,8 @@ Only OSM and Overture are scripted. City rec pages, booking-platform club pages 
 
 ## Progress
 - Step 1 (2026-12-17): `ingestion/build_source_registry.py` writes `docs/source_registry.csv`, a generated inventory (1,803 hosts, 7,259 seed citations; playtomic.com 1,012, seattle.gov 205). Kinds outside `event_sources.csv` are inferred from the host. Not in CI (a check would make every seed PR touch the file); rerun at each sync.
-- Next: add cadence/yield columns and feed `check_page_changes.py` from the registry, highest-fact hosts first.
+- Step 2 (2026-12-17): `yield_90d`, `last_yielded`, `cadence_days` (7 event sources, 14/30/60/90/180 by facts and yield, blank for social links and rejected/blocked) and `next_check`; 311 hosts due on 2026-12-17.
+- Next: feed `check_page_changes.py` from the registry, due hosts first, most facts first.
 
 ## Consequences
 Rechecks become a scheduled job, not sessions. Needs a spend cap decision and a precision gate per kind. Robots.txt and rate limits honoured per domain via `ingestion/useragent.py`.

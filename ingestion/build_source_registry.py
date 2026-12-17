@@ -12,6 +12,11 @@ kind and status win). One row per host (www. dropped). No network, no model.
   kind: from event_sources.csv, else inferred from the host (city_rec, school, platform, social_link, federation, other);
         kind_basis says which ("event_sources" or "inferred").
   facts: seed rows citing the host; seeds: which seeds; last_verified: newest verified_on / confirmed_on / reported_on among them.
+  yield_90d: seed rows citing the host whose date falls in the 90 days before the registry's newest date (anchored on the data, not
+        today, so the file only changes when seeds do); a source that keeps producing or confirming facts scores high.
+  last_yielded: event_sources.csv's last_yielded, else the newest dated citing row.
+  cadence_days: how often a recheck should look at the host (cadence()); blank = never fetched (social links: link-outs only, ADR 0009;
+        rejected sources). next_check: last_verified + cadence_days (blank when never checked: due now).
 """
 from __future__ import annotations
 
@@ -20,6 +25,7 @@ import csv
 import io
 import re
 import sys
+from datetime import date as Date, timedelta
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -28,7 +34,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SEEDS = ROOT / "transform" / "seeds"
 EVENT_SOURCES = ROOT / "docs" / "event_sources.csv"
 OUT = ROOT / "docs" / "source_registry.csv"
-FIELDS = ["host", "kind", "kind_basis", "status", "facts", "seeds", "last_verified", "example_url"]
+FIELDS = ["host", "kind", "kind_basis", "status", "facts", "seeds", "last_verified", "yield_90d", "last_yielded", "cadence_days", "next_check", "example_url"]
 URL_RE = re.compile(r"https?://[^\s,;\"')\]]+")
 DATE_COLS = ("verified_on", "confirmed_on", "reported_on", "noted_on", "last_report_on")
 SKIP_SEEDS = {"all_racquet.csv", "search_interest.csv"}  # sport sheet and Trends exports: not venue/event facts
@@ -55,6 +61,32 @@ def infer_kind(host: str) -> str:
     return "other"
 
 
+YIELD_WINDOW = 90
+EVENT_KINDS = ("organizer", "aggregator", "ticketing", "event_site", "tournament_site", "governing_body", "federation", "tourism_calendar")
+
+
+def cadence(kind: str, status: str, facts: int, yield_90d: int) -> str:
+    """Days between rechecks: value (facts hanging on the host) and recent yield shorten it; dead ends lengthen it."""
+    if kind in ("social", "social_link") or status in ("rejected", "blocked"):
+        return ""
+    if kind in EVENT_KINDS and status in ("active", "candidate"):
+        return "7"            # the weekly event-source watch
+    if facts >= 50 or yield_90d >= 10:
+        return "14"
+    if facts >= 10 or yield_90d >= 3:
+        return "30"
+    if facts >= 1 and yield_90d >= 1:
+        return "60"
+    return "90" if facts else "180"
+
+
+def plus_days(day: str, n: str) -> str:
+    try:
+        return (Date.fromisoformat(day) + timedelta(days=int(n))).isoformat() if day and n else ""
+    except ValueError:
+        return ""
+
+
 def norm_host(url: str) -> str:
     try:
         h = (urlsplit(url).hostname or "").lower()
@@ -64,7 +96,7 @@ def norm_host(url: str) -> str:
 
 
 def build(root: Path = ROOT) -> str:
-    facts, seeds, last, example = defaultdict(int), defaultdict(set), {}, {}
+    facts, seeds, last, example, dated = defaultdict(int), defaultdict(set), {}, {}, defaultdict(list)
     for path in sorted((root / "transform" / "seeds").glob("*.csv")):
         if path.name in SKIP_SEEDS:
             continue
@@ -81,6 +113,8 @@ def build(root: Path = ROOT) -> str:
                     facts[h] += 1
                     seeds[h].add(path.stem)
                     example.setdefault(h, u)
+                    if date:
+                        dated[h].append(date[:10])
                     if date > last.get(h, ""):
                         last[h] = date
     listed = {}
@@ -92,14 +126,24 @@ def build(root: Path = ROOT) -> str:
                 facts.setdefault(h, 0)
                 if r.get("last_checked", "") > last.get(h, ""):
                     last[h] = r["last_checked"]
+    anchor = max((d for ds in dated.values() for d in ds), default="")
+    try:
+        cutoff = (Date.fromisoformat(anchor) - timedelta(days=YIELD_WINDOW)).isoformat()
+    except ValueError:
+        cutoff = "9999"
     buf = io.StringIO()
     w = csv.DictWriter(buf, fieldnames=FIELDS, lineterminator="\n")
     w.writeheader()
     for h in sorted(facts, key=lambda h: (-facts[h], h)):
         ev = listed.get(h)
-        w.writerow({"host": h, "kind": ev["kind"] if ev else infer_kind(h), "kind_basis": "event_sources" if ev else "inferred",
-                    "status": ev["status"] if ev else "in_use", "facts": facts[h], "seeds": " ".join(sorted(seeds[h])),
-                    "last_verified": last.get(h, ""), "example_url": example.get(h, "")})
+        kind, status = (ev["kind"], ev["status"]) if ev else (infer_kind(h), "in_use")
+        y = sum(d > cutoff for d in dated[h])
+        cad = cadence(kind, status, facts[h], y)
+        lv = last.get(h, "")[:10]
+        w.writerow({"host": h, "kind": kind, "kind_basis": "event_sources" if ev else "inferred", "status": status,
+                    "facts": facts[h], "seeds": " ".join(sorted(seeds[h])), "last_verified": lv, "yield_90d": y,
+                    "last_yielded": (ev.get("last_yielded") if ev else "") or (max(dated[h]) if dated[h] else ""),
+                    "cadence_days": cad, "next_check": plus_days(lv, cad), "example_url": example.get(h, "")})
     return buf.getvalue()
 
 

@@ -24,4 +24,8 @@ assert rows["playtomic.com"]["kind"] == "platform" and rows["playtomic.com"]["ki
 assert rows["example.org"]["last_verified"] == "2026-11-01"
 assert rows["usta.com"]["kind_basis"] == "event_sources" and rows["usta.com"]["facts"] == "0" and rows["usta.com"]["last_verified"] == "2026-12-10"
 assert b.infer_kind("instagram.com") == "social_link" and b.infer_kind("cs.ucla.edu") == "school"
+assert rows["seattle.gov"]["yield_90d"] == "1" and rows["example.org"]["yield_90d"] == "1"     # both within 90 days of 2026-12-01
+assert rows["seattle.gov"]["cadence_days"] == "60" and rows["seattle.gov"]["next_check"] == "2027-01-30"
+assert rows["usta.com"]["cadence_days"] == "7" and rows["usta.com"]["next_check"] == "2026-12-17"
+assert b.cadence("social_link", "in_use", 99, 99) == "" and b.cadence("other", "in_use", 0, 0) == "180" and b.cadence("other", "in_use", 60, 0) == "14"
 print("test_build_source_registry: ok")
