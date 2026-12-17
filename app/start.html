@@ -143,6 +143,35 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
   .srow .racts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
   .srow .racts a, .srow .racts button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--accent); background: var(--panel); color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; }
   .srow .none { font-size: 13px; color: var(--muted); }
+  /* phones: same screens, less vertical space */
+  @media (max-width: 600px) {
+    header { min-height: 44px; padding: 0 12px; }
+    .back, .brand, .skip { min-height: 40px; }
+    main { padding: 0 12px 4px; }
+    h1 { font-size: 21px; }
+    .sub { margin-top: 2px; font-size: 13px; }
+    .acts { gap: 8px; margin-top: 6px; }
+    .act { padding: 8px 10px; min-height: 80px; gap: 1px; }
+    .act svg { width: 20px; height: 20px; }
+    .act b { font-size: 15px; }
+    .act small { font-size: 12px; line-height: 1.25; }
+    .panels { gap: 8px; margin-top: 8px; }
+    .panel button { min-height: 36px; }
+    .pnote { font-size: 12px; margin-top: 2px; }
+    .q { margin-top: 10px; font-size: 13px; }
+    .chips { gap: 6px; margin-top: 6px; }
+    .chip { min-height: 38px; padding: 0 12px; font-size: 13px; }
+    .chip[aria-pressed=true] { padding: 0 11px; }
+    .note { font-size: 12px; margin-top: 4px; }
+    .quiet { min-height: 38px; font-size: 14px; }
+    details.fold > summary { min-height: 36px; font-size: 13px; }
+    .link { min-height: 36px; }
+    .dist { gap: 6px; margin-top: 6px; }
+    .sportlist { margin-top: 8px; }
+    .srow { padding: 8px 4px; }
+    footer { padding: 6px 12px calc(6px + env(safe-area-inset-bottom)); }
+    .btn { min-height: 44px; font-size: 15px; }
+  }
 </style>
 </head>
 <body>
