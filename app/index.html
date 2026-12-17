@@ -835,6 +835,7 @@ let DATA, sports, venues, events = [], socials = [], socialPins = [], platforms 
 const state = {mode: "play", sport: -1, multi: new Set(), tier: new Set(), text: "", on: new Set(), today: false, now: false, at: false, dayKnown: false, offers: new Set(), solo: false, soloPub: false, mi: 0};   // mi: "within N miles" of the searched place or the Near me position (0 = any distance; a #mi= link, e.g. from the start-up questions, ADR 0045)   // solo = the hitting-alone filter: hitting-wall venues and court venues with walls on site, every wall type together   // tier: empty = all; else any of 1-3 = inferred competitive tier (sports[].t)
 const $ = id => document.getElementById(id);
 let sharedVenue = "";   // map id from a #venue= link, opened once the map is ready
+let areaPick = "";   // #area=<US|CA|MX|GL|IS> (a country) or <US|CA>-<code> (a state or province, e.g. US-TX, CA-BC), from the start page's drop-down: zooms like the search box's place picks
 let userPos = null, askNear = false;   // {lat, lng} after a successful "Near me"
 // Picking a country or state from the search box only zooms the map (it never filters pins); the page still opens on HOME_BOUNDS. Rough state boxes, [west, south], [east, north].
 const STATE_NAMES = {AZ: "Arizona", NM: "New Mexico", CA: "California", HI: "Hawaii", NV: "Nevada", OR: "Oregon", TX: "Texas", WA: "Washington", ID: "Idaho", UT: "Utah", CO: "Colorado",
@@ -1440,6 +1441,7 @@ function initMap() {
     mapReady = true;
     applyMode(state.mode === "trips");   // a shared #mode=trips link frames its pins; the other modes open on the home view
     if (state.text) runSearch(true);   // a shared #q= link zooms to its result
+    applyArea();
     const id = state.mode === "play" ? sharedVenue : "";
     sharedVenue = "";
     if (id) loadDetails().then(() => { const shared = venues.find(v => v.i === id); if (shared) showVenue(shared, true); }, () => {});   // ids come with the details; an unknown id (venue removed since) is ignored
@@ -1825,9 +1827,14 @@ function initPlace(mx, ca, gl, is) {
     ...Object.entries(STATE_NAMES).filter(([k]) => have.has(k) || STAGE1.has(k)).sort((x, y) => x[1].localeCompare(y[1])).map(([k, n]) => ({code: k, name: n, what: "State"}))];
   placeGo = (code, isState) => {   // "CA" is both Canada and California, so the kind is passed in
     trackD("place-pick", code);
-    if (isState) { if (mapReady) { popup.remove(); map.fitBounds(STATE_BOUNDS[code], {padding: 20, duration: 600}); } }
+    if (isState) { if (STATE_BOUNDS[code]) { if (mapReady) { popup.remove(); map.fitBounds(STATE_BOUNDS[code], {padding: 20, duration: 600}); } } else fitTo(pts(venues.filter(v => v.r === code)), 8); }   // no hand-drawn box (the newer states, the provinces): frame its pins
     else if (code === "MX") fitTo(pts(mx), 8); else if (code === "GL") fitTo(pts(gl), 6); else if (code === "IS") fitTo(pts(is), 6); else if (code === "CA") fitTo(pts(ca), 4); else zoomTo(US_BOUNDS);   // "United States" frames every state we cover
   };
+}
+function applyArea() {   // once, when both the map and the place list are ready (whichever comes second runs it)
+  if (!areaPick || !mapReady || !placeGo) return;
+  const [c, r] = areaPick.split("-"); areaPick = "";
+  placeGo(r || c, !!r);
 }
 async function zipPoint(q) {
   const n = +q;
@@ -2199,6 +2206,7 @@ function readHash() {
   state.mi = [5, 10, 25, 50].includes(+p.get("mi")) ? +p.get("mi") : 0;
   askNear = p.get("near") === "1";   // #near=1 runs Near me once the page is up (a link only; a restored last visit never asks for the location by itself)
   sharedVenue = p.get("venue") || "";   // a "Share this place" link
+  areaPick = /^(US|CA|MX|GL|IS)(-[A-Z]{2})?$/.test(p.get("area") || "") ? p.get("area") : "";   // a link only, never written back
   if (p.get("access") === "members") state.on.add("members");  // old links
 }
 // Surface chips only make sense for tennis and for "All racket sports" (owner 2026-10-21); regular tennis is never played on sand.
@@ -2905,7 +2913,7 @@ function initCoverage() {
   const is = DATA.venues.filter(v => v.r === "IS");   // Icelandic pins add the Iceland country pick (ADR 0055)
   const gl = DATA.venues.filter(v => v.r === "GL");   // Greenland pins add the Greenland country pick (ADR 0054)
   hasMx = mx.length > 0; hasCa = ca.length > 0; hasGl = gl.length > 0; hasIs = is.length > 0;
-  initPlace(mx, ca, gl, is);
+  initPlace(mx, ca, gl, is); applyArea();
   $("aboutClub").href = REPORT_FORM;
   $("aboutEvent").href = REPORT_FORM;
   $("openAbout").addEventListener("click", () => $("about").showModal());

@@ -89,6 +89,8 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
   .locbtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
   label.q { display: block; margin-top: 0; }
   .field { display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); margin-top: 8px; }
+  .areasel { display: block; width: 100%; min-height: 48px; margin-top: 8px; padding: 0 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--panel); border: 2px solid var(--line); border-radius: 12px; }
+  .areasel:focus-visible { outline: none; border-color: var(--accent); }
   .field:focus-within { border-color: var(--accent); }
   .field svg { width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2; flex: none; }
   .field input { font: inherit; font-size: 16px; border: none; outline: none; flex: 1; min-width: 0; min-height: 44px; background: transparent; color: var(--text); }
@@ -212,6 +214,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
         <div class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
           <input id="wq" type="search" autocomplete="off" enterkeyhint="search" aria-label="City, ZIP or venue name" aria-describedby="wqNote locNote" aria-controls="sugg" placeholder="or a city, ZIP or venue name"></div>
         <ul class="sugg" id="sugg" hidden></ul>
+        <select id="area" class="areasel" aria-label="Or pick a country or state" aria-describedby="wqNote"><option value="">or pick a country or state</option></select>
         <p class="note" id="locNote" aria-live="polite">Your location only centers the map. It is never stored or sent anywhere.</p>
         <p class="note" id="wqNote" aria-live="polite"></p>
         <p class="note miline" id="miLine" hidden><span id="miTxt"></span> · <button type="button" class="link" id="miChange" aria-controls="moreOpts">change</button></p>
@@ -286,9 +289,9 @@ const FROM = location.hash === "#first" ? "first-visit" : location.hash === "#ch
 const KINDS = Scope.JOIN_KINDS;
 const oldKinds = (Array.isArray(saved.kd) ? saved.kd : []).map(k => k in KINDS ? k : Object.keys(KINDS).find(g => typeof k === "string" && k.length === 1 && KINDS[g].offer.includes(k))).filter(Boolean);   // ADR 0051 saved offer letters
 const A = {sc: FROM === "change" && Scope.find(oldScope) ? Scope.find(oldScope).id : "",   // the saved pick comes back only for "Change my answers"; sport, place, day and distance always do
-  s: Array.isArray(saved.s) ? saved.s.filter(x => typeof x === "string") : [], loc: false, q: typeof saved.q === "string" ? saved.q : "", mi: Scope.MI_STEPS.includes(saved.mi) ? saved.mi : 0, ms: Scope.MI_STEPS.includes(saved.mi) || (saved.mi === 0 && saved.ms === true), d: savedDay(saved.d),   // ms: the visitor chose a distance, "Any" included; an older saved `mi: 0` without it counts as not chosen
+  s: Array.isArray(saved.s) ? saved.s.filter(x => typeof x === "string") : [], loc: false, q: typeof saved.q === "string" ? saved.q : "", ar: typeof saved.ar === "string" ? saved.ar : "", mi: Scope.MI_STEPS.includes(saved.mi) ? saved.mi : 0, ms: Scope.MI_STEPS.includes(saved.mi) || (saved.mi === 0 && saved.ms === true), d: savedDay(saved.d),   // ms: the visitor chose a distance, "Any" included; an older saved `mi: 0` without it counts as not chosen
   kd: new Set(oldKinds), st: ["indoor", "outdoor"].includes(saved.st) ? saved.st : "", sf: ["hard", "clay", "grass", "sand"].includes(saved.sf) ? saved.sf : "", lit: !!saved.lit, fr: !!saved.fr};
-const save = () => store.set({sc: A.sc, s: A.s, q: A.q, mi: A.mi, ms: A.ms, d: A.d, kd: [...A.kd], st: A.st, sf: A.sf, lit: A.lit, fr: A.fr});
+const save = () => store.set({sc: A.sc, s: A.s, q: A.q, ar: A.ar, mi: A.mi, ms: A.ms, d: A.d, kd: [...A.kd], st: A.st, sf: A.sf, lit: A.lit, fr: A.fr});
 let view = null;   // null | {k:"sports", only?} | {k:"closest", sport}: the sports list (or one sport of it) and "closest venue"
 let step = A.sc && A.sc !== "play" ? 2 : 1;   // 1 = the four goals, 2 = the goal's one screen
 let D = null, sports = [], venues = [], pos = null, centre = null, places = null, zips = null;   // pos: this tab only, never stored or sent
@@ -351,7 +354,7 @@ function linkParams() {
   if (dayOn()) p.set("date", DatePick.serialize(DatePick.dayOnly(A.d)));   // days only
   if (has("where")) {
     if (miNow() && radius()) p.set("mi", miNow());   // distance limits every path (ADR 0046)
-    if (A.loc) p.set("near", "1"); else if (A.q) p.set("q", A.q);
+    if (A.loc) p.set("near", "1"); else if (A.ar) p.set("area", A.ar); else if (A.q) p.set("q", A.q);   // a country or state only zooms the map
   }
   if (has("setting") && A.st) on.push(A.st);
   if (has("surface") && A.sf && surfOk()) on.push(A.sf);
@@ -442,7 +445,7 @@ function zeroLink(z) {
   if (z.k === "wide") return href(Scope.zeroParams(linkParams(), {mi: z.mi}));
   if (z.k === "all" || scopeNow() === "set.players") return href(Scope.zeroParams(linkParams(), {}));   // the place stays, so the map still centres there; partner apps are not tied to a place, so that pick keeps its keys even with no group anywhere
   const p = new URLSearchParams(["watch", "trips"].includes(mode()) ? {mode: mode()} : {});   // nothing matches: the map without the dead filters
-  if (has("where")) { if (A.loc) p.set("near", "1"); else if (A.q) p.set("q", A.q); }
+  if (has("where")) { if (A.loc) p.set("near", "1"); else if (A.ar) p.set("area", A.ar); else if (A.q) p.set("q", A.q); }
   return href(p);
 }
 
@@ -483,7 +486,7 @@ function showText(c, z) {
   if (sc === "join") return N ? "Show " + N + sp + (one ? "place" : "places") + " to join in" : "Show " + sp + "things to join";
   return "Show " + (node.short || node.label.toLowerCase()) + (N ? " (" + N + (one ? "place" : "places") + ")" : "");
 }
-const where = () => A.loc ? "near you" : A.q ? (centre && centre.label) || A.q : "";
+const where = () => A.loc ? "near you" : A.ar ? areaName(A.ar) : A.q ? (centre && centre.label) || A.q : "";
 
 
 // ---------- screen 1: the two small panels ----------
@@ -576,7 +579,7 @@ $("useLoc").addEventListener("click", () => {
   if (!navigator.geolocation) { $("locNote").textContent = "This browser cannot share a location. Type a city or ZIP instead."; return; }
   $("locTxt").textContent = "Finding you…";
   navigator.geolocation.getCurrentPosition(p => {
-    pos = {lat: p.coords.latitude, lng: p.coords.longitude}; A.loc = true; A.q = ""; centre = null; $("wq").value = ""; hideSugg(); update();
+    pos = {lat: p.coords.latitude, lng: p.coords.longitude}; A.loc = true; A.q = ""; setArea(""); centre = null; $("wq").value = ""; hideSugg(); update();
   }, () => { $("locTxt").textContent = "Use my location"; $("locNote").textContent = "Location is off or blocked. Type a city, ZIP or venue name instead."; }, {timeout: 10000, maximumAge: 300000});
 });
 async function loadPlaces() {
@@ -588,6 +591,28 @@ async function loadZips() {
   return zips;
 }
 const fold = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+// The drop-down of covered countries and regions (ADR 0058 note 2026-12-17). It only zooms the map, like the map's own place picks (no filtering, no distance limit); built from the regions the data holds, so a new region appears by itself.
+const US_STATES = {AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", HI: "Hawaii", ID: "Idaho", IA: "Iowa", KS: "Kansas", LA: "Louisiana", MA: "Massachusetts", MN: "Minnesota", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NM: "New Mexico", NY: "New York", ND: "North Dakota", OK: "Oklahoma", OR: "Oregon", SD: "South Dakota", TX: "Texas", UT: "Utah", WA: "Washington", WY: "Wyoming"};
+const PROVINCES = {BC: "British Columbia", ON: "Ontario", QC: "Quebec"};
+const COUNTRIES = {MX: "Mexico", IS: "Iceland", GL: "Greenland"};
+const areaName = v => v === "US" ? "the United States" : v === "CA" ? "Canada" : COUNTRIES[v] || US_STATES[v.slice(3)] || PROVINCES[v.slice(3)] || "";
+function buildArea() {
+  const have = new Set(venues.map(v => v.r)), sel = $("area"), grp = (label, list) => { if (!list.length) return; const g = document.createElement("optgroup"); g.label = label; g.append(...list); sel.append(g); };
+  const opt = (value, text) => { const o = document.createElement("option"); o.value = value; o.textContent = text; return o; };
+  const provs = Object.keys(PROVINCES).filter(k => have.has(k)), states = Object.keys(US_STATES).filter(k => have.has(k)), ctry = Object.keys(COUNTRIES).filter(k => have.has(k));
+  sel.replaceChildren(sel.options[0] || opt("", "or pick a country or state"));
+  grp("Countries", [...(states.length ? [opt("US", "United States")] : []), ...(provs.length ? [opt("CA", "Canada")] : []), ...ctry.map(k => opt(k, COUNTRIES[k]))]);
+  grp("US states", states.map(k => opt("US-" + k, US_STATES[k])));
+  grp("Canadian provinces", provs.map(k => opt("CA-" + k, PROVINCES[k])));
+  if (!areaName(A.ar) || ![...sel.options].some(o => o.value === A.ar)) A.ar = "";
+  sel.value = A.ar;
+}
+function setArea(v) { A.ar = v; $("area").value = v; }
+$("area").addEventListener("change", () => {
+  const v = $("area").value;
+  if (!v) { A.ar = ""; update(); return; }
+  A.ar = v; A.q = ""; A.loc = false; pos = null; centre = null; $("wq").value = ""; hideSugg(); update();
+});
 const venuesNear = p => { let n = 0; for (const v of venues) if (Math.abs(v.y - p[2]) < 0.06 && Math.abs(v.x - p[3]) < 0.06) n++; return n; };
 const byVenues = list => list.map(p => [venuesNear(p), p]).sort((a, b) => b[0] - a[0]).map(a => a[1]);   // same name in several states (Toronto IA, KS, ON, SD): the one with pins around it first; ties keep the name order
 let suggRun = 0;
@@ -616,7 +641,7 @@ async function suggest() {
   ul.replaceChildren(...out.map(s => {
     const li = document.createElement("li"), b = document.createElement("button"), k = document.createElement("small");
     b.type = "button"; b.append(s.label); k.textContent = s.kind; b.append(k);
-    b.addEventListener("click", () => { A.q = s.q; A.loc = false; pos = null; centre = {lat: s.c.lat, lng: s.c.lng, label: s.label, kind: s.kind}; $("wq").value = s.label; hideSugg(); update(); $("wq").focus(); });
+    b.addEventListener("click", () => { A.q = s.q; setArea(""); A.loc = false; pos = null; centre = {lat: s.c.lat, lng: s.c.lng, label: s.label, kind: s.kind}; $("wq").value = s.label; hideSugg(); update(); $("wq").focus(); });
     li.append(b); return li;
   }));
   ul.hidden = !out.length;
@@ -630,7 +655,7 @@ function matchTyped() {   // a typed (or saved) ZIP or city gets its centre back
   });
 }
 $("wq").addEventListener("input", () => {
-  A.q = $("wq").value.trim(); centre = null; if (A.q) { A.loc = false; pos = null; }
+  A.q = $("wq").value.trim(); centre = null; if (A.q) { A.loc = false; pos = null; setArea(""); }
   matchTyped(); suggest(); update();
 });
 $("wq").addEventListener("keydown", e => { if (e.key === "Escape") hideSugg(); if (e.key === "ArrowDown" && !$("sugg").hidden && $("sugg").querySelector("button")) { e.preventDefault(); $("sugg").querySelector("button").focus(); } });
@@ -681,7 +706,7 @@ $("askF").addEventListener("submit", async e => {
   const place = sport ? await typedPlace(t) : null;
   if (place) {
     trackD("start-typed", "closest");
-    A.q = place.q; A.loc = false; pos = null; centre = place.c; $("wq").value = place.q;
+    A.q = place.q; setArea(""); A.loc = false; pos = null; centre = place.c; $("wq").value = place.q;
     if (centre) openClosest(sport);
     else { openView({k: "closest", sport}); say("We couldn't find " + place.q + ". Pick a city or ZIP from the list, or use your location."); }
     return;
@@ -813,7 +838,7 @@ function loadDetails() {   // ids, addresses, links: only when the map.json core
 }
 async function openClosest(name) {   // no place yet: ask for one; else open the map on the nearest venue, or say there is none
   const c = placeCentre();
-  if (!c) { if (!view || view.k !== "closest") openView({k: "closest", sport: name}); else say(A.q ? "Pick a city or ZIP from the list, or use your location, so we can measure the distance." : "Add a place first: use your location, or type a city or ZIP."); return; }
+  if (!c) { if (!view || view.k !== "closest") openView({k: "closest", sport: name}); else say(A.q || A.ar ? "Pick a city or ZIP from the list, or use your location, so we can measure the distance." : "Add a place first: use your location, or type a city or ZIP."); return; }
   const v = nearestVenue(name, c);
   if (!v) { if (!view || view.k !== "closest") openView({k: "closest", sport: name}); say("No venue listed yet for " + name + "."); return; }
   if (!v.i) await loadDetails();   // map.json has no ids: they come with details.json, as on the map
@@ -844,7 +869,7 @@ function renderSports2() {   // every sport of the map data (or the one tapped u
 
 // Data: map.json + pins.json on the live site (or locally after make app-data), else the full venues.json, as on the map.
 Promise.all([window.CC_CORE, window.CC_PINS]).then(([core, pins]) => core && core.vc && (core.vc.dy || pins) ? VenueData.decodeCore(core, pins) : fetch("data/venues.json", {cache: "no-cache"}).then(r => r.json()))
-  .then(d => { D = d; sports = d.sports || []; venues = d.venues || []; linkLeagues(); renderPanels(); draw(); update(); })
+  .then(d => { D = d; sports = d.sports || []; venues = d.venues || []; buildArea(); linkLeagues(); renderPanels(); draw(); update(); })
   .catch(() => {});
 $("wq").value = A.q; if (A.q) matchTyped();
 renderPanels(); renderSports(); update();
