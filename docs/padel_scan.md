@@ -37,7 +37,7 @@ Rules: public pages only (ADR 0007); read each site's terms before copying anyth
 ## Done when
 - Every Padel pin has a club page, a confirmed override, or is labelled inferred; no pop tennis court is shown as Padel (and the reverse).
 - The padel count by metro is compared with the three reference sites and the gaps are either added or listed with a reason.
-- A test fails when a Padel row has no supporting signal (`assert_padel_has_supporting_signal.sql`, #211). Pop Tennis has its own (`assert_pop_tennis_has_supporting_signal.sql`: rungs 1-2 and 5-6 of `mart_sport_evidence`, a loose OSM tag only while flagged needs_review, never a high-confidence OSM tag or a derived row).
+- A test warns (since 2026-12-17; it failed the build before, #211) when a Padel row has no supporting signal (`assert_padel_has_supporting_signal.sql`), for every region. Pop Tennis has its own (`assert_pop_tennis_has_supporting_signal.sql`: rungs 1-2 and 5-6 of `mart_sport_evidence`, a loose OSM tag only while flagged needs_review, never a high-confidence OSM tag or a derived row).
 ## Mexico border pilot (ADR 0034)
 Padel is the one sport hand-checked in Mexico so far: Tijuana clubs came in on 2026-11-05 (PR 565), and 24 more clubs came in from their public Playtomic pages (PRs 573, 577). Leads for Mexicali, Hermosillo, Ensenada, San Luis Río Colorado and the rest of Tijuana are in `venue_leads.csv` (`mx-padel-*`); directories such as padelbrowser.com are leads only. Searched and empty for the pilot on 2026-11-05: pop tennis / paddle tennis, beach tennis (a Rosarito tennis centre has hard-court pickleball, Estero Beach in Ensenada is beach volleyball, no sand tennis court found) and squash (no club in Tijuana, Mexicali, Hermosillo or Ensenada; Overture lists squash places elsewhere in Mexico).
 2026-11-05 (verified-only pass): added Padelux Sport Center (Mexicali, 3), Sport Zone Club (Ensenada, 3) and Pacifico Padel Club Rosarito (padel and pickleball, court counts not stated), plus pickleball on Pacifico Ensenada's page and tennis at Casino de Mexicali. Not added, no page of their own found: Yabana Gym & Pádel, UNIO, Padel Center Mexicali, San Pedro Residencial 1 and 2, Ipadel Mexicali (page lists no courts), Río Sonora and DUO Padel Park Centro (Playtomic pages 404), Punto Pádel Nogales (one court, PadelDir listing only). Recheck: Playtomic Mexicali/Hermosillo listings and Nogales next cycle.
@@ -87,7 +87,7 @@ Added as pins from the club's own or Playtomic page (Playtomic club pages carry 
 
 ## British Columbia (summary, 2026-12-07)
 - Padel pins come from the research passes (logs in `public_facility_scan.md`: pass 1 Vancouver, Okanagan, Victoria). Weekly nights found for Lake Country Padel only.
-- **Open:** owner ruling on the padel guard (BC is exempt from `assert_padel_has_supporting_signal`, like Mexico).
+- Padel guard: ruled 2026-12-17, a warning for every region (see the Padel guard ruling section).
 
 ## Greenland (2026-12-15, ADR 0054)
 No padel court, club or federation found for Greenland (GIF's federation list has none; searches in English and Danish). Nothing pinned.
@@ -169,3 +169,7 @@ Follows the New Orleans/Baton Rouge pass (#1725). Searches (5, standard): LSU sq
 
 ## Nebraska (2026-12-17, stage 2: other sports and coming soon)
 Padel: Coronado Padel Club (2920 Wolworth Ave, Omaha) appears only in a business directory; The Tennis Club and Soccer Center (4718 N 120th St) is listed by padeldir.com with one tennis court and no padel; both are leads. Pop tennis, beach tennis, squash and badminton: no Nebraska court or club found. Racquetball: 2023 directory list only (lead). Coming soon: Lincoln's 2022 racket-court master plan lists undated projects, no construction date on any page read.
+
+## Padel guard ruling (owner 2026-12-17)
+- `assert_padel_has_supporting_signal` is a warning for every region (one rule for every region, ADR 0034); the MX exemption is gone because nothing is exempt. Unconfirmed Padel pins show labelled inferred. Trigger: the export-venues run on 2026-12-17 failed on 55 Florida padel rows (OSM tag or name word only) once Florida's raw data was in the release; PR CI uses fixtures, so main stayed green.
+- The warning count is the to-do list for confirming or rejecting padel pins; a confirm or reject still lives in `manual_venues` / `place_sport_overrides`.
