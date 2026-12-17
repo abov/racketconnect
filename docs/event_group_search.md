@@ -596,3 +596,6 @@ Searched: usta.com Kansas pages (404), usapickleball.org tournaments (empty), ks
 
 ## Nebraska (2026-12-17, stage 2)
 Searched usta.com Missouri Valley/Nebraska, pickleballtournaments.com, dailyracquetball.com. The 2026 Lincoln Challenger (Jul 12-19, Sid and Hazel Dillon Tennis Center) has no 2027 announcement; the Koch Family Tennis Center makeover (Omaha) finished in 2025; pickleball events found are 2026 and completed (Midwest Pickleball Club, Papillion). USTA 2027 adult leagues are league listings with registration closed, not events. Not read: pickleballlincoln.com and JCC schedules, mypickleballconnect (429), nebraskaracquetball.com (503), table tennis club pages (usatt club finder is script-only). Logged empty in `ci/parity_logged_empty.csv`.
+## Oklahoma (2026-12-17, stage 2 first pass)
+- Searched twice (tournaments, 2027): only past 2026 events found (OKC Open Nov 6-8 at Hidden Trails CC, Tulsa Pickleball Classic Sep 11-13, Arubah Sep 26). No 2027 date published; logged empty in `ci/parity_logged_empty.csv`. Social series and groups not searched.
+- Recheck next cycle (after 2027-01-15): Oklahoma Amateur Pickleball Championships 2027, OKC Open 2027, Chicken N Pickle OKC events.

@@ -373,3 +373,8 @@ Web searches (handball court, hitting wall, practice wall, tennis backboard) for
 - **Link-outs:** Pickleball Lincoln, Inc. schedule, JCC pickleball schedule. **Leads (8):** Ballard Park (6 dedicated courts, no coordinates found), Lincoln indoor rec centers, Omaha city community centers, UBT Sports Complex, Kroc Center, Life Time Omaha, Coronado Padel Club, racquetball clubs.
 - **Planned (not pinned):** Lincoln master plan (2022) lists undated conversions at Ballard, Eden, Air Park West, Mahoney, Irvingdale, Jensen Park (16 courts, conceptual) and Fleming Fields (6-8 courts); no construction date on any page.
 - **Open:** Omaha city pages and street addresses (reverse-geocode step), Nebraska OSM wall extract, 3 new backboards reach the map with the next export.
+## Oklahoma (2026-12-17, stage 2 first pass; no extract, `defer` true)
+- **Pinned (official page):** Woodson Gym, Oklahoma City (3403 S May Ave): indoor pickleball drop-in, $3, 18 and under free (okc.gov pickleball page). Link-out in `venue_actions`.
+- **Leads (`venue_leads`):** OKC Tennis Center padel (4 courts, June 2026, directory only; okctenniscenter.com shows no padel); Willa D. Johnson Rec Center leagues (court details missing); Bartlesville pickleball complex (headline only); park backboards in OKC and Norman (directory only).
+- **Not read yet:** Tulsa recdesk pickleball classes and the parks dashboard (Tulsa city pages give only totals: 32 new pickleball courts), OKC PerfectMind drop-in times, Norman, Edmond, Broken Arrow, Oklahoma City hotels/resorts, military, Pop and Beach Tennis (not searched).
+- **Logged empty:** upcoming watch events and social series (see `docs/event_group_search.md`); handball courts (none found).
