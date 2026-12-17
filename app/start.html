@@ -98,6 +98,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
   .sugg button { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 48px; padding: 0 14px; border: none; border-top: 1px solid var(--soft); background: none; text-align: left; font-size: 15px; }
   .sugg li:first-child button { border-top: none; }
   .sugg button:hover, .sugg button:focus-visible { background: var(--tint); }
+  .sugg .none { padding: 12px 14px; font-size: 14px; color: var(--muted); line-height: 1.4; }
   .sugg small { font-size: 13px; color: var(--muted); white-space: nowrap; }
   .dist { display: flex; gap: 8px; margin-top: 8px; }
   .dist .chip, .dist .chip[aria-pressed=true] { flex: 1; justify-content: center; padding: 0 4px; }
@@ -587,6 +588,8 @@ async function loadZips() {
   return zips;
 }
 const fold = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const venuesNear = p => { let n = 0; for (const v of venues) if (Math.abs(v.y - p[2]) < 0.06 && Math.abs(v.x - p[3]) < 0.06) n++; return n; };
+const byVenues = list => list.map(p => [venuesNear(p), p]).sort((a, b) => b[0] - a[0]).map(a => a[1]);   // same name in several states (Toronto IA, KS, ON, SD): the one with pins around it first; ties keep the name order
 let suggRun = 0;
 async function suggest() {
   const raw = $("wq").value.trim(), q = fold(raw), my = ++suggRun, out = [];
@@ -596,7 +599,7 @@ async function suggest() {
     for (const k of Object.keys(z).filter(k => k.startsWith(q)).slice(0, 5)) out.push({label: k, kind: "ZIP", q: k, c: {lat: z[k][0], lng: z[k][1]}});
   } else {
     const pl = await loadPlaces(); if (my !== suggRun) return;
-    for (const p of pl.filter(p => fold(p[0]).startsWith(q)).slice(0, 4)) out.push({label: p[0] + ", " + p[1], kind: "city", q: p[0], c: {lat: p[2], lng: p[3]}});
+    for (const p of byVenues(pl.filter(p => fold(p[0]).startsWith(q)).slice(0, 40)).slice(0, 4)) out.push({label: p[0] + ", " + p[1], kind: "city", q: p[0], c: {lat: p[2], lng: p[3]}});
     const seen = new Set();
     for (const v of venues) {
       if (out.length >= 7) break;
@@ -605,6 +608,11 @@ async function suggest() {
     }
   }
   const ul = $("sugg");
+  if (!out.length) {   // nothing found: say so and what is covered, instead of an empty box
+    const li = document.createElement("li"); li.className = "none";
+    li.textContent = "No city, ZIP or venue called \u201c" + raw + "\u201d is on the map yet. Search by city, ZIP or venue name; a country or state alone is not a place. Covered: the western US, Texas, Louisiana, New York, Massachusetts, British Columbia, Quebec, Ontario (Toronto, just started), Iceland, Greenland and Mexico's border cities.";
+    ul.replaceChildren(li); ul.hidden = false; return;
+  }
   ul.replaceChildren(...out.map(s => {
     const li = document.createElement("li"), b = document.createElement("button"), k = document.createElement("small");
     b.type = "button"; b.append(s.label); k.textContent = s.kind; b.append(k);
@@ -617,7 +625,7 @@ function hideSugg() { $("sugg").hidden = true; $("sugg").replaceChildren(); }
 function matchTyped() {   // a typed (or saved) ZIP or city gets its centre back, so the distance limit and the count can use it
   if (/^\d{5}$/.test(A.q)) loadZips().then(z => { if (z[A.q] && $("wq").value.trim() === A.q) { centre = {lat: z[A.q][0], lng: z[A.q][1], label: "ZIP " + A.q, kind: "ZIP"}; update(); } });
   else if (A.q.length >= 2) loadPlaces().then(pl => {   // a typed city name, as the map reads it: the first exact Census place name
-    const t = $("wq").value.trim(), hit = pl.find(p => fold(p[0]) === fold(t));
+    const t = $("wq").value.trim(), hit = byVenues(pl.filter(p => fold(p[0]) === fold(t)))[0];
     if (hit && t === A.q && !centre) { centre = {lat: hit[2], lng: hit[3], label: hit[0] + ", " + hit[1], kind: "city"}; update(); }
   });
 }
@@ -625,7 +633,7 @@ $("wq").addEventListener("input", () => {
   A.q = $("wq").value.trim(); centre = null; if (A.q) { A.loc = false; pos = null; }
   matchTyped(); suggest(); update();
 });
-$("wq").addEventListener("keydown", e => { if (e.key === "Escape") hideSugg(); if (e.key === "ArrowDown" && !$("sugg").hidden) { e.preventDefault(); $("sugg").querySelector("button").focus(); } });
+$("wq").addEventListener("keydown", e => { if (e.key === "Escape") hideSugg(); if (e.key === "ArrowDown" && !$("sugg").hidden && $("sugg").querySelector("button")) { e.preventDefault(); $("sugg").querySelector("button").focus(); } });
 $("sugg").addEventListener("keydown", e => {
   const bs = [...$("sugg").querySelectorAll("button")], i = bs.indexOf(document.activeElement);
   if (e.key === "ArrowDown" && i < bs.length - 1) { e.preventDefault(); bs[i + 1].focus(); }

@@ -9,6 +9,7 @@ The Gazetteer names carry a legal suffix ("Truckee town", "Fresno city", "Alpine
 Mexico (ADR 0034): `python ingestion/build_places_lookup.py --mx` (offline) replaces the MX rows with the border-pilot cities below, each a city-centre point that must fall inside the Overture
 municipio or locality of the same name in census_boundaries_mx.csv in the shared raw folder (a municipio's own centroid is far from its city: Tijuana's is 20 km south). A plain run keeps the MX rows.
 British Columbia (ADR 0042): `--ca` (offline) replaces the BC rows with the Overture localities of census_boundaries_ca.csv (`extract_overture_boundaries.py --country CA`); a plain run keeps them.
+Ontario and Quebec from Overture (ADR 0060, 0057): `--ca-divisions` (needs network, ~1 min, same S3 access as the places extract) replaces the ON and QC rows with the Overture `locality` divisions of each province (Toronto, Montreal, Ottawa ...); `--ca` still replaces QC from census_boundaries_ca.csv.
 Output: app/data/places.json, a JSON list sorted by name (about 70 KB), lazy-loaded by app/index.html only when a typed city matches no venue. Needs network access; run it rarely (the Gazetteer changes once a year).
 """
 from __future__ import annotations
@@ -72,6 +73,24 @@ def is_places() -> list:
     return out
 
 
+def ca_division_places(prov: str) -> list:
+    """Canada from Overture divisions: every `locality` of one province as [name, prov, lat, lon] (the division's own point; the most populous wins a shared name)."""
+    from extract_overture_places import BUCKET, latest_release, overture_connection
+    con = overture_connection()
+    con.execute("install spatial; load spatial")
+    rows = con.execute(f"""select names.primary, round(st_y(geometry), 3), round(st_x(geometry), 3)
+        from read_parquet('s3://{BUCKET}/release/{latest_release()}/theme=divisions/type=division/*', hive_partitioning=1)
+        where country = 'CA' and region = ? and subtype = 'locality' and names.primary is not null order by population desc nulls last, 1""", [f"CA-{prov}"]).fetchall()
+    if not rows:
+        raise SystemExit(f"no {prov} localities in the Overture divisions")
+    seen, out = set(), []
+    for name, lat, lon in rows:
+        if name.lower() not in seen:
+            seen.add(name.lower())
+            out.append([name, prov, lat, lon])
+    return out
+
+
 def ca_places(prov: str) -> list:
     """Canada (BC ADR 0042, QC ADR 0057): every Overture locality of one province in census_boundaries_ca.csv as [name, prov, lat, lon], the point being inside the polygon (offline, spatial extension)."""
     import duckdb
@@ -115,6 +134,9 @@ def main() -> None:
     if "--is" in sys.argv:   # Iceland (ADR 0055): Overture localities; a plain run keeps these rows
         write([p for p in old if p[1] != "IS"] + is_places())
         return
+    if "--ca-divisions" in sys.argv:   # Ontario and Quebec (network, from the Overture divisions); a plain run keeps these rows
+        write([p for p in old if p[1] not in ("ON", "QC")] + ca_division_places("ON") + ca_division_places("QC"))
+        return
     if "--ca" in sys.argv:   # British Columbia and Quebec (offline, from the Overture localities); a plain run keeps these rows
         write([p for p in old if p[1] not in ("BC", "QC")] + ca_places("BC") + ca_places("QC"))
         return
@@ -135,7 +157,7 @@ def main() -> None:
         rank = (not row[ix["NAME"]].strip().endswith("CDP"), float(row[ix["ALAND"]] or 0))
         if key not in out or (key not in KEEP_FIRST and rank > out[key][0]):
             out[key] = (rank, [nm, row[ix["USPS"]], round(float(row[ix["INTPTLAT"]]), 3), round(float(row[ix["INTPTLONG"]]), 3)])
-    write([v[1] for v in out.values()] + [p for p in old if p[1] in ("MX", "BC", "QC", "IS")])
+    write([v[1] for v in out.values()] + [p for p in old if p[1] in ("MX", "BC", "QC", "ON", "IS")])
 
 
 if __name__ == "__main__":
