@@ -363,11 +363,15 @@ def check_outlines() -> int:
     fc = json.loads((Path(__file__).resolve().parent.parent / "app" / "data" / "state_outline.json").read_text(encoding="utf-8"))
     have = {f["properties"]["name"] for f in fc["features"]}
     code_to_name = {c: n.replace("_", " ").title() for n, c in overpass.STATE_AREAS.items()}
-    missing = [code_to_name[c] for c in overpass.REGIONS if code_to_name[c] not in have]
-    print(f"{'ok  ' if not missing else 'FAIL'} state_outline.json has a state line for every region in regions.json")
+    light = [c for c in overpass.REGIONS if overpass.REGIONS[c].get("light_outline")]   # config-only: the light line lives in us_ca_outline.json
+    missing = [code_to_name[c] for c in overpass.REGIONS if code_to_name[c] not in have and c not in light]
+    stray = sorted(code_to_name[c] for c in light if code_to_name[c] in have)
+    print(f"{'ok  ' if not missing and not stray else 'FAIL'} state_outline.json has a state line for every region in regions.json except the light-outline ones")
     if missing:
         print(f"  missing: {missing}; run python ingestion/add_state_outline.py (needs the cached data/raw/*_border.wkt) and commit app/data/state_outline.json")
-    return bool(missing)
+    if stray:
+        print(f"  light_outline, drop from state_outline.json: {stray}")
+    return bool(missing or stray)
 
 
 def check_us_ca_outline() -> int:
@@ -375,7 +379,7 @@ def check_us_ca_outline() -> int:
     hold exactly those 64 minus the covered ones, so a new region fails CI until `python ingestion/build_us_ca_outline.py` is rerun."""
     fc = json.loads((Path(__file__).resolve().parent.parent / "app" / "data" / "us_ca_outline.json").read_text(encoding="utf-8"))
     have = sorted(f["properties"]["code"] for f in fc["features"])
-    covered = {f"{cfg['country']}-{code}" for code, cfg in overpass.REGIONS.items() if cfg["country"] in ("US", "CA")}
+    covered = {f"{cfg['country']}-{code}" for code, cfg in overpass.REGIONS.items() if cfg["country"] in ("US", "CA") and not cfg.get("light_outline")}
     bad = sorted(c for c in have if c in covered)
     ok = len(have) == len(set(have)) == 64 - len(covered) and not bad
     print(f"{'ok  ' if ok else 'FAIL'} us_ca_outline.json has {len(have)} lines: every US state, DC and Canadian province left out of regions.json (want {64 - len(covered)})")

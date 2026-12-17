@@ -16,7 +16,8 @@ from rawdir import raw_path
 _CFG = json.loads((Path(__file__).parent / "regions.json").read_text(encoding="utf-8"))
 REGIONS = {code: {"name": c["name"], "bbox": tuple(c["bbox"]), "bboxes": [tuple(b) for b in [c["bbox"], *c.get("extra_bboxes", [])]],
                   "relation": c["relation"], "fips": c.get("fips", ""), "cache": raw_path(c["cache"]), "defer": c.get("defer", False),
-                  "country": c.get("country", "US"), "geofabrik": c.get("geofabrik")}
+                  "country": c.get("country", "US"), "geofabrik": c.get("geofabrik"),
+                  "light_outline": c.get("light_outline", False)}
            for code, c in _CFG["regions"].items()}
 # bboxes: every box of a region (south, west, north, east). Alaska's Aleutians cross 180 degrees, so it has a second box (extra_bboxes);
 # every other region has just `bbox`. `bbox` stays the main box (home view, metro checks); the tiles, SQL pre-filter and region_at use all of them.
