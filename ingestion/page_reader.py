@@ -29,7 +29,7 @@ import re
 import sys
 import time
 import urllib.robotparser
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit

@@ -1,5 +1,5 @@
 """Offline test for ingestion/watch_event_pages.py (weekly event-page watcher) and its exception-queue line. No network, no gh."""
-import csv, sys, tempfile
+import sys, tempfile
 from pathlib import Path
 sys.path[:0] = ["ingestion", "ci"]
 from watch_event_pages import read_snapshot, report, step, unread_rows, watch_pages, write_snapshot

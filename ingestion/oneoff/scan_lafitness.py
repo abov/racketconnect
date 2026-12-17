@@ -10,7 +10,7 @@ for i in range(1,1800):
     try:
         req=urllib.request.Request(f"https://www.lafitness.com/Pages/clubhome.aspx?clubid={i}",headers=HEADERS)
         t=urllib.request.urlopen(req,timeout=25).read().decode('utf-8','ignore')
-    except Exception as e:
+    except Exception:
         continue
     m=re.search(r'id="clubInfoAddress"[^>]*>(.*?)</span>',t,re.S)
     if not m: continue

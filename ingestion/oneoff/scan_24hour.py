@@ -1,6 +1,6 @@
 """Scan public 24 Hour Fitness club pages (URLs from their sitemap) for CA/NV clubs that list a racquetball court.
 Usage: .venv/Scripts/python.exe -I ingestion/oneoff/scan_24hour.py out.csv   (writes url,name,street,city,state,zip,phone,lat,lon,racquetball,squash; ~3 min, throttled)."""
-import csv, html, json, re, sys, time, urllib.request
+import csv, html, re, sys, time, urllib.request
 
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))  # shared helpers in ingestion/

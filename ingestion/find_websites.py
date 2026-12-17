@@ -45,7 +45,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import urlsplit
 
 import duckdb
 import requests
@@ -393,7 +393,6 @@ def score(pin: dict, page: dict, source: str) -> dict:
     loc = []
     if pin.get("city") and pin["city"].lower() in text_l:
         loc.append("city")
-    st = STATE_NAMES.get(pin.get("region") or "", ())
     addr = (pin.get("address_line") or "")
     m = re.match(r"\s*(\d+)\s+(.*)", addr)
     if m:

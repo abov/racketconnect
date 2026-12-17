@@ -58,7 +58,6 @@ def mx_places() -> list:
 
 def is_places() -> list:
     """Iceland (ADR 0055): every Overture `locality` division as [name, "IS", lat, lon] (the division's own point; needs network, ~20 s, same S3 access as the places extract)."""
-    import duckdb
     from extract_overture_places import BUCKET, latest_release, overture_connection
     con = overture_connection()
     con.execute("load spatial")

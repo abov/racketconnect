@@ -9,7 +9,7 @@ Looks at PRs merged in the last 7 days and prints a short markdown digest:
 Not built here: the second-model re-check of sampled facts (needs the page reader, ADR 0017). Offline test: ci/test_weekly_audit.py.
 """
 import argparse, json, math, random, re, subprocess, sys
-from datetime import date, datetime, timedelta, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]

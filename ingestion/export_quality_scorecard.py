@@ -133,7 +133,7 @@ def main() -> None:
     ]
     breaches = [s for s in slas if not s[4]]
 
-    L = [f"# Data quality scorecard", "",
+    L = ["# Data quality scorecard", "",
          f"Generated {today} by `make quality` (`ingestion/export_quality_scorecard.py`) from the current DuckDB build. "
          "Targets are stated service levels, not guarantees: they are set in the script and a breach is reported, not hidden.", "",
          "## Service levels", "", "| Measure | Now | Target | Status |", "|---|---|---|---|"]

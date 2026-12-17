@@ -91,7 +91,6 @@ def _sports_out(v: dict, sport_idx: int | None) -> list:
 
 
 def _venue_out(v: dict, sport_idx: int | None = None, dist: float | None = None) -> dict:
-    sports = data()["sports"]
     out = {
         "id": v["i"], "name": v["n"] or "(unnamed court)", "name_basis": QUALITY.get(v.get("q"), v.get("q")),
         "city": v.get("c") or None, "state": v.get("r"), "street_address": v.get("a") or None,
