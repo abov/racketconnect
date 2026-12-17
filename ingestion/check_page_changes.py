@@ -1,7 +1,7 @@
 """Find the pages we rely on that CHANGED since we last looked, so a person or the page reader rechecks only those.
 
-    python ingestion/check_page_changes.py                  # check pages not looked at in the last 30 days
-    python ingestion/check_page_changes.py --max-age-days 0 --limit 50
+    python ingestion/check_page_changes.py                  # check pages whose host's registry cadence has passed
+    python ingestion/check_page_changes.py --max-age-days 0 --limit 50   # one age for every host, registry cadence ignored
 
 Why: a verified venue goes stale silently, and rereading every page on a schedule costs more the bigger the map gets. A page that
 did not change needs no recheck, so this asks the site first (a conditional request: ETag / Last-Modified) and compares a hash of the
@@ -13,6 +13,10 @@ Limit: a page whose text changes on every load (dates, counters, ads) reads as c
 marked 'volatile' and no longer queued. A JavaScript-only page hashes its empty shell, so it reads as unchanged; check_action_links.py
 has the same blind spot. City and park sites that answer 403 to the project User-Agent (~100 of 1,074 pages, first run) stay
 'error' every run: they are blind, not dead. --retry-errors rechecks error rows regardless of age (transient timeouts).
+
+Which pages are due (ADR 0064 step 3): each page's host is looked up in docs/source_registry.csv (`make sources`). A page is due once
+`cadence_days` have passed since its last check (30 for a host not in the registry); a host with a blank cadence (social links,
+rejected or blocked sources) is never fetched. Due pages run in order: never checked first, then hosts with the most facts, then oldest.
 
 Output: data/raw/page_checks.csv (url, status, etag, last_modified, text_hash, changed_runs, checked_at, first_seen)
   status: new | unchanged | changed | volatile | gone | error. The queue printed at the end is the changed and gone rows.
@@ -35,6 +39,8 @@ from useragent import HEADERS as UA
 
 SEEDS = [("transform/seeds/venue_actions.csv", "url"), ("transform/seeds/manual_venues.csv", "website")]
 FIELDS = ["url", "status", "etag", "last_modified", "text_hash", "changed_runs", "checked_at", "first_seen"]
+REGISTRY = Path(__file__).resolve().parents[1] / "docs" / "source_registry.csv"
+DEFAULT_CADENCE = 30     # days, for a host the registry does not list
 PAUSE = 1.0              # seconds between requests to the same host
 MAX_BYTES = 2_000_000    # never hash more than this much of a page
 
@@ -48,6 +54,42 @@ def page_urls() -> list[str]:
                 if u.startswith("https://") or u.startswith("http://"):
                     urls.add(u)
     return sorted(urls)
+
+
+def host_of(url: str) -> str:
+    return (urlsplit(url).hostname or "").lower().removeprefix("www.")
+
+
+def load_registry(path: Path = REGISTRY) -> dict[str, dict]:
+    """host -> {"cadence": int days or None (never fetch), "facts": int}. Empty when the registry file is missing."""
+    if not path.exists():
+        return {}
+    with path.open(encoding="utf-8", newline="") as f:
+        return {r["host"]: {"cadence": int(r["cadence_days"]) if r["cadence_days"] else None, "facts": int(r["facts"] or 0)}
+                for r in csv.DictReader(f)}
+
+
+def select(urls: list[str], previous: dict[str, dict], registry: dict[str, dict], now: datetime,
+           max_age_days: int | None = None, retry_errors: bool = False) -> list[str]:
+    """The due pages, in run order. max_age_days set = one age for every host (registry cadence and skips ignored)."""
+    def info(u):
+        return registry.get(host_of(u), {"cadence": DEFAULT_CADENCE, "facts": 0})
+
+    def due(u: str) -> bool:
+        days = max_age_days if max_age_days is not None else info(u)["cadence"]
+        if days is None:
+            return False                                   # never fetched (social link-out, blocked, rejected)
+        p = previous.get(u)
+        if p and retry_errors and p["status"] == "error":
+            return True
+        try:
+            return not p or datetime.fromisoformat(p["checked_at"]) <= now - timedelta(days=days)
+        except (KeyError, ValueError):
+            return True
+
+    todo = [u for u in urls if due(u)]
+    todo.sort(key=lambda u: (u in previous, -info(u)["facts"], previous[u]["checked_at"] if u in previous else "", u))
+    return todo
 
 
 def text_hash(body: bytes) -> str:
@@ -97,7 +139,8 @@ def check(url: str, prev: dict | None, volatile_after: int = 2) -> dict:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=raw_path("page_checks.csv"))
-    ap.add_argument("--max-age-days", type=int, default=30, help="skip pages checked more recently than this")
+    ap.add_argument("--max-age-days", type=int, default=None, help="one age for every host instead of the registry cadence")
+    ap.add_argument("--registry", default=str(REGISTRY), help="source registry CSV (make sources)")
     ap.add_argument("--retry-errors", action="store_true", help="also recheck pages whose last check was an error, whatever its age")
     ap.add_argument("--limit", type=int, default=0, help="check at most this many pages (0 = all due)")
     args = ap.parse_args()
@@ -107,20 +150,11 @@ def main() -> None:
     if out.exists():
         with out.open(encoding="utf-8", newline="") as f:
             previous = {r["url"]: r for r in csv.DictReader(f)}
-    cutoff = datetime.now(timezone.utc) - timedelta(days=args.max_age_days)
-
-    def due(u: str) -> bool:
-        p = previous.get(u)
-        if p and args.retry_errors and p["status"] == "error":
-            return True
-        try:
-            return not p or datetime.fromisoformat(p["checked_at"]) <= cutoff
-        except (KeyError, ValueError):
-            return True
-
+    registry = load_registry(Path(args.registry))
+    if not registry:
+        print(f"no source registry at {args.registry}: every host uses {DEFAULT_CADENCE} days (run make sources)")
     urls = page_urls()
-    todo = [u for u in urls if due(u)]
-    todo.sort(key=lambda u: previous[u]["checked_at"] if u in previous else "")     # never-checked first, then oldest
+    todo = select(urls, previous, registry, datetime.now(timezone.utc), args.max_age_days, args.retry_errors)
     if args.limit:
         todo = todo[:args.limit]
     print(f"{len(urls):,} pages; {len(todo):,} due")

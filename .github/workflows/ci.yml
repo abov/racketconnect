@@ -140,6 +140,8 @@ jobs:
       - if: steps.changes.outputs.code == 'true'
         run: python ci/test_watch_event_pages.py  # the weekly event-page watcher (event-source-watch.yml), offline (needs requests)
       - if: steps.changes.outputs.code == 'true'
+        run: python ci/test_check_page_changes.py && python ci/test_build_source_registry.py  # registry-driven recheck selection (ADR 0064), offline
+      - if: steps.changes.outputs.code == 'true'
         run: python ci/test_osm_snapshot_diff.py  # OSM snapshot diff (ADR 0026) on a tiny fixture, offline (imports the extract module, needs requests)
       - if: steps.changes.outputs.code == 'true'
         run: python ci/test_reconfirm_manual_venues.py  # stale-venue re-read: re-dates only rows whose page names place + sport, offline
