@@ -27,7 +27,7 @@ import issue_to_pr as ip  # noqa: E402
 MIN_REPORTS = 2
 SETTINGS = {"indoor": "indoor", "outdoor": "outdoor", "covered": "covered", "both": "both"}
 SEED = "venue_setting_reports.csv"
-HEADER = ["venue_id", "lat", "lon", "sport", "setting", "reports", "first_report_on", "last_report_on", "evidence", "verified_on"]
+HEADER = ["venue_id", "lat", "lon", "sport", "setting", "reports", "first_report_on", "last_report_on", "evidence", "verified_on", "source_kind"]
 FORM_TYPE = "the setting of the courts"   # start of the form's "What are you reporting?" option for this report
 STATED = 1 | 256 | 2048   # export sport bits: indoor, outdoor confirmed (tag / page / hand entry), covered
 REPO = "abov/racketconnect"
@@ -99,7 +99,7 @@ def aggregate(reports, pins, existing, min_reports=MIN_REPORTS, today=None):
         else:
             setting, dates = next(iter(tally)), sorted(d for d, _ in by.values())
             ev = f"community report: {len(by)} different players reported {setting} ({dates[0]} to {dates[-1]}), counted from setting-report issues; not an official page or tag"
-            proposals.append([mid, pin["lat"], pin["lon"], sport, setting, len(by), dates[0], dates[-1], ev, today])
+            proposals.append([mid, pin["lat"], pin["lon"], sport, setting, len(by), dates[0], dates[-1], ev, today, "community"])
     return proposals, review, waiting, ignored
 
 

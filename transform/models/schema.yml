@@ -94,6 +94,13 @@ seeds:
       fill a pin whose address is blank or only inferred (int_venue_address, address_source 'official'); an address tagged in OSM or
       listed by Overture is kept. Public pages only (ADR 0007); evidence says which page and when.
     columns:
+      - name: source_kind
+        description: What kind of source backs the row (ADR 0065); page, dataset, owner, community, imagery, derived, or unknown (blank evidence on old rows).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['page', 'dataset', 'owner', 'community', 'imagery', 'derived', 'unknown']
       - name: venue_key
         tests:
           - unique
@@ -303,6 +310,13 @@ seeds:
       only where nothing else states the setting (no venue_setting row, OSM tag or hand entry), with indoor_basis community_report and export bit 8192, so a report
       never overrides an official page or a tag. Same keying as venue_setting: venue_id or the 10-character app id plus the pin's lat/lon; a blank sport applies to every sport.
     columns:
+      - name: source_kind
+        description: What kind of source backs the row (ADR 0065); page, dataset, owner, community, imagery, derived, or unknown (blank evidence on old rows).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['page', 'dataset', 'owner', 'community', 'imagery', 'derived', 'unknown']
       - name: venue_id
         tests: [not_null]
       - name: lat
@@ -346,6 +360,13 @@ seeds:
       sport the venue already has, and sports derived from it follow). Keyed by venue_id with the pin's lat/lon: a row is ignored if the venue's
       courts are no longer there. Reported counts (imagery, owner visits) say so in evidence; public data only (ADR 0005, 0007).
     columns:
+      - name: source_kind
+        description: What kind of source backs the row (ADR 0065); page, dataset, owner, community, imagery, derived, or unknown (blank evidence on old rows).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['page', 'dataset', 'owner', 'community', 'imagery', 'derived', 'unknown']
       - name: venue_id
         tests: [not_null]
       - name: lat
@@ -719,6 +740,13 @@ seeds:
       Hitting walls for solo practice (one-wall, three-wall, backboards), curated by hand, one row per wall. Blank is_lit / free_to_use = unknown.
       `confirmation` is reported (owner) or official; coordinates may be approximate (see location_precision).
     columns:
+      - name: source_kind
+        description: What kind of source backs the row (ADR 0065); page, dataset, owner, community, imagery, derived, or unknown (blank evidence on old rows).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['page', 'dataset', 'owner', 'community', 'imagery', 'derived', 'unknown']
       - name: wall_key
         tests: [unique, not_null]
       - name: wall_type
@@ -742,6 +770,13 @@ seeds:
       Wall type of OpenStreetMap handball walls where imagery or a public page settles it (OSM has no wall-count tag; unlisted walls stay
       assumed one-wall). One row per OSM element; elements that stand together must share a type. `confirmation` is inferred for an imagery read.
     columns:
+      - name: source_kind
+        description: What kind of source backs the row (ADR 0065); page, dataset, owner, community, imagery, derived, or unknown (blank evidence on old rows).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['page', 'dataset', 'owner', 'community', 'imagery', 'derived', 'unknown']
       - name: wall_key
         tests: [unique, not_null]
       - name: wall_type
@@ -960,6 +995,13 @@ seeds:
       Human review of weak place-to-sport matches (see mart_places_to_review). One row per decision:
       place_id, sport (exact name from the master list), verdict ('confirm' or 'reject'), evidence (what the venue's own public page says; blank on rows from before 2026-10-14), verified_on (date checked).
     columns:
+      - name: source_kind
+        description: What kind of source backs the row (ADR 0065); page, dataset, owner, community, imagery, derived, or unknown (blank evidence on old rows).
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['page', 'dataset', 'owner', 'community', 'imagery', 'derived', 'unknown']
       - name: verdict
         tests:
           - accepted_values:
