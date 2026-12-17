@@ -166,3 +166,6 @@ Follows the New Orleans/Baton Rouge pass (#1725). Searches (5, standard): LSU sq
 - Pop Tennis, Beach Tennis, Squash: web searches found no Kansas court; logged empty.
 - Padel: La Casa del Padel (6800 W 91st St, Overland Park; opened 2024) is already an automatic pin (Overland Park Racquet Club); its own site was not read, so no padel row. Padel KC (planned 20,000 sq ft club, 4 indoor and 2 outdoor courts per a 2026 directory) is lead `ks-padel-kc-planned-club`: no page naming location or opening date, so no opening-status row yet.
 - Coming soon: no city or club page naming Kansas courts under construction was found; Overland Park's Switzer Park pickleball rebuild (2025) is past.
+
+## Nebraska (2026-12-17, stage 2: other sports and coming soon)
+Padel: Coronado Padel Club (2920 Wolworth Ave, Omaha) appears only in a business directory; The Tennis Club and Soccer Center (4718 N 120th St) is listed by padeldir.com with one tennis court and no padel; both are leads. Pop tennis, beach tennis, squash and badminton: no Nebraska court or club found. Racquetball: 2023 directory list only (lead). Coming soon: Lincoln's 2022 racket-court master plan lists undated projects, no construction date on any page read.

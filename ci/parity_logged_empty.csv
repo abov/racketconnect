@@ -98,3 +98,15 @@ KS,social series,"docs/event_group_search.md, Kansas 2026-12-17: the only recurr
 KS,Pop Tennis,"docs/padel_scan.md, Kansas 2026-12-17: web search for Kansas pop tennis courts found none",2026-12-17
 KS,Beach Tennis,"docs/padel_scan.md, Kansas 2026-12-17: web search for Kansas beach tennis found no sand courts",2026-12-17
 KS,Squash,"docs/padel_scan.md, Kansas 2026-12-17: web search for Kansas squash courts found none",2026-12-17
+NE,one_wall wall pins,"docs/public_facility_scan.md, Nebraska walls pass 2026-12-17: web searches for handball courts and hitting walls in Omaha and Lincoln and the City of Lincoln court page found no one-wall or handball wall; Nebraska OSM wall extract not run",2026-12-17
+NE,three_wall wall pins,"docs/public_facility_scan.md, Nebraska walls pass 2026-12-17: web searches and the City of Lincoln court page found no three-wall court; Omaha parks pages unreadable (403)",2026-12-17
+NE,handball wall pins,"docs/public_facility_scan.md, Nebraska walls pass 2026-12-17: web searches found no outdoor handball court in Omaha or Lincoln; indoor racquetball courts are venues (leads row ne-nebraska-racquetball-venues)",2026-12-17
+NE,hitting walls (OSM),"docs/public_facility_scan.md, Nebraska walls pass 2026-12-17: Nebraska OSM wall extract not run (add-region/Overpass step is the owner's session); 3 Lincoln backboards were hand-added from the city page instead",2026-12-17
+NE,watch events,"docs/event_group_search.md, Nebraska 2026-12-17: no 2027 Nebraska tournament on an organizer page (Lincoln Challenger 2027 not announced; pickleballtournaments.com Nebraska listings are 2026 and completed)",2026-12-17
+NE,social series,"docs/event_group_search.md, Nebraska 2026-12-17: Pickleball Lincoln, Inc. and JCC Omaha schedule pages are linked but their schedules were not read; Omaha table tennis and Lincoln TTA pages not found",2026-12-17
+NE,Padel,"docs/padel_scan.md, Nebraska 2026-12-17: only an unverified directory listing for Coronado Padel Club (Omaha); lead ne-omaha-coronado-padel-club",2026-12-17
+NE,Pop Tennis,"docs/padel_scan.md, Nebraska 2026-12-17: web search found no Nebraska pop tennis court",2026-12-17
+NE,Beach Tennis,"docs/padel_scan.md, Nebraska 2026-12-17: web search found no Nebraska sand beach tennis court",2026-12-17
+NE,Squash,"docs/padel_scan.md, Nebraska 2026-12-17: web search found no Nebraska squash club",2026-12-17
+NE,Badminton,"docs/padel_scan.md, Nebraska 2026-12-17: web search found no Nebraska badminton club or open gym page",2026-12-17
+NE,Racquetball,"docs/padel_scan.md, Nebraska 2026-12-17: only a 2023 directory list; each club page unread, tracked in lead ne-nebraska-racquetball-venues",2026-12-17
