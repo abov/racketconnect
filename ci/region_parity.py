@@ -6,6 +6,7 @@ placed through the border polygon (data/raw/*_border.wkt, fetched on first use);
 Run: python ci/region_parity.py                 (matrix for every region, zeros marked)
      python ci/region_parity.py --region AZ     (one region, with the "state is done" verdict)
      python ci/region_parity.py --region AZ --strict   (exit 1 if a required item is zero; use before calling a state done)
+     python ci/region_parity.py --tiers          (one line per region: its coverage tier T0-T3 and what the next tier still needs; ADR 0068)
      python ci/region_parity.py --stage1 [--region MN]  (ADR 0050: only the data-layer items of a state's first stage, default every state with no OSM relation ID yet; exit 1 on any miss. NOT "done": --strict stays the gate for that)
 A required zero that was searched and found empty goes in ci/parity_logged_empty.csv (region, item, evidence, verified_on) and no longer fails --strict.
 Checklist and recipe: docs/new_region_checklist.md
@@ -42,6 +43,29 @@ DOCS = ["docs/event_group_search.md", "docs/public_facility_scan.md", "docs/pade
 REQUIRED = ["pins", "manual venues", "hitting walls (export)", "one_wall wall pins", "three_wall wall pins", "backboard wall pins", "handball wall pins",
             "hitting walls (OSM)", "walls (hand-added)", "watch events", "social series", "link-outs (hand-added)",
             "street addresses", "zip codes", "places", "outline", "home view fits", "doc sections"]
+
+
+# Coverage tiers (ADR 0068, proposed): a region ships in steps instead of all-or-nothing parity. Each tier needs the one below it.
+#   T1 automatic pins live: inferred (OSM/Overture) pins in the export, the outline drawn and place search working; labelled inferred as everywhere (ADR 0034).
+#   T2 public facilities + link-outs: hand-added venues, hand-added booking/drop-in links, and a section in docs/public_facility_scan.md.
+#   T3 full parity: every REQUIRED item non-zero or logged empty, i.e. `--strict` passes (docs/new_region_checklist.md).
+# Reported only: no CI gate reads the tier yet, and the "done" rule (T3 = --strict) is unchanged.
+TIERS = {
+    "T1": ["automatic pins", "outline", "places"],
+    "T2": ["manual venues", "link-outs (hand-added)", "public facility scan section"],
+}
+TIER_NAMES = {"T0": "no automatic pins yet", "T1": "automatic pins live", "T2": "public facilities + link-outs", "T3": "full parity"}
+
+
+def tier(row, required_zeros):
+    """(tier, missing items for the next tier) for one region's audit row; required_zeros = the --strict misses."""
+    got = "T0"
+    for t in ("T1", "T2"):
+        miss = [i for i in TIERS[t] if not row[i]]
+        if miss:
+            return got, miss
+        got = t
+    return ("T3", []) if not required_zeros else ("T2", required_zeros)
 
 
 def logged_empty():
@@ -132,6 +156,7 @@ def audit():
     sport_idx = {s["n"]: i for i, s in enumerate(export["sports"])}
     m = {code: {} for code in REGIONS}
     pins = Counter(v["r"] for v in export["venues"])
+    automatic = Counter(v["r"] for v in export["venues"] if v["q"] != "c")   # q: c confirmed/hand-curated name; p, i, u = automatic pins (business listing, inferred, unnamed)
     street = Counter(v["r"] for v in export["venues"] if v.get("ns"))
     confirmed = Counter(v["r"] for v in export["venues"] if v["q"] == "c")
     hw = Counter(v["r"] for v in export["venues"] if v.get("hw") is not None)
@@ -164,6 +189,7 @@ def audit():
     for code, cfg in REGIONS.items():
         r = m[code]
         r["pins"] = pins[code]
+        r["automatic pins"] = automatic[code]
         r["confirmed pins"] = confirmed[code]
         r["street addresses"] = street[code]
         r["manual venues"] = manual_n[code]
@@ -183,6 +209,7 @@ def audit():
         r["outline"] = int(cfg["name"].replace("_", " ") in outline)
         r["home view fits"] = home_view_fits(cfg)
         r["doc sections"] = sum(cfg["name"].replace("_", " ") in t for t in docs_text.values())
+        r["public facility scan section"] = int(cfg["name"].replace("_", " ") in docs_text.get("docs/public_facility_scan.md", ""))
         for sp in SPORTS:
             r[f"{sp} pins"] = per_sport[sp][code]
     return m
@@ -193,6 +220,7 @@ def main():
     ap.add_argument("--region")
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--stage1", action="store_true", help="data-layer items only (ADR 0050); never says a state is done")
+    ap.add_argument("--tiers", action="store_true", help="coverage tier per region (ADR 0068); report only")
     a = ap.parse_args()
     if a.stage1:
         codes = [a.region.upper()] if a.region else [c for c, cfg in REGIONS.items() if not cfg.get("relation")]   # default: the stage-1 states (no OSM relation recorded yet)
@@ -218,17 +246,26 @@ def main():
         sys.exit(1 if any(bad.values()) else 0)
     m = audit()
     codes = [a.region.upper()] if a.region else list(m)
+    empty_ok = logged_empty()
+    bad = {c: [i for i in m[c] if m[c][i] == 0 and i in REQUIRED and i not in empty_ok.get(c, ())] for c in codes}
+    if a.tiers:
+        for c in codes:
+            t, miss = tier(m[c], bad[c])
+            nxt = f"; next tier needs: {', '.join(miss)}" if miss else ""
+            print(f"{c:>3} {t} {TIER_NAMES[t]} ({m[c]['pins']} pins, {m[c]['automatic pins']} automatic, {m[c]['manual venues']} hand-added){nxt}")
+        print("\nTiers are reported only (ADR 0068, proposed); 'done' is still T3 = --strict.")
+        return
     items = list(next(iter(m.values())))
     w = max(len(i) for i in items)
     print(f"{'':{w}}  " + "  ".join(f"{c:>7}" for c in codes))
-    empty_ok = logged_empty()
     for item in items:
         note = "   <- required" if item in REQUIRED else ""
         if any(m[c][item] == 0 and item in empty_ok.get(c, ()) for c in codes):
             note += " (logged empty)"
         print(f"{item:{w}}  " + "  ".join(f"{m[c][item]:>7}" for c in codes) + note)
-    bad = {c: [i for i in items if m[c][i] == 0 and i in REQUIRED and i not in empty_ok.get(c, ())] for c in codes}
     for c in codes:
+        t, _ = tier(m[c], bad[c])
+        print(f"\n{c}: coverage tier {t} ({TIER_NAMES[t]}, ADR 0068)", end="")
         zero_sports = [s for s in SPORTS if m[c][f"{s} pins"] == 0]
         print(f"\n{c}: required items at zero: {bad[c] or 'none'}")
         print(f"{c}: sports with no pins (searched and empty, or a gap?): {zero_sports or 'none'}")
