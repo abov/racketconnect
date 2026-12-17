@@ -2,8 +2,8 @@ name: add-region-raw
 run-name: add-region-raw ${{ inputs.region }}   # ci/region_queue.py matches runs to queue entries by this title
 # By hand: refresh ONE region's raw data in the `raw-data` release, from the current release, so export-venues can build it:
 # Overture places + addresses, a Census border when the OSM one is missing, and the OSM courts, parents and walls (the region's
-# Geofabrik PBF filtered locally in one read for all three, ingestion/extract_osm_all.py; the PBF is cached a week, so a rerun skips
-# the download; no Overpass). For when the extract was not pushed from a local checkout
+# Geofabrik PBF filtered locally in one read for all three, ingestion/extract_osm_all.py; the PBF is kept in the `osm-pbf` release
+# and reused for 14 days, so most runs skip the slow Geofabrik download; no Overpass). For when the extract was not pushed from a local checkout
 # (cloud sessions cannot upload release assets; Actions can). Then (geocode) builds the warehouse and reverse-geocodes the
 # region's blank pins (Nominatim, 1 req/s, cached in transform/seeds/nominatim_addresses.csv) and opens or updates ONE PR per
 # region (branch raw/geocode-<code>; a rerun adds to it). Uses the built-in token (or EXPORT_PR_TOKEN for the PR, as export-venues).
@@ -93,22 +93,28 @@ jobs:
         run: |
           python ingestion/extract_overture_places.py --region "$REGION"
           python ingestion/extract_overture_addresses.py --region "$REGION"
-      # The region's Geofabrik PBF, kept a week (osm_pbf.ensure re-downloads one older than 7 days), so a rerun skips the download.
-      - id: pbfkey
+      # The region's Geofabrik PBF from our own `osm-pbf` release (GitHub, seconds) when under 14 days old; Geofabrik served FL at
+      # 0.4 MB/s (26 min, run 50129990896, 2026-12-17). The file keeps the asset's upload time, so osm_pbf.ensure (PBF_MAX_AGE_DAYS)
+      # re-downloads from Geofabrik only when it is older or missing; a missing or broken asset just means today's download.
+      - id: pbfrelease
         if: inputs.osm
-        run: echo "key=pbf-$(echo "$REGION" | tr '[:upper:]' '[:lower:]')-$(date -u +%G-W%V)" >> "$GITHUB_OUTPUT"
-      - id: pbfcache
-        if: inputs.osm
-        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: data/raw/pbf/*.osm.pbf
-          key: ${{ steps.pbfkey.outputs.key }}
+        run: |
+          code=$(echo "$REGION" | tr '[:upper:]' '[:lower:]')
+          mkdir -p data/raw/pbf
+          when=$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/osm-pbf" --jq ".assets[] | select(.name == \"$code.osm.pbf\") | .updated_at" 2>/dev/null || true)
+          if [ -n "$when" ] && gh release download osm-pbf -p "$code.osm.pbf" -D data/raw/pbf --clobber; then
+            touch -d "$when" "data/raw/pbf/$code.osm.pbf"
+            echo "reused osm-pbf/$code.osm.pbf from $when"
+          else
+            rm -f "data/raw/pbf/$code.osm.pbf"; echo "no usable copy in the osm-pbf release"
+          fi
       - name: OSM courts, parents and walls for the region
         id: osm
         if: inputs.osm
         timeout-minutes: 60   # one PBF download (Mexico ~700 MB) plus local filtering; California's takes a few minutes
         env:
           OSM_KINDS: ${{ inputs.osm_kinds }}
+          PBF_MAX_AGE_DAYS: "14"   # OSM courts change little in two weeks
         run: |
           area=$(python -c "import json,os; print(json.load(open('ingestion/regions.json'))['regions'][os.environ['REGION']]['name'])")
           for kind in $OSM_KINDS; do
@@ -122,11 +128,15 @@ jobs:
           echo "incomplete=${incomplete}" >> "$GITHUB_OUTPUT"
           if ls data/raw/pbf/*.osm.pbf >/dev/null 2>&1; then echo "pbf=1" >> "$GITHUB_OUTPUT"; fi   # for the cache save below
           [ -z "$incomplete" ] || echo "::warning::OSM extracts failed: $incomplete (not pushed; rerun with overture off)"
-      - if: always() && steps.osm.outputs.pbf == '1' && steps.pbfcache.outputs.cache-hit != 'true'
-        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
-        with:
-          path: data/raw/pbf/*.osm.pbf
-          key: ${{ steps.pbfkey.outputs.key }}
+      # Upload a freshly downloaded PBF (newer than the copy reused above) so the next run skips Geofabrik; one file per region, replaced.
+      - if: always() && steps.osm.outputs.pbf == '1'
+        run: |
+          code=$(echo "$REGION" | tr '[:upper:]' '[:lower:]'); f="data/raw/pbf/$code.osm.pbf"
+          [ -f "$f" ] || exit 0
+          if [ "$(( $(date +%s) - $(stat -c %Y "$f") ))" -gt 3600 ]; then echo "reused copy, nothing to upload"; exit 0; fi
+          gh release view osm-pbf >/dev/null 2>&1 || gh release create osm-pbf --title "OSM PBF copies" \
+            --notes "Geofabrik .osm.pbf per region, reused by add-region-raw for up to 14 days. Written by the workflow." --latest=false
+          gh release upload osm-pbf "$f" --clobber || echo "::warning::PBF upload failed; the next run downloads from Geofabrik"
       - name: Push the changed files to the raw-data release
         if: ${{ always() }}   # also after an OSM failure or step timeout (a timeout skipped `!cancelled()`, run 49626215328): extracts write only complete files
         run: python ingestion/push_data_bundle.py --push   # refuses a >10% shrink per file; incomplete OSM files were removed above
