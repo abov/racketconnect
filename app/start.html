@@ -70,7 +70,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
   .pnote { margin: 4px 4px 0; font-size: 13px; line-height: 1.35; color: var(--muted); }
   .quiet { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 15px; font-weight: 700; text-decoration: none; }
   details.fold { border-top: 1px solid var(--soft); }
-  details.fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 44px; padding: 0 4px; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
+  details.fold > summary { display: flex; align-items: center; justify-content: space-between; min-height: 40px; padding: 0 4px; font-size: 14px; font-weight: 700; cursor: pointer; list-style: none; }
   details.fold > summary::-webkit-details-marker { display: none; }
   details.fold > summary::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); margin: 0 6px 4px; }
   details.fold[open] > summary::after { transform: rotate(-135deg); margin-bottom: -4px; }
@@ -84,16 +84,18 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
   .chips .brk { flex-basis: 100%; height: 0; }
   .chips .lbl { font-size: 13px; font-weight: 700; color: var(--muted); }
   .note { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
-  .locbtn { width: 100%; min-height: 48px; border-radius: 12px; border: none; background: var(--accent); color: var(--on-accent); font-size: 16px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; }
+  .locbtn { width: 100%; min-height: 42px; border-radius: 10px; border: none; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; }
   .locbtn[aria-pressed=true] { background: var(--ok); }
-  .locbtn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+  .locbtn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; }
   label.q { display: block; margin-top: 0; }
-  .field { display: flex; align-items: center; gap: 8px; min-height: 50px; padding: 0 14px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); margin-top: 8px; }
-  .areasel { display: block; width: 100%; min-height: 48px; margin-top: 8px; padding: 0 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--panel); border: 2px solid var(--line); border-radius: 12px; }
+  .field { display: flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 12px; border-radius: 10px; border: 2px solid var(--line); background: var(--panel); margin-top: 6px; }
+  .areasel { display: block; width: 100%; min-height: 42px; margin-top: 0; padding: 0 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--panel); border: 2px solid var(--line); border-radius: 10px; }
+  .orline { display: flex; align-items: center; gap: 10px; margin: 4px 0; font-size: 13px; color: var(--muted); }
+  .orline::before, .orline::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   .areasel:focus-visible { outline: none; border-color: var(--accent); }
   .field:focus-within { border-color: var(--accent); }
   .field svg { width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 2; flex: none; }
-  .field input { font: inherit; font-size: 16px; border: none; outline: none; flex: 1; min-width: 0; min-height: 44px; background: transparent; color: var(--text); }
+  .field input { font: inherit; font-size: 16px; border: none; outline: none; flex: 1; min-width: 0; min-height: 38px; background: transparent; color: var(--text); }
   .dayrow { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
   .dayrow input { font: inherit; font-size: 16px; min-height: 44px; padding: 0 12px; border-radius: 12px; border: 2px solid var(--line); background: var(--panel); color: var(--text); }
   .sugg { list-style: none; margin: 6px 0 0; padding: 0; border-radius: 12px; border: 1px solid var(--line); background: var(--panel); overflow: hidden; }
@@ -217,12 +219,13 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
       </div>
 
       <div class="blk" data-f="where">
-        <p class="q" id="whereQ">Where?</p>
+        <p class="q" id="whereQ" style="margin-top:10px">Where?</p>
         <button type="button" class="locbtn" id="useLoc" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span id="locTxt">Use my location</span></button>
         <div class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
           <input id="wq" type="search" autocomplete="off" enterkeyhint="search" aria-label="City, ZIP or venue name" aria-describedby="wqNote locNote" aria-controls="sugg" placeholder="or a city, ZIP or venue name"></div>
         <ul class="sugg" id="sugg" hidden></ul>
-        <select id="area" class="areasel" aria-label="Or pick a country or state" aria-describedby="wqNote"><option value="">or pick a country or state</option></select>
+        <div class="orline" aria-hidden="true">or</div>
+        <select id="area" class="areasel" aria-label="Or pick a country or state" aria-describedby="wqNote"><option value="">Pick a country or state</option></select>
         <p class="note" id="locNote" aria-live="polite">Your location only centers the map. It is never stored or sent anywhere.</p>
         <p class="note" id="wqNote" aria-live="polite"></p>
         <p class="note miline" id="miLine" hidden><span id="miTxt"></span> · <button type="button" class="link" id="miChange" aria-controls="moreOpts">change</button></p>
@@ -239,7 +242,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
         </div>
       </div>
 
-      <details class="fold" id="moreOpts" style="margin-top:16px">
+      <details class="fold" id="moreOpts" style="margin-top:10px">
         <summary>More options <span id="moreSum"></span></summary>
         <div class="blk" data-f="where" data-more>
           <p class="q" id="distQ" style="margin-top:4px">How far will you go?</p>
