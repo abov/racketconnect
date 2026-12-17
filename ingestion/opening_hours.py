@@ -218,6 +218,8 @@ def zone_for(region: str, lat: float, lon: float) -> str:
         if lat < 28.0 and lon < -109.0:
             return "America/Mazatlan"     # Baja California Sur: no daylight saving
         return "America/Mexico_City"
+    if region == "AK":   # the Aleutians (west of 169 W, and Attu past 180) keep Hawaii-Aleutian time; the rest of Alaska is Alaska time, like Anchorage
+        return "America/Adak" if lon < -169.0 or lon > 170.0 else "America/Anchorage"
     if region == "KS":   # Sherman, Wallace, Greeley and Hamilton counties (on the Colorado line) keep Mountain time
         edge = -101.39 if 39.13 <= lat < 39.57 else -101.48 if 38.70 <= lat < 39.13 else -101.54 if 37.73 <= lat < 38.70 else -999
         return "America/Denver" if lon < edge else "America/Chicago"
