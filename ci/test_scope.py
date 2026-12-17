@@ -20,7 +20,7 @@ for (const id of ids) {
 assert.deepStrictEqual(S.params("practice.wall"), {solo: "1"});
 assert.deepStrictEqual(S.params("practice.private"), {offer: "L"});
 assert.deepStrictEqual(S.params("spectate"), {mode: "watch"}); assert.deepStrictEqual(S.params("watch"), {mode: "watch"});
-assert.deepStrictEqual(S.params("set.size"), {open: "court"}); assert.strictEqual(S.params("set.players").open, "players");
+assert.deepStrictEqual(S.params("set.size"), {open: "court"}); assert.strictEqual(S.params("set.players").open, "players"); assert.deepStrictEqual(S.filtersFor("set.players"), ["sport"]);
 assert.deepStrictEqual(S.params("play"), {});
 assert.strictEqual(S.params("nope"), null); assert.strictEqual(S.params("practice.nope"), null); assert.strictEqual(S.params("__proto__"), null); assert.strictEqual(S.params(""), null);
 // the last choice only: a narrower pick never carries its parent's keys
