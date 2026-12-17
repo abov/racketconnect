@@ -44,7 +44,7 @@ Every PR, push and daily run (plus by hand) runs `dbt build` on the fixtures in 
 
 ## Scheduled watchers and agents
 
-- **Scheduled**: `refresh-checks`, `venue-recheck`, `event-source-watch`, `live-events-watch`, `usage-refresh`, `weekly-audit` (also the twice-monthly chain watchdog).
+- **Scheduled**: `refresh-checks`, `venue-recheck`, `event-source-watch`, `live-events-watch`, `usage-refresh`, `ask-issues`, `weekly-audit` (also the twice-monthly chain watchdog).
 - **Agents**: `issue-to-pr` turns an approved issue into a seed-edit PR. `pr-unstick` labels PRs that conflict with `main` and clears the label once they merge cleanly.
 - Claude Code opens PRs and merges them when `dbt-build` is green (rules in `CLAUDE.md`).
 
