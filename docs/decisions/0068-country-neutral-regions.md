@@ -1,6 +1,6 @@
 # 0068. Country-neutral regions and tiered coverage
 
-Date: 2026-12-17. Status: proposed. Part of `docs/global_scale_plan.md`. Would amend ADR 0014/0050.
+Date: 2026-12-17. Status: proposed; boundary part accepted (owner 2026-12-17). Part of `docs/global_scale_plan.md`. Would amend ADR 0014/0050.
 
 ## Context
 City fill uses US Census boundaries; regions are US states/provinces; a region is "done" only at full CA parity (`docs/new_region_checklist.md`). Blank pins are reverse-geocoded on public Nominatim (~1 req/s).
@@ -25,3 +25,12 @@ City fill uses US Census boundaries; regions are US states/provinces; a region i
   - The rows city fill actually wrote (`venue_place_boundary.csv`): NV 40 rows, 65% same, 35% county only; OR 87 rows, 93% same, 7% county only.
   - **Every miss is an unincorporated Census-designated place** (Paradise, Spring Valley, Enterprise, Sunrise Manor in Clark County: the Strip itself; Incline Village; Sunriver, Cedar Mill, Bull Mountain). Overture has 22 NV locality polygons vs 133 Census places (OR 254 vs 426); no same-named macrohood or neighborhood polygon recovers any of them. A miss falls back to the county: coarser, not wrong.
 - **Proposal for the owner (not built):** make Overture divisions the boundary source for every non-US region by reading the country and ISO subdivision from `regions.json` in `extract_overture_boundaries.py` (today a hard-coded MX / CA-BC+QC list), same `raw.census_boundaries` table and `place_from_boundaries.py` path. In the US keep Census as the **primary** place source, not only a cross-check, since Overture would turn 17-40% of US pins (35% of Nevada's filled rows) from a town name into a county. Outside the US the county fallback is the honest floor where Overture has no locality. Waiting on the owner's OK before building.
+
+**2026-12-17, owner ruling (relayed by the parent session):** go ahead with the boundary switch as proposed: Overture divisions for every region outside the US, Census boundaries kept for US places.
+
+**2026-12-17, step 2 (boundary switch built):**
+- `regions.json` gains `subdivision` (ISO 3166-2) for regions that are one part of a country (BC, QC, ON = CA-BC, CA-QC, CA-ON); a region without it is the whole country (MX, GL, IS).
+- `extract_overture_boundaries.py` reads every non-US region from `regions.json` (was a hard-coded MX / BC+QC list) and writes one `census_boundaries_<cc>.csv` per country; `make extract-boundaries-intl` runs it all, `--country XX` one country. Release 2026-12-16.0: CA 194 county + 2,072 place shapes (BC, ON, QC), MX 2,475 + 1,607, IS 61 + 4, GL 1 + 9.
+- `place_from_boundaries.py` adds " County" only to Census rows (numeric FIPS), so any ISO-coded Overture unit keeps its plain name without a per-country rule.
+- Checked offline against the new CA file: the 3 BC pins still without a city fall in North Vancouver, Vancouver and Vancouver.
+- Next (not done here): `make load` and `make city-boundaries` to write those rows; the `raw-data` release still lacks `census_boundaries_ca/gl/is.csv` (`make push-data` from a machine that can upload). US regions are unchanged.
