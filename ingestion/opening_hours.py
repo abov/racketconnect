@@ -208,6 +208,8 @@ def zone_for(region: str, lat: float, lon: float) -> str:
         if lat > 50.0 and lon > -63.7:
             return "America/Blanc-Sablon"   # the Lower North Shore (Blanc-Sablon) stays on Atlantic Standard Time all year
         return "America/Moncton" if lat < 48.0 and lon > -62.5 else "America/Toronto"   # Magdalen Islands are Atlantic; the rest of Quebec is Eastern
+    if region == "ON":
+        return "America/Winnipeg" if lon < -90.0 else "America/Toronto"   # Kenora, Dryden and Fort Frances are Central; the rest of Ontario is Eastern
     if region == "MX":
         if lat > 28.0 and lon <= -114.85:
             return "America/Tijuana"      # Baja California (Tijuana, Mexicali, Ensenada, Tecate): follows US daylight saving

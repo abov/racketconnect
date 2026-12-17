@@ -486,6 +486,7 @@ vars:
     MX: {south: 14.3, west: -118.7, north: 32.8, east: -86.4}
     BC: {south: 48.22, west: -139.07, north: 60.01, east: -114.05}
     QC: {south: 44.99, west: -79.77, north: 62.59, east: -57.1}
+    "ON": {south: 41.67, west: -95.16, north: 56.87, east: -74.32}
     GL: {south: 59.4, west: -74.2, north: 83.9, east: -10.0}
     IS: {south: 63.0, west: -25.1, north: 67.4, east: -12.7}
   hide_unverified_regions: []   # off by default (owner 2026-11-12: one rule for every region, automatic pins show labelled inferred; QC was listed for a few hours on 2026-12-16 until the owner approved the Quebec extract, ADR 0057). List a region code here to show only seed-backed pins there (mart_venue_finder; docs/mexico_metro_trial.md)
