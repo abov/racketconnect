@@ -595,7 +595,8 @@ const fold = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const US_STATES = {AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorado", HI: "Hawaii", ID: "Idaho", IA: "Iowa", KS: "Kansas", LA: "Louisiana", MA: "Massachusetts", MN: "Minnesota", MO: "Missouri", MT: "Montana", NE: "Nebraska", NV: "Nevada", NM: "New Mexico", NY: "New York", ND: "North Dakota", OK: "Oklahoma", OR: "Oregon", SD: "South Dakota", TX: "Texas", UT: "Utah", WA: "Washington", WY: "Wyoming"};
 const PROVINCES = {BC: "British Columbia", ON: "Ontario", QC: "Quebec"};
 const COUNTRIES = {MX: "Mexico", IS: "Iceland", GL: "Greenland"};
-const areaName = v => v === "US" ? "the United States" : v === "CA" ? "Canada" : COUNTRIES[v] || US_STATES[v.slice(3)] || PROVINCES[v.slice(3)] || "";
+const MX_STATES = {AGU: "Aguascalientes", BCN: "Baja California", BCS: "Baja California Sur", CAM: "Campeche", CHH: "Chihuahua", CHP: "Chiapas", CMX: "Ciudad de México", COA: "Coahuila", COL: "Colima", DUR: "Durango", GRO: "Guerrero", GUA: "Guanajuato", HID: "Hidalgo", JAL: "Jalisco", MEX: "Estado de México", MIC: "Michoacán", MOR: "Morelos", NAY: "Nayarit", NLE: "Nuevo León", OAX: "Oaxaca", PUE: "Puebla", QUE: "Querétaro", ROO: "Quintana Roo", SIN: "Sinaloa", SLP: "San Luis Potosí", SON: "Sonora", TAB: "Tabasco", TAM: "Tamaulipas", TLA: "Tlaxcala", VER: "Veracruz", YUC: "Yucatán", ZAC: "Zacatecas"};   // the 32 federal entities of app/data/mx_state_outline.json (ISO 3166-2:MX codes); the map zooms to the entity's outline
+const areaName = v => v === "US" ? "the United States" : v === "CA" ? "Canada" : v.startsWith("MX-") ? MX_STATES[v.slice(3)] || "" : COUNTRIES[v] || US_STATES[v.slice(3)] || PROVINCES[v.slice(3)] || "";
 function buildArea() {
   const have = new Set(venues.map(v => v.r)), sel = $("area"), grp = (label, list) => { if (!list.length) return; const g = document.createElement("optgroup"); g.label = label; g.append(...list); sel.append(g); };
   const opt = (value, text) => { const o = document.createElement("option"); o.value = value; o.textContent = text; return o; };
@@ -604,6 +605,7 @@ function buildArea() {
   grp("Countries", [...(states.length ? [opt("US", "United States")] : []), ...(provs.length ? [opt("CA", "Canada")] : []), ...ctry.map(k => opt(k, COUNTRIES[k]))]);
   grp("US states", states.map(k => opt("US-" + k, US_STATES[k])));
   grp("Canadian provinces", provs.map(k => opt("CA-" + k, PROVINCES[k])));
+  grp("Mexican states", have.has("MX") ? Object.keys(MX_STATES).sort((a, b) => MX_STATES[a].localeCompare(MX_STATES[b], "es")).map(k => opt("MX-" + k, MX_STATES[k])) : []);
   if (!areaName(A.ar) || ![...sel.options].some(o => o.value === A.ar)) A.ar = "";
   sel.value = A.ar;
 }
