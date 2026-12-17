@@ -11,6 +11,83 @@ seeds:
         description: The racket sport. Every non-blank value must become a row in dim_sport.
         tests: [not_null]
 
+  - name: manual_venues_ar
+    description: &manual_venues_region_doc >
+      One region's hand-curated venues (transform/seeds/manual_venues/manual_venues_<region>.csv, ADR 0065); stg_manual_venues
+      unions every region listed in the manual_venue_regions macro. Edit through ingestion/manual_venues_io.py; facts keep evidence + verified_on.
+
+  - name: manual_venues_az
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_bc
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_ca
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_co
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_gl
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_hi
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_ia
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_id
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_is
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_la
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_ma
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_mn
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_mo
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_mx
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_nm
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_nv
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_ny
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_on
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_or
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_qc
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_tx
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_ut
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_wa
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_wy
+    description: *manual_venues_region_doc
+
   - name: manual_venue_no_merge
     description: Hand-added venues that must stay their own pin because a different business sits within `manual_match_radius_m` (int_manual_venue_match skips them).
     columns:
