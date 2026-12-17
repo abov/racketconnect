@@ -17,7 +17,7 @@
         wall: {label: "Solo: find hitting walls", short: "hitting walls", map: {solo: "1"}, filters: ["where", "free", "lit"], note: "Hitting a wall works for any sport, so there is no sport to pick."}}},
     set: {label: "Play a set game", map: {}, filters: ["sport", "where"],
       opts: {
-        players: {label: "Find players for my set game", short: "players for set games", map: {lead: "games", offer: "ODE", open: "players"}, filters: ["sport", "where"], note: "We link to partner apps and local groups. They match you by level and age; we don't list individual players."},
+        players: {label: "Find players for my set game", short: "players for set games", map: {lead: "games", offer: "OD", open: "players"}, filters: ["sport", "where"], note: "First the apps that connect you with individual players near you, then local open play where you can meet people in person. We don't list players ourselves."},   // owner 2026-12-17: players want one person to play, so apps first and no leagues (E) on the map behind
         games: {label: "Find set games that need players", short: "set games needing players", map: {lead: "games", offer: "ODE"}, filters: ["sport", "where", "date"], note: "Series, leagues and venues with a link to the organiser. We do not list individual games."},
         book: {label: "Book my own court", short: "courts to book", map: {}, filters: ["sport", "where", "setting", "surface", "lit", "free"], note: "Courts, with booking links out. No live availability."},
         size: {label: "Find court sizes for personal games", short: "court sizes", map: {open: "court"}, filters: ["where", "setting"], note: "Opens the map's Find by court size: what fits inside the court."}}},
