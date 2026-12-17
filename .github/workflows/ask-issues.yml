@@ -1,0 +1,39 @@
+name: ask-issues
+# Daily: one GitHub issue (label ask-unanswered) per new question a visitor sent from the ask box, a +1 comment when it is
+# asked again (ADR 0062; ingestion/ask_issues.py). Reads the last 8 days from GoatCounter; the export stays on the runner.
+#   - needs the GOATCOUNTER_API_TOKEN repo secret; without it the run stops with a notice.
+#   - pull_request: runs the offline test only. Nothing here commits, pushes or touches the repo's files.
+on:
+  schedule:
+    - cron: '23 13 * * *'   # daily 13:23 UTC
+  workflow_dispatch:
+  pull_request:
+    paths: ['.github/workflows/ask-issues.yml', 'ingestion/ask_issues.py']
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: ask-issues
+  cancel-in-progress: false
+jobs:
+  issues:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.12"}
+      - run: python ci/test_ask_issues.py
+      - run: pip install -r requirements.lock
+        if: github.event_name != 'pull_request'
+      - name: Open or +1 the issues
+        if: github.event_name != 'pull_request'
+        run: |
+          if [ -z "$GOATCOUNTER_API_TOKEN" ]; then echo "::notice::no GOATCOUNTER_API_TOKEN repo secret; nothing to do"; exit 0; fi
+          export RACKETCONNECT_DATA_DIR="$RUNNER_TEMP"
+          python ingestion/extract_goatcounter.py --days 8
+          python ingestion/extract_ask_feedback.py
+          python ingestion/ask_issues.py --days 7

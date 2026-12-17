@@ -91,11 +91,12 @@
       b.addEventListener("click", () => {
         const sent = hooks.feedback(text);
         row.replaceChildren(el("span", {class: "askfb"}, sent
-          ? "Sent, thank you. We read these to improve answers, but we can't reply. Want a reply? Ask on GitHub below."
+          ? "Sent, thank you. It goes on our public to-do list on GitHub, without any of your details, and the answer goes into the map when we find it."
           : "Couldn't send from here (analytics is off or blocked). Ask us on GitHub instead."));
         if (!sent) { const a = el("a", {href: "https://github.com/abov/racketconnect/issues/new", target: "_blank", rel: "noopener noreferrer"}, " Ask on GitHub"); row.appendChild(a); }
       });
       row.appendChild(b);
+      row.appendChild(el("span", {class: "askfb"}, " Shown on our public GitHub to-do list, without your details."));
       add(row);
     }
     // tappable next steps; only the newest row stays, so the log doesn't fill with stale buttons
