@@ -1,7 +1,8 @@
 # Domains whose website link is not published yet: the pin stays, only the link waits (read by export_app_data.py).
 # Florida stage 1 (2026-12-17, owner): 552 new domains exceed ci/check_new_links.py's limit of 50. Release in reviewed batches:
 # a person reviews, adds the domains to ci/reviewed_link_domains.txt, then deletes them here.
-bit.ly  # shortener on New Smyrna Beach Tennis Center; needs the real page
+# A line with a "/" holds back one exact link (scheme, www. and a trailing slash ignored); a bare domain holds back every link on it.
+https://bit.ly/3Vrpufc  # shortener on New Smyrna Beach Tennis Center (redirects to a Google Form edit link); one exact link, other bit.ly links stay
 1800askdave.com
 2xtremepong.com
 904tennis.com
