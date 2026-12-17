@@ -37,4 +37,4 @@ Owner-approved phone walk (390x844, Fresno and Los Angeles). Changes to the zero
 - The button's number and noun are what the map's "Your picks" line shows for the link: Watch counts tournaments only, by the picked day ("Show 7 tournaments"); Join in counts places ("Show 16 places to join in"), with the map's league-to-venue link mirrored. Series alone in range: no number.
 - The distance in force shows under the place ("Within 25 mi of you · change"); a 50 mi chip is added (the map already reads `mi=50`).
 - "Most places to play" leaves out hitting-wall sports (`ws`) as well as sports played on another sport's court. Panel rows are 40 px tall, not 44: at 44 screen 1 no longer fits 390x844 without scrolling.
-
+- 2026-12-17: a drop-down under the place search lists the covered countries, US states and Canadian provinces (built from the regions in the data). It only zooms the map, like the map's own country and state picks: link key `area` (`US`, `CA`, `MX`, `GL`, `IS`, or `US-TX`, `CA-BC`), no filter, no distance limit, count unchanged. The map frames a state or province with no hand-drawn box (the newer states, BC, QC, ON) from its pins.
