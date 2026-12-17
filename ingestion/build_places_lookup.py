@@ -8,6 +8,9 @@ https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Ga
 The Gazetteer names carry a legal suffix ("Truckee town", "Fresno city", "Alpine CDP"); it is dropped. The point is the Census internal point (INTPTLAT/INTPTLONG), not a city hall.
 Mexico (ADR 0034): `python ingestion/build_places_lookup.py --mx` (offline) replaces the MX rows with the border-pilot cities below, each a city-centre point that must fall inside the Overture
 municipio or locality of the same name in census_boundaries_mx.csv in the shared raw folder (a municipio's own centroid is far from its city: Tijuana's is 20 km south). A plain run keeps the MX rows.
+Mexico beyond the pilot: `--mx-divisions` (needs network, ~1 min, same S3 access as the places extract) keeps the pilot rows and adds every Overture `locality` of 1,000 people or more and every municipio (about 6,000: Ciudad de México, Cancún, Mérida, Los Cabos ...) plus "Mexico City" (owner 2026-12-17, ADR 0034 note).
+Greenland: `--gl` (network) replaces the GL rows with every Overture locality (189). `--fill` (offline) only re-runs the venue-city fill below on the current file.
+Every write ends with the venue-city fill (owner 2026-12-17, "all cities of every region"): a city name that venues in app/data/venues.json carry (`c`) but the lists above lack (Brooklyn, Boise, Honolulu, Saint Paul, counties, Mexican municipios) gets a row at the median of its pins, when any venue carries it.
 British Columbia (ADR 0042): `--ca` (offline) replaces the BC rows with the Overture localities of census_boundaries_ca.csv (`extract_overture_boundaries.py --country CA`); a plain run keeps them.
 Ontario and Quebec from Overture (ADR 0060, 0057): `--ca-divisions` (needs network, ~1 min, same S3 access as the places extract) replaces the ON and QC rows with the Overture `locality` divisions of each province (Toronto, Montreal, Ottawa ...); `--ca` still replaces QC from census_boundaries_ca.csv.
 Output: app/data/places.json, a JSON list sorted by name (about 70 KB), lazy-loaded by app/index.html only when a typed city matches no venue. Needs network access; run it rarely (the Gazetteer changes once a year).
@@ -18,7 +21,9 @@ import csv
 import io
 import json
 import re
+import statistics
 import sys
+import unicodedata
 import zipfile
 from pathlib import Path
 
@@ -29,6 +34,7 @@ from overpass import REGIONS
 from useragent import HEADERS as UA
 
 URL = "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_place_national.zip"
+NON_CENSUS = ("MX", "BC", "QC", "ON", "IS", "GL")   # regions the Census list does not cover: a plain run keeps their rows
 STATES = set(REGIONS)  # region codes from ingestion/regions.json
 SUFFIX = re.compile(r"\s+(city|town|village|borough|municipality|CDP|city and borough|urban county|consolidated government \(balance\)|metropolitan government \(balance\)|unified government \(balance\))$", re.I)
 OUT = Path(__file__).resolve().parent.parent / "app" / "data" / "places.json"
@@ -56,19 +62,46 @@ def mx_places() -> list:
     return out
 
 
-def is_places() -> list:
-    """Iceland (ADR 0055): every Overture `locality` division as [name, "IS", lat, lon] (the division's own point; needs network, ~20 s, same S3 access as the places extract)."""
+MX_MIN_POP = 1000
+MX_ALIASES = {"Mexico City": "Ciudad de México"}   # English names people type
+
+
+def mx_division_places(pilot: list) -> list:
+    """Mexico: the pilot rows first, then every Overture `locality` with a population of MX_MIN_POP or more and every municipio (`county`) as [name, "MX", lat, lon] (one row per name, the most populous wins), plus the English aliases."""
+    from extract_overture_places import BUCKET, latest_release, overture_connection
+    con = overture_connection()
+    con.execute("install spatial; load spatial")
+    rows = con.execute(f"""select names.primary, round(st_y(geometry), 3), round(st_x(geometry), 3)
+        from read_parquet('s3://{BUCKET}/release/{latest_release()}/theme=divisions/type=division/*', hive_partitioning=1)
+        where country = 'MX' and names.primary is not null and ((subtype = 'locality' and population >= ?) or subtype = 'county') order by population desc nulls last, 1""", [MX_MIN_POP]).fetchall()
+    if not rows:
+        raise SystemExit("no Mexican localities in the Overture divisions")
+    out = [list(p) for p in pilot]
+    seen = {p[0].lower() for p in pilot}
+    for name, lat, lon in rows:
+        if name.lower() not in seen:
+            seen.add(name.lower())
+            out.append([name, "MX", lat, lon])
+    by = {p[0]: p for p in out}
+    for alias, name in MX_ALIASES.items():
+        if name in by and alias.lower() not in seen:
+            out.append([alias, "MX", by[name][2], by[name][3]])
+    return out
+
+
+def is_places(country: str = "IS") -> list:
+    """Iceland (ADR 0055) and Greenland: every Overture `locality` division of `country` as [name, country, lat, lon] (the division's own point; needs network, ~20 s, same S3 access as the places extract)."""
     from extract_overture_places import BUCKET, latest_release, overture_connection
     con = overture_connection()
     con.execute("load spatial")
     rows = con.execute(f"""select names.primary, round(st_y(geometry), 3), round(st_x(geometry), 3)
         from read_parquet('s3://{BUCKET}/release/{latest_release()}/theme=divisions/type=division/*', hive_partitioning=1)
-        where country = 'IS' and subtype = 'locality' and names.primary is not null order by population desc nulls last, 1""").fetchall()
+        where country = ? and subtype = 'locality' and names.primary is not null order by population desc nulls last, 1""", [country]).fetchall()
     seen, out = set(), []
     for name, lat, lon in rows:
         if name not in seen:   # one row per name (the most populous wins)
             seen.add(name)
-            out.append([name, "IS", lat, lon])
+            out.append([name, country, lat, lon])
     return out
 
 
@@ -118,7 +151,36 @@ POINT_FIX = {("San Francisco", "CA"): (37.779, -122.419), ("Corpus Christi", "TX
 KEEP_FIRST = {("el sobrante", "CA"), ("reno", "TX")}
 
 
+def fold(t: str) -> str:
+    return unicodedata.normalize("NFD", t).encode("ascii", "ignore").decode().lower().strip()
+
+
+VENUES = OUT.parent / "venues.json"
+FILL_STOP = {"incorporated", "unincorporated"}   # postal filler some addresses carry in place of a city
+
+
+def venue_city_fill(places: list) -> list:
+    """Add a row for every (region, city) that any venue carries but `places` lacks, at the median of those venues (so Brooklyn, Boise, Honolulu, counties and municipios are searchable)."""
+    if not VENUES.exists():
+        return places
+    have = {(p[1], fold(p[0])) for p in places}
+    pts: dict = {}
+    for v in json.loads(VENUES.read_text(encoding="utf-8"))["venues"]:
+        c, r = (v.get("c") or "").strip(), v.get("r")
+        if c and r and fold(c) not in FILL_STOP and (r, fold(c)) not in have:
+            pts.setdefault((r, c), []).append((v["y"], v["x"]))
+    add = [[c, r, round(statistics.median(y for y, _ in l), 3), round(statistics.median(x for _, x in l), 3)] for (r, c), l in pts.items() if len(l) >= 1]
+    seen, out = set(have), list(places)
+    for row in sorted(add):
+        if (row[1], fold(row[0])) not in seen:
+            seen.add((row[1], fold(row[0])))
+            out.append(row)
+    print(f"venue-city fill: {len(out) - len(places)} rows")
+    return out
+
+
 def write(places: list) -> None:
+    places = venue_city_fill(places)
     places = [[p[0], p[1], *POINT_FIX[(p[0], p[1])]] if (p[0], p[1]) in POINT_FIX else p for p in places]
     places = sorted(places, key=lambda p: (p[0].lower(), p[1]))
     OUT.write_text(json.dumps(places, separators=(",", ":"), ensure_ascii=False), encoding="utf-8")
@@ -129,6 +191,16 @@ def main() -> None:
     old = json.loads(OUT.read_text(encoding="utf-8")) if OUT.exists() else []
     if "--mx" in sys.argv:
         write([p for p in old if p[1] != "MX"] + mx_places())
+        return
+    if "--mx-divisions" in sys.argv:   # Mexico beyond the pilot (network, from the Overture divisions); the current MX rows are the pilot and stay
+        pilot = [p for p in old if p[1] == "MX" and p[0] in {c[0] for c in MX_CITIES}]
+        write([p for p in old if p[1] != "MX"] + mx_division_places(pilot))
+        return
+    if "--gl" in sys.argv:   # Greenland (network, from the Overture divisions)
+        write([p for p in old if p[1] != "GL"] + is_places("GL"))
+        return
+    if "--fill" in sys.argv:   # offline: only the venue-city fill on the current file
+        write(old)
         return
     if "--is" in sys.argv:   # Iceland (ADR 0055): Overture localities; a plain run keeps these rows
         write([p for p in old if p[1] != "IS"] + is_places())
@@ -156,7 +228,7 @@ def main() -> None:
         rank = (not row[ix["NAME"]].strip().endswith("CDP"), float(row[ix["ALAND"]] or 0))
         if key not in out or (key not in KEEP_FIRST and rank > out[key][0]):
             out[key] = (rank, [nm, row[ix["USPS"]], round(float(row[ix["INTPTLAT"]]), 3), round(float(row[ix["INTPTLONG"]]), 3)])
-    write([v[1] for v in out.values()] + [p for p in old if p[1] in ("MX", "BC", "QC", "ON", "IS")])
+    write([v[1] for v in out.values()] + [p for p in old if p[1] in NON_CENSUS])
 
 
 if __name__ == "__main__":
