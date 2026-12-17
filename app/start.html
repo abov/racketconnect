@@ -137,6 +137,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
   .srow { padding: 12px 4px; border-top: 1px solid var(--soft); display: flex; flex-direction: column; gap: 2px; }
   .srow:first-child { border-top: none; }
   .srow small { font-size: 13px; color: var(--muted); }
+  .srow > a.link { align-self: flex-start; min-height: 0; padding: 4px 2px; font-size: 17px; font-weight: 600; }   /* the app name in the find-people list: a tight tap target, not the 44px button height */
   .srow .racts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
   .srow .racts a, .srow .racts button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--accent); background: var(--panel); color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none; }
   .srow .none { font-size: 13px; color: var(--muted); }
