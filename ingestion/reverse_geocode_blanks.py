@@ -81,24 +81,35 @@ def city_of(addr: dict) -> str:
 
 
 def lookup(lat: float, lon: float, zoom: int = 18) -> dict:
-    r = requests.get(URL, headers=UA, timeout=30,
-                     params={"lat": lat, "lon": lon, "format": "jsonv2", "zoom": zoom, "addressdetails": 1})
-    r.raise_for_status()
-    return r.json()
+    for attempt in range(4):   # an occasional empty or non-JSON body (rate limit, proxy) is retried with a growing pause
+        r = requests.get(URL, headers=UA, timeout=30,
+                         params={"lat": lat, "lon": lon, "format": "jsonv2", "zoom": zoom, "addressdetails": 1})
+        r.raise_for_status()
+        try:
+            return r.json()
+        except requests.exceptions.JSONDecodeError:
+            if attempt == 3:
+                raise
+            time.sleep(5 * (attempt + 1))
 
 
 def fill_cities(cache: dict[str, dict], limit: int | None, dry_run: bool) -> None:
-    todo = cityless()
+    todo = [t for t in cityless() if not (cache.get(t[0]) or {}).get("city")]   # skip pins a previous pass already filled (the list comes from the last build)
     print(f"{len(todo)} pins still have no city ({len(cache)} cached rows)")
     if dry_run:
         return
-    done = found = 0
+    done = found = bad = 0
     for vid, lat, lon in todo[:limit]:
         try:
             city = city_of(lookup(lat, lon, zoom=12).get("address", {}) or {})
-        except requests.RequestException as e:
-            print("stopping on error:", e, file=sys.stderr)
-            break
+            bad = 0
+        except requests.RequestException as e:   # one pin that keeps failing (server-side 629) is skipped; five in a row stop the run
+            bad += 1
+            print(f"skipping {vid}:", e, file=sys.stderr)
+            if bad >= 5:
+                print("stopping on error:", e, file=sys.stderr)
+                break
+            continue
         row = cache.get(vid) or {"venue_id": vid, "lat": round(lat, 6), "lon": round(lon, 6), "status": "city_only", "address_line": "", "city": "",
                                  "distance_m": "", "osm_ref": "", "queried_on": date.today().isoformat()}
         if city:
