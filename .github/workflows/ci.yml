@@ -140,7 +140,7 @@ jobs:
       - if: steps.changes.outputs.code == 'true'
         run: python ci/test_watch_event_pages.py  # the weekly event-page watcher (event-source-watch.yml), offline (needs requests)
       - if: steps.changes.outputs.code == 'true'
-        run: python ci/test_check_page_changes.py && python ci/test_build_source_registry.py && python ci/test_reader_queue.py  # registry-driven recheck selection (ADR 0064), offline
+        run: python ci/test_check_page_changes.py && python ci/test_build_source_registry.py && python ci/test_reader_queue.py && python ci/test_apply_reader_candidates.py  # registry-driven recheck selection (ADR 0064), offline
       - if: steps.changes.outputs.code == 'true'
         run: python ci/test_osm_snapshot_diff.py  # OSM snapshot diff (ADR 0026) on a tiny fixture, offline (imports the extract module, needs requests)
       - if: steps.changes.outputs.code == 'true'

@@ -43,6 +43,7 @@ Every doc, runbook, monitor and tool, grouped by purpose, with a search box. Doc
 - [`architecture.md`](architecture.md) (with `architecture.svg`): layers and flow.
 - [`tools_and_strategies.md`](tools_and_strategies.md): tools, sources, governance, ML, CI. The tool dictionary (every tool, lifecycle, license) is a private [Google Sheet](https://docs.google.com/spreadsheets/d/1RWONK-tLDJh5lRNyAISlNMEY4UH9ZHWGSW2ytlo5k1c/edit?gid=0#gid=0) (owner); update its row and this file's in the same task whenever a tool, library, service or data source is added or removed. Date picker (`app/date-pick.js`, ADR 0047): see its row.
 - [`data_guide.md`](data_guide.md): sources, seeds and how to edit them.
+- `reader_triage.csv`: each reader candidate vs the seeds (agree / conflict / new), written by `ingestion/apply_reader_candidates.py` (ADR 0064).
 - `page_watch_candidates.csv`: facts the rules reader found on changed venue pages, written by the page watch (inferred; ADR 0064).
 - [`source_registry.csv`](source_registry.csv): generated inventory of every outside site the seeds cite (`make sources`, ADR 0064).
 - [`global_scale_plan.md`](global_scale_plan.md): plan for worldwide growth and many more sources (ADR 0064-0068 drafts).
