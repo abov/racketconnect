@@ -53,10 +53,11 @@ def main() -> None:
     if not cfg.get("relation"):
         sys.exit(f"{a.region}: no OSM relation in regions.json")
     g = border(int(cfg["relation"]))
-    lon0, lat0, lon1, lat1 = g.bounds
-    s, w, n, e = cfg["bbox"]
-    if lon0 < w - 1 or lon1 > e + 1 or lat0 < s - 1 or lat1 > n + 1:
-        sys.exit(f"{a.region}: border bounds {g.bounds} fall outside the regions.json bbox {cfg['bbox']}")
+    from shapely.geometry import box
+    from shapely.ops import unary_union
+    boxes = unary_union([box(w, s, e, n) for s, w, n, e in cfg["bboxes"]])   # one or more boxes (Alaska has two, ADR 0050 multi-box)
+    if not boxes.buffer(1).contains(g):
+        sys.exit(f"{a.region}: border bounds {g.bounds} fall outside the regions.json bbox {cfg['bboxes']}")
     out = Path(a.out_dir) if a.out_dir else raw_dir()
     out.mkdir(parents=True, exist_ok=True)
     dest = out / Path(cfg["cache"]).name

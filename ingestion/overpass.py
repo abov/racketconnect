@@ -14,8 +14,21 @@ from rawdir import raw_path
 # The covered area lives in regions.json (docs/fork_guide.md). REGIONS: code -> bbox (south, west, north, east),
 # OSM border relation (the real filter; the bbox only bounds the tiles) and border cache file.
 _CFG = json.loads((Path(__file__).parent / "regions.json").read_text(encoding="utf-8"))
-REGIONS = {code: {"name": c["name"], "bbox": tuple(c["bbox"]), "relation": c["relation"], "fips": c.get("fips", ""), "cache": raw_path(c["cache"]), "defer": c.get("defer", False), "country": c.get("country", "US"), "geofabrik": c.get("geofabrik")}
+REGIONS = {code: {"name": c["name"], "bbox": tuple(c["bbox"]), "bboxes": [tuple(b) for b in [c["bbox"], *c.get("extra_bboxes", [])]],
+                  "relation": c["relation"], "fips": c.get("fips", ""), "cache": raw_path(c["cache"]), "defer": c.get("defer", False),
+                  "country": c.get("country", "US"), "geofabrik": c.get("geofabrik")}
            for code, c in _CFG["regions"].items()}
+# bboxes: every box of a region (south, west, north, east). Alaska's Aleutians cross 180 degrees, so it has a second box (extra_bboxes);
+# every other region has just `bbox`. `bbox` stays the main box (home view, metro checks); the tiles, SQL pre-filter and region_at use all of them.
+
+
+def region_dbt_var(code: str) -> dict:
+    """The regions var entry for one region in transform/dbt_project.yml (ci/check_regions.py and region_parity compare them)."""
+    cfg = REGIONS[code]
+    out = dict(zip(("south", "west", "north", "east"), cfg["bbox"]))
+    if len(cfg["bboxes"]) > 1:
+        out["extra_bboxes"] = [list(b) for b in cfg["bboxes"][1:]]
+    return out
 STATE_AREAS = {c["name"]: code for code, c in _CFG["regions"].items()}  # --area value -> region code
 DEFAULT_AREAS = [c["name"] for c in _CFG["regions"].values() if not c.get("defer")]  # the --area values `make extract` loops over
 BBOXES = {k: tuple(m["bbox"]) for k, m in _CFG["metros"].items()}  # named metros, south, west, north, east
@@ -58,7 +71,7 @@ def sql_bbox(xcol: str, ycol: str, region: str | None = None) -> str:
     """A SQL condition for 'inside any region's bounding box' (Overture's bbox.xmin / bbox.ymin), skipping boxes
     that lie inside another one; with region, just that region's box (a deferred region only when asked for by code). A cheap pre-filter for the parquet read;
     region_at() is the real filter."""
-    boxes = [cfg["bbox"] for code, cfg in REGIONS.items() if region == code or (region is None and not cfg["defer"])]
+    boxes = [b for code, cfg in REGIONS.items() if region == code or (region is None and not cfg["defer"]) for b in cfg["bboxes"]]
     boxes = [b for b in boxes if not any(o != b and o[0] <= b[0] and o[1] <= b[1] and o[2] >= b[2] and o[3] >= b[3] for o in boxes)]
     return " or ".join(f"({xcol} between {w} and {e} and {ycol} between {s} and {n})" if len(boxes) > 1
                        else f"{xcol} between {w} and {e} and {ycol} between {s} and {n}" for s, w, n, e in boxes)
@@ -67,15 +80,16 @@ def sql_bbox(xcol: str, ycol: str, region: str | None = None) -> str:
 def tiles(region: str, lat_step: float = 1.6, lon_step: float = 2.1):
     """Cover a region's bounding box with tiles (extract_osm_walls.py merges its rows per tile). Rows are still clipped to
     the real state polygon (in_region), so neighbours never leak in."""
-    s0, w0, n0, e0 = REGIONS[region]["bbox"]
-    out, lat = [], s0
-    while lat < n0:
-        lon = w0
-        while lon < e0 - 0.01:
-            out.append((round(lat, 3), round(lon, 3),
-                        round(min(lat + lat_step, n0), 3), round(min(lon + lon_step, e0), 3)))
-            lon += lon_step
-        lat += lat_step
+    out = []
+    for s0, w0, n0, e0 in REGIONS[region]["bboxes"]:
+        lat = s0
+        while lat < n0:
+            lon = w0
+            while lon < e0 - 0.01:
+                out.append((round(lat, 3), round(lon, 3),
+                            round(min(lat + lat_step, n0), 3), round(min(lon + lon_step, e0), 3)))
+                lon += lon_step
+            lat += lat_step
     return out
 
 
@@ -153,7 +167,6 @@ def region_at(lat, lon):
     for code, cfg in REGIONS.items():
         if not cfg["relation"] and not Path(cfg["cache"]).exists():
             continue   # stage-1 region (ADR 0050): no border yet, so no polygon test
-        s, w, n, e = cfg["bbox"]
-        if s <= lat <= n and w <= lon <= e and in_region(lat, lon, code):
+        if any(s <= lat <= n and w <= lon <= e for s, w, n, e in cfg["bboxes"]) and in_region(lat, lon, code):
             return code
     return None
