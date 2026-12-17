@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pins test</title>
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css">
+<style>html,body,#map{margin:0;height:100%}</style>
+<script src="https://unpkg.com/pmtiles@4.3.0/dist/pmtiles.js"></script></head><body><div id="map"></div>
+<script type="module">
+// ADR 0067 prototype (branch-only): ?mode=json draws pins from data/pins.json clustered in the browser (today's path);
+// ?mode=pmtiles draws them from data/pins.pmtiles (clusters precomputed by tippecanoe, read with HTTP range requests).
+import * as maplibregl from "https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs";
+const mode = new URLSearchParams(location.search).get("mode") || "json", file = new URLSearchParams(location.search).get("file") || "pins.pmtiles";
+const t0 = performance.now(); window.__t = {};
+const proto = new pmtiles.Protocol(); maplibregl.addProtocol("pmtiles", proto.tile);
+let pinsJson = mode === "json" ? fetch("data/pins.json").then(r => r.json()) : null;
+const map = window.__m = new maplibregl.Map({container: "map", style: "https://tiles.openfreemap.org/styles/liberty", bounds: [[-170, 14], [-52, 62]], fitBoundsOptions: {padding: 20}, attributionControl: false});
+map.on("style.load", async () => {
+  if (mode === "json") {
+    const d = await pinsJson; window.__t.data = performance.now() - t0;
+    const f = []; let y = 0, x = 0;
+    for (let n = 0; n < d.len; n++) { y += d.dy[n]; x += d.dx[n]; f.push({type: "Feature", geometry: {type: "Point", coordinates: [x / 1e5, y / 1e5]}, properties: {k: n, q: d.q[n], s: d.s[n]}}); }
+    map.addSource("v", {type: "geojson", data: {type: "FeatureCollection", features: f}, cluster: true, clusterRadius: 38, clusterMaxZoom: 13});
+    map.addLayer({id: "pins", type: "circle", source: "v", paint: {"circle-radius": ["case", ["has", "point_count"], 14, 5], "circle-color": "#1a73e8"}});
+  } else {
+    map.addSource("v", {type: "vector", url: "pmtiles://" + new URL("data/" + file, location.href).href});
+    map.addLayer({id: "pins", type: "circle", source: "v", "source-layer": "pins", paint: {"circle-radius": ["case", ["has", "point_count"], 14, 5], "circle-color": "#1a73e8"}});
+  }
+  const check = () => { if (map.queryRenderedFeatures({layers: ["pins"]}).length) { window.__t.pins = performance.now() - t0; } else requestAnimationFrame(check); };
+  requestAnimationFrame(check);
+});
+</script></body></html>
