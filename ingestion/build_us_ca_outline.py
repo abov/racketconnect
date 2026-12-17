@@ -42,7 +42,7 @@ def covered() -> set[str]:
     out = set()
     for code, cfg in REGIONS.items():
         country = cfg.get("country", "US")
-        if country in ("US", "CA"):
+        if country in ("US", "CA") and not cfg.get("light_outline"):   # config-only regions (light_outline, owner 2026-12-17) keep the light line
             out.add(f"{country}-{code}")
     return out
 
