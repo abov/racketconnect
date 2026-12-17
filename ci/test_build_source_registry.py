@@ -28,4 +28,11 @@ assert rows["seattle.gov"]["yield_90d"] == "1" and rows["example.org"]["yield_90
 assert rows["seattle.gov"]["cadence_days"] == "60" and rows["seattle.gov"]["next_check"] == "2027-01-30"
 assert rows["usta.com"]["cadence_days"] == "7" and rows["usta.com"]["next_check"] == "2026-12-17"
 assert b.cadence("social_link", "in_use", 99, 99) == "" and b.cadence("other", "in_use", 0, 0) == "180" and b.cadence("other", "in_use", 60, 0) == "14"
+(tmp / "checks.csv").write_text("url,status,etag,last_modified,text_hash,changed_runs,checked_at,first_seen\n"
+    "https://seattle.gov/a,changed,,,h,1,2026-12-15T00:00:00+00:00,x\nhttps://seattle.gov/b,error,,,,0,2026-12-10T00:00:00+00:00,x\n", encoding="utf-8")
+rows = {r["host"]: r for r in csv.DictReader(io.StringIO(b.build(tmp, tmp / "checks.csv")))}
+s = rows["seattle.gov"]
+assert (s["pages"], s["last_checked"], s["pages_changed"], s["pages_unread"]) == ("2", "2026-12-15", "1", "1"), s
+assert s["cadence_days"] == "30" and s["next_check"] == "2027-01-14", s        # 60 halved; counted from the newer check date
+assert rows["example.org"]["pages"] == "" and rows["example.org"]["cadence_days"] == "60"
 print("test_build_source_registry: ok")

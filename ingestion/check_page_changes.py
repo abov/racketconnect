@@ -178,6 +178,7 @@ def main() -> None:
     for r in results.values():
         counts[r["status"]] = counts.get(r["status"], 0) + 1
     print("checked:", ", ".join(f"{k} {v}" for k, v in sorted(counts.items())) or "nothing due")
+    print("Then `make sources` to write these results into docs/source_registry.csv (ADR 0064).")
     queue = [r for r in results.values() if r["status"] in ("changed", "gone")]
     if queue:
         print("\nRecheck these (changed or gone):")
