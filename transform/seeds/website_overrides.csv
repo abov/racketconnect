@@ -162,3 +162,24 @@ abbottsports.com,dead,"Parked: redirects to a GoDaddy for-sale page, not Nebrask
 regencylakeandtennis.com,dead,"Parked: 'This domain may be for sale' page, no Regency Lake & Tennis Club content. DNS resolves, so the automatic check cannot see this.",2026-12-16
 gitennisbookings.com,dead,"Domain does not resolve (checked 2026-12-16); Grand Island Tennis Association pin keeps no link.",2026-12-16
 tenniscourtsunlimitedne.com,dead,"Wrong business: a pickleball/tennis court construction company in Nebraska City NE, not a place to play; pin removal awaits the owner.",2026-12-16
+tjurhobo.com,dead,"Jimmy Evert Tennis Center (Fort Lauderdale) link: the domain does not connect (curl, 2026-12-17); unrelated name, likely lapsed. Added from the new-links review of export PR #1884.",2026-12-17
+tdktennis.com,dead,Parked domain: the page only redirects to a /lander page (2026-12-17). Added from the new-links review of export PR #1884.,2026-12-17
+1800askdave.com,dead,"Wrong kind of site: Central Florida personal-injury law firm (page title read 2026-12-17), linked from Lakeland Palms Pickleball. Added from the new-links review of export PR #1884.",2026-12-17
+srmky.com,dead,"Wrong kind of site: Schempp Realty & Management (page title read 2026-12-17), linked from the Diplomat Golf and Racquet Club pin. Added from the new-links review of export PR #1884.",2026-12-17
+creatyl.com,dead,"Wrong kind of site: creator-platform page selling a coaching course (title read 2026-12-17), not a venue page. Added from the new-links review of export PR #1884.",2026-12-17
+redfin.com,dead,"Real-estate listing site, not a venue site (judged from the domain, not opened). Added from the new-links review of export PR #1884.",2026-12-17
+hotels.com,dead,"Hotel booking site, not a venue site (judged from the domain, not opened). Added from the new-links review of export PR #1884.",2026-12-17
+thumbtack.com,dead,"Lead-generation marketplace, not a venue site (judged from the domain, not opened). Added from the new-links review of export PR #1884.",2026-12-17
+vacasa.com,dead,"Vacation-rental site, not a venue site (judged from the domain, not opened). Added from the new-links review of export PR #1884.",2026-12-17
+spiritshop.com,dead,"Merchandise shop, not a venue site (judged from the domain, not opened). Added from the new-links review of export PR #1884.",2026-12-17
+opendi.us,dead,"Business directory, not a venue site (judged from the domain, not opened). Added from the new-links review of export PR #1884.",2026-12-17
+southfloridafinds.com,dead,"Real-estate or listing site, not a venue site (judged from the domain, not opened). Added from the new-links review of export PR #1884.",2026-12-17
+napleshomesearcher.com,dead,"Real-estate listing site, not a venue site (judged from the domain, not opened). Added from the new-links review of export PR #1884.",2026-12-17
+highrises.com,dead,"Real-estate listing site, not a venue site (judged from the domain, not opened). Added from the new-links review of export PR #1884.",2026-12-17
+orlandodrphillipsrealestate.com,dead,"Real-estate site, not a venue site (judged from the domain, not opened). Added from the new-links review of export PR #1884.",2026-12-17
+crfresales.com,dead,"Real-estate resales site, not a venue site (judged from the domain, not opened). Added from the new-links review of export PR #1884.",2026-12-17
+amerivestrealty.com,dead,"Real-estate site, not a venue site (judged from the domain, not opened). Added from the new-links review of export PR #1884.",2026-12-17
+yescommunities.com,dead,"Real-estate / homebuilder communities site, not a venue site (judged from the domain, not opened). Added from the new-links review of export PR #1884.",2026-12-17
+wfla.com,dead,"TV news site, not a venue site (judged from the domain, not opened). Added from the new-links review of export PR #1884.",2026-12-17
+search.google.com,dead,"A Google Maps review-writing link (local/writereview?placeid=...), Google place data: not a venue site and not ours to store. Added from the new-links review of export PR #1884.",2026-12-17
+encrypted-tbn3.google.com,dead,"A Google image-search thumbnail link, not a venue page. Added from the new-links review of export PR #1884.",2026-12-17
