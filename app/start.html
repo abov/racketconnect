@@ -188,6 +188,13 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
       <p class="note" id="svAll" hidden><button type="button" class="link" id="svAllBtn">See all 80+ sports</button></p>
     </section>
 
+    <!-- Find people, after "Show N apps": the apps that match players, listed here instead of opening the map (owner 2026-12-17) -->
+    <section id="ap" hidden>
+      <div class="head"><h1 tabindex="-1" id="apH">Apps that match players</h1><p class="sub" id="apSub">We list the apps, not the players. Each link opens the app's own page.</p></div>
+      <ul class="sportlist" id="appList"></ul>
+      <p class="note" id="apMap"><a class="link" id="apMapLink" href="./#all">Also see groups and open play on the map</a></p>
+    </section>
+
     <!-- Screen 2: one screen per goal. Sport first, then place; the rest under "More options". Only the blocks that fit the pick are shown. -->
     <section id="s2" hidden>
       <div class="head"><h1 tabindex="-1" id="h2">Which sport, and where?</h1><p class="sub" id="scopeNote" aria-live="polite"></p></div>
@@ -292,12 +299,12 @@ const A = {sc: FROM === "change" && Scope.find(oldScope) ? Scope.find(oldScope).
   s: Array.isArray(saved.s) ? saved.s.filter(x => typeof x === "string") : [], loc: false, q: typeof saved.q === "string" ? saved.q : "", ar: typeof saved.ar === "string" ? saved.ar : "", mi: Scope.MI_STEPS.includes(saved.mi) ? saved.mi : 0, ms: Scope.MI_STEPS.includes(saved.mi) || (saved.mi === 0 && saved.ms === true), d: savedDay(saved.d),   // ms: the visitor chose a distance, "Any" included; an older saved `mi: 0` without it counts as not chosen
   kd: new Set(oldKinds), st: ["indoor", "outdoor"].includes(saved.st) ? saved.st : "", sf: ["hard", "clay", "grass", "sand"].includes(saved.sf) ? saved.sf : "", lit: !!saved.lit, fr: !!saved.fr};
 const save = () => store.set({sc: A.sc, s: A.s, q: A.q, ar: A.ar, mi: A.mi, ms: A.ms, d: A.d, kd: [...A.kd], st: A.st, sf: A.sf, lit: A.lit, fr: A.fr});
-let view = null;   // null | {k:"sports", only?} | {k:"closest", sport}: the sports list (or one sport of it) and "closest venue"
+let view = null;   // null | {k:"sports", only?} | {k:"closest", sport} | {k:"apps"}: the sports list (or one sport of it), "closest venue", and the find-people app list
 let step = A.sc && A.sc !== "play" ? 2 : 1;   // 1 = the four goals, 2 = the goal's one screen
 let D = null, sports = [], venues = [], pos = null, centre = null, places = null, zips = null;   // pos: this tab only, never stored or sent
 // The scope the map follows: the pick on screen 2, and only that. Screen 1 is everything.
 const scopeNow = () => view || step === 1 ? "" : A.sc;
-const filters = () => view ? (view.k === "sports" ? [] : ["where"]) : Scope.filtersFor(scopeNow());
+const filters = () => view ? (view.k === "sports" || view.k === "apps" ? [] : ["where"]) : Scope.filtersFor(scopeNow());
 const has = f => filters().includes(f);
 const mp = () => Scope.params(scopeNow()) || {};
 const mode = () => mp().mode || "play";
@@ -324,7 +331,7 @@ const peopleOk = n => { const c = peopleFor([n]); return !c || c.apps + c.groups
 
 // ---------- anonymous usage counts (ADR 0013, ADR 0045 phase 4): same GoatCounter site, rules and owner flag as index.html ----------
 // Events: start-open/<first-visit|change|link>, start-step/step-N (first time a screen is reached: 1 = goals, 2 = a goal's screen), start-finish/step-N + start-finish-via/<button>,
-// start-skip/step-N, start-intent/<scope id> once on finish (e.g. set.book, set.players, spectate, join, practice.wall, none; all-sports and closest-venue from the sports list), start-typed/<scopes|closest|chatbot|none>
+// start-skip/step-N (start-finish-via also show-apps and app-link on find people, which lists the apps here instead of opening the map), start-intent/<scope id> once on finish (e.g. set.book, set.players, spectate, join, practice.wall, none; all-sports and closest-venue from the sports list), start-typed/<scopes|closest|chatbot|none>
 // for the "ask in your own words" field (never the text), start-date/<kind> and start-sport/<sport> on finish. Never the place typed, the distance or the location.
 const GOATCOUNTER_CODE = "courts";
 const ANALYTICS_ON = !!GOATCOUNTER_CODE && navigator.doNotTrack !== "1" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
@@ -348,7 +355,7 @@ if (ANALYTICS_ON) {
 const reached = new Set([1]);
 function trackStep(n) { if (!reached.has(n)) { reached.add(n); trackD("start-step", "step-" + n); } }
 let intentSent = false;
-const viewIntent = () => !view ? "" : view.k === "closest" ? "closest-venue" : "all-sports";
+const viewIntent = () => !view ? "" : view.k === "closest" ? "closest-venue" : view.k === "apps" ? "set.players" : "all-sports";
 function trackEnd(how, intent) {   // how: "show-on-map", "closest-venue", "learn-more" or "skip"
   if (how === "skip") { trackD("start-skip", "step-" + step); return; }
   trackD("start-finish", "step-" + step); trackD("start-finish-via", how);
@@ -778,12 +785,12 @@ let said = "", zero = null, idsAsked = false;   // zero: the count is 0 (zeroCas
 function update() {
   save();
   if (view && view.msg && view.mk !== A.q + "|" + A.loc) view.msg = "";
-  const sc = scopeNow(), node = Scope.find(sc), f = filters(), sv = !!view && view.k === "sports", two = step === 2 && !sv;
+  const sc = scopeNow(), node = Scope.find(sc), f = filters(), sv = !!view && view.k === "sports", ap = !!view && view.k === "apps", two = step === 2 && !sv && !ap;
   { const m = A.d.mode, t = DatePick.todayIn(null).iso, dated = m === "date" || m === "range";
     $("dpFrom").value = A.d.from; $("dpTo").value = A.d.to; $("dpFrom").min = t; $("dpTo").min = A.d.from || t;
     $("dpFrom").hidden = !dated; $("dpTo").hidden = m !== "range";   // a saved date range keeps its second day
     for (const b of document.querySelectorAll("[data-day]")) b.setAttribute("aria-pressed", b.dataset.day === (m === "range" ? "date" : m)); }
-  $("s1").hidden = step !== 1 || sv; $("s2").hidden = !two; $("sv").hidden = !sv;
+  $("s1").hidden = step !== 1 || sv; $("s2").hidden = !two; $("sv").hidden = !sv; $("ap").hidden = !ap;
   for (const b of document.querySelectorAll("[data-f]")) b.hidden = !two || !f.includes(b.dataset.f) || (b.dataset.f === "surface" && !surfOk()) || (!!view && b.hasAttribute("data-more"));
   const more = [...document.querySelectorAll("[data-more]")].filter(b => !b.hidden).length;
   $("moreOpts").hidden = !more;
@@ -820,9 +827,11 @@ function update() {
     else { t.textContent = txt || "Show the map"; a.removeAttribute("aria-label"); a.removeAttribute("title"); } }
   if (txt !== said) { said = txt; $("live").textContent = txt ? txt + (where() && !zero ? ", " + where() : "") : ""; }   // screen readers hear the button change after each pick
   if (sv) renderSports2();
+  if (ap) renderApps();
 }
 function go(n) { view = null; step = n; trackStep(n); hideSugg(); hideSportSugg(); renderSports(); update(); window.scrollTo(0, 0); const h = $("s" + step).querySelector("h1"); if (h) h.focus({preventScroll: true}); }
 $("now").addEventListener("click", e => {
+  if (!view && !zero && ppl() && D && peopleFor(A.s.length ? A.s : null).apps) { e.preventDefault(); trackEnd("show-apps"); openView({k: "apps"}); return; }   // find people: the apps are listed here, no map
   if (view && view.k === "closest") { e.preventDefault(); openClosest(view.sport); return; }
   if (zero && zero.k === "venue") {
     const z = zero; trackEnd("closest-venue");   // start-intent stays the pick's scope id
@@ -837,7 +846,7 @@ for (const id of ["skip", "skip1"]) $(id).addEventListener("click", () => trackE
 document.querySelector(".brand").addEventListener("click", () => trackEnd("skip"));   // the logo also opens #all: counted as a skip
 $("prev").addEventListener("click", () => {
   if (view && view.k === "closest") { openView(view.back || {k: "sports"}); return; }
-  go(1);
+  go(view && view.k === "apps" ? 2 : 1);
 });
 
 // ---------- the sports list and "closest venue" ----------
@@ -846,6 +855,19 @@ function openView(v) {
   view = v; step = v.k === "sports" ? 1 : 2;
   trackStep(step); hideSugg(); hideSportSugg(); update(); window.scrollTo(0, 0);
   const h = v.k === "sports" ? $("svH") : $("h2"); if (h) h.focus({preventScroll: true});
+}
+function renderApps() {   // the player apps for the picked sports (all when none picked), as the map's players box lists them: link-outs, https only
+  const names = A.s.length ? A.s : null, idx = names ? sports.map((s, i) => names.includes(s.n) ? i : -1).filter(i => i >= 0) : null;
+  const apps = (D.platforms || []).filter(p => /^https:\/\//.test(p.u || "") && (!idx || p.sp.some(i => idx.includes(i))));
+  $("apH").textContent = "Apps that match " + (names && names.length <= 2 ? names.join(" or ") + " " : "") + "players";
+  $("appList").replaceChildren(...apps.map(p => {
+    const li = document.createElement("li"), a = document.createElement("a"), d = document.createElement("small"), f = document.createElement("small");
+    li.className = "srow"; a.textContent = p.n; a.href = p.u; a.target = "_blank"; a.rel = "noopener noreferrer"; a.className = "link"; a.addEventListener("click", () => trackEnd("app-link"));
+    d.textContent = p.d + "."; f.textContent = p.sp.map(i => sports[i].n).join(", ") + " · " + p.p + " · read " + p.vo;
+    li.append(a, d, f); return li;
+  }));
+  const q = new URLSearchParams(Scope.params(A.sc) || {}); if (names) q.set("sport", names.join("|")); $("apMapLink").href = href(q);   // the same link the button had: no place, the map's players box open
+  $("apMap").hidden = !peopleFor(names).groups;
 }
 const placeCentre = () => A.loc && pos ? pos : centre;   // any place with a position, a venue name included
 function nearestVenues(name, c, n) {   // the n closest named, non-members venues that list the sport (or the sport it is played on)

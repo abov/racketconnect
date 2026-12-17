@@ -50,3 +50,6 @@ Owner 2026-12-17 ("players are looking for individual players, not leagues or gr
 
 ## Note 2026-12-17: find people asks no place
 Owner 2026-12-17 ("when someone selects find player, remove this from the next page"). Screen 2 of Find people (`set.players`) shows only the sport chips: the "Where do you play?" block (use my location, city/ZIP box) and the distance under "More options" are gone (`filters: ["sport"]` in `app/scope.js`), so the link carries no `near`, `q` or `mi`. The apps are not tied to a place; the map's players box still sorts groups once the visitor zooms to a city there.
+
+## Note 2026-12-17: find people lists the apps on the start page
+Owner 2026-12-17 ("when they select show apps, no need to show the map page"). With at least one player app behind the pick, "Show N apps that match ... players" opens an in-page list (`view.k === "apps"` in `app/start.html`): app name (link out, https only), what it does, sports, price note, when we read it. Back returns to the sport screen. A line under the list ("Also see groups and open play on the map") keeps the old map link, shown only when groups exist for the pick. No app for the sport: the button still opens the map's groups. Events: `start-finish-via/show-apps` and `app-link` (the app tapped, no app name).
