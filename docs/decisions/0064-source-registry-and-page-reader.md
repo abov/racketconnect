@@ -15,7 +15,10 @@ Only OSM and Overture are scripted. City rec pages, booking-platform club pages 
 ## Progress
 - Step 1 (2026-12-17): `ingestion/build_source_registry.py` writes `docs/source_registry.csv`, a generated inventory (1,803 hosts, 7,259 seed citations; playtomic.com 1,012, seattle.gov 205). Kinds outside `event_sources.csv` are inferred from the host. Not in CI (a check would make every seed PR touch the file); rerun at each sync.
 - Step 2 (2026-12-17): `yield_90d`, `last_yielded`, `cadence_days` (7 event sources, 14/30/60/90/180 by facts and yield, blank for social links and rejected/blocked) and `next_check`; 311 hosts due on 2026-12-17.
-- Next: feed `check_page_changes.py` from the registry, due hosts first, most facts first.
+- Step 3 (2026-12-17): `check_page_changes.py` (`make check-pages`) takes each page's due date from its host's `cadence_days` (30 for unlisted hosts), never fetches blank-cadence hosts (78 social/blocked pages of 2,064), and runs never-checked pages first, then hosts with the most facts. `--max-age-days` still forces one age for all.
+- Step 4 (2026-12-17): the page set is every URL any fact seed cites (`build_source_registry.cited_urls`), 3,718 pages on 1,803 hosts (was 2,064 from `venue_actions` + `manual_venues` websites); 3,614 fetchable.
+- Step 5 (2026-12-17): `make sources` reads `data/raw/page_checks.csv` when present and adds `pages`, `last_checked`, `pages_changed`, `pages_unread`; a host with a changed page gets half its cadence (min 7), and `next_check` counts from the later of last verified and last checked. The results file is local, so regenerate the registry on the machine that ran `make check-pages` (a run without it blanks those columns).
+- Next: schedule `make check-pages` + `make sources` (needs the owner's OK on cadence), then hand changed pages to the page reader.
 
 ## Consequences
 Rechecks become a scheduled job, not sessions. Needs a spend cap decision and a precision gate per kind. Robots.txt and rate limits honoured per domain via `ingestion/useragent.py`.

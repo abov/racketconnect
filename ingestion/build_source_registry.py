@@ -15,8 +15,11 @@ kind and status win). One row per host (www. dropped). No network, no model.
   yield_90d: seed rows citing the host whose date falls in the 90 days before the registry's newest date (anchored on the data, not
         today, so the file only changes when seeds do); a source that keeps producing or confirming facts scores high.
   last_yielded: event_sources.csv's last_yielded, else the newest dated citing row.
+  pages, last_checked, pages_changed, pages_unread: from make check-pages' results (data/raw/page_checks.csv, local, not committed):
+        pages watched on the host, newest check date, pages whose last check was changed/gone, pages that were unreadable (error).
+        Blank when no results file exists (CI, a fresh clone). A host with a changed page gets half its cadence (at least 7 days).
   cadence_days: how often a recheck should look at the host (cadence()); blank = never fetched (social links: link-outs only, ADR 0009;
-        rejected sources). next_check: last_verified + cadence_days (blank when never checked: due now).
+        rejected sources). next_check: the later of last_verified and last_checked + cadence_days (blank when never checked: due now).
 """
 from __future__ import annotations
 
@@ -34,7 +37,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SEEDS = ROOT / "transform" / "seeds"
 EVENT_SOURCES = ROOT / "docs" / "event_sources.csv"
 OUT = ROOT / "docs" / "source_registry.csv"
-FIELDS = ["host", "kind", "kind_basis", "status", "facts", "seeds", "last_verified", "yield_90d", "last_yielded", "cadence_days", "next_check", "example_url"]
+FIELDS = ["host", "kind", "kind_basis", "status", "facts", "seeds", "last_verified", "yield_90d", "last_yielded", "pages", "last_checked", "pages_changed", "pages_unread", "cadence_days", "next_check", "example_url"]
 URL_RE = re.compile(r"https?://[^\s,;\"')\]]+")
 DATE_COLS = ("verified_on", "confirmed_on", "reported_on", "noted_on", "last_report_on")
 SKIP_SEEDS = {"all_racquet.csv", "search_interest.csv"}  # sport sheet and Trends exports: not venue/event facts
@@ -95,8 +98,8 @@ def norm_host(url: str) -> str:
     return h.removeprefix("www.")
 
 
-def build(root: Path = ROOT) -> str:
-    facts, seeds, last, example, dated = defaultdict(int), defaultdict(set), {}, {}, defaultdict(list)
+def seed_rows(root: Path = ROOT):
+    """(seed path, row, {host: first url in the row}) for every fact seed row that cites a URL."""
     for path in sorted((root / "transform" / "seeds").glob("*.csv")):
         if path.name in SKIP_SEEDS:
             continue
@@ -108,15 +111,46 @@ def build(root: Path = ROOT) -> str:
                         h = norm_host(u)
                         if h and "." in h:
                             hosts.setdefault(h, u)
-                date = max((row.get(c) or "" for c in DATE_COLS), default="")
-                for h, u in hosts.items():
-                    facts[h] += 1
-                    seeds[h].add(path.stem)
-                    example.setdefault(h, u)
-                    if date:
-                        dated[h].append(date[:10])
-                    if date > last.get(h, ""):
-                        last[h] = date
+                if hosts:
+                    yield path, row, hosts
+
+
+def cited_urls(root: Path = ROOT) -> set[str]:
+    """Every distinct http(s) URL any fact seed cites (trailing punctuation trimmed). Shared with check_page_changes.py."""
+    return {u.rstrip(".:") for _, row, _ in seed_rows(root) for v in row.values() for u in URL_RE.findall(v or "")
+            if "." in norm_host(u)}
+
+
+def page_check_stats(path: Path | None) -> dict[str, dict]:
+    """host -> {pages, last_checked, pages_changed, pages_unread} from check_page_changes.py's output; {} when absent."""
+    stats: dict[str, dict] = {}
+    if not path or not path.exists():
+        return stats
+    with path.open(newline="", encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            h = norm_host(r.get("url", ""))
+            if not h:
+                continue
+            st = stats.setdefault(h, {"pages": 0, "last_checked": "", "pages_changed": 0, "pages_unread": 0})
+            st["pages"] += 1
+            st["last_checked"] = max(st["last_checked"], (r.get("checked_at") or "")[:10])
+            st["pages_changed"] += r.get("status") in ("changed", "gone")
+            st["pages_unread"] += r.get("status") == "error"
+    return stats
+
+
+def build(root: Path = ROOT, checks: Path | None = None) -> str:
+    facts, seeds, last, example, dated = defaultdict(int), defaultdict(set), {}, {}, defaultdict(list)
+    for path, row, hosts in seed_rows(root):
+        date = max((row.get(c) or "" for c in DATE_COLS), default="")
+        for h, u in hosts.items():
+            facts[h] += 1
+            seeds[h].add(path.stem)
+            example.setdefault(h, u)
+            if date:
+                dated[h].append(date[:10])
+            if date > last.get(h, ""):
+                last[h] = date
     listed = {}
     with (root / "docs" / "event_sources.csv").open(newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):
@@ -126,6 +160,7 @@ def build(root: Path = ROOT) -> str:
                 facts.setdefault(h, 0)
                 if r.get("last_checked", "") > last.get(h, ""):
                     last[h] = r["last_checked"]
+    checks_by_host = page_check_stats(checks)
     anchor = max((d for ds in dated.values() for d in ds), default="")
     try:
         cutoff = (Date.fromisoformat(anchor) - timedelta(days=YIELD_WINDOW)).isoformat()
@@ -140,18 +175,33 @@ def build(root: Path = ROOT) -> str:
         y = sum(d > cutoff for d in dated[h])
         cad = cadence(kind, status, facts[h], y)
         lv = last.get(h, "")[:10]
+        pc = checks_by_host.get(h, {})
+        if cad and pc.get("pages_changed"):
+            cad = str(max(7, int(cad) // 2))           # pages on this host are moving: look sooner
+        seen = max(lv, pc.get("last_checked", ""))
         w.writerow({"host": h, "kind": kind, "kind_basis": "event_sources" if ev else "inferred", "status": status,
                     "facts": facts[h], "seeds": " ".join(sorted(seeds[h])), "last_verified": lv, "yield_90d": y,
                     "last_yielded": (ev.get("last_yielded") if ev else "") or (max(dated[h]) if dated[h] else ""),
-                    "cadence_days": cad, "next_check": plus_days(lv, cad), "example_url": example.get(h, "")})
+                    "pages": pc.get("pages", ""), "last_checked": pc.get("last_checked", ""),
+                    "pages_changed": pc.get("pages_changed", ""), "pages_unread": pc.get("pages_unread", ""),
+                    "cadence_days": cad, "next_check": plus_days(seen, cad), "example_url": example.get(h, "")})
     return buf.getvalue()
+
+
+def default_checks() -> Path | None:
+    try:
+        from rawdir import raw_path
+        return Path(raw_path("page_checks.csv"))
+    except Exception:
+        return None
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="fail if docs/source_registry.csv is stale")
+    ap.add_argument("--checks", default=None, help="check-pages results CSV (default data/raw/page_checks.csv if present)")
     a = ap.parse_args(argv)
-    text = build()
+    text = build(checks=Path(a.checks) if a.checks else default_checks())
     if a.check:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
             print("docs/source_registry.csv is stale: run python ingestion/build_source_registry.py and commit it")
