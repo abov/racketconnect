@@ -95,8 +95,8 @@ def norm_host(url: str) -> str:
     return h.removeprefix("www.")
 
 
-def build(root: Path = ROOT) -> str:
-    facts, seeds, last, example, dated = defaultdict(int), defaultdict(set), {}, {}, defaultdict(list)
+def seed_rows(root: Path = ROOT):
+    """(seed path, row, {host: first url in the row}) for every fact seed row that cites a URL."""
     for path in sorted((root / "transform" / "seeds").glob("*.csv")):
         if path.name in SKIP_SEEDS:
             continue
@@ -108,15 +108,28 @@ def build(root: Path = ROOT) -> str:
                         h = norm_host(u)
                         if h and "." in h:
                             hosts.setdefault(h, u)
-                date = max((row.get(c) or "" for c in DATE_COLS), default="")
-                for h, u in hosts.items():
-                    facts[h] += 1
-                    seeds[h].add(path.stem)
-                    example.setdefault(h, u)
-                    if date:
-                        dated[h].append(date[:10])
-                    if date > last.get(h, ""):
-                        last[h] = date
+                if hosts:
+                    yield path, row, hosts
+
+
+def cited_urls(root: Path = ROOT) -> set[str]:
+    """Every distinct http(s) URL any fact seed cites (trailing punctuation trimmed). Shared with check_page_changes.py."""
+    return {u.rstrip(".:") for _, row, _ in seed_rows(root) for v in row.values() for u in URL_RE.findall(v or "")
+            if "." in norm_host(u)}
+
+
+def build(root: Path = ROOT) -> str:
+    facts, seeds, last, example, dated = defaultdict(int), defaultdict(set), {}, {}, defaultdict(list)
+    for path, row, hosts in seed_rows(root):
+        date = max((row.get(c) or "" for c in DATE_COLS), default="")
+        for h, u in hosts.items():
+            facts[h] += 1
+            seeds[h].add(path.stem)
+            example.setdefault(h, u)
+            if date:
+                dated[h].append(date[:10])
+            if date > last.get(h, ""):
+                last[h] = date
     listed = {}
     with (root / "docs" / "event_sources.csv").open(newline="", encoding="utf-8") as f:
         for r in csv.DictReader(f):

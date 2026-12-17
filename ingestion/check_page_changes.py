@@ -7,7 +7,8 @@ Why: a verified venue goes stale silently, and rereading every page on a schedul
 did not change needs no recheck, so this asks the site first (a conditional request: ETag / Last-Modified) and compares a hash of the
 visible text, and costs bandwidth only. No page is read by a model here; the output is a queue of pages worth a closer look.
 
-Pages: every link-out in venue_actions.csv and every hand-added venue website (manual_venues.csv). Public pages only, one request per
+Pages: every URL any fact seed cites (link-outs, websites, evidence and source URLs; the source registry's scan,
+build_source_registry.cited_urls), so every registry host's pages are watched. Public pages only, one request per
 page, a pause between requests to the same host, the project User-Agent.
 Limit: a page whose text changes on every load (dates, counters, ads) reads as changed; after two changed checks in a row it is
 marked 'volatile' and no longer queued. A JavaScript-only page hashes its empty shell, so it reads as unchanged; check_action_links.py
@@ -35,9 +36,9 @@ from urllib.parse import urlsplit
 
 import requests
 from rawdir import raw_path
+from build_source_registry import cited_urls
 from useragent import HEADERS as UA
 
-SEEDS = [("transform/seeds/venue_actions.csv", "url"), ("transform/seeds/manual_venues.csv", "website")]
 FIELDS = ["url", "status", "etag", "last_modified", "text_hash", "changed_runs", "checked_at", "first_seen"]
 REGISTRY = Path(__file__).resolve().parents[1] / "docs" / "source_registry.csv"
 DEFAULT_CADENCE = 30     # days, for a host the registry does not list
@@ -46,14 +47,7 @@ MAX_BYTES = 2_000_000    # never hash more than this much of a page
 
 
 def page_urls() -> list[str]:
-    urls = set()
-    for path, col in SEEDS:
-        with open(path, encoding="utf-8", newline="") as f:
-            for r in csv.DictReader(f):
-                u = (r.get(col) or "").strip()
-                if u.startswith("https://") or u.startswith("http://"):
-                    urls.add(u)
-    return sorted(urls)
+    return sorted(cited_urls())
 
 
 def host_of(url: str) -> str:
