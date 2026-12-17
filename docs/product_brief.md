@@ -8,7 +8,7 @@ Status: **PR 1 and PR 2 built 2026-10-22 (mode names, promise headline, stats to
 
 ## 1. The one-sentence product
 
-> **Find a place to play any racket sport in the western U.S., see what is on, and find people to play with.**
+> **Find a place to play any racket sport in the western, central and northeastern U.S. (plus British Columbia and a Mexico pilot), see what is on, and find people to play with.**
 
 Three verbs, from the mission (ADR 0015): **Find** (a court), **Watch** (a match or event), **Gather** (people to play with). "Try a new sport" is served by the sport picker and its About card (the separate "Try something new" card was dropped by the owner on 2026-10-21, so it is not proposed here).
 
@@ -21,11 +21,11 @@ Who it is for, in order of how many people they are:
 
 ## 2. What exists today and why (the full breakdown)
 
-Numbers are from the live export: **10,257 venues** (4,521 with a known name, 1,620 confirmed), **39 of 82 sports** with at least one venue, **80 watch events**, **21 social entries**, **927 hitting walls**, **276 link-outs** (leagues, clinics, open play, etc.), 10 player-finding platforms.
+Numbers are from the live export of 2026-12-17 (refresh from `app/data/venues.json` `meta`): **46,446 venues** (23,380 with a known name, 9,356 confirmed), **48 of 84 sports** with at least one venue, **219 watch events**, **232 social entries**, **996 hitting walls**, **1,192 link-outs** (leagues, clinics, open play, etc.), 10 player-finding platforms.
 
 | Layer | What it is | Why it exists | Who it serves | Visible to visitor? |
 |---|---|---|---|---|
-| Venue map (OSM + Overture + hand-curated) | 10k pins across CA + NV | The core promise: "every place" (ADR 0015). Without it nothing else matters. | Player, curious | Yes, the map |
+| Venue map (OSM + Overture + hand-curated) | 46k pins across every covered region | The core promise: "every place" (ADR 0015). Without it nothing else matters. | Player, curious | Yes, the map |
 | Confirmation levels + "inferred" labels | Confirmed / listed business / guessed name / unnamed | Honesty rule (ADR 0007): never present a guess as fact. This is the trust differentiator against directory sites. | Everyone, silently | Yes, and too loudly (see §3) |
 | Sport picker (82 sports) + About card | Pickleball is not the whole story | Sport discovery, tennis and lesser-known sports stay findable | Curious | Yes |
 | Link-outs (`venue_actions`) | Website, leagues, clinics, open play, lessons | RacketConnect links out and takes no bookings or payments, so the *action* lives on the venue's page | Player | Yes, in the popup ("Join & follow") |
@@ -144,7 +144,7 @@ Status: **proposal, no code changed.** Sources: `docs/product_brief.md`, `docs/c
 
 ### Why this exists (one paragraph)
 
-Court finders each cover one sport, or only places you can book. Racket players in the western U.S. also play on public park courts, hitting walls, rec centers and in sports most apps skip (padel, squash, badminton, table tennis, Pop Tennis, paddleball). RacketConnect is the one free map of all of them, honest about how sure it is, that also shows what to watch and who to play with.
+Court finders each cover one sport, or only places you can book. Racket players also play on public park courts, hitting walls, rec centers and in sports most apps skip (padel, squash, badminton, table tennis, Pop Tennis, paddleball). RacketConnect is the one free map of all of them, honest about how sure it is, that also shows what to watch and who to play with.
 
 ### What other services do not do (our four differences)
 
