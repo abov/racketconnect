@@ -652,10 +652,10 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
   <div class="dlg-b">
     <span class="l" id="playersSportL">Sports (tick one or more; none = all)</span>
     <div id="playersSport" class="mlist" role="group" aria-labelledby="playersSportL"></div>
-    <h3>Groups and open plays</h3>
-    <div id="playersGroups"></div>
-    <h3>Apps that match players</h3>
+    <h3>Apps that match you with players</h3>
     <div id="playersApps" class="apps"></div>
+    <h3>Or meet people at a group or open play</h3>
+    <div id="playersGroups"></div>
     <p class="meta" style="margin-top:12px">Groups come from the organizer's own public page, with the date we last checked. RacketConnect stores no members, takes no sign-ups and has not checked how many players each app has in the western, central and northeastern US, British Columbia or parts of Mexico. <a id="playersTell" href="#" target="_blank" rel="noopener noreferrer">Know a group we are missing?</a> (no sign-in)</p>
   </div>
 </dialog>
@@ -1436,7 +1436,7 @@ function initMap() {
     map.on("click", "trip-pts", e => showTrip(trips[e.features[0].properties.k], false));
     map.on("mouseenter", "trip-pts", () => map.getCanvas().style.cursor = "pointer");
     map.on("mouseleave", "trip-pts", () => map.getCanvas().style.cursor = "");
-    map.on("moveend", debounce(() => { greySportsOutOfView(); showPeople(); }, 150));   // the sport list and the "find people" callout follow the zoomed view
+    map.on("moveend", debounce(() => { greySportsOutOfView(); showPeople(); if ($("players").open) renderPlayers(); }, 150));   // the sport list, the "find people" callout and an open players box follow the zoomed view (a city, ZIP or Near me from the start page lands after the box opened)
     map.on("moveend", debounce(() => state.mode === "play" ? renderList() : state.mode === "trips" ? renderTripList() : renderWatchList(), 150));   // Watch: the lists, the count and "Coming up next" all follow the view
     mapReady = true;
     applyMode(state.mode === "trips");   // a shared #mode=trips link frames its pins; the other modes open on the home view
@@ -2475,7 +2475,7 @@ function showPeople() {
   b.hidden = !(g + a);
   if (b.hidden) return;
   b.textContent = "Find people to play (" +
-    [g ? countWord(g, "group", "groups") : "", a ? countWord(a, "app", "apps") : ""].filter(Boolean).join(", ") + ") ›";
+    [a ? countWord(a, "app", "apps") : "", g ? countWord(g, "group", "groups") : ""].filter(Boolean).join(", ") + ") ›";   // apps first, as in the box (owner 2026-12-17)
 }
 function playerCard(s) {
   const card = el("div", {class: "pcard"}), where = [s.v, s.c].filter(Boolean).join(", "), dist = distLabel(s);
