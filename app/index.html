@@ -835,7 +835,7 @@ let DATA, sports, venues, events = [], socials = [], socialPins = [], platforms 
 const state = {mode: "play", sport: -1, multi: new Set(), tier: new Set(), text: "", on: new Set(), today: false, now: false, at: false, dayKnown: false, offers: new Set(), solo: false, soloPub: false, mi: 0};   // mi: "within N miles" of the searched place or the Near me position (0 = any distance; a #mi= link, e.g. from the start-up questions, ADR 0045)   // solo = the hitting-alone filter: hitting-wall venues and court venues with walls on site, every wall type together   // tier: empty = all; else any of 1-3 = inferred competitive tier (sports[].t)
 const $ = id => document.getElementById(id);
 let sharedVenue = "";   // map id from a #venue= link, opened once the map is ready
-let areaPick = "";   // #area=<US|CA|MX|GL|IS> (a country) or <US|CA>-<code> (a state or province, e.g. US-TX, CA-BC), from the start page's drop-down: zooms like the search box's place picks
+let areaPick = "";   // #area=<US|CA|MX|GL|IS> (a country) or <US|CA|MX>-<code> (a state or province, e.g. US-TX, CA-BC, MX-BCN), from the start page's drop-down: zooms like the search box's place picks
 let userPos = null, askNear = false;   // {lat, lng} after a successful "Near me"
 // Picking a country or state from the search box only zooms the map (it never filters pins); the page still opens on HOME_BOUNDS. Rough state boxes, [west, south], [east, north].
 const STATE_NAMES = {AZ: "Arizona", NM: "New Mexico", CA: "California", HI: "Hawaii", NV: "Nevada", OR: "Oregon", TX: "Texas", WA: "Washington", ID: "Idaho", UT: "Utah", CO: "Colorado",
@@ -1831,10 +1831,18 @@ function initPlace(mx, ca, gl, is) {
     else if (code === "MX") fitTo(pts(mx), 8); else if (code === "GL") fitTo(pts(gl), 6); else if (code === "IS") fitTo(pts(is), 6); else if (code === "CA") fitTo(pts(ca), 4); else zoomTo(US_BOUNDS);   // "United States" frames every state we cover
   };
 }
+async function zoomMxState(code) {   // a Mexican state: frame its outline (data/mx_state_outline.json, the file the map already draws)
+  try {
+    const gj = await fetch("data/mx_state_outline.json").then(r => r.json()), f = gj.features.find(x => x.properties.code === "MX-" + code);
+    if (!f) return;
+    const b = new maplibregl.LngLatBounds(), walk = c => typeof c[0] === "number" ? b.extend(c) : c.forEach(walk);
+    walk(f.geometry.coordinates); zoomTo(b);
+  } catch {}
+}
 function applyArea() {   // once, when both the map and the place list are ready (whichever comes second runs it)
   if (!areaPick || !mapReady || !placeGo) return;
   const [c, r] = areaPick.split("-"); areaPick = "";
-  placeGo(r || c, !!r);
+  if (c === "MX" && r) zoomMxState(r); else placeGo(r || c, !!r);
 }
 async function zipPoint(q) {
   const n = +q;
@@ -2206,7 +2214,7 @@ function readHash() {
   state.mi = [5, 10, 25, 50].includes(+p.get("mi")) ? +p.get("mi") : 0;
   askNear = p.get("near") === "1";   // #near=1 runs Near me once the page is up (a link only; a restored last visit never asks for the location by itself)
   sharedVenue = p.get("venue") || "";   // a "Share this place" link
-  areaPick = /^(US|CA|MX|GL|IS)(-[A-Z]{2})?$/.test(p.get("area") || "") ? p.get("area") : "";   // a link only, never written back
+  areaPick = /^(US|CA|MX|GL|IS)(-[A-Z]{2,3})?$/.test(p.get("area") || "") ? p.get("area") : "";   // a link only, never written back
   if (p.get("access") === "members") state.on.add("members");  // old links
 }
 // Surface chips only make sense for tennis and for "All racket sports" (owner 2026-10-21); regular tennis is never played on sand.
