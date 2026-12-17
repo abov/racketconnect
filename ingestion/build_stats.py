@@ -29,6 +29,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+import manual_venues_io as mv  # noqa: E402
 sys.path.insert(0, str(ROOT / "ingestion"))
 OUT = ROOT / "app" / "data" / "build_stats.json"
 TREND = ROOT / "docs" / "data_quality_trend.csv"
@@ -130,7 +131,7 @@ def build() -> dict:
         "tests_pass": int(t["tests_pass"]),
         "tests_fail": int(t["tests_fail"]),
         "models": len(list((ROOT / "transform" / "models").rglob("*.sql"))),
-        "seeds": len(list((ROOT / "transform" / "seeds").glob("*.csv"))),
+        "seeds": len({mv.seed_name(p) for p in mv.all_seed_files(ROOT / "transform" / "seeds")}),
         "custom_tests": len(list((ROOT / "transform" / "tests").glob("*.sql"))),
         "adrs": len(list((ROOT / "docs" / "decisions").glob("[0-9][0-9][0-9][0-9]-*.md"))),
         "ci_checks": len(list((ROOT / "ci").glob("check_*.py"))),

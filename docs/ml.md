@@ -250,7 +250,7 @@ On 2026-10-15 about 90% of venues had no street address (CA 9,010 of 9,991; NV 4
 1. Address tags already in OSM (`addr:housenumber` + `addr:street` on the court, or its parent park/school). Free and exact.
 2. Nearest Overture address point within ~150 m (spatial join in DuckDB, no API calls). Farther = leave blank.
 3. Nominatim reverse geocode for the leftovers only, cached in a seed/CSV (1 request a second, proper User-Agent, never re-query).
-4. Official page with a quote, by hand in `manual_venues.csv` for high-value venues (parks, public facilities).
+4. Official page with a quote, by hand in `manual_venues/manual_venues_<region>.csv` for high-value venues (parks, public facilities).
 - Store `address_source` (`osm`, `overture_nearest`, `nominatim`, `official_page`) and `address_distance_m`. The popup labels anything other than `osm` or `official_page` as "Nearest address (inferred)". Likely a new `int_venue_address` model plus an export field.
 - **Privacy rule (owner, 2026-10-16): residential homes show the city only, never the street address.** Check this before filling, so the street is never stored for those pins. Apartment complexes are fine (full address).
   - Home signals (any one): OSM `building=house|detached|residential` on or around the court; `landuse=residential` with no name, operator or website; `access=private` on an unnamed court; the Pop Tennis import's private-home type; an Overture "residential" / "private residence" category.

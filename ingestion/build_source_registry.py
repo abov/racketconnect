@@ -33,6 +33,8 @@ from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlsplit
 
+import manual_venues_io as mv
+
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = ROOT / "transform" / "seeds"
 EVENT_SOURCES = ROOT / "docs" / "event_sources.csv"
@@ -100,7 +102,7 @@ def norm_host(url: str) -> str:
 
 def seed_rows(root: Path = ROOT):
     """(seed path, row, {host: first url in the row}) for every fact seed row that cites a URL."""
-    for path in sorted((root / "transform" / "seeds").glob("*.csv")):
+    for path in mv.all_seed_files(root / "transform" / "seeds"):
         if path.name in SKIP_SEEDS:
             continue
         with path.open(newline="", encoding="utf-8") as f:
@@ -145,7 +147,7 @@ def build(root: Path = ROOT, checks: Path | None = None) -> str:
         date = max((row.get(c) or "" for c in DATE_COLS), default="")
         for h, u in hosts.items():
             facts[h] += 1
-            seeds[h].add(path.stem)
+            seeds[h].add(mv.seed_name(path))
             example.setdefault(h, u)
             if date:
                 dated[h].append(date[:10])

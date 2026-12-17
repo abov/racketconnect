@@ -8,7 +8,7 @@ normalised) in the fetched page text, and every sport that is not in the sports 
         --usd-per-mtok-in X --usd-per-mtok-out Y --max-usd 1.00     # real run: needs ANTHROPIC_API_KEY in .env
     python ingestion/page_reader.py --input urls.csv --max-pages 5 ... # urls.csv columns: venue_ref,venue_name,city,url
 
-Pilot mode reads the websites of hand-settled rows in manual_venues.csv (confirmation = official, court count set) and
+Pilot mode reads the websites of hand-settled rows in manual_venues (confirmation = official, court count set) and
 compares what the reader found with the seed (ADR 0017 "measure before trusting"). Outputs:
     docs/reader_candidates.csv     staged facts (status = inferred), one row per venue + field + quote. Reviewed by a person.
     docs/reader_pilot_results.csv  pilot only: per venue + field, reader value vs seed value, outcome (agree | conflict | new)
@@ -39,6 +39,7 @@ import requests
 from rawdir import ROOT, raw_dir
 
 from useragent import USER_AGENT
+import manual_venues_io as mv
 API_URL = "https://api.anthropic.com/v1/messages"
 DEFAULT_MODEL = "claude-haiku-5-5"
 HOST_DELAY_S = 4.0
@@ -355,10 +356,8 @@ def rules_extract(text: str, sports: dict[str, str]) -> list[dict]:
 def pilot_inputs(n: int) -> list[dict]:
     """Hand-settled rows: official confirmation, a website and a court count. One row per page URL, spread across sports
     and hosts so the pilot is not 20 copies of the same city page. Also returns the seed values to compare with."""
-    path = ROOT / "transform" / "seeds" / "manual_venues.csv"
-    with open(path, encoding="utf-8", newline="") as f:
-        rows = [r for r in csv.DictReader(f)
-                if r["website"].startswith("http") and r["courts"].strip().isdigit() and r["confirmation"] == "official"]
+    rows = [r for r in mv.rows()
+            if r["website"].startswith("http") and r["courts"].strip().isdigit() and r["confirmation"] == "official"]
     by_sport: dict[str, list[dict]] = {}
     seen_url, seen_host = set(), {}
     for r in rows:

@@ -1,7 +1,7 @@
 """Re-read the pages behind hand-added venues that are going stale, and re-date only the rows whose page still names the place.
 
     python ingestion/reconfirm_manual_venues.py --dry-run     # what would change, nothing written
-    python ingestion/reconfirm_manual_venues.py               # re-date rows in transform/seeds/manual_venues.csv
+    python ingestion/reconfirm_manual_venues.py               # re-date rows in transform/seeds/manual_venues/ (one file per region)
     python ingestion/reconfirm_manual_venues.py --older-than 28 --limit 200
 
 Why: "Venues seen in the last 35 days" (target >= 99%) counts a hand-added venue as seen on its `confirmed_on`. Rows added in one
@@ -27,6 +27,7 @@ import io
 import re
 import time
 import unicodedata
+from pathlib import Path
 from collections import defaultdict
 from datetime import date, timedelta
 from urllib.parse import urlsplit
@@ -35,7 +36,7 @@ import requests
 from rawdir import raw_path
 from useragent import HEADERS as UA
 
-SEED = "transform/seeds/manual_venues.csv"
+SEED = "transform/seeds/manual_venues"   # the folder of region files (ADR 0065), or one CSV file (tests)
 PAUSE = 1.5            # seconds between requests to the same host
 MAX_BYTES = 3_000_000
 GENERIC = set("""the a an at of and in on de la el los las
@@ -103,28 +104,31 @@ def main() -> None:
 
     today = date.today()
     cutoff = (today - timedelta(days=args.older_than)).isoformat()
-    raw = open(SEED, encoding="utf-8", newline="").read()
-    nl = "\r\n" if "\r\n" in raw else "\n"
-    lines = raw.split(nl)
-    reader = csv.reader(io.StringIO(raw, newline=""))
-    header = next(reader)
-    records = []                                 # (first line, line after last, row): a quoted field may span lines
-    start = reader.line_num
-    for fields in reader:
-        if fields:
-            records.append((start, reader.line_num, dict(zip(header, fields))))
+    paths = sorted(Path(SEED).glob("manual_venues_*.csv")) if Path(SEED).is_dir() else [Path(SEED)]
+    files = []                                   # per file: [path, newline, lines, header]
+    records = []                                 # (file index, first line, line after last, row): a quoted field may span lines
+    for fi, path in enumerate(paths):
+        raw = path.read_text(encoding="utf-8")
+        nl = "\r\n" if "\r\n" in raw else "\n"
+        reader = csv.reader(io.StringIO(raw, newline=""))
+        header = next(reader)
+        files.append([path, nl, raw.split(nl), header])
         start = reader.line_num
+        for fields in reader:
+            if fields:
+                records.append((fi, start, reader.line_num, dict(zip(header, fields))))
+            start = reader.line_num
 
-    due = defaultdict(list)                      # url -> [(first line, end line, row)]
+    due = defaultdict(list)                      # url -> [(file index, first line, end line, row)]
     no_site = 0
-    for first, end, row in records:
+    for fi, first, end, row in records:
         if row.get("confirmed_on") and row["confirmed_on"] >= cutoff:
             continue
         url = (row.get("website") or "").strip()
         if not url.startswith(("https://", "http://")):
             no_site += 1
             continue
-        due[url].append((first, end, row))
+        due[url].append((fi, first, end, row))
     urls = sorted(due, key=lambda u: (urlsplit(u).netloc, u))
     if args.limit:
         urls = urls[: args.limit]
@@ -139,7 +143,7 @@ def main() -> None:
             time.sleep(wait)
         status, text = fetch(url)
         last_hit[host] = time.monotonic()
-        for first, end, row in due[url]:
+        for fi, first, end, row in due[url]:
             if status != "ok":
                 reason = status
             elif not name_on_page(row["venue_name"], text):
@@ -156,7 +160,8 @@ def main() -> None:
             note = f"Re-read {today.isoformat()} (reconfirm_manual_venues.py): the page still names the place and {row['sport']}."
             row["evidence"] = (row["evidence"].rstrip() + " " + note).strip()
             buf = io.StringIO()
-            csv.writer(buf, lineterminator="").writerow([row[h] for h in header])
+            csv.writer(buf, lineterminator="").writerow([row[h] for h in files[fi][3]])
+            lines = files[fi][2]
             lines[first] = buf.getvalue()                # only re-dated rows are rewritten; every other line stays byte-for-byte
             for j in range(first + 1, end):
                 lines[j] = None
@@ -173,7 +178,8 @@ def main() -> None:
     if args.dry_run:
         print("dry run: nothing written")
         return
-    open(SEED, "w", encoding="utf-8", newline="").write(nl.join(l for l in lines if l is not None))
+    for path, nl, lines, _ in files:
+        path.write_text(nl.join(l for l in lines if l is not None), encoding="utf-8", newline="")
     with open(args.queue, "w", encoding="utf-8", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["venue_key", "venue_name", "sport", "website", "confirmed_on", "reason"])
         w.writeheader()

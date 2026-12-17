@@ -13,6 +13,7 @@ try:
     for name in sr.SEED_FILES:   # headers only: the test owns the rows
         header = (ip.SEEDS / name).read_text(encoding="utf-8").splitlines()[0]
         (tmp / name).write_text(header + "\n", encoding="utf-8")
+    ip.mv.folder(tmp).mkdir()   # manual_venues: an empty folder; the first appended row creates its region file
     (tmp / "all_racquet.csv").write_text("sport\nPickleball\nTennis\n", encoding="utf-8")
     (tmp / "sport_aliases.csv").write_text("alias,sport\n", encoding="utf-8")
     ip.SEEDS, ip.VENUES_JSON = tmp, ROOT / "ci" / "fixtures" / "reports_venues.json"
@@ -24,14 +25,14 @@ try:
     def seed(name):
         return list(csv.DictReader((tmp / name).open(newline="", encoding="utf-8")))
 
-    mv = seed("manual_venues.csv")
+    mv = ip.mv.rows(tmp)
     assert len(mv) == 1 and mv[0]["sport"] == "Pickleball" and mv[0]["confirmation"] == "reported", mv
     assert mv[0]["confirmed_on"] == "2025-10-01" and "courtfan" in mv[0]["evidence"], mv[0]
     assert "https://example.org/parks/test-park" in mv[0]["evidence"]
     vc = seed("venue_confirmations.csv")
     assert len(vc) == 1 and vc[0]["confirmed_by"].startswith("form:") and vc[0]["method"] == "reported", vc
     assert len(seed("venue_leads.csv")) == 2
-    assert "@" not in "".join(r["evidence"] for r in mv) and "555" not in (tmp / "manual_venues.csv").read_text(encoding="utf-8")
+    assert "@" not in "".join(r["evidence"] for r in mv) and "555" not in ip.mv.text(tmp)
     # hitting-wall reports: the "how many walls?" answer must reach the lead; a missing answer is rejected
     wall_row = {"Timestamp": "10/02/2025 09:00:00", "Venue name": "Test Park", "City": "Testville", "What are you reporting?": "A hitting wall to add (backboard or handball wall)",
                 "Date you saw it": "10/01/2025", "What did you see?": "Handball wall behind the gym.", sr.WALLS_COLUMN: "Three walls"}

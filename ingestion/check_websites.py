@@ -80,8 +80,8 @@ def collect_domains(db: str) -> set[str]:
     con = duckdb.connect(db, read_only=True)
     urls = [r[0] for r in con.execute("select website from raw.overture_places where website is not null").fetchall()]
     urls += [r[0] for r in con.execute("select website from raw.osm_courts where website is not null").fetchall()]
-    if _has(con, "raw", "manual_venues"):               # a dbt seed, so it exists once `dbt build` has run
-        urls += [r[0] for r in con.execute("select website from raw.manual_venues where website is not null").fetchall()]
+    if _has(con, "staging", "stg_manual_venues"):       # the union of the region seeds, there once `dbt build` has run
+        urls += [r[0] for r in con.execute("select website from staging.stg_manual_venues where website is not null").fetchall()]
     return {d for d in (domain_of(u) for u in urls) if d}
 
 

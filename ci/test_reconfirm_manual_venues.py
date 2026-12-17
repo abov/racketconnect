@@ -33,4 +33,14 @@ assert rows["a"]["confirmed_on"] != "2026-01-01" and "still names the place and 
 assert out.split("\n", 2)[2:] and 'b,Beta Club,Padel,https://x.test/b,2026-01-01,"two\nlines"\n' in out   # untouched, multi-line kept
 assert rows["c"]["confirmed_on"] == "" and rows["d"]["confirmed_on"] == "2026-01-01"
 assert queue == {"b": "page names the place but not Padel", "c": "http 403"}, queue
+# the real layout: a folder of region files; each file is rewritten on its own and keeps its rows
+with tempfile.TemporaryDirectory() as d:
+    m.SEED, sys.argv = d, ["x", "--queue", os.path.join(d, "q.csv")]
+    head = "venue_key,venue_name,sport,website,confirmed_on,evidence\n"
+    open(os.path.join(d, "manual_venues_ca.csv"), "w", encoding="utf-8", newline="").write(head + "a,Alpha Park,Tennis,https://x.test/a,2026-01-01,read once\n")
+    open(os.path.join(d, "manual_venues_tx.csv"), "w", encoding="utf-8", newline="").write(head + "c,Gamma Gym,Squash,https://x.test/c,,\n")
+    m.main()
+    ca = list(csv.DictReader(open(os.path.join(d, "manual_venues_ca.csv"), encoding="utf-8", newline="")))
+    tx = open(os.path.join(d, "manual_venues_tx.csv"), encoding="utf-8", newline="").read()
+assert len(ca) == 1 and ca[0]["confirmed_on"] != "2026-01-01" and tx == head + "c,Gamma Gym,Squash,https://x.test/c,,\n", (ca, tx)
 print("reconfirm_manual_venues: ok")

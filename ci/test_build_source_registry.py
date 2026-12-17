@@ -7,9 +7,9 @@ sys.path.insert(0, str(ROOT / "ingestion"))
 import build_source_registry as b  # noqa: E402
 
 tmp = Path(tempfile.mkdtemp())
-(tmp / "transform" / "seeds").mkdir(parents=True)
+(tmp / "transform" / "seeds" / "manual_venues").mkdir(parents=True)   # manual_venues: one file per region
 (tmp / "docs").mkdir()
-(tmp / "transform" / "seeds" / "manual_venues.csv").write_text(
+(tmp / "transform" / "seeds" / "manual_venues" / "manual_venues_ca.csv").write_text(
     "venue_key,website,evidence,verified_on\n"
     "a,https://www.seattle.gov/parks/x,https://playtomic.com/clubs/y; https://seattle.gov/z,2026-12-01\n"
     "b,https://example.org,,2026-11-01\n", encoding="utf-8")

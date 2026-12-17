@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "ingestion"))
 import overpass  # noqa: E402
 import rawdir  # noqa: E402
+import manual_venues_io as mv  # noqa: E402
 
 REGIONS = json.loads((ROOT / "ingestion" / "regions.json").read_text(encoding="utf-8"))["regions"]
 SEEDS = ROOT / "transform" / "seeds"
@@ -169,7 +170,7 @@ def audit():
     pelota_court = Counter(v["r"] for v in export["venues"] if any(p[0] in pelota_idx for p in v["p"]))
     per_sport = {sp: Counter(v["r"] for v in export["venues"] if any(p[0] == sport_idx.get(sp) for p in v["p"])) for sp in SPORTS}
 
-    manual = seed("manual_venues.csv")
+    manual = mv.rows(SEEDS)
     manual_region = {r["venue_key"]: r["region"] for r in manual}
     manual_n = Counter(r["region"] for r in manual)
     walls_manual = Counter(r["region"] for r in seed("manual_walls.csv"))

@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 # Seeds that hold CA/NV research (docs/fork_guide.md step 2). Patterns are matched in transform/seeds.
 OWNER_SEEDS = [
-    "manual_venues", "manual_walls", "venue_actions", "venue_confirmations", "venue_leads", "watch_events", "social_events",
+    "manual_venues/manual_venues_*", "manual_walls", "venue_actions", "venue_confirmations", "venue_leads", "watch_events", "social_events",
     "player_groups", "closed_places", "venue_court_counts", "venue_setting", "venue_setting_reports", "place_sport_overrides", "osm_court_sport_overrides",
     "venue_*_official", "website_overrides", "nominatim_addresses", "venue_place_boundary", "search_interest", "search_metros",
     # keyed by CA/NV venue ids or places: meaningless in another area

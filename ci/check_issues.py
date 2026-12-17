@@ -8,13 +8,15 @@ stays the gate (ADR 0008).
 Issues come from `gh issue list` (the GitHub CLI, logged in as you), or from --from-json FILE (same JSON, for tests).
 Issue text is untrusted: it is parsed and printed, never executed.
 """
-import argparse, csv, json, re, subprocess, sys
+import argparse, json, re, subprocess, sys
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from issue_to_pr import parse_form, field, wall_count, LINK_TYPES  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ingestion"))
+import manual_venues_io as mv  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = ROOT / "transform" / "seeds"
@@ -36,15 +38,14 @@ def load_issues(path):
 def seed_mentions():
     """Issue numbers the seeds already cite ('issue #12' in evidence, 'issue-12' as a lead id)."""
     found = {}
-    for p in SEEDS.glob("*.csv"):
+    for p in mv.all_seed_files(SEEDS):
         for n in re.findall(r"issue[ -]#?(\d+)", p.read_text(encoding="utf-8", errors="replace"), re.I):
             found.setdefault(int(n), set()).add(p.name)
     return found
 
 
 def manual_keys():
-    with (SEEDS / "manual_venues.csv").open(newline="", encoding="utf-8") as f:
-        return {(r["venue_name"].strip().lower(), r["city"].strip().lower()): r["venue_key"] for r in csv.DictReader(f)}
+    return {(r["venue_name"].strip().lower(), r["city"].strip().lower()): r["venue_key"] for r in mv.rows(SEEDS)}
 
 
 def check_link(url):
