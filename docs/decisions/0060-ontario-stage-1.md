@@ -9,4 +9,7 @@ Date: 2026-12-17. Status: in progress (stage 1 only: config plus hand-checked To
 - Seed rows (public pages read 2026-12-17): The Pad Toronto (padel), The Jar Pickleball Club, U of T Athletic Centre squash, and the National Bank Open 2027 in `watch_events`.
 
 ## Open
-Extract (`--area ontario`, Overture `--region ON` with a CA-ON filter in `extract_overture_boundaries.py`), places lookup, subregions, research passes (Toronto first: public parks and rec courts, padel and pickleball clubs, social events), walls, parity (`python ci/region_parity.py --region ON --strict`).
+Extract (`--area ontario`, Overture `--region ON` with a CA-ON filter in `extract_overture_boundaries.py`), subregions, research passes (Toronto first: public parks and rec courts, padel and pickleball clubs, social events), walls, parity (`python ci/region_parity.py --region ON --strict`).
+
+
+Places lookup (2026-12-17): `build_places_lookup.py --ca-divisions` added 2,142 Ontario and 2,401 Quebec localities from the Overture divisions (Toronto, Ottawa, Montréal ...), so the start page and map search find them; Quebec had none.
