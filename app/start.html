@@ -610,11 +610,9 @@ function buildArea() {
   sel.value = A.ar;
 }
 function setArea(v) { A.ar = v; $("area").value = v; }
-$("area").addEventListener("change", () => {
-  const v = $("area").value;
-  if (!v) { A.ar = ""; update(); return; }
-  A.ar = v; A.q = ""; A.loc = false; pos = null; centre = null; $("wq").value = ""; hideSugg(); update();
-});
+function pickArea(v) { setArea(v); if (v) { A.q = ""; A.loc = false; pos = null; centre = null; $("wq").value = ""; hideSugg(); } update(); }
+$("area").addEventListener("change", () => pickArea($("area").value));
+const AREA_KIND = {"Countries": "country", "US states": "US state", "Canadian provinces": "province", "Mexican states": "Mexican state"};   // the drop-down's groups, as the search labels them
 const venuesNear = p => { let n = 0; for (const v of venues) if (Math.abs(v.y - p[2]) < 0.06 && Math.abs(v.x - p[3]) < 0.06) n++; return n; };
 const byVenues = list => list.map(p => [venuesNear(p), p]).sort((a, b) => b[0] - a[0]).map(a => a[1]);   // same name in several states (Toronto IA, KS, ON, SD): the one with pins around it first; ties keep the name order
 let suggRun = 0;
@@ -626,6 +624,7 @@ async function suggest() {
     for (const k of Object.keys(z).filter(k => k.startsWith(q)).slice(0, 5)) out.push({label: k, kind: "ZIP", q: k, c: {lat: z[k][0], lng: z[k][1]}});
   } else {
     const pl = await loadPlaces(); if (my !== suggRun) return;
+    for (const o of [...$("area").options].filter(o => o.value && fold(o.textContent).startsWith(q)).slice(0, 3)) out.push({label: o.textContent, kind: AREA_KIND[o.parentElement.label] || "area", area: o.value});   // a typed country, state or province: the drop-down's picks (Yucatán, Texas, Ontario ...)
     for (const p of byVenues(pl.filter(p => fold(p[0]).startsWith(q)).slice(0, 40)).slice(0, 4)) out.push({label: p[0] + ", " + p[1], kind: "city", q: p[0], c: {lat: p[2], lng: p[3]}});
     const seen = new Set();
     for (const v of venues) {
@@ -637,13 +636,13 @@ async function suggest() {
   const ul = $("sugg");
   if (!out.length) {   // nothing found: say so and what is covered, instead of an empty box
     const li = document.createElement("li"); li.className = "none";
-    li.textContent = "No city, ZIP or venue called \u201c" + raw + "\u201d is on the map yet. Search by city, ZIP or venue name; a country or state alone is not a place. Covered: the western US, Texas, Louisiana, New York, Massachusetts, British Columbia, Quebec, Ontario (Toronto, just started), Iceland, Greenland and Mexico's border cities.";
+    li.textContent = "No city, ZIP, venue, state or country called \u201c" + raw + "\u201d is on the map yet. Search by city, ZIP, venue, state or country name. Covered: the western US, Texas, Louisiana, New York, Massachusetts, British Columbia, Quebec, Ontario (Toronto, just started), Iceland, Greenland and Mexico's border cities.";
     ul.replaceChildren(li); ul.hidden = false; return;
   }
   ul.replaceChildren(...out.map(s => {
     const li = document.createElement("li"), b = document.createElement("button"), k = document.createElement("small");
     b.type = "button"; b.append(s.label); k.textContent = s.kind; b.append(k);
-    b.addEventListener("click", () => { A.q = s.q; setArea(""); A.loc = false; pos = null; centre = {lat: s.c.lat, lng: s.c.lng, label: s.label, kind: s.kind}; $("wq").value = s.label; hideSugg(); update(); $("wq").focus(); });
+    b.addEventListener("click", () => { if (s.area) { pickArea(s.area); $("wq").focus(); return; } A.q = s.q; setArea(""); A.loc = false; pos = null; centre = {lat: s.c.lat, lng: s.c.lng, label: s.label, kind: s.kind}; $("wq").value = s.label; hideSugg(); update(); $("wq").focus(); });
     li.append(b); return li;
   }));
   ul.hidden = !out.length;
