@@ -800,7 +800,7 @@ function update() {
   for (const b of document.querySelectorAll("[data-sf]")) b.setAttribute("aria-pressed", b.dataset.sf === A.sf);
   for (const b of document.querySelectorAll("[data-tog]")) b.setAttribute("aria-checked", !!A[b.dataset.tog]);
   $("useLoc").setAttribute("aria-pressed", A.loc); $("locTxt").textContent = A.loc ? "Using your location" : "Use my location";
-  $("whereQ").textContent = mode() === "trips" ? "Where from, or where to?" : ppl() ? "Where do you play? (for groups near you)" : "Where?";
+  $("whereQ").textContent = mode() === "trips" ? "Where from, or where to?" : "Where?";
   $("area").hidden = ppl();
   $("distNote").hidden = !(A.mi && !radius());
   { const on = two && !view && f.includes("where") && !!radius();   // the distance in force, next to the place it is measured from (the chips are under "More options")
