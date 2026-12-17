@@ -326,13 +326,27 @@ POINTS = [
     (43.2557, -79.8711, "ON"),    # Hamilton
     (48.3809, -89.2477, "ON"),    # Thunder Bay
     (49.7667, -94.4894, "ON"),    # Kenora, near the Manitoba line
+    (61.2181, -149.9003, "AK"),   # Anchorage
+    (64.8378, -147.7164, "AK"),   # Fairbanks
+    (58.3019, -134.4197, "AK"),   # Juneau
+    (55.3422, -131.6461, "AK"),   # Ketchikan, the panhandle
+    (51.8800, -176.6400, "AK"),   # Adak, Aleutians (west of 180, first box)
+    (52.9300, 172.9000, "AK"),    # Attu, Aleutians (east of 180, the second box)
+    (30.3322, -81.6557, "FL"),    # Jacksonville
+    (27.9506, -82.4572, "FL"),    # Tampa
+    (25.7617, -80.1918, "FL"),    # Miami
+    (30.4383, -84.2807, "FL"),    # Tallahassee
+    (30.6944, -87.2000, "FL"),    # Pensacola
+    (31.4000, -84.5000, None),    # Georgia side of the line, outside Florida
+    (60.7212, -135.0568, None),   # Whitehorse, Yukon: inside Alaska's box, outside its polygon
+    (64.7300, 177.5100, None),    # Anadyr, Chukotka: east of 180, north of the Aleutian box
 ]
 
 
 def check_dbt_var() -> int:
     """The dbt macros read the regions var in transform/dbt_project.yml; it must equal the boxes in regions.json (ADR 0028)."""
     var = yaml.safe_load((Path(__file__).resolve().parent.parent / "transform" / "dbt_project.yml").read_text(encoding="utf-8"))["vars"]["regions"]
-    want = {code: dict(zip(("south", "west", "north", "east"), cfg["bbox"])) for code, cfg in overpass.REGIONS.items()}
+    want = {code: overpass.region_dbt_var(code) for code in overpass.REGIONS}
     ok = var == want and list(var) == list(want)
     print(f"{'ok  ' if ok else 'FAIL'} dbt_project.yml vars.regions matches ingestion/regions.json")
     if not ok:

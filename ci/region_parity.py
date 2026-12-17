@@ -104,6 +104,9 @@ def home_view_fits(cfg, margin=0.25):
     """1 if the region's box sits inside app/index.html HOME_BOUNDS with `margin` degrees to spare (a line on the screen edge is hidden by the UI; Arizona's was). Regions far outside it (Hawaii) have their own shortcut: counted as fine. A region with `home_shortcut` in regions.json (Mexico, British Columbia) fits if its `country` is a pick in the search box."""
     west, south, east, north = map(float, re.search(r"HOME_BOUNDS = \[\[(.+?), (.+?)\], \[(.+?), (.+?)\]\]", (APP / "index.html").read_text(encoding="utf-8")).groups())
     s, w, n, e = cfg["bbox"]
+    if cfg.get("home_shortcut") == "state":   # Alaska (ADR 0050): the home view cannot frame it; the state picker (STATE_BOUNDS) does
+        code = next(c for c, v in REGIONS.items() if v is cfg)
+        return int(bool(re.search(rf"\b{code}: \[\[", (APP / "index.html").read_text(encoding="utf-8"))))
     if cfg.get("home_shortcut"):   # a region the home view frames only in part (Mexico, ADR 0034: the home view covers the pilot and the pins, the rest of the country is the Country dropdown) must have its own control in the page
         return int(f'{{code: "{cfg["country"]}", name:' in (APP / "index.html").read_text(encoding="utf-8"))   # the country pick in the search box (the dropdown went in #1211)
     if e < west - 5 or w > east + 5 or n < south - 5 or s > north + 5:
@@ -137,7 +140,7 @@ def stage1_audit(codes):
         fixture = (fx.exists() and f",{code}\n" in fx.read_text(encoding="utf-8").replace("\r", "")) or bool(re.search(rf",US-{code},.*,{code}\s*$", overture, re.M))
         near = lambda lat, lon: s - 1.5 <= lat <= n + 1.5 and w - 1.5 <= lon <= e + 1.5
         out[code] = {
-            "config (dbt var = regions.json)": int(dbt.get(code) == dict(zip(("south", "west", "north", "east"), cfg["bbox"]))),
+            "config (dbt var = regions.json)": int(dbt.get(code) == overpass.region_dbt_var(code)),
             "outline": int(cfg["name"].replace("_", " ") in outline),
             "home view fits": home_view_fits(cfg),
             "region text (no state list)": text_ok,

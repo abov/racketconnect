@@ -200,6 +200,18 @@ def zone_for(region: str, lat: float, lon: float) -> str:
         return "America/Phoenix"   # no daylight saving (the Navajo Nation, which observes it, is not separated here)
     if region == "HI":
         return "Pacific/Honolulu"
+    if region == "IN":   # Indiana: Eastern except the Chicago and Evansville counties (Central); the line is approximate
+        return "America/Chicago" if lon < -87.1 else "America/New_York"
+    if region == "KY":   # Kentucky: Eastern, western counties (Central); approximate line
+        return "America/Chicago" if lon < -86.5 else "America/New_York"
+    if region == "TN":   # Tennessee: Central west (Memphis), Eastern east (Knoxville); approximate line
+        return "America/Chicago" if lon < -85.5 else "America/New_York"
+    if region == "MI":   # Michigan: Central in the western Upper Peninsula, Eastern elsewhere
+        return "America/Chicago" if lon < -87.5 else "America/New_York"
+    if region == "NU":   # Nunavut: Eastern (Iqaluit); the west (Cambridge Bay, Kugluktuk) keeps Mountain time
+        return "America/Edmonton" if lon < -102.0 else "America/Iqaluit"
+    if region == "FL":   # the Panhandle west of the Apalachicola River (about 85 W) keeps Central time, the rest Eastern
+        return "America/Chicago" if lon < -85.0 else "America/New_York"
     if region == "TX":
         return "America/Denver" if lon < -105.0 else "America/Chicago"   # El Paso and Hudspeth counties are Mountain
     if region == "BC":
@@ -218,6 +230,8 @@ def zone_for(region: str, lat: float, lon: float) -> str:
         if lat < 28.0 and lon < -109.0:
             return "America/Mazatlan"     # Baja California Sur: no daylight saving
         return "America/Mexico_City"
+    if region == "AK":   # the Aleutians (west of 169 W, and Attu past 180) keep Hawaii-Aleutian time; the rest of Alaska is Alaska time, like Anchorage
+        return "America/Adak" if lon < -169.0 or lon > 170.0 else "America/Anchorage"
     if region == "KS":   # Sherman, Wallace, Greeley and Hamilton counties (on the Colorado line) keep Mountain time
         edge = -101.39 if 39.13 <= lat < 39.57 else -101.48 if 38.70 <= lat < 39.13 else -101.54 if 37.73 <= lat < 38.70 else -999
         return "America/Denver" if lon < edge else "America/Chicago"
@@ -241,4 +255,10 @@ def zone_for(region: str, lat: float, lon: float) -> str:
 # Regions on one zone everywhere covered (the US ones ignore unofficial local practice such as Kenton, OK).
 _ONE_ZONE = {"CO": "America/Denver", "MT": "America/Denver", "WY": "America/Denver",
              "AR": "America/Chicago", "IA": "America/Chicago", "LA": "America/Chicago", "MN": "America/Chicago", "MO": "America/Chicago",
-             "OK": "America/Chicago", "MA": "America/New_York", "NY": "America/New_York", "IS": "Atlantic/Reykjavik"}
+             "OK": "America/Chicago", "MA": "America/New_York", "NY": "America/New_York", "IS": "Atlantic/Reykjavik",
+             "AL": "America/Chicago", "MS": "America/Chicago", "IL": "America/Chicago", "WI": "America/Chicago",
+             "GA": "America/New_York", "CT": "America/New_York", "DE": "America/New_York", "MD": "America/New_York", "ME": "America/New_York",
+             "NH": "America/New_York", "NJ": "America/New_York", "OH": "America/New_York", "PA": "America/New_York", "RI": "America/New_York",
+             "SC": "America/New_York", "VT": "America/New_York", "VA": "America/New_York", "WV": "America/New_York",
+             "AB": "America/Edmonton", "SK": "America/Regina", "MB": "America/Winnipeg", "NB": "America/Moncton", "NS": "America/Halifax",
+             "PE": "America/Halifax", "NL": "America/St_Johns", "YT": "America/Whitehorse", "NT": "America/Edmonton"}

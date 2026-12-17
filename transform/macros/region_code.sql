@@ -12,7 +12,9 @@
     ({{ lat }} is null or {{ lon }} is null or {{ region }} is null
      or not (false
     {%- for code, b in var('regions').items() %}
-          or ({{ region }} = '{{ code }}' and {{ lat }} between {{ b.south }} and {{ b.north }} and {{ lon }} between {{ b.west }} and {{ b.east }})
+      {%- for box in [[b.south, b.west, b.north, b.east]] + b.get('extra_bboxes', []) %}
+          or ({{ region }} = '{{ code }}' and {{ lat }} between {{ box[0] }} and {{ box[2] }} and {{ lon }} between {{ box[1] }} and {{ box[3] }})
+      {%- endfor %}
     {%- endfor %}))
 {%- endmacro %}
 
@@ -21,6 +23,8 @@
     ({{ lat }} is null or {{ lon }} is null
      or not (false
     {%- for code, b in var('regions').items() %}
-          or ({{ lat }} between {{ b.south }} and {{ b.north }} and {{ lon }} between {{ b.west }} and {{ b.east }})
+      {%- for box in [[b.south, b.west, b.north, b.east]] + b.get('extra_bboxes', []) %}
+          or ({{ lat }} between {{ box[0] }} and {{ box[2] }} and {{ lon }} between {{ box[1] }} and {{ box[3] }})
+      {%- endfor %}
     {%- endfor %}))
 {%- endmacro %}
