@@ -78,8 +78,8 @@ Beach Tennis Santa Monica and BT Cali Club publish their programs on their own s
 No source we hold (OpenStreetMap, Overture) lists a platform tennis court in California. A Platform Tennis Hall of Fame article (Platform Tennis Magazine, Vol. 16
 Issue 2, 2014) says all of California's platform tennis courts are in **Ross, Marin County**: three at **Lagunitas Country Club**, one public court in town and
 a couple of private courts. Lagunitas Country Club (205 Lagunitas Rd, Ross) is on the map as an **unconfirmed lead**: the 2014 court count is not shown as
-current, public access is marked not confirmed, and the club's site (a members' site) says nothing about platform tennis. To confirm, call the club, the Town of
-Ross, or APTA.
+current, public access is marked not confirmed, and the club's site (a members' site) says nothing about platform tennis. To confirm, look for a public page from the club, the Town of
+Ross or APTA; until one states it, the lead stays unconfirmed (online sources only, 2026-12-17).
 
 ## Hand-added venues are merged, not duplicated
 A hand-added venue within 150 m (`manual_match_radius_m`) of a court or place we already hold is **merged into it**
