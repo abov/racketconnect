@@ -26,7 +26,7 @@ The Google Sheet tab **All Raquet** is the source of truth for the supported spo
 ## Seeds you edit (then `make build`, and `make app-data` for the map)
 | Seed | Use it for |
 |---|---|
-| `manual_venues.csv` | Venues no dataset knows. One row per venue and sport, with coordinates, surface, setting, offers and an `evidence` note. Shown as `venue_source = 'manual'`; a test fails on mistyped coordinates. |
+| `manual_venues/manual_venues_<region>.csv` | Venues no dataset knows. One row per venue and sport, with coordinates, surface, setting, offers and an `evidence` note. Shown as `venue_source = 'manual'`; a test fails on mistyped coordinates. |
 | `venue_actions.csv` | Link-outs: `open_play`, `clinic`, `private_lesson`, `group_class`, `drop_in`, `tournament`, `league`, `social_event`, `court_booking`, `club_page`. Provider's own link, price note, dates; keep `verified_on` + `evidence` (warning after 60 days). Overture places only. |
 | `watch_events.csv` | Events to watch. https links only; tests reject bad coordinates and backwards dates. Past events hide themselves. |
 | `place_sport_overrides.csv` | Confirm or reject uncertain matches ("Camino Real Tennis Center" is not Real Tennis). Queue: `marts.mart_places_to_review`. |

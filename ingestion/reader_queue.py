@@ -17,6 +17,7 @@ from pathlib import Path
 
 from build_source_registry import URL_RE, seed_rows
 from rawdir import raw_path
+import manual_venues_io as mv
 
 REF_COLS = ("venue_key", "venue_id", "venue_ref", "wall_key")
 NAME_COLS = ("venue_name", "wall_name", "name")
@@ -46,7 +47,7 @@ def build_queue(changed: set[str], root: Path | None = None) -> tuple[list[dict]
                 q = queue.setdefault((u, ref), {"venue_ref": ref, "venue_name": "", "city": "", "url": u, "seeds": set()})
                 q["venue_name"] = q["venue_name"] or next((row[c] for c in NAME_COLS if row.get(c)), "")
                 q["city"] = q["city"] or row.get("city", "")
-                q["seeds"].add(path.stem)
+                q["seeds"].add(mv.seed_name(path))
     rows = [{**q, "seeds": " ".join(sorted(q["seeds"]))} for _, q in sorted(queue.items())]
     return rows, len(changed - venue_urls)
 

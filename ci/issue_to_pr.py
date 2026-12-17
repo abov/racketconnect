@@ -19,6 +19,8 @@ from urllib.parse import urlparse
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = ROOT / "transform" / "seeds"
+sys.path.insert(0, str(ROOT / "ingestion"))
+import manual_venues_io as mv  # noqa: E402  (manual_venues.csv is a folder of region files)
 VENUES_JSON = ROOT / "app" / "data" / "venues.json"
 LINK_TYPES = {"Open play": "open_play", "Drop-in": "drop_in", "Clinic": "clinic", "Group class": "group_class",
               "Private lesson": "private_lesson", "League": "league", "Tournament": "tournament", "Social event": "social_event",
@@ -74,6 +76,9 @@ def clean(s, n=1500):
 
 
 def append(name, row):
+    if name == "manual_venues.csv":
+        mv.append(row, SEEDS)
+        return
     path = SEEDS / name
     data = path.read_bytes()
     eol = "\r\n" if b"\r\n" in data else "\n"   # keep the file's own line endings (mixed endings break DuckDB's CSV sniffer)
@@ -84,6 +89,8 @@ def append(name, row):
 
 
 def read_seed(name):
+    if name == "manual_venues.csv":
+        return mv.rows(SEEDS)
     with (SEEDS / name).open(newline="", encoding="utf-8") as f:
         return list(csv.DictReader(f))
 

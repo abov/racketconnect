@@ -1,10 +1,10 @@
 name: venue-recheck
 # Monthly re-check of hand-added venues (`make reconfirm`, ingestion/reconfirm_manual_venues.py): re-read the own page of every
-# row in transform/seeds/manual_venues.csv confirmed 28+ days ago and re-date only rows whose page still names the place and
+# row in transform/seeds/manual_venues/ (one file per region) confirmed 28+ days ago and re-date only rows whose page still names the place and
 # its sport. GitHub's runners reach the city sites that cloud sessions cannot, so nobody runs it by hand.
 #   - schedule / by hand: opens a PR for a person to merge. Nothing here pushes to main or merges.
 #   - a PR that edits this file: self-test on 40 pages, nothing pushed.
-# Committed: manual_venues.csv, and (ingestion/reconfirm_setting_rows.py) the setting, surface and court seeds plus venue_leads.csv. The map's app/data/venues.json is never rebuilt here: on 2026-11-25 (PR 998) a rebuild
+# Committed: the manual_venues/ region files, and (ingestion/reconfirm_setting_rows.py) the setting, surface and court seeds plus venue_leads.csv. The map's app/data/venues.json is never rebuilt here: on 2026-11-25 (PR 998) a rebuild
 # from stale local raw data dropped 104 Arizona venues. A guard fails the run if any row is added, removed, or changed beyond
 # confirmed_on and an appended evidence note.
 on:
@@ -58,7 +58,7 @@ jobs:
     timeout-minutes: 90
     env:
       GH_TOKEN: ${{ github.token }}
-      SEED: transform/seeds/manual_venues.csv
+      SEED: transform/seeds/manual_venues   # folder of region files (ADR 0065)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
@@ -69,7 +69,7 @@ jobs:
           LIMIT: ${{ github.event_name == 'pull_request' && '40' || inputs.limit || '0' }}
         run: |
           mkdir -p data/raw
-          cp "$SEED" "$RUNNER_TEMP/before.csv"
+          cp -r "$SEED" "$RUNNER_TEMP/before"
           python ingestion/reconfirm_manual_venues.py --limit "$LIMIT" | tee "$RUNNER_TEMP/log.txt"
       - name: Re-read setting, surface and court rows' pages
         env:
@@ -80,10 +80,12 @@ jobs:
           python ingestion/reconfirm_setting_rows.py --limit "$LIMIT" | tee -a "$RUNNER_TEMP/log.txt"
       - name: Guard - only re-dates, no rows added, removed or otherwise changed
         run: |
-          python - "$RUNNER_TEMP/before.csv" "$SEED" <<'PY'
+          python - "$RUNNER_TEMP/before" "$SEED" <<'PY'
           import csv, sys
-          before, after = (list(csv.DictReader(open(p, encoding="utf-8", newline=""))) for p in sys.argv[1:3])
-          bad = []
+          from pathlib import Path
+          names = [sorted(p.name for p in Path(d).glob("*.csv")) for d in sys.argv[1:3]]
+          before, after = ([r for n in names[0] for r in csv.DictReader(open(Path(d) / n, encoding="utf-8", newline=""))] for d in sys.argv[1:3])
+          bad = [] if names[0] == names[1] else [f"region files changed: {names[0]} before, {names[1]} after"]
           if len(before) != len(after):
               bad.append(f"row count changed: {len(before)} before, {len(after)} after")
           changed = 0
@@ -139,7 +141,7 @@ jobs:
             echo "Monthly venue re-check ($day, run $GITHUB_RUN_ID): $summary."
             echo
             echo "- Re-dates only hand-added venues whose own page still names the place and its sport; each row's evidence says what was checked."
-            echo "- Only \`manual_venues.csv\` and the setting, surface and court seeds (with \`venue_leads.csv\`) change; the map data file is not rebuilt (the guards checked no row was added, removed or otherwise changed)."
+            echo "- Only the \`manual_venues/\` region files and the setting, surface and court seeds (with \`venue_leads.csv\`) change; the map data file is not rebuilt (the guards checked no row was added, removed or otherwise changed)."
             echo "- Setting, surface and court rows are re-dated only when their own page still states the value; a readable page that no longer does opens one lead (status new) and leaves the row alone."
             echo "- Rows left for a person: the \`reconfirm-queue\` file on the run page, $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
             echo

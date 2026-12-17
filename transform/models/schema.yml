@@ -11,42 +11,82 @@ seeds:
         description: The racket sport. Every non-blank value must become a row in dim_sport.
         tests: [not_null]
 
-  - name: manual_venues
-    description: >
-      Venues no data source knows about, added by hand, one row per (venue, sport), with what the venue offers
-      (open_play, clinics, private_lessons, group_classes, drop_in, tournaments). `evidence` records how well each entry is backed up.
-    columns:
-      - name: venue_key
-        tests: [not_null]
-      - name: sport
-        tests:
-          - not_null
-          - relationships:
-              arguments: {to: "ref('all_racquet')", field: sport}
-      - name: surface_type
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['hard', 'clay', 'grass', 'turf', 'sand', 'carpet', 'wood', 'other', 'unknown']
-      - name: setting
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['indoor', 'covered', 'outdoor', 'likely_outdoor', 'likely_indoor', 'unknown']   # likely_* = inferred, not tagged
-      - name: access
-        tests:
-          - accepted_values:
-              arguments:
-                values: ['public', 'unknown', 'club', 'private', 'members']   # club = a club or program, where access works through the club; private/members = members only
-      - name: confirmation
-        description: >
-          How we know. visited = the project owner (or a named contributor) saw it in person; official = stated on the operator's or a
-          government page, read on confirmed_on; reported = a third party said so (article, map, review) and it is not independently confirmed.
-        tests:
-          - not_null
-          - accepted_values:
-              arguments:
-                values: ['visited', 'official', 'reported']
+  - name: manual_venues_ar
+    description: &manual_venues_region_doc >
+      One region's hand-curated venues (transform/seeds/manual_venues/manual_venues_<region>.csv, ADR 0065); stg_manual_venues
+      unions every region listed in the manual_venue_regions macro. Edit through ingestion/manual_venues_io.py; facts keep evidence + verified_on.
+
+  - name: manual_venues_az
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_bc
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_ca
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_co
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_gl
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_hi
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_ia
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_id
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_is
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_la
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_ma
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_mn
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_mo
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_mx
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_nm
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_nv
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_ny
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_on
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_or
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_qc
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_tx
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_ut
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_wa
+    description: *manual_venues_region_doc
+
+  - name: manual_venues_wy
+    description: *manual_venues_region_doc
 
   - name: manual_venue_no_merge
     description: Hand-added venues that must stay their own pin because a different business sits within `manual_match_radius_m` (int_manual_venue_match skips them).
@@ -57,7 +97,7 @@ seeds:
           - not_null
           - relationships:
               arguments:
-                to: ref('manual_venues')
+                to: ref('stg_manual_venues')
                 field: venue_key
       - name: reason
         tests: [not_null]
@@ -107,7 +147,7 @@ seeds:
           - not_null
           - relationships:
               arguments:
-                to: ref('manual_venues')
+                to: ref('stg_manual_venues')
                 field: venue_key
       - name: address_line
         tests: [not_null]
@@ -656,7 +696,7 @@ seeds:
           - not_null
           - relationships:
               arguments:
-                to: ref('manual_venues')
+                to: ref('stg_manual_venues')
                 field: venue_key
       - name: sport
         tests: [not_null]
@@ -684,7 +724,7 @@ seeds:
           - unique
           - relationships:
               arguments:
-                to: ref('manual_venues')
+                to: ref('stg_manual_venues')
                 field: venue_key
       - name: opening_status
         tests:
@@ -2053,8 +2093,42 @@ models:
 
   - name: stg_manual_venues
     description: >
-      Venues no data source knows about, added by hand in seeds/manual_venues.csv, one row per (venue, sport). `evidence` says how well each
-      entry is backed up; `access` is public, unknown or private.
+      Venues no data source knows about, added by hand, one row per (venue, sport), with what the venue offers (open_play, clinics,
+      private_lessons, group_classes, drop_in, tournaments). The seed is split by region (seeds/manual_venues/manual_venues_<region>.csv,
+      macro manual_venue_regions(), ADR 0065); this model unions them. `evidence` says how well each entry is backed up; `access` is public,
+      unknown or private.
+    columns:
+      - name: venue_key
+        tests: [not_null]
+      - name: sport_name
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('all_racquet')", field: sport}
+      - name: surface_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['hard', 'clay', 'grass', 'turf', 'sand', 'carpet', 'wood', 'other', 'unknown']
+      - name: setting
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['indoor', 'covered', 'outdoor', 'likely_outdoor', 'likely_indoor', 'unknown']   # likely_* = inferred, not tagged
+      - name: access_type
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['public', 'unknown', 'club', 'private', 'members']   # club = a club or program, where access works through the club; private/members = members only
+      - name: confirmation_level
+        description: >
+          How we know. visited = the project owner (or a named contributor) saw it in person; official = stated on the operator's or a
+          government page, read on confirmed_on; reported = a third party said so (article, map, review) and it is not independently confirmed.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['visited', 'official', 'reported']
 
   - name: stg_manual_walls
     description: >

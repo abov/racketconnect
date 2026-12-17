@@ -19,7 +19,8 @@ Fact seeds (`manual_venues.csv` 3.5k rows, `nominatim_addresses.csv` 7k, `venue_
 - Step 3 (2026-12-17): extended to `osm_wall_overrides` (imagery 269, owner 1), `venue_address_official` (page 262), `venue_court_counts` (page 41, owner 3) and `venue_setting_reports` (empty; new rows from `ci/aggregate_setting_reports.py` must set it, normally `community`).
 - The writers set it: `ci/aggregate_setting_reports.py` (community), `ingestion/apply_reader_candidates.py` (page).
 - Step 4 (2026-12-17): `added_by` column on `manual_venues`, `venue_actions`, `venue_confirmations`, `venue_setting_reports`, `venue_court_counts` and `venue_setting`; old rows blank (no backfill). The edit tools write their own name: `issue_to_pr` (also via `ci/sync_reports.py`), `aggregate_setting_reports`, `apply_reader_candidates`. `ci/check_seed_evidence.py` allows blank, `owner`, `community` or a tool name; hand edits may leave it blank or write `owner`.
-- Next: per-region seed split for the largest seeds (`manual_venues`, `nominatim_addresses`, `venue_place_boundary`), proposed to the owner before building it.
+- Owner 2026-12-17: split `manual_venues` only; `nominatim_addresses` and `venue_place_boundary` stay whole (script-written, rarely edited).
+- Step 5 (2026-12-17): `transform/seeds/manual_venues/manual_venues_<region>.csv`, 25 files, rows copied byte for byte (`ingestion/oneoff/split_manual_venues.py`). One dbt seed per region; `stg_manual_venues` unions the regions listed in macro `manual_venue_regions()`, and the former seed tests run on it. Scripts read and append through `ingestion/manual_venues_io.py` (seed walkers count the folder as one seed). `ci/check_seed_evidence.py` fails when the files, the macro list, the shared header or a row's region disagree.
 
 ## Consequences
 One-time migration with `--full-refresh`; seed docs in `docs/working_practices.md` updated; CI test that every fact row has a `source_id`.

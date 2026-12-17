@@ -7,8 +7,8 @@ sys.path.insert(0, str(ROOT / "ingestion"))
 import reader_queue as rq  # noqa: E402
 
 tmp = Path(tempfile.mkdtemp())
-(tmp / "transform" / "seeds").mkdir(parents=True)
-(tmp / "transform" / "seeds" / "manual_venues.csv").write_text(
+(tmp / "transform" / "seeds" / "manual_venues").mkdir(parents=True)   # manual_venues: one file per region
+(tmp / "transform" / "seeds" / "manual_venues" / "manual_venues_ca.csv").write_text(
     "venue_key,venue_name,city,website,evidence\n"
     "mv1,Club A,Reno,https://a.org/courts,https://a.org/courts.\n"          # same page twice in one row: one queue row
     "mv2,Club B,Elko,https://b.org/,https://same.org/x\n", encoding="utf-8")

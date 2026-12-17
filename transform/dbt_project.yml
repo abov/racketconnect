@@ -16,7 +16,7 @@ seeds:
         year_origin: varchar   # intentionally raw: values like '1500/1700'
     osm_sport_map:
       +schema: raw
-    manual_venues:           # keep text columns as text even when a column happens to be blank or numeric-looking
+    manual_venues:           # the folder of region files (ADR 0065): keep text columns as text even when a column happens to be blank or numeric-looking
       +column_types:
         added_by: varchar
         courts: varchar

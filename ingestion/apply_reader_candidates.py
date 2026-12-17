@@ -5,7 +5,7 @@
     python ingestion/apply_reader_candidates.py --candidates docs/reader_candidates.csv
 
 Each candidate (venue_ref, field, sport, value, quote) is compared with what the seeds already say for that venue:
-  manual_venues.csv (by venue_key): sport, courts, access, setting of the hand-added venue;
+  manual_venues (by venue_key): sport, courts, access, setting of the hand-added venue;
   venue_court_counts.csv / venue_setting.csv (by venue_id prefix): the per-sport overrides.
 Outcome: agree (seed says the same), conflict (seed says otherwise: a person decides), new (seed silent), skip (field not handled,
 or the venue cannot be located). The report (docs/reader_triage.csv) and the printed agreement rate per field are the measure
@@ -24,6 +24,9 @@ import sys
 from datetime import date
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import manual_venues_io as mv  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = ROOT / "transform" / "seeds"
 TRIAGE_FIELDS = ["venue_ref", "venue_name", "page_url", "field", "sport", "value", "seed_value", "outcome", "applied", "quote"]
@@ -40,11 +43,11 @@ def read(path: Path) -> list[dict]:
 class Seeds:
     def __init__(self, seeds: Path = SEEDS):
         self.dir = seeds
-        self.manual = {r["venue_key"]: r for r in read(seeds / "manual_venues.csv")}
+        self.manual = {r["venue_key"]: r for r in mv.rows(seeds)}
         self.counts = read(seeds / "venue_court_counts.csv")
         self.setting = read(seeds / "venue_setting.csv")
         self.pos: dict[str, tuple[str, str]] = {}          # venue_id -> (lat, lon) from any seed that carries both
-        for p in sorted(seeds.glob("*.csv")):
+        for p in mv.all_seed_files(seeds):
             for r in read(p):
                 if r.get("venue_id") and r.get("lat") and r.get("lon"):
                     self.pos.setdefault(r["venue_id"], (r["lat"], r["lon"]))

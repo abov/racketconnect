@@ -27,10 +27,10 @@ venue_court_counts,44,verified_on,100,evidence,16,16,,source_kind,added_by
 venue_days,30,verified_on,100,evidence source,100,100,,,
 venue_fee,32,verified_on,100,evidence source,9,9,,,
 venue_hours,46,verified_on,100,evidence source,100,100,,,
-venue_leads,806,noted_on,100,source_url,95,95,status,,
+venue_leads,810,noted_on,100,source_url,95,95,status,,
 venue_name_official,585,verified_on,100,evidence,95,95,,,
 venue_opening_status,16,verified_on,100,evidence,0,0,,,
-venue_place_boundary,6042,checked_on,100,source,0,0,,,
+venue_place_boundary,6045,checked_on,100,source,0,0,,,
 venue_setting,3,verified_on,100,evidence,100,100,,,added_by
 venue_setting_reports,0,verified_on,0,evidence,0,0,,source_kind,added_by
 venue_subregion,3186,checked_on,100,source,0,0,,,
