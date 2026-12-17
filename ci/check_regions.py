@@ -175,10 +175,10 @@ POINTS = [
     (42.1292, -80.0851, None),    # Erie, Pennsylvania
     (41.3687, -74.7010, None),    # Matamoras, Pennsylvania, across the Delaware from Port Jervis
     (41.9784, -76.5155, None),    # Sayre, Pennsylvania, across the line from Waverly
-    (43.6532, -79.3832, None),    # Toronto, Ontario
-    (43.0896, -79.0849, None),    # Niagara Falls, Ontario, across the Niagara River
-    (45.4215, -75.6972, None),    # Ottawa, Ontario
-    (45.0213, -74.7307, None),    # Cornwall, Ontario, across the St. Lawrence from Massena
+    (43.6532, -79.3832, "ON"),    # Toronto, Ontario (was None before ON, ADR 0060)
+    (43.0896, -79.0849, "ON"),    # Niagara Falls, Ontario, across the Niagara River
+    (45.4215, -75.6972, "ON"),    # Ottawa, Ontario
+    (45.0213, -74.7307, "ON"),    # Cornwall, Ontario, across the St. Lawrence from Massena
     (45.5017, -73.5673, "QC"),    # Montreal, Quebec (was None before QC, ADR 0057)
     (41.1710, -71.5775, None),    # Block Island, Rhode Island, off Montauk
     # Massachusetts stage 1 (ADR 0050, ADR 0056). OSM relation 61315 verified on Overpass 2026-12-15. Border points are on the right side of each line; neighbours are None while Rhode Island, Connecticut, New Hampshire and Vermont are not covered.
@@ -319,10 +319,13 @@ POINTS = [
     (60.72, -135.06, None),       # Whitehorse, Yukon
     (46.81, -71.21, "QC"),        # Quebec City
     (45.48, -75.70, "QC"),        # Gatineau, across the river from Ottawa
-    (45.42, -75.70, None),        # Ottawa, Ontario (inside Quebec's box, outside its polygon)
+    (45.42, -75.70, "ON"),        # Ottawa, Ontario (inside Quebec's box, outside its polygon)
     (45.40, -71.89, "QC"),        # Sherbrooke
     (48.45, -68.52, "QC"),        # Rimouski, the lower St Lawrence
     (44.48, -73.21, None),        # Burlington, Vermont (not covered), inside Quebec's box
+    (43.2557, -79.8711, "ON"),    # Hamilton
+    (48.3809, -89.2477, "ON"),    # Thunder Bay
+    (49.7667, -94.4894, "ON"),    # Kenora, near the Manitoba line
 ]
 
 
