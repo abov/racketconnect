@@ -183,6 +183,7 @@ losaltosca.gov,city_rec,inferred,in_use,6,venue_name_official venue_website_offi
 mcallenparks.net,city_rec,inferred,in_use,6,manual_venues venue_actions,2026-11-12,6,2026-11-12,,,,,30,2026-12-12,https://mcallenparks.net/open-gym-play/
 mexicocity.cdmx.gob.mx,city_rec,inferred,in_use,6,manual_venues venue_leads,2026-11-20,6,2026-11-20,,,,,30,2026-12-20,https://mexicocity.cdmx.gob.mx/venues/centro-deportivo-chapultepec/
 mountainview.gov,city_rec,inferred,in_use,6,venue_name_official venue_website_official,2026-11-18,6,2026-11-18,,,,,30,2026-12-18,https://www.mountainview.gov/Home/Components/FacilityDirectory/FacilityDirectory/14/671
+newtonma.myrec.com,other,inferred,in_use,6,manual_venues social_events,2026-12-17,6,2026-12-17,,,,,30,2027-01-16,https://newtonma.myrec.com/info/activities/program_details.aspx?ProgramID=30200
 oakbay.ca,other,inferred,in_use,6,manual_venues venue_leads,2026-11-26,6,2026-11-26,,,,,30,2026-12-26,https://www.oakbay.ca/parks-recreation/facilities-fields/bookings/book-a-court/
 padelcalifornia.us,other,inferred,in_use,6,manual_venues venue_actions venue_leads venue_setting,2026-12-01,6,2026-12-01,,,,,30,2026-12-31,https://padelcalifornia.us
 palmaspickleballresort.com,club_site,event_sources,active,6,manual_venues racket_vacations social_events venue_actions watch_events,2026-12-01,6,2026-11-13,,,,,30,2026-12-31,https://palmaspickleballresort.com
@@ -1208,6 +1209,7 @@ chilliwack.com,other,inferred,in_use,1,manual_venues,2026-11-26,1,2026-11-26,,,,
 ci.port-hueneme.ca.us,other,inferred,in_use,1,manual_venues,2026-11-11,1,2026-11-11,,,,,60,2027-01-10,http://www.ci.port-hueneme.ca.us/index.aspx?nid=553
 ci.porterville.ca.us,other,inferred,in_use,1,manual_venues,2026-10-19,1,2026-10-19,,,,,60,2026-12-18,https://www.ci.porterville.ca.us/departments/parks___leisure/parks___facilities/teqball.php
 ci.seaside.ca.us,other,inferred,in_use,1,manual_venues,2026-11-11,1,2026-11-11,,,,,60,2027-01-10,https://www.ci.seaside.ca.us/facilities/facility/details/Wheeler-Tennis-Courts-13
+city.waltham.ma.us,other,inferred,in_use,1,manual_venues,2026-12-17,1,2026-12-17,,,,,60,2027-02-15,https://www.city.waltham.ma.us/1937/PickleballTennis
 cityofauburnwa.gov,city_rec,inferred,in_use,1,manual_venues,2026-11-11,1,2026-11-11,,,,,60,2027-01-10,https://www.cityofauburnwa.gov/city_hall/parks_arts_recreation/parks_trails/game_farm/
 cityofbrea.gov,city_rec,inferred,in_use,1,venue_website_official,2026-11-17,1,2026-11-17,,,,,60,2027-01-16,https://www.cityofbrea.gov/facilities/facility/details/Country-Hills-Park-19
 cityofconcord.org,city_rec,inferred,in_use,1,manual_venues,2026-11-11,1,2026-11-11,,,,,60,2027-01-10,https://www.cityofconcord.org/facilities/facility/details/Willow-Pass-Community-Park-37
