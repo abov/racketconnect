@@ -332,6 +332,12 @@ POINTS = [
     (55.3422, -131.6461, "AK"),   # Ketchikan, the panhandle
     (51.8800, -176.6400, "AK"),   # Adak, Aleutians (west of 180, first box)
     (52.9300, 172.9000, "AK"),    # Attu, Aleutians (east of 180, the second box)
+    (30.3322, -81.6557, "FL"),    # Jacksonville
+    (27.9506, -82.4572, "FL"),    # Tampa
+    (25.7617, -80.1918, "FL"),    # Miami
+    (30.4383, -84.2807, "FL"),    # Tallahassee
+    (30.6944, -87.2000, "FL"),    # Pensacola
+    (31.4000, -84.5000, None),    # Georgia side of the line, outside Florida
     (60.7212, -135.0568, None),   # Whitehorse, Yukon: inside Alaska's box, outside its polygon
     (64.7300, 177.5100, None),    # Anadyr, Chukotka: east of 180, north of the Aleutian box
 ]
