@@ -200,6 +200,8 @@ def zone_for(region: str, lat: float, lon: float) -> str:
         return "America/Phoenix"   # no daylight saving (the Navajo Nation, which observes it, is not separated here)
     if region == "HI":
         return "Pacific/Honolulu"
+    if region == "FL":   # the Panhandle west of the Apalachicola River (about 85 W) keeps Central time, the rest Eastern
+        return "America/Chicago" if lon < -85.0 else "America/New_York"
     if region == "TX":
         return "America/Denver" if lon < -105.0 else "America/Chicago"   # El Paso and Hudspeth counties are Mountain
     if region == "BC":

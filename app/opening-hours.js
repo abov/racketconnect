@@ -42,6 +42,7 @@
     if (r === "NV") return lon > -114.1 && lat > 40.6 ? "America/Boise" : "America/Los_Angeles";
     if (r === "OR") return lat < 44.35 && lon > -117.5 ? "America/Boise" : "America/Los_Angeles";
     if (r === "ID") return lat > 45.45 ? "America/Los_Angeles" : "America/Boise";
+    if (r === "FL") return lon < -85.0 ? "America/Chicago" : "America/New_York";   // the Panhandle west of about 85 W keeps Central time
     if (r === "UT" || r === "NM") return "America/Denver";
     if (r === "AZ") return "America/Phoenix";
     if (r === "HI") return "Pacific/Honolulu";
