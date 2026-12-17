@@ -170,7 +170,20 @@ jobs:
             sleep 5
           done
           if [ -z "$run_id" ]; then echo "::error::ci run for $branch did not start; PR left open"; exit 1; fi
-          if gh run watch "$run_id" --repo "$GITHUB_REPOSITORY" --interval 20 --exit-status > /dev/null; then
+          # Main moving merges main into this branch and starts a newer ci run, which cancels the one being watched (ci.yml cancel-in-progress
+          # for pull_request; 2026-12-17, run 50128418513 failed on a cancelled run while the later runs passed). Follow the newest run:
+          # a cancelled run, or one with a newer run behind it, is not a verdict. Up to 6 hops.
+          ci_ok=""
+          for _ in $(seq 1 6); do
+            if gh run watch "$run_id" --repo "$GITHUB_REPOSITORY" --interval 20 --exit-status > /dev/null; then ok=yes; else ok=""; fi
+            sleep 5
+            newest=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow ci.yml --branch "$branch" --event "$ev" --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+            if [ -n "$newest" ] && [ "$newest" != "$run_id" ]; then run_id="$newest"; continue; fi
+            [ -n "$ok" ] && ci_ok=yes
+            [ -z "$ok" ] && [ "$(gh run view "$run_id" --repo "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion)" = "cancelled" ] && continue
+            break
+          done
+          if [ -n "$ci_ok" ]; then
             # The required dbt-build check can still read "in progress" for a moment after the run reports success (2026-12-12, #1440: merge
             # refused by the base branch policy, merged by hand minutes later). Retry for up to ~5 min; never bypass the policy.
             merged=""
