@@ -18,7 +18,8 @@ Only OSM and Overture are scripted. City rec pages, booking-platform club pages 
 - Step 3 (2026-12-17): `check_page_changes.py` (`make check-pages`) takes each page's due date from its host's `cadence_days` (30 for unlisted hosts), never fetches blank-cadence hosts (78 social/blocked pages of 2,064), and runs never-checked pages first, then hosts with the most facts. `--max-age-days` still forces one age for all.
 - Step 4 (2026-12-17): the page set is every URL any fact seed cites (`build_source_registry.cited_urls`), 3,718 pages on 1,803 hosts (was 2,064 from `venue_actions` + `manual_venues` websites); 3,614 fetchable.
 - Step 5 (2026-12-17): `make sources` reads `data/raw/page_checks.csv` when present and adds `pages`, `last_checked`, `pages_changed`, `pages_unread`; a host with a changed page gets half its cadence (min 7), and `next_check` counts from the later of last verified and last checked. The results file is local, so regenerate the registry on the machine that ran `make check-pages` (a run without it blanks those columns).
-- Next: schedule `make check-pages` + `make sources` (needs the owner's OK on cadence), then hand changed pages to the page reader.
+- Step 6 (owner OK 2026-12-17): `.github/workflows/page-watch.yml`, daily 11:17 UTC from 2027-01-15 (end of the recheck pause), 400 pages a run (steady load ~1,150/week, first full pass ~9 days), results kept as the `page-checks` release asset, one registry PR per run listing changed/gone pages; merged by a session, no auto-merge (ADR 0019). $0: no model, public-repo Actions.
+- Next: hand changed pages to the page reader.
 
 ## Consequences
 Rechecks become a scheduled job, not sessions. Needs a spend cap decision and a precision gate per kind. Robots.txt and rate limits honoured per domain via `ingestion/useragent.py`.
