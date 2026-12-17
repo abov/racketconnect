@@ -17,7 +17,7 @@ Rules (the threshold is the owner's call: MIN_REPORTS, `--min-reports`):
     python ci/aggregate_setting_reports.py --issues-file x.json --form-file y.csv --review-out review.md
 """
 import csv, io, json, re, subprocess, sys
-from collections import Counter, defaultdict
+from collections import Counter
 from datetime import date
 from pathlib import Path
 

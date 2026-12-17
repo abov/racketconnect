@@ -40,7 +40,7 @@ def is_fresh(out: str | Path, max_age_days: float) -> bool:
     if max_age_days <= 0 or not p.exists():
         return False
     import csv
-    from datetime import datetime, timezone
+    from datetime import datetime
     with p.open(newline="", encoding="utf-8") as f:
         row = next(csv.DictReader(f), None)
     try:

@@ -27,11 +27,11 @@ jobs:
     runs-on: ubuntu-latest
     concurrency: {group: pages-build, cancel-in-progress: true}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with: {python-version: "3.12", cache: pip, cache-dependency-path: requirements.txt}
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: requirements.lock}
       # dbt docs (lineage + data dictionary) built from the small CI fixture data; structure only, no venue data is published here.
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.lock
       - run: python ingestion/load_raw.py --data-dir ci/fixtures
       - run: dbt deps --project-dir transform --profiles-dir transform
       - run: dbt build --project-dir transform --profiles-dir transform
@@ -39,7 +39,7 @@ jobs:
       - run: mkdir -p app/dbt-docs && cp transform/target/index.html transform/target/manifest.json transform/target/catalog.json app/dbt-docs/
       - run: cp docs/architecture.svg app/architecture.svg  # one source (docs/), served beside how-its-built.html
       # Scorecard dashboard (Evidence.dev, dashboard/README.md): reads only aggregate counts and trends from committed files, no venue rows.
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with: {node-version: "22", cache: npm, cache-dependency-path: dashboard/package-lock.json}
       # Live site views: with the GOATCOUNTER_API_TOKEN repo secret set, pull fresh daily counts into the runner's docs/usage_daily.csv (not committed).
       # No secret, or GoatCounter down: the committed file is used and the deploy goes on.
@@ -55,7 +55,7 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}"}
       # Operations page: PR, issue and workflow state from the GitHub REST API (read-only; on failure the page notes it and the build goes on).
       # Merged-PR flags never change, so keep them between builds: only new PRs cost API calls (ingestion/export_ops_data.py), which keeps deploys under the hourly limit.
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
         with: {path: .ops_cache, key: "ops-pr-flags-${{ github.run_id }}", restore-keys: "ops-pr-flags-"}
       - run: python ingestion/export_ops_data.py
         env: {GH_TOKEN: "${{ github.token }}"}
@@ -68,19 +68,19 @@ jobs:
       - run: python ingestion/split_app_data.py && node ci/test_split_data.js
       # Retries after pauses for GitHub API rate-limit blips ("Get Pages site failed"); fails the job if all three attempts fail.
       - id: configure_pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
         continue-on-error: true
       - if: steps.configure_pages.outcome == 'failure'
         run: sleep 120
       - id: configure_pages_2
         if: steps.configure_pages.outcome == 'failure'
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
         continue-on-error: true
       - if: steps.configure_pages.outcome == 'failure' && steps.configure_pages_2.outcome == 'failure'
         run: sleep 300
       - if: steps.configure_pages.outcome == 'failure' && steps.configure_pages_2.outcome == 'failure'
-        uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with: {path: app}
   deploy:
     needs: build
@@ -89,11 +89,11 @@ jobs:
     environment: {name: github-pages, url: "${{ steps.deployment.outputs.page_url || steps.deployment_retry.outputs.page_url }}"}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
         continue-on-error: true
       # One retry after a pause, for the same empty-artifact-list glitch; a real failure fails here too.
       - if: steps.deployment.outcome == 'failure'
         run: sleep 30
       - id: deployment_retry
         if: steps.deployment.outcome == 'failure'
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5

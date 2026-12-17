@@ -10,7 +10,6 @@ Counts are approximate (ad blockers and Do Not Track hide some visits) and direc
 from __future__ import annotations
 
 import argparse
-import re
 import sys
 from pathlib import Path
 

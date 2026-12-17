@@ -128,7 +128,7 @@ def score(rows: list[dict], strict: bool = False) -> None:
         print("\nwrong rows (fix by a rule change, manual_venue_no_merge.csv or a seed):")
         for outcome, r, matched in wrong:
             kind = "MISSED MERGE" if outcome == "fn" else "WRONG MERGE"
-            where = f"matched to another venue" if matched else "unmatched"
+            where = "matched to another venue" if matched else "unmatched"
             print(f"  {kind:<12} {r['place_id'][:8]} {r['osm_element']:<18} [{r['stratum']}, {where}] {r['evidence']}")
     for r in stale:
         print(f"  stale: {r['place_id'][:8]} {r['osm_element']} (rebuild the warehouse, or retire the row)")

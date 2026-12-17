@@ -1,0 +1,12 @@
+# Tool config only (this is not an installable package). Python deps live in requirements.txt (ranges) and
+# requirements.lock (pinned; regenerate with `make lock`).
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = [".venv", "dashboard", "app/data", "transform/target", "transform/dbt_packages"]
+
+[tool.ruff.lint]
+# Start with real-bug rules only (pyflakes + core pycodestyle errors); widen later in small PRs.
+select = ["E4", "E7", "E9", "F"]
+# Style-only rules the existing scripts break on purpose (one-line ifs, compact imports, lambdas); enforce bugs, not style.
+ignore = ["E401", "E402", "E701", "E702", "E731", "E741"]

@@ -22,7 +22,6 @@ import os
 import sys
 from pathlib import Path
 
-import duckdb
 
 import overpass
 from extract_overture_places import BUCKET, current_release, latest_release, overture_connection

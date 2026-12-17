@@ -25,10 +25,10 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GOATCOUNTER_API_TOKEN: ${{ secrets.GOATCOUNTER_API_TOKEN }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with: {python-version: "3.12"}
-      - run: pip install -r requirements.txt
+      - run: pip install -r requirements.lock
       - name: Pull and roll up the counts
         run: |
           if [ -z "$GOATCOUNTER_API_TOKEN" ]; then echo "::notice::no GOATCOUNTER_API_TOKEN repo secret; nothing to refresh"; exit 0; fi

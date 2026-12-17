@@ -205,3 +205,10 @@ issues:           ## check open GitHub issues: what is missing, already done, du
 
 feedback:         ## sync all GitHub issues (open + closed) into docs/feedback_log.csv and list open/handled feedback (needs gh)
 	$(PY) ci/feedback_log.py $(ARGS)
+
+.PHONY: lock lint
+lock:   ## re-pin requirements.lock from requirements.txt (uv)
+	uv pip compile requirements.txt --universal --python-version 3.12 -o requirements.lock
+
+lint:   ## ruff: real-bug rules only (pyproject.toml)
+	ruff check .
