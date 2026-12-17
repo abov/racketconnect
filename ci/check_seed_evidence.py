@@ -26,6 +26,10 @@ RULES = {  # file: (date column, columns that must be non-empty, columns that mu
 SOURCE_KIND = {"manual_walls.csv", "place_sport_overrides.csv", "osm_wall_overrides.csv", "venue_address_official.csv",
                "venue_court_counts.csv", "venue_setting_reports.csv"}
 SOURCE_KINDS = {"page", "dataset", "owner", "community", "imagery", "derived", "unknown"}
+# ADR 0065: who added a row. The edit tools write their own name; blank on older and hand-edited rows (no backfill).
+ADDED_BY = {"manual_venues.csv", "venue_actions.csv", "venue_confirmations.csv", "venue_setting_reports.csv",
+            "venue_court_counts.csv", "venue_setting.csv"}
+ADDED_BY_VALUES = {"", "owner", "community", "issue_to_pr", "aggregate_setting_reports", "apply_reader_candidates"}
 # Older rows that predate this check and have no date. Date them (or lower them to reported) and delete the entry.
 GRANDFATHERED = set()
 errors = []
@@ -34,6 +38,11 @@ for name in sorted(SOURCE_KIND):
         for i, r in enumerate(csv.DictReader(f), start=2):
             if (r.get("source_kind") or "").strip() not in SOURCE_KINDS:
                 errors.append(f"{name}:{i}: source_kind must be one of {', '.join(sorted(SOURCE_KINDS))} (ADR 0065)")
+for name in sorted(ADDED_BY):
+    with (SEEDS / name).open(newline="", encoding="utf-8") as f:
+        for i, r in enumerate(csv.DictReader(f), start=2):
+            if (r.get("added_by") or "").strip() not in ADDED_BY_VALUES:
+                errors.append(f"{name}:{i}: added_by must be blank or one of {', '.join(sorted(ADDED_BY_VALUES - {''}))} (ADR 0065)")
 for name, (datecol, required, https) in RULES.items():
     with (SEEDS / name).open(newline="", encoding="utf-8") as f:
         for i, r in enumerate(csv.DictReader(f), start=2):

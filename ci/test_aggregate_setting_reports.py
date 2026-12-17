@@ -26,7 +26,7 @@ try:
                                                     R("cccccccccc", "outdoor", "gh:a"), R("cccccccccc", "outdoor", "gh:a", "2026-12-02")], pins, [], today="2026-12-05")
     assert len(props) == 1 and not review and ignored == 0, (props, review)
     p = props[0]
-    assert p[:8] == ["aaaaaaaaaa", 34.1, -118.1, "Pickleball", "indoor", 2, "2026-11-20", "2026-12-01"] and p[8].startswith("community report") and p[9] == "2026-12-05", p
+    assert p[:8] == ["aaaaaaaaaa", 34.1, -118.1, "Pickleball", "indoor", 2, "2026-11-20", "2026-12-01"] and p[8].startswith("community report") and p[9] == "2026-12-05" and p[10:] == ["community", "aggregate_setting_reports"], p
     assert [w[0] for w in waiting] == ["cccccccccc Pickleball"], waiting
 
     # one disagreeing report blocks the row and goes to review
