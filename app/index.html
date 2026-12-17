@@ -2933,6 +2933,40 @@ function initControls() {
     h.addEventListener("pointerup", release);
     h.addEventListener("pointercancel", release);
     h.addEventListener("click", () => { if (performance.now() - lastDrag < 400) return; go(cur() === 1 ? 0 : 1); });   // tap: middle -> up, up or lowered -> middle
+    // a finger on the list or tabs resizes the sheet too: pulling down at the top of the list lowers it, pulling up while it is not fully up raises it; otherwise the list just scrolls
+    const P = $("panel");
+    let t = null;
+    P.addEventListener("touchstart", e => {
+      if (e.touches.length !== 1 || e.target.closest("#sheetHandle, input, select, textarea, [role=slider]") || P.matches(":has(#sportBox[open]), :has(#filtersBox:not([hidden]))") || !matchMedia("(max-width: 800px)").matches) { t = null; return; }
+      cancelAnimationFrame(raf);
+      const y = e.touches[0].clientY;
+      t = {x0: e.touches[0].clientX, y0: y, h0: $("map").getBoundingClientRect().height, top: P.scrollTop <= 0, i0: cur(), mode: "", last: [y, e.timeStamp], vel: 0, now: 0};
+    }, {passive: true});
+    P.addEventListener("touchmove", e => {
+      if (!t || t.mode === "scroll") return;
+      const dy = e.touches[0].clientY - t.y0, dx = e.touches[0].clientX - t.x0;
+      if (!t.mode) {
+        if (Math.abs(dy) < 6 && Math.abs(dx) < 6) return;
+        t.mode = Math.abs(dy) > Math.abs(dx) && (dy > 0 ? t.top : t.i0 !== 0) ? "sheet" : "scroll";   // down only from the top of the list; up only while the sheet is not fully up
+        if (t.mode === "scroll") return;
+      }
+      e.preventDefault();   // the sheet follows the finger instead of the list scrolling
+      const dt = e.timeStamp - t.last[1], y = e.touches[0].clientY;
+      if (dt > 0) t.vel = 0.6 * t.vel + 0.4 * (y - t.last[0]) / dt;
+      t.last = [y, e.timeStamp];
+      t.now = Math.max(px(F[0]), Math.min(px(F[2]), t.h0 + dy));
+      body.style.setProperty("--map-h", t.now + "px");
+    }, {passive: false});
+    const touchEnd = () => {
+      const d = t; t = null;
+      if (!d || d.mode !== "sheet") return;
+      const proj = d.now + d.vel * 150;
+      let best = 0;
+      F.forEach((f, i) => { if (Math.abs(px(f) - proj) < Math.abs(px(F[best]) - proj)) best = i; });
+      settle(best, d.now, d.i0);
+    };
+    P.addEventListener("touchend", touchEnd);
+    P.addEventListener("touchcancel", touchEnd);
     h.addEventListener("keydown", e => {
       if (e.key === "ArrowUp") { e.preventDefault(); go(cur() - 1); }
       else if (e.key === "ArrowDown") { e.preventDefault(); go(cur() + 1); }
