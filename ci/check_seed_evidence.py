@@ -23,7 +23,8 @@ RULES = {  # file: (date column, columns that must be non-empty, columns that mu
     "player_groups.csv": ("verified_on", ["evidence", "url", "published_at", "sports"], ["url", "published_at"]),
 }
 # ADR 0065 pilot: these seeds carry source_kind, and a new row must set it from this list.
-SOURCE_KIND = {"manual_walls.csv", "place_sport_overrides.csv"}
+SOURCE_KIND = {"manual_walls.csv", "place_sport_overrides.csv", "osm_wall_overrides.csv", "venue_address_official.csv",
+               "venue_court_counts.csv", "venue_setting_reports.csv"}
 SOURCE_KINDS = {"page", "dataset", "owner", "community", "imagery", "derived", "unknown"}
 # Older rows that predate this check and have no date. Date them (or lower them to reported) and delete the entry.
 GRANDFATHERED = set()

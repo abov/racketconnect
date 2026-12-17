@@ -94,6 +94,7 @@ seeds:
         queried_on: varchar
     venue_address_official:  # all text
       +column_types:
+        source_kind: varchar
         venue_key: varchar
         address_line: varchar
         evidence: varchar
@@ -303,6 +304,7 @@ seeds:
         kind: varchar
     osm_wall_overrides:      # imagery / source reads of an OSM wall's type (stg_osm_walls)
       +column_types:
+        source_kind: varchar
         wall_key: varchar
         wall_type: varchar
         confirmation: varchar
@@ -393,6 +395,7 @@ seeds:
         verified_on: varchar
     venue_setting_reports:   # players' reports that passed review (ci/aggregate_setting_reports.py); starts empty, so columns are pinned
       +column_types:
+        source_kind: varchar
         venue_id: varchar
         lat: double
         lon: double
@@ -414,6 +417,7 @@ seeds:
         verified_on: varchar
     venue_court_counts:   # starts empty in a fork: columns are pinned so an empty file is not guessed as INTEGER (numbers stay numbers)
       +column_types:
+        source_kind: varchar
         venue_id: varchar
         lat: double
         lon: double

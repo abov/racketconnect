@@ -14,11 +14,12 @@ import re
 from pathlib import Path
 
 SEEDS = Path(__file__).resolve().parents[2] / "transform" / "seeds"
-PILOT = ["manual_walls.csv", "place_sport_overrides.csv"]
+PILOT = ["manual_walls.csv", "place_sport_overrides.csv", "osm_wall_overrides.csv", "venue_address_official.csv", "venue_court_counts.csv", "venue_setting_reports.csv"]
 RULES = [  # (kind, regex on the lower-cased evidence); order matters: a named page beats the dataset it corrects
     ("unknown", r"^\s*$"),
     ("owner", r"project owner|owner (ruling|decision|report|counted|visit)|reported by the owner"),
     ("derived", r"^held out|^name-only|\bhold-out\b|padel guard"),
+    ("imagery", r"^(aerial|satellite|street ?view)? ?imagery"),
     ("page", r"https?://|\b[a-z0-9-]+\.(com|org|gov|net|us|ca|mx|edu|info|club|life)\b|\bpage\b|website|own site|park finder|listing|brochure|pdf"),
     ("community", r"reddit|yelp|community report|tripadvisor|google review|user report|suggest-a-change"),
     ("imagery", r"imagery|satellite|street ?view|aerial"),
