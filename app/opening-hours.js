@@ -35,13 +35,24 @@
   // ingestion/opening_hours.py zone_for does (keep the two in step); "" = unknown region, then the weekday is not read at all.
   const ONE_ZONE = {CO: "America/Denver", MT: "America/Denver", WY: "America/Denver",
     AR: "America/Chicago", IA: "America/Chicago", LA: "America/Chicago", MN: "America/Chicago", MO: "America/Chicago",
-    OK: "America/Chicago", MA: "America/New_York", NY: "America/New_York", IS: "Atlantic/Reykjavik"};
+    OK: "America/Chicago", MA: "America/New_York", NY: "America/New_York", IS: "Atlantic/Reykjavik",
+    AL: "America/Chicago", MS: "America/Chicago", IL: "America/Chicago", WI: "America/Chicago",
+    GA: "America/New_York", CT: "America/New_York", DE: "America/New_York", MD: "America/New_York", ME: "America/New_York",
+    NH: "America/New_York", NJ: "America/New_York", OH: "America/New_York", PA: "America/New_York", RI: "America/New_York",
+    SC: "America/New_York", VT: "America/New_York", VA: "America/New_York", WV: "America/New_York",
+    AB: "America/Edmonton", SK: "America/Regina", MB: "America/Winnipeg", NB: "America/Moncton", NS: "America/Halifax",
+    PE: "America/Halifax", NL: "America/St_Johns", YT: "America/Whitehorse", NT: "America/Edmonton"};
   function zoneFor(r, lat, lon) {
     if (Object.prototype.hasOwnProperty.call(ONE_ZONE, r)) return ONE_ZONE[r];
     if (r === "CA" || r === "WA") return "America/Los_Angeles";
     if (r === "NV") return lon > -114.1 && lat > 40.6 ? "America/Boise" : "America/Los_Angeles";
     if (r === "OR") return lat < 44.35 && lon > -117.5 ? "America/Boise" : "America/Los_Angeles";
     if (r === "ID") return lat > 45.45 ? "America/Los_Angeles" : "America/Boise";
+    if (r === "IN") return lon < -87.1 ? "America/Chicago" : "America/New_York";   // Chicago and Evansville counties keep Central time; approximate line
+    if (r === "KY") return lon < -86.5 ? "America/Chicago" : "America/New_York";
+    if (r === "TN") return lon < -85.5 ? "America/Chicago" : "America/New_York";
+    if (r === "MI") return lon < -87.5 ? "America/Chicago" : "America/New_York";   // western Upper Peninsula is Central
+    if (r === "NU") return lon < -102.0 ? "America/Edmonton" : "America/Iqaluit";
     if (r === "FL") return lon < -85.0 ? "America/Chicago" : "America/New_York";   // the Panhandle west of about 85 W keeps Central time
     if (r === "UT" || r === "NM") return "America/Denver";
     if (r === "AZ") return "America/Phoenix";
