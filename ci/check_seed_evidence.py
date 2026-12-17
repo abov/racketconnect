@@ -22,9 +22,17 @@ RULES = {  # file: (date column, columns that must be non-empty, columns that mu
     "gear_shops.csv": ("verified_on", ["evidence", "url", "sports", "kind"], ["url"]),
     "player_groups.csv": ("verified_on", ["evidence", "url", "published_at", "sports"], ["url", "published_at"]),
 }
+# ADR 0065 pilot: these seeds carry source_kind, and a new row must set it from this list.
+SOURCE_KIND = {"manual_walls.csv", "place_sport_overrides.csv"}
+SOURCE_KINDS = {"page", "dataset", "owner", "community", "imagery", "derived", "unknown"}
 # Older rows that predate this check and have no date. Date them (or lower them to reported) and delete the entry.
 GRANDFATHERED = set()
 errors = []
+for name in sorted(SOURCE_KIND):
+    with (SEEDS / name).open(newline="", encoding="utf-8") as f:
+        for i, r in enumerate(csv.DictReader(f), start=2):
+            if (r.get("source_kind") or "").strip() not in SOURCE_KINDS:
+                errors.append(f"{name}:{i}: source_kind must be one of {', '.join(sorted(SOURCE_KINDS))} (ADR 0065)")
 for name, (datecol, required, https) in RULES.items():
     with (SEEDS / name).open(newline="", encoding="utf-8") as f:
         for i, r in enumerate(csv.DictReader(f), start=2):

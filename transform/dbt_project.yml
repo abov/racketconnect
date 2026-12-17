@@ -278,6 +278,7 @@ seeds:
         place_name: varchar
         evidence: varchar
         verified_on: varchar
+        source_kind: varchar
     overture_gone_places:   # Overture places in one release and gone from the next (ingestion/overture_release_diff.py); mart_venue_closure_signal reads it
       +column_types:
         place_id: varchar
@@ -320,6 +321,7 @@ seeds:
         verdict: varchar
         evidence: varchar
         verified_on: varchar
+        source_kind: varchar
     manual_venue_sport_blocks:   # starts empty in a fork: columns are pinned so an empty file is not guessed as INTEGER (numbers stay numbers)
       +column_types:
         venue_key: varchar
