@@ -130,6 +130,9 @@ app:             ## serve the map at http://localhost:8765 (fetches the publishe
 report:           ## regenerate docs/coverage_snapshot.md and docs/sport_name_review.md
 	$(PY) ingestion/export_coverage_report.py
 
+sources:          ## rebuild docs/source_registry.csv: every outside site the seeds cite, by host (ADR 0064 step 1; no network)
+	$(PY) ingestion/build_source_registry.py
+
 check-pages:      ## list verified pages that changed or vanished since the last look (conditional requests + text hash; ARGS="--limit 50")
 	$(PY) ingestion/check_page_changes.py $(ARGS)
 

@@ -23,6 +23,7 @@ Run from Git Bash in the main checkout (where `racketconnect.duckdb` is). `make`
    Then `make setting-trend` (after `make build`): appends each region's indoor / outdoor / unknown buckets to `docs/setting_buckets_trend.csv` and prints swing warnings (`ci/check_setting_swings.py`: venues move by more than max(5, 5%), or a share moves 5+ points). Warnings are for a person to read in the refresh PR; they do not block a merge. Commit the trend file.
 8. **Export.** `make app-data`, commit `app/data/venues.json` (CI runs `ci/check_export_fresh.py`).
 8a. **Change feed.** `make changes` (`python ingestion/build_changes.py`) diffs the new `venues.json` against the one on `origin/main` and writes `app/data/changes.json` (ADR 0025 step 1; public data only). Commit it; CI runs `build_changes.py --check` (well formed, venue ids stable). Read the printed id drift: more than 2% of venues failing to keep their id means favorites stop matching, so stop and look.
+8b. **Source registry.** `make sources` (`python ingestion/build_source_registry.py`) rewrites `docs/source_registry.csv` from the seeds (ADR 0064, no network). Commit it.
 9. **Ship.** Commit, push, open a PR titled `Monthly refresh YYYY-MM`. After it merges, `pages.yml` deploys by itself (the PR changes `app/data/venues.json`); check that run succeeded. Add the row to the Log below (date, venues, freshness %, SLAs met).
 
 ## What each source contributes to freshness

@@ -1,0 +1,21 @@
+# 0064. Source registry and a common source interface
+
+Date: 2026-12-17. Status: proposed. Part of `docs/global_scale_plan.md`.
+
+## Context
+Only OSM and Overture are scripted. City rec pages, booking-platform club pages (public pages only, ADR 0007), federation calendars and club sites are researched by hand; `docs/event_sources.csv` and `docs/recheck_queue.csv` cover ~200 sources. Worldwide this means tens of thousands of sources; hand rechecks do not scale.
+
+## Decision (proposed)
+- One registry seed (`source_registry.csv`, superseding the two docs CSVs): `source_id, url, kind (osm|overture|city_rec|platform_club|federation|club_site|social_link), sports, region, cadence_days, last_checked, last_changed, last_yielded, status, robots_ok`.
+- Each kind implements fetch -> change detection (hash / Last-Modified, as `make check-pages` does) -> extract candidate facts -> propose seed rows with evidence. Only changed pages reach extraction.
+- Extraction uses `ingestion/page_reader.py`; its Claude engine switches on under ADR 0019's spend cap once its precision bar is met.
+- Instagram/Facebook/WhatsApp: no scraping (terms); found via search or community reports and stored as link-outs only.
+- Cadence adapts: sources that never yield get checked less often.
+
+## Progress
+- Step 1 (2026-12-17): `ingestion/build_source_registry.py` writes `docs/source_registry.csv`, a generated inventory (1,803 hosts, 7,259 seed citations; playtomic.com 1,012, seattle.gov 205). Kinds outside `event_sources.csv` are inferred from the host. Not in CI (a check would make every seed PR touch the file); rerun at each sync.
+- Step 2 (2026-12-17): `yield_90d`, `last_yielded`, `cadence_days` (7 event sources, 14/30/60/90/180 by facts and yield, blank for social links and rejected/blocked) and `next_check`; 311 hosts due on 2026-12-17.
+- Next: feed `check_page_changes.py` from the registry, due hosts first, most facts first.
+
+## Consequences
+Rechecks become a scheduled job, not sessions. Needs a spend cap decision and a precision gate per kind. Robots.txt and rate limits honoured per domain via `ingestion/useragent.py`.
