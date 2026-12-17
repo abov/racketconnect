@@ -503,6 +503,38 @@ vars:
     IS: {south: 63.0, west: -25.1, north: 67.4, east: -12.7}
     AK: {south: 51.0, west: -180.0, north: 71.6, east: -129.9, extra_bboxes: [[51.0, 172.0, 53.5, 180.0]]}
     FL: {south: 24.39, west: -87.64, north: 31.01, east: -79.97}
+    AL: {south: 30.13, west: -88.49, north: 35.02, east: -84.87}
+    CT: {south: 40.94, west: -73.74, north: 42.07, east: -71.77}
+    DE: {south: 38.44, west: -75.8, north: 39.85, east: -74.97}
+    GA: {south: 30.34, west: -85.62, north: 35.02, east: -80.74}
+    IL: {south: 36.96, west: -91.53, north: 42.52, east: -87.0}
+    IN: {south: 37.76, west: -88.11, north: 41.78, east: -84.77}
+    KY: {south: 36.48, west: -89.59, north: 39.16, east: -81.95}
+    ME: {south: 42.91, west: -71.1, north: 47.47, east: -66.87}
+    MD: {south: 37.87, west: -79.5, north: 39.74, east: -74.97}
+    MI: {south: 41.68, west: -90.43, north: 48.32, east: -82.11}
+    MS: {south: 30.13, west: -91.67, north: 35.01, east: -88.08}
+    NH: {south: 42.68, west: -72.57, north: 45.32, east: -70.55}
+    NJ: {south: 38.78, west: -75.58, north: 41.37, east: -73.88}
+    OH: {south: 38.39, west: -84.84, north: 42.34, east: -80.5}
+    PA: {south: 39.7, west: -80.54, north: 42.53, east: -74.67}
+    RI: {south: 41.08, west: -71.92, north: 42.03, east: -71.07}
+    SC: {south: 32.02, west: -83.37, north: 35.23, east: -78.53}
+    TN: {south: 34.97, west: -90.33, north: 36.69, east: -81.63}
+    VT: {south: 42.71, west: -73.45, north: 45.03, east: -71.45}
+    VA: {south: 36.53, west: -83.69, north: 39.48, east: -75.15}
+    WV: {south: 37.19, west: -82.66, north: 40.65, east: -77.7}
+    WI: {south: 42.48, west: -92.9, north: 47.32, east: -86.23}
+    AB: {south: 48.98, west: -120.02, north: 60.02, east: -109.99}
+    SK: {south: 48.98, west: -110.02, north: 60.02, east: -101.35}
+    MB: {south: 48.98, west: -102.02, north: 60.01, east: -88.97}
+    NB: {south: 44.27, west: -69.07, north: 48.24, east: -63.31}
+    NS: {south: 43.17, west: -66.7, north: 47.78, east: -59.27}
+    PE: {south: 45.83, west: -64.57, north: 47.62, east: -61.38}
+    NL: {south: 46.4, west: -67.84, north: 60.49, east: -52.31}
+    YT: {south: 59.98, west: -141.02, north: 69.86, east: -123.8}
+    NT: {south: 59.98, west: -136.6, north: 79.14, east: -101.99}
+    NU: {south: 51.15, west: -120.7, north: 83.35, east: -59.6}
   hide_unverified_regions: []   # off by default (owner 2026-11-12: one rule for every region, automatic pins show labelled inferred; QC was listed for a few hours on 2026-12-16 until the owner approved the Quebec extract, ADR 0057). List a region code here to show only seed-backed pins there (mart_venue_finder; docs/mexico_metro_trial.md)
   expected_racket_sports: 84  # the sheet should list 84 racket sports (no sport is excluded by the sync script now); a warn-level test flags any gap
   manual_match_radius_m: 150   # a hand-added venue within this distance of a known court/place is merged into it
