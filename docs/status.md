@@ -1,6 +1,6 @@
 # RacketConnect status and priorities
 
-Moved out of `CLAUDE.md` on 2026-11-02 so every session does not load it. `CLAUDE.md` keeps a short priority list; this file keeps the dated detail. Edit it here when priorities change. Older history: `docs/archive/session_digest.md`.
+Moved out of `CLAUDE.md` on 2026-11-02 so every session does not load it. `CLAUDE.md` keeps a short priority list; this file keeps the dated detail. Edit it here when priorities change. Older history: `docs/archive/session_digest.md`. Every open plan, ADR and due date across the repo is indexed in `docs/roadmap.md`.
 
 **Done (summary):** CA map with link-outs, confirmation levels, leads, suggest-a-change form -> PR workflow (ADR 0008), social/WhatsApp/Meetup/Partiful link-outs (ADR 0009/0010/0012), OSM edit link (ADR 0011), GoatCounter analytics (ADR 0013, site `courts`), logo C, UX Option A PRs 1-3, 43 tournament events, 265 hitting walls (LA/SD/Bay OSM + 2 owner), private-club passes 1-2 (partial), `ref_sport_fit`, `mart_sport_evidence`, `mart_venue_confidence` rules_v2 (not exported), `make quality` scorecard incl. 35-day freshness SLA, address fill tiers 1-3 + city fill (2026-10-17), mode buttons renamed "Play" / "Watch" (2026-10-17), monthly runbook, ADR 0014 CalNeva step 1 (`REGIONS` in `ingestion/overpass.py`, `ci/check_regions.py`).
 
