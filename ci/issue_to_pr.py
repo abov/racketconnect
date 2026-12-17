@@ -43,6 +43,9 @@ class Rejected(Exception):
     """The report cannot be turned into a seed edit; the message says why."""
 
 
+ADDED_BY = "issue_to_pr"   # added_by on every seed row this script writes (ADR 0065)
+
+
 def fail(msg):
     raise Rejected(msg)
 
@@ -111,7 +114,7 @@ def add_confirmation(key, user, method, seen, evidence, who=None):
     if any(r["venue_key"] == key and r["confirmed_by"].strip().lower() == user.lower() and r["method"] == method
            and r["confirmed_on"] == seen for r in read_seed("venue_confirmations.csv")):
         fail(f"{who or '@' + user} already sent this {method} for this venue on {seen}.")
-    append("venue_confirmations.csv", [key, user, method, seen, evidence])
+    append("venue_confirmations.csv", [key, user, method, seen, evidence, ADDED_BY])
 
 
 def process(form, num, user, origin=None, who=None, kind="issue", source_type="issue"):
@@ -170,14 +173,14 @@ def process(form, num, user, origin=None, who=None, kind="issue", source_type="i
         if key and sport and sport not in known:          # a new sport at a venue the seeds already hold
             base = next(r for r in rows if r["venue_key"] == key)
             append("manual_venues.csv", [key, base["venue_name"], sport, base["city"], base["lat"], base["lon"], base["location_precision"],
-                                         "", "unknown", "unknown", "", "", "unknown", "", "reported", seen, evidence, base["region"]])
+                                         "", "unknown", "unknown", "", "", "unknown", "", "reported", seen, evidence, base["region"], ADDED_BY])
             added = f"manual_venues.csv: {sport} at {key} (reported); "
         elif not key:                                      # first report on a pin from OSM or Overture
             key = f"report-{map_id}"
             access = "public" if pin["f"] & 2 else "members" if pin["f"] & 8 else "unknown"   # keep what the map already says
             append("manual_venues.csv", [key, pin["n"] or venue, sport, pin["c"] or city, pin["y"], pin["x"],
                                          f"pin: map id {map_id} (report on an existing map venue)", "", "unknown", "unknown", "", "",
-                                         access, "", "reported", seen, evidence, pin["r"]])
+                                         access, "", "reported", seen, evidence, pin["r"], ADDED_BY])
             added = f"manual_venues.csv: {key} {sport} (reported, merges onto pin {map_id}); "
         else:
             added = ""
@@ -189,7 +192,7 @@ def process(form, num, user, origin=None, who=None, kind="issue", source_type="i
         host = (urlparse(source).hostname or "other").removeprefix("www.")
         provider = host.split(".")[-2] if host.count(".") else host
         slug = re.sub(r"[^a-z0-9]+", "-", f"{key}-{LINK_TYPES[ltype]}-{num}".lower()).strip("-")
-        append("venue_actions.csv", [slug, "manual", key, LINK_TYPES[ltype], f"{ltype} (suggested)", provider, source, price, "", "", evidence, seen])
+        append("venue_actions.csv", [slug, "manual", key, LINK_TYPES[ltype], f"{ltype} (suggested)", provider, source, price, "", "", evidence, seen, ADDED_BY])
         out.append(f"venue_actions.csv: {slug} for {key}")
     else:
         why = "venue not found in manual_venues; a reviewer must match it" if not key else "correction or closure"

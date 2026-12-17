@@ -18,6 +18,7 @@ seeds:
       +schema: raw
     manual_venues:           # keep text columns as text even when a column happens to be blank or numeric-looking
       +column_types:
+        added_by: varchar
         courts: varchar
         access: varchar
         rules: varchar
@@ -38,6 +39,7 @@ seeds:
         evidence: varchar
     venue_confirmations:     # all text; cast in staging
       +column_types:
+        added_by: varchar
         venue_key: varchar
         confirmed_by: varchar
         method: varchar
@@ -59,6 +61,7 @@ seeds:
         notes: varchar
     venue_actions:           # dates stay text in the seed; the staging model casts them
       +column_types:
+        added_by: varchar
         start_date: varchar
         end_date: varchar
         verified_on: varchar
@@ -359,6 +362,7 @@ seeds:
         evidence: varchar
     venue_setting:   # starts empty in a fork: columns are pinned so an empty file is not guessed as INTEGER
       +column_types:
+        added_by: varchar
         venue_id: varchar
         lat: double
         lon: double
@@ -395,6 +399,7 @@ seeds:
         verified_on: varchar
     venue_setting_reports:   # players' reports that passed review (ci/aggregate_setting_reports.py); starts empty, so columns are pinned
       +column_types:
+        added_by: varchar
         source_kind: varchar
         venue_id: varchar
         lat: double
@@ -417,6 +422,7 @@ seeds:
         verified_on: varchar
     venue_court_counts:   # starts empty in a fork: columns are pinned so an empty file is not guessed as INTEGER (numbers stay numbers)
       +column_types:
+        added_by: varchar
         source_kind: varchar
         venue_id: varchar
         lat: double

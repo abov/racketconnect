@@ -1,4 +1,4 @@
-venue_id,lat,lon,sport,setting,evidence,verified_on
-78e0a282da,33.19376,-117.37724,Padel,outdoor,"Club home page (http://www.padelcalifornia.us/): ""Experience the thrill of outdoor Padel at Padel California""",2026-12-01
-0ec8f47e1f,34.14731,-118.25235,Badminton,indoor,"YMCA of Glendale badminton page (https://www.glendaleymca.org/badminton): open court badminton Mon-Fri, ""our indoor gym setup offers the perfect floor conditions and net layouts""",2026-12-01
-ad01dfa454,38.01791,-122.52161,Pickleball,both,"Club home page (http://www.flytemarin.com/): ""Enjoy 7 indoor pickleball courts, 4 covered pickleball courts, 12 outdoor pickleball courts, 6 lighted tennis courts"" (tennis setting not stated)",2026-12-01
+venue_id,lat,lon,sport,setting,evidence,verified_on,added_by
+78e0a282da,33.19376,-117.37724,Padel,outdoor,"Club home page (http://www.padelcalifornia.us/): ""Experience the thrill of outdoor Padel at Padel California""",2026-12-01,
+0ec8f47e1f,34.14731,-118.25235,Badminton,indoor,"YMCA of Glendale badminton page (https://www.glendaleymca.org/badminton): open court badminton Mon-Fri, ""our indoor gym setup offers the perfect floor conditions and net layouts""",2026-12-01,
+ad01dfa454,38.01791,-122.52161,Pickleball,both,"Club home page (http://www.flytemarin.com/): ""Enjoy 7 indoor pickleball courts, 4 covered pickleball courts, 12 outdoor pickleball courts, 6 lighted tennis courts"" (tennis setting not stated)",2026-12-01,

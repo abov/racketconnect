@@ -89,7 +89,7 @@ class Seeds:
         lat, lon = self.pos[vid]
         ev = f'Automated page reader (rules engine, ADR 0017) read {c["page_url"]} on {c["read_on"]}: "{c["quote"].strip()}"'
         name, rows = ("venue_court_counts.csv", self.counts) if f == "courts" else ("venue_setting.csv", self.setting)
-        row = {"venue_id": vid, "lat": lat, "lon": lon, "sport": sport, f: v, "evidence": ev, "verified_on": c["read_on"] or today, "source_kind": "page"}
+        row = {"venue_id": vid, "lat": lat, "lon": lon, "sport": sport, f: v, "evidence": ev, "verified_on": c["read_on"] or today, "source_kind": "page", "added_by": "apply_reader_candidates"}
         path = self.dir / name
         with path.open(newline="", encoding="utf-8") as fh:
             header = next(csv.reader(fh))

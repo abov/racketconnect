@@ -18,7 +18,8 @@ Fact seeds (`manual_venues.csv` 3.5k rows, `nominatim_addresses.csv` 7k, `venue_
 - Step 2 (2026-12-17): `source_kind` added to `manual_walls.csv` (dataset 637, page 143, owner 11) and `place_sport_overrides.csv` (page 244, unknown 28, derived 18, owner 7, dataset 5), filled from the evidence text by `ingestion/oneoff/add_source_kind.py` (rules: owner > hold-out > named page > community > imagery > dataset; no match = derived). dbt `accepted_values` + `not_null` tests and `ci/check_seed_evidence.py` require it on every row; new rows set it by hand.
 - Step 3 (2026-12-17): extended to `osm_wall_overrides` (imagery 269, owner 1), `venue_address_official` (page 262), `venue_court_counts` (page 41, owner 3) and `venue_setting_reports` (empty; new rows from `ci/aggregate_setting_reports.py` must set it, normally `community`).
 - The writers set it: `ci/aggregate_setting_reports.py` (community), `ingestion/apply_reader_candidates.py` (page).
-- Next: `added_by` through the edit tools (issue-to-PR, aggregate, reader apply), then per-region seed split for the largest seeds.
+- Step 4 (2026-12-17): `added_by` column on `manual_venues`, `venue_actions`, `venue_confirmations`, `venue_setting_reports`, `venue_court_counts` and `venue_setting`; old rows blank (no backfill). The edit tools write their own name: `issue_to_pr` (also via `ci/sync_reports.py`), `aggregate_setting_reports`, `apply_reader_candidates`. `ci/check_seed_evidence.py` allows blank, `owner`, `community` or a tool name; hand edits may leave it blank or write `owner`.
+- Next: per-region seed split for the largest seeds (`manual_venues`, `nominatim_addresses`, `venue_place_boundary`), proposed to the owner before building it.
 
 ## Consequences
 One-time migration with `--full-refresh`; seed docs in `docs/working_practices.md` updated; CI test that every fact row has a `source_id`.
