@@ -112,13 +112,29 @@
       add(el("div", {class: "am me"}, q));
       // hooks.ready: the map loads addresses and links after the pins; answers wait for them (a no-op once loaded)
       Promise.resolve(hooks && hooks.ready ? hooks.ready() : null).then(() => {
-        const r = ask.answer(q, ctx); render(r);
+        const r = ask.answer(q, ctx);
+        // Optional AI rewrite (ADR 0061), off unless the page sets CC_PARSER_URL: only when the rules found nothing, never for off-topic, gear or about-the-site questions.
+        if (root.CC_PARSER_URL && !r.meta.hit && !["refuse", "support", "gear", "learn", "product"].includes(r.kind)) return rewrite(q, ctx, r);
+        render(r);
         if (hooks && hooks.answered) hooks.answered(r);   // counts only: reply kind, sport and place names from our lists; the question text leaves only via hooks.feedback, on a button press
       });
     }
 
+    function rewrite(q, ctx, first) {   // one try: the helper service rewrites the words, our rules and data still answer
+      add(el("div", {class: "am note"}, "I didn't match that, so I'm asking an AI helper to rephrase it. Your question is sent to our helper service and its AI provider (not stored), and the AI never supplies venue facts."));
+      const done = r => { render(r); if (hooks && hooks.answered) hooks.answered(r); };
+      fetch(root.CC_PARSER_URL, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({q: q.slice(0, 300)})})
+        .then(x => x.ok ? x.json() : {}).catch(() => ({}))
+        .then(j => {
+          const w = (j.rewrite || "").trim();
+          if (!w || w.toLowerCase() === q.toLowerCase()) return done(first);
+          const r = ask.answer(w, ctx);
+          if (r.meta.hit) { r.lines = ["Read as: \u201c" + w + "\u201d (AI rephrase; the places below come from our data)."].concat(r.lines || []); done(r); } else done(first);
+        });
+    }
+
     function intro() {
-      add(el("div", {class: "am note"}, "Prototype. Answers come only from our own venue data, no AI model. Ask about places to play, events, groups, how to try a sport, what is in the map view, how RacketConnect works, or the data itself (which cities have the most padel, how sure the names are, how many courts are mapped). Nothing is booked or paid here. Your sport and city are remembered in this browser only. If I can't answer, you can send the question to us; it is only sent when you press the button."));
+      add(el("div", {class: "am note"}, "Prototype. Answers come only from our own venue data" + (root.CC_PARSER_URL ? "; an AI helper only rephrases questions the rules do not understand" : ", no AI model") + ". Ask about places to play, events, groups, how to try a sport, what is in the map view, how RacketConnect works, or the data itself (which cities have the most padel, how sure the names are, how many courts are mapped). Nothing is booked or paid here. Your sport and city are remembered in this browser only. If I can't answer, you can send the question to us; it is only sent when you press the button."));
       addChips(root.Ask.starters);
     }
 
