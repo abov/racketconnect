@@ -119,16 +119,16 @@ def download_release(dest: Path | None = None, skip: list[str] | None = None) ->
                r'.assets[] | "\(.id) \(.digest // "-") \(.browser_download_url) \(.name)"', what="(release) ")
     if r.returncode != 0:
         if _http_status(r.stderr) == 404:
-            _fail(f"raw-data release not found in {repo}: run `make push-data ARGS=--push` once from the checkout that holds "
-                  "data/raw, or pass --data-repo PATH", r)
+            _fail(f"raw-data release not found in {repo}: dispatch add-region-raw.yml (it creates and "
+                  "fills it; docs/cloud_routines.md, Raw data), or pass --data-repo PATH", r)
         _fail(f"could not read the raw-data release of {repo} (the release itself may be fine: a 403/429 is usually the "
               "token's API rate limit or permissions, not missing data; do NOT re-push data)", r)
     rows = [ln.split(" ", 3) for ln in r.stdout.splitlines() if ln.count(" ") >= 3]
     assets = [(aid, name) for aid, _, _, name in rows]
     public = {name: (url, digest.removeprefix("sha256:")) for _, digest, url, name in rows}
     if not any(".gz" in n for _, n in assets):
-        sys.exit(f"raw-data release of {repo} has no .gz assets ({len(assets)} assets): refresh it with "
-                 "`make push-data ARGS=--push`")
+        sys.exit(f"raw-data release of {repo} has no .gz assets ({len(assets)} assets): refresh it by "
+                 "dispatching add-region-raw.yml (docs/cloud_routines.md, Raw data)")
     total = len(assets)
     assets = [(aid, n) for aid, n in assets if not any(fnmatch.fnmatch(n, g) for g in skip or [])]
     ids_file = dest / ".asset_ids.json"
@@ -268,8 +268,8 @@ def main() -> None:
     unpack(src, dest)
     missing = missing_region_files(dest)
     if missing:   # 2026-12-01: no osm_courts_bc.csv, so BC exported 334 venues instead of 1,272
-        print("WARNING: raw region files missing (refresh the raw-data release from the checkout that holds data/raw: "
-              "make push-data ARGS=--push, i.e. python ingestion/push_data_bundle.py --push; venues.json export will "
+        print("WARNING: raw region files missing (refresh the raw-data release: "
+              "dispatch .github/workflows/add-region-raw.yml for the region (docs/cloud_routines.md, Raw data); venues.json export will "
               "refuse the drop): " + ", ".join(missing))
 
     if importlib.util.find_spec("dbt") is None:

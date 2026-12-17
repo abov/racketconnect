@@ -1,0 +1,93 @@
+# By hand, only with the owner's OK for a full extract (docs/monthly_refresh.md step 3): the cloud version of `make extract` +
+# `make push-data`. Dispatches add-region-raw.yml once per region, ONE AT A TIME (each run waits for the previous one; the
+# release manifest must never be written by two runs at once), and waits for each to finish. Every region run extracts Overture +
+# OSM courts, parents and walls, pushes the changed files to the `raw-data` release (>10% shrink refused per file) and, with
+# geocode on, opens or updates that region's reverse-geocode PR. Each matrix job has its own 6 h cap, so the whole list fits.
+# regions: space-separated codes; empty = every region `make extract` covers (regions.json without `defer`).
+name: refresh-raw-all
+on:
+  workflow_dispatch:
+    inputs:
+      regions:
+        description: Region codes, space-separated (empty = every region without defer in regions.json)
+        default: ""
+      overture:
+        description: Re-extract Overture places + addresses
+        type: boolean
+        default: true
+      geocode:
+        description: Reverse-geocode blank pins and open one PR per region
+        type: boolean
+        default: true
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: refresh-raw-all
+  cancel-in-progress: false
+jobs:
+  plan:
+    if: github.repository == 'abov/racketconnect'
+    runs-on: ubuntu-latest
+    outputs:
+      regions: ${{ steps.list.outputs.regions }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - id: list
+        env:
+          REGIONS: ${{ inputs.regions }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          cfg = json.load(open("ingestion/regions.json"))["regions"]
+          want = os.environ["REGIONS"].split() or [c for c, r in cfg.items() if not r.get("defer")]
+          bad = [c for c in want if c not in cfg]
+          if bad: raise SystemExit(f"unknown region codes: {bad}")
+          print("regions=" + json.dumps(want))
+          PY
+  region:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 360
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        region: ${{ fromJSON(needs.plan.outputs.regions) }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REGION: ${{ matrix.region }}
+    steps:
+      - name: Run add-region-raw for the region and wait for it
+        env:
+          OVERTURE: ${{ inputs.overture }}
+          GEOCODE: ${{ inputs.geocode }}
+        run: |
+          repo="$GITHUB_REPOSITORY"
+          busy() { for wf in add-region-raw.yml export-venues.yml add-border.yml extract-boundaries.yml parent-outlines.yml; do
+            for st in in_progress queued pending; do
+              n=$(gh api "repos/$repo/actions/workflows/$wf/runs?status=$st&per_page=1" --jq .total_count)
+              [ "$n" != "0" ] && return 0; done; done; return 1; }
+          # add-region-raw shares the export-venues concurrency group, where a newer pending run cancels an older one: start only
+          # when the group is idle, and retry once if the run was cancelled anyway.
+          for try in 1 2; do
+            while busy; do echo "release busy; waiting"; sleep 60; done
+            since=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+            gh api -X POST "repos/$repo/actions/workflows/add-region-raw.yml/dispatches" -f ref=main \
+              -f "inputs[region]=$REGION" -F "inputs[overture]=$OVERTURE" -F "inputs[geocode]=$GEOCODE"
+            id=""
+            for _ in $(seq 30); do
+              sleep 10
+              id=$(gh api "repos/$repo/actions/workflows/add-region-raw.yml/runs?event=workflow_dispatch&created=%3E%3D$since&per_page=20" \
+                --jq "[.workflow_runs[] | select(.display_title == \"add-region-raw $REGION\")][0].id // empty")
+              [ -n "$id" ] && break
+            done
+            [ -n "$id" ] || { echo "::error::dispatched run for $REGION not found"; exit 1; }
+            echo "run $id: $GITHUB_SERVER_URL/$repo/actions/runs/$id"
+            while [ "$(gh api "repos/$repo/actions/runs/$id" --jq .status)" != "completed" ]; do sleep 60; done
+            conclusion=$(gh api "repos/$repo/actions/runs/$id" --jq .conclusion)
+            echo "add-region-raw $REGION: $conclusion"
+            [ "$conclusion" = "success" ] && exit 0
+            [ "$conclusion" = "cancelled" ] || break
+          done
+          echo "::error::add-region-raw $REGION ended $conclusion (run $id)"; exit 1

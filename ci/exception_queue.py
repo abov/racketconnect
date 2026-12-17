@@ -213,7 +213,7 @@ def data_repo_items():
     if behind_h <= DATA_REPO_SLACK_HOURS:
         return []
     return [f"{DATA_REPO} is behind local data/raw: last upload {pushed:%Y-%m-%d}, newest file {newest.name} {local:%Y-%m-%d}; "
-            "run `python ingestion/push_data_bundle.py --push` (dry run first; make push-data) or cloud runs build from stale extracts"]
+            "dispatch add-region-raw.yml for that region (or refresh-raw-all.yml; docs/cloud_routines.md) or cloud runs build from stale extracts"]
 
 
 def source_items(rows=None):

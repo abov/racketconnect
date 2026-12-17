@@ -1,0 +1,57 @@
+# By hand: re-extract the city/county boundary reference files and add them to the `raw-data` release (cloud sessions cannot
+# upload release assets; Actions can). intl = Overture divisions for every non-US region in regions.json
+# (ingestion/extract_overture_boundaries.py, ADR 0034/0068: census_boundaries_<cc>.csv); us = Census places + counties
+# (ingestion/extract_census_boundaries.py: census_boundaries.csv). The extract writes into an empty folder and push_data_bundle pushes
+# ONLY those files (like add-border.yml), refusing a >10% shrink per file. Then a cloud session runs cloud_bootstrap.py,
+# place_from_boundaries.py (city fill) and opens the seed PR as usual. Waits until no add-region-raw / export-venues run is in
+# progress so the release manifest is never written by two runs at once.
+name: extract-boundaries
+on:
+  workflow_dispatch:
+    inputs:
+      intl:
+        description: Overture divisions for every non-US region (census_boundaries_<cc>.csv)
+        type: boolean
+        default: true
+      us:
+        description: Census places + counties for the US regions (census_boundaries.csv)
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: extract-boundaries
+  cancel-in-progress: false
+jobs:
+  boundaries:
+    if: github.repository == 'abov/racketconnect'
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      RACKETCONNECT_DATA_DIR: ${{ github.workspace }}/boundaries   # the extracts write here, and only this folder is pushed
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: requirements.lock}
+      - run: pip install -r requirements.txt pyshp
+      - run: mkdir -p boundaries
+      - name: Overture divisions for the non-US regions
+        if: inputs.intl
+        run: python ingestion/extract_overture_boundaries.py
+      - name: Census places and counties for the US regions
+        if: inputs.us
+        run: python ingestion/extract_census_boundaries.py
+      - name: Keep only the boundary files
+        run: |
+          find boundaries -type f ! -name 'census_boundaries*.csv' -delete
+          ls -l boundaries; [ -n "$(ls boundaries)" ] || { echo "::error::no boundary file written"; exit 1; }
+      - name: Wait until no add-region-raw / export-venues run is in progress
+        run: |
+          busy() { for wf in add-region-raw.yml export-venues.yml; do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/$wf/runs?status=in_progress&per_page=1" --jq .total_count)
+            [ "$n" != "0" ] && return 0; done; return 1; }
+          while busy; do echo "release busy; waiting"; sleep 60; done
+      - name: Push only those files to the raw-data release
+        run: python ingestion/push_data_bundle.py --push

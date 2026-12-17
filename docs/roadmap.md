@@ -5,8 +5,8 @@ Date: 2026-12-17. One index of what is open, what is due, and where each detail 
 ## 1. Due now or past due
 
 - **Friends beta (overdue).** Replies were due 2026-10-28 and findings 10-29 to 11-01 (`feedback.md`). The round was postponed with no date (owner, 2026-12-04). The start date is still unpicked. Nothing in "After beta" below can be ranked until it runs.
-- **Minnesota stage 1 (unfinished since 2026-12-15).** The `venues.json` export needs the Colorado raw files, which the cloud checkout lacks; `make push-data ARGS=--push` for the MN raw files is still to run (`status.md`, item 0). Run it from a machine that has the raw files, or after pushing CO and MN.
-- **Colorado data (unfinished).** The `raw-data` release lacks `osm_courts_co.csv`, `osm_parents_co.csv` and `osm_walls.csv`, because the cloud proxy refused the upload (2026-12-15). Needs an upload from the owner's machine. Then the CO parity research passes.
+- **Minnesota stage 1 (done 2026-12-17).** MN and CO raw files are in the `raw-data` release and both are live (MN 1,668 pins, CO 1,639). Stage 2 (parity) is open (`status.md`, item 0).
+- **Colorado data (done 2026-12-17).** OSM courts, parents and walls are in the `raw-data` release (add-region-raw, 2026-12-15/16). Open: the CO parity research passes.
 - **Quebec extract (status unknown).** Approved and "running" on 2026-12-16 (ADR 0057). Confirm it finished and that the pins are in `venues.json`.
 - **Cloud routine first real run (unconfirmed).** The 2026-12-15 test of the twice-monthly routines was not recorded as done (`cloud_routines.md`, "Not yet proven"). Check the run on the ops page before the 2027-01-01 run.
 
@@ -33,7 +33,7 @@ Date: 2026-12-17. One index of what is open, what is due, and where each detail 
 - **Stage 2 and parity:** New York and Massachusetts (ADR 0056; MA walls, events and Pop/Beach Tennis sweep done 2026-12-16, street addresses open); Louisiana (ADR 0050, stage 2 started 2026-12-16); Iowa, Missouri and Wyoming (open items in `status.md`, item 0); Idaho and Utah (leads in `venue_leads.csv`).
 - **Stage 1 only, automatic pins waiting for research:** Arkansas, Kansas, Nebraska, Oklahoma, South Dakota, North Dakota, Montana (ADR 0050). Alaska's OSM relation and real borders are open (`status.md`, item 0).
 - **New countries and provinces:** Greenland (ADR 0054) and Iceland (ADR 0055) in progress; Quebec (ADR 0057) extract running; Ontario stage 1 (ADR 0060) with a Toronto pass requested 2026-12-17. Mexico is in `mexico_metro_trial.md` and ADR 0034.
-- **Checks:** `python ci/region_parity.py --region XX --strict` (ADR 0014, `new_region_checklist.md`). The owner must run CA, NV, OR, WA and HI locally, since the cloud run lacked `osm_walls.csv` (`status.md`, item 1).
+- **Checks:** `python ci/region_parity.py --region XX --strict` (ADR 0014, `new_region_checklist.md`). Runs in a cloud session after `cloud_bootstrap.py`; CA, NV, OR, WA, HI, NM and TX were rechecked there on 2026-12-17 with `osm_walls.csv` present (`status.md`, item 1).
 
 ## 5. Plans (one line each; detail in the file)
 
