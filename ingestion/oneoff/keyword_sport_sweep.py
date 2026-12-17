@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import overpass  # noqa: E402
+import manual_venues_io as mv  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 VENUES = ROOT / "app" / "data" / "venues.json"
@@ -231,7 +232,7 @@ def cmd_emit(args) -> None:
     rows = [r for r in csv.DictReader((Path(args.out) / args.file).open(encoding="utf-8")) if r["region"] == args.region and keep_for_pin(r)]
     d = json.loads(VENUES.read_text(encoding="utf-8"))
     pins = [(v["y"], v["x"], v["c"]) for v in d["venues"] if v["r"] == args.region and v.get("c")]
-    existing = {x["venue_key"] for x in csv.DictReader((ROOT / "transform/seeds/manual_venues.csv").open(encoding="utf-8", newline=""))}
+    existing = {x["venue_key"] for x in mv.rows()}
     clusters: list[list[dict]] = []
     for r in sorted(rows, key=lambda r: (r["sport"], r["lat"])):
         for c in clusters:

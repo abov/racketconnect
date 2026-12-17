@@ -12,6 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = ROOT / "transform" / "seeds"
+sys.path.insert(0, str(ROOT / "ingestion"))
+import manual_venues_io as mv  # noqa: E402
 # file: (columns holding sport names, split multi-value cells on ';')
 SPORT_COLUMNS = {
     "manual_venues.csv": ["sport"],
@@ -53,11 +55,13 @@ def main():
             errors.append(f"sport counts disagree: {counts}")
 
     for name, cols in SPORT_COLUMNS.items():
-        for i, row in enumerate(read(SEEDS / name), start=2):
-            for col in cols:
-                for sport in (s.strip() for s in (row.get(col) or "").split(";")):
-                    if sport and sport not in known:
-                        errors.append(f"{name}:{i}: {col} '{sport}' is not in all_racquet.csv")
+        paths = mv.files(SEEDS) if name == "manual_venues.csv" else [SEEDS / name]   # manual_venues: one file per region
+        for path in paths:
+            for i, row in enumerate(read(path), start=2):
+                for col in cols:
+                    for sport in (s.strip() for s in (row.get(col) or "").split(";")):
+                        if sport and sport not in known:
+                            errors.append(f"{path.relative_to(SEEDS).as_posix()}:{i}: {col} '{sport}' is not in all_racquet.csv")
 
     if errors:
         print("Sport name check FAILED:")

@@ -118,10 +118,10 @@ def show(ref: str, path: str) -> str | None:
 def links_at(ref: str | None) -> set[str]:
     """Published links at a git ref, or in the working tree when ref is None."""
     if ref is None:
-        names = [p.name for p in (ROOT / SEEDS).glob("*.csv")]
+        names = [p.relative_to(ROOT / SEEDS).as_posix() for p in (ROOT / SEEDS).rglob("*.csv")]   # rglob: manual_venues/ holds region files
         read = lambda path: (ROOT / path).read_text(encoding="utf-8-sig") if (ROOT / path).exists() else None
     else:
-        r = subprocess.run(["git", "ls-tree", "--name-only", f"{ref}:{SEEDS}"], capture_output=True, text=True, cwd=ROOT)
+        r = subprocess.run(["git", "ls-tree", "-r", "--name-only", f"{ref}:{SEEDS}"], capture_output=True, text=True, cwd=ROOT)
         if r.returncode != 0:
             sys.exit(f"cannot read {ref}: {r.stderr.strip()}")
         names = [n for n in r.stdout.splitlines() if n.endswith(".csv")]

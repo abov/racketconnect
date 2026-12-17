@@ -35,7 +35,7 @@ CHOICES = {   # the form's "What are you reporting?" options -> the issue form's
     "something else (a new place, an event, anything)": "Something else (a new place, an event or an idea)",   # becomes a lead for a reviewer, like a correction
 }
 WALLS_COLUMN = "How many walls? (only for a hitting wall)"   # optional form question; blank for other report types
-SEED_FILES = ["all_racquet.csv", "sport_aliases.csv", "manual_venues.csv", "venue_confirmations.csv", "venue_actions.csv", "venue_leads.csv"]
+SEED_FILES = ["all_racquet.csv", "sport_aliases.csv", "venue_confirmations.csv", "venue_actions.csv", "venue_leads.csv"]   # plus the manual_venues/ folder
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+\.[\w.-]+")
 PHONE = re.compile(r"(?<!\d)(?:\+?\d[\s().-]?){9,}\d(?!\d)")
 REQUIRED = ["Timestamp", "Venue name", "What are you reporting?", "What did you see?"]   # the short form: everything else is optional
@@ -71,8 +71,8 @@ def parse_when(text, fmts):
 
 
 def seed_text():
-    return "\n".join((ip.SEEDS / n).read_text(encoding="utf-8")
-                     for n in ("manual_venues.csv", "venue_confirmations.csv", "venue_actions.csv", "venue_leads.csv")).lower()
+    return "\n".join([ip.mv.text(ip.SEEDS)] + [(ip.SEEDS / n).read_text(encoding="utf-8")
+                                              for n in ("venue_confirmations.csv", "venue_actions.csv", "venue_leads.csv")]).lower()
 
 
 def row_to_form(r):
@@ -149,6 +149,7 @@ def main():
         tmp = Path(tempfile.mkdtemp())
         for n in SEED_FILES:
             shutil.copy(ip.SEEDS / n, tmp / n)
+        shutil.copytree(ip.mv.folder(ip.SEEDS), ip.mv.folder(tmp))
         ip.SEEDS = tmp
     try:
         done, skipped, bad = import_rows(rows)

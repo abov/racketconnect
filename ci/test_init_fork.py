@@ -14,8 +14,8 @@ try:
     (tmp / "ingestion" / "regions.json").write_text(
         json.dumps({"note": "keep me", "regions": {"CA": {"name": "california"}}, "metros": {"la": {}}}), encoding="utf-8")
     seeds = tmp / "transform" / "seeds"
-    seeds.mkdir(parents=True)
-    for name in ["manual_venues", "venue_name_official", "venue_city_official", "osm_sport_map", "all_racquet", "sport_aliases"]:
+    (seeds / "manual_venues").mkdir(parents=True)   # the region files of the split manual_venues seed
+    for name in ["manual_venues/manual_venues_ca", "venue_name_official", "venue_city_official", "osm_sport_map", "all_racquet", "sport_aliases"]:
         (seeds / f"{name}.csv").write_text("a,b\n1,2\n3,4\n", encoding="utf-8")
 
     (tmp / "transform" / "dbt_project.yml").write_text(
@@ -24,7 +24,7 @@ try:
     metros = f.parse_metros([["austin", "30.1", "-97.95", "30.5", "-97.55", "TX"]], regions)
 
     plan = f.apply(tmp, regions, metros, write=False)                      # dry run changes nothing
-    assert (seeds / "manual_venues.csv").read_text(encoding="utf-8").count("\n") == 3 and any("venue_name_official" in p for p in plan), plan
+    assert (seeds / "manual_venues" / "manual_venues_ca.csv").read_text(encoding="utf-8").count("\n") == 3 and any("venue_name_official" in p for p in plan), plan
     assert json.loads((tmp / "ingestion" / "regions.json").read_text(encoding="utf-8"))["metros"] == {"la": {}}
 
     f.apply(tmp, regions, metros, write=True)
@@ -34,7 +34,7 @@ try:
     assert "    TX: {south: 25.8, west: -106.7, north: 36.6, east: -93.5}\n  keep_me: 1\n" in dbt and "CA:" not in dbt, dbt
     assert cfg["regions"]["TX"]["fips"] == "48", cfg
     assert cfg["regions"]["TX"]["relation"] == 114690 and cfg["metros"]["austin"]["states"] == ["TX"], cfg
-    for name in ["manual_venues", "venue_name_official", "venue_city_official"]:   # glob venue_*_official included
+    for name in ["manual_venues/manual_venues_ca", "venue_name_official", "venue_city_official"]:   # glob venue_*_official included
         assert (seeds / f"{name}.csv").read_text(encoding="utf-8") == "a,b\n", name
     for name in ["osm_sport_map", "all_racquet", "sport_aliases"]:                 # mapping seeds are kept
         assert (seeds / f"{name}.csv").read_text(encoding="utf-8").count("\n") == 3, name

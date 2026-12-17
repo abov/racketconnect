@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parent.parent.parent
 import sys
 sys.path.insert(0, str(ROOT / "ingestion"))
 from useragent import USER_AGENT as UA
+import manual_venues_io as mv  # noqa: E402
 SF_URL = "https://sfrecpark.org/1446/Tennis-Court-Directory"
 SF_RULES = "https://sfrecpark.org/1887/Walk-Up-Tennis-Court-Rules"
 SF_BOOK = "https://sfrecpark.org/1188/How-to-Book-a-Tennis-or-Pickleball-Court"
@@ -152,7 +153,7 @@ def main():
     app = json.load(open(ROOT / "app/data/venues.json", encoding="utf-8"))
     ti = [s["n"] for s in app["sports"]].index("Tennis")
     pins = [(v["y"], v["x"], v["n"], dict((p[0], p[1]) for p in v["p"])[ti]) for v in app["venues"] if any(p[0] == ti for p in v["p"])]
-    seeds = list(csv.DictReader(open(ROOT / "transform/seeds/manual_venues.csv", encoding="utf-8")))
+    seeds = mv.rows()
     cache = load_cache()
     rows, out = sf_rows() + sd_rows(), []
     stats ={"linked": 0, "new": 0, "review": 0}

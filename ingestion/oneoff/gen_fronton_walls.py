@@ -1,16 +1,18 @@
 """Generate `fronton` hitting-wall rows in transform/seeds/manual_walls.csv from Mexico's outdoor fronton-family pins in manual_venues.csv.
 Owner 2026-11-22 (ADR 0034 pass 7): traceable, every row confirmation=inferred, access blank. Re-run to pick up new pins; it replaces its own
 rows (wall_key prefix 'fronton-wall-') and leaves every other row alone. No outside requests."""
-import csv, io
+import csv, io, sys
 from pathlib import Path
 
 SEEDS = Path(__file__).resolve().parents[2] / "transform" / "seeds"
+sys.path.insert(0, str(SEEDS.parents[1] / "ingestion"))
+import manual_venues_io as mv  # noqa: E402
 EVIDENCE = "OpenStreetMap tags only; setting outdoor inferred from leisure=pitch; wall count and access not known"
 PREFIX = "fronton-wall-"
 
 
 def main():
-    venues = list(csv.DictReader(open(SEEDS / "manual_venues.csv", encoding="utf-8", newline="")))
+    venues = mv.rows(SEEDS)
     path = SEEDS / "manual_walls.csv"
     with open(path, encoding="utf-8", newline="") as f:
         rd = csv.DictReader(f)

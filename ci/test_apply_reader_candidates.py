@@ -7,7 +7,8 @@ sys.path.insert(0, str(ROOT / "ingestion"))
 import apply_reader_candidates as a  # noqa: E402
 
 d = Path(tempfile.mkdtemp())
-(d / "manual_venues.csv").write_text("venue_key,venue_name,sport,courts,access,setting\nmv1,Club,Tennis,4,public,outdoor\n", encoding="utf-8")
+(d / "manual_venues").mkdir()   # manual_venues is a folder of region files
+(d / "manual_venues" / "manual_venues_ca.csv").write_text("venue_key,venue_name,sport,courts,access,setting\nmv1,Club,Tennis,4,public,outdoor\n", encoding="utf-8")
 (d / "venue_court_counts.csv").write_text("venue_id,lat,lon,sport,courts,evidence,verified_on,source_kind,added_by\nabc123,1.0,2.0,Tennis,2,x,2026-10-01\n", encoding="utf-8")
 (d / "venue_setting.csv").write_text("venue_id,lat,lon,sport,setting,evidence,verified_on\n", encoding="utf-8")
 (d / "venue_hours.csv").write_text("venue_id,lat,lon,hours,source,evidence,verified_on\ndef456,3.0,4.0,x,y,z,2026-11-01\n", encoding="utf-8")

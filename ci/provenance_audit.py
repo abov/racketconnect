@@ -18,6 +18,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ingestion"))
+import manual_venues_io as mv  # noqa: E402
+
 ROOT = Path(__file__).resolve().parents[1]
 SEEDS = ROOT / "transform" / "seeds"
 OUT = ROOT / "docs" / "provenance_audit.csv"
@@ -31,19 +34,24 @@ FIELDS = ["seed", "rows", "date_col", "dated_pct", "evidence_cols", "url_pct", "
 
 def audit(seeds: Path = SEEDS) -> list[dict]:
     out = []
-    for p in sorted(seeds.glob("*.csv")):
-        with p.open(newline="", encoding="utf-8") as f:
-            rd = csv.DictReader(f)
-            cols = rd.fieldnames or []
-            ev = [c for c in EVIDENCE_COLS if c in cols]
-            if not ev:
-                continue
-            rows = list(rd)
+    groups: dict[str, list[Path]] = {}
+    for p in mv.all_seed_files(seeds):
+        groups.setdefault(mv.seed_name(p), []).append(p)
+    for name in sorted(groups):
+        cols, rows = [], []
+        for p in groups[name]:                    # manual_venues: its region files read as one seed
+            with p.open(newline="", encoding="utf-8") as f:
+                rd = csv.DictReader(f)
+                cols = rd.fieldnames or []
+                rows += list(rd)
+        ev = [c for c in EVIDENCE_COLS if c in cols]
+        if not ev:
+            continue
         n = len(rows) or 1
         dc = next((c for c in DATE_COLS if c in cols), "")
         url = sum(any(URL.search(r.get(c) or "") for c in ev) for r in rows)
         anyurl = sum(any(URL.search(v or "") for v in r.values()) for r in rows)
-        out.append({"seed": p.stem, "rows": len(rows), "date_col": dc,
+        out.append({"seed": name, "rows": len(rows), "date_col": dc,
                     "dated_pct": round(100 * sum(bool(ISO.match((r.get(dc) or "").strip())) for r in rows) / n) if dc else "",
                     "evidence_cols": " ".join(ev), "url_pct": round(100 * url / n), "any_url_pct": round(100 * anyurl / n),
                     "confidence_col": next((c for c in CONF_COLS if c in cols), ""), "source_kind_col": "source_kind" if "source_kind" in cols else "", "added_by_col": "added_by" if "added_by" in cols else ""})

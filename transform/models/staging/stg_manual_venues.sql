@@ -1,4 +1,5 @@
--- Venues no data source knows about, added by hand (transform/seeds/manual_venues.csv).
+-- Venues no data source knows about, added by hand (transform/seeds/manual_venues/manual_venues_<region>.csv: one seed per region,
+-- listed in macro manual_venue_regions(); ADR 0065).
 -- One row per (venue, sport). `evidence` says how well each entry is backed up; `access` is public / unknown / private.
 select
     md5('manual/' || trim(venue_key))                         as venue_id,
@@ -20,4 +21,8 @@ select
     cast(nullif(trim(confirmed_on), '') as date)              as confirmed_on,
     nullif(trim(evidence), '')                                as evidence,
     {{ region_code('region') }}                               as region
-from {{ ref('manual_venues') }}
+from (
+    {%- for r in manual_venue_regions() %}
+    select * from {{ ref('manual_venues_' ~ r) }}{% if not loop.last %} union all{% endif %}
+    {%- endfor %}
+) as manual_venues
