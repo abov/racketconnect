@@ -8,6 +8,12 @@ A free map of places to play every racket sport: tennis, pickleball, padel, squa
 |---|---|
 | ![Pickleball venues across LA and Orange County, clustered, with filters](docs/screenshots/map-play.png) | ![Upcoming pro events across California, with dates and organizer links](docs/screenshots/map-watch.png) |
 
+## Why it's different
+- **Every place, not only bookable ones:** parks, hitting walls, YMCAs and rec centers sit next to clubs.
+- **Every racket sport on one map**, tennis next to pickleball, padel, squash, badminton, table tennis and the lesser-known ones.
+- **Honest labels:** official, reported or inferred, with a last-checked date. A listing cannot be bought; there is no paid or featured placement.
+- **Links out, never books:** no accounts, fees or payments. Compared with [other apps](docs/competitor_scan.md): court finders cover one sport, booking apps cover only bookable clubs.
+
 ## Use it
 - Find a court, an event to watch or a group to play with. No sign-in, no app to install.
 - A first visit opens a few quick questions (what, which sport, where, what matters), then the map of what fits; "Skip, show me everything" is on every step. Shared links and return visits go straight to the map.
