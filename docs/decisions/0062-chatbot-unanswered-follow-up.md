@@ -1,4 +1,4 @@
-# 0061. Chatbot: unanswered questions get a follow-up, answers go into the data
+# 0062. Chatbot: unanswered questions get a follow-up, answers go into the data
 
 Date: 2026-12-17. Status: proposed (owner chose `mailto:` 2026-12-17; inbox and issue workflow still open). Extends ADR 0033 (chatbot scope) and the ask-box feedback loop (`docs/goat_analysis.md`, `make ask-feedback`).
 
