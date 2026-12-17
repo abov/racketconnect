@@ -532,7 +532,7 @@ function renderSports() {
     ...(fresh.length ? [mk("span", "brk"), mk("span", "lbl", "New to you?"), ...fresh.map(s => sportChip(s.n))] : []), mk("span", "brk"), any, more);
 }
 // Typed sport: any sport in the data by part of its name, or one of the other names below (from seeds/sport_aliases.csv).
-const ALIASES = {"ping pong": "Table Tennis", "tenis de mesa": "Table Tennis", "tenis": "Tennis", "speedminton": "Crossminton", "frescobol": "Frescoball", "matkot": "Smashball", "kadima": "Smashball", "raketa": "Smashball"};
+const ALIASES = {"ping pong": "Table Tennis", "tenis de mesa": "Table Tennis", "tenis": "Tennis", "paddle tennis": "Pop Tennis", "speedminton": "Crossminton", "frescobol": "Frescoball", "matkot": "Smashball", "kadima": "Smashball", "raketa": "Smashball"};
 function sportMatches(raw) {
   const q = fold(raw.trim());
   if (!q) return [];
@@ -686,7 +686,15 @@ function typedSport(t) {   // the longest sport name (or alias) the text names a
   const names = [...sports.map(s => [fold(s.n), s.n]), ...Object.entries(ALIASES)].filter(([k]) => new RegExp("\\b" + esc(k) + "\\b").test(t));
   return names.sort((a, b) => b[0].length - a[0].length)[0]?.[1] || "";
 }
-async function typedPlace(t) {   // a 5-digit ZIP, or the words after "in" / "near" / "around" that name a Census place
+const AREAS = [   // everyday names for areas that are no Census place: [pattern, label, lat, lng]
+  [/\b(san fernando valley|the valley|sfv|the 818)\b/, "the San Fernando Valley", 34.18, -118.45],
+  [/\bsilicon valley\b/, "Silicon Valley", 37.35, -121.95], [/\b(coachella valley|palm springs area)\b/, "the Coachella Valley", 33.75, -116.37],
+  [/\bsan gabriel valley\b/, "the San Gabriel Valley", 34.1, -118.08], [/\b(orange county|the oc)\b/, "Orange County", 33.72, -117.85],
+  [/\bsouth bay\b/, "the South Bay", 33.86, -118.36], [/\b(the )?westside\b/, "the Westside", 34.03, -118.45], [/\binland empire\b/, "the Inland Empire", 34.0, -117.4],
+  [/\bbay area\b/, "the Bay Area", 37.77, -122.3], [/\b(the )?east bay\b/, "the East Bay", 37.8, -122.2], [/\blake tahoe\b/, "Lake Tahoe", 38.95, -119.95]];
+async function typedPlace(t) {   // a 5-digit ZIP, an everyday area name, or the words after "in" / "near" / "around" that name a Census place
+  const ar = AREAS.find(a => a[0].test(t));
+  if (ar && !/\b\d{5}\b/.test(t)) return {q: ar[1], c: {lat: ar[2], lng: ar[3], label: ar[1], kind: "area"}};
   const z = t.match(/\b(\d{5})\b/);
   if (z) { const zs = await loadZips(); return zs[z[1]] ? {q: z[1], c: {lat: zs[z[1]][0], lng: zs[z[1]][1], label: "ZIP " + z[1], kind: "ZIP"}} : {q: z[1], c: null}; }
   const m = t.match(/\b(?:in|near|around)\s+(.+?)[\s?.!]*$/);
@@ -707,7 +715,9 @@ $("askF").addEventListener("submit", async e => {
   if (place) {
     trackD("start-typed", "closest");
     A.q = place.q; setArea(""); A.loc = false; pos = null; centre = place.c; $("wq").value = place.q;
-    if (centre) openClosest(sport);
+    const top = +((t.match(/\btop\s*(\d)\b/) || t.match(/\b(\d)\s+(?:closest|nearest)\b/) || [])[1]) || ({two: 2, three: 3, four: 4, five: 5}[(t.match(/\b(?:top|closest|nearest)\s+(two|three|four|five)\b/) || [])[1]] || 1);
+    if (centre && top > 1) await listClosest(sport, Math.min(top, 5), note);
+    else if (centre) openClosest(sport);
     else { openView({k: "closest", sport}); say("We couldn't find " + place.q + ". Pick a city or ZIP from the list, or use your location."); }
     return;
   }
@@ -819,16 +829,12 @@ function openView(v) {
   const h = v.k === "sports" ? $("svH") : $("h2"); if (h) h.focus({preventScroll: true});
 }
 const placeCentre = () => A.loc && pos ? pos : centre;   // any place with a position, a venue name included
-function nearestVenue(name, c) {   // the closest named, non-members venue that lists the sport (or the sport it is played on)
-  const i = sports.findIndex(s => s.n === name); if (i < 0) return null;
+function nearestVenues(name, c, n) {   // the n closest named, non-members venues that list the sport (or the sport it is played on)
+  const i = sports.findIndex(s => s.n === name); if (i < 0) return [];
   const ids = new Set([i, ...(sports[i].b || [])]);
-  let best = null, bd = Infinity;
-  for (const v of venues) {
-    if (!v.n || v.q === "u" || (v.f & 8) || !v.p.some(p => ids.has(p[0]))) continue;
-    const d = distKm(v, c); if (d < bd) { bd = d; best = v; }
-  }
-  return best;
+  return venues.filter(v => v.n && v.q !== "u" && !(v.f & 8) && v.p.some(p => ids.has(p[0]))).map(v => [distKm(v, c), v]).sort((a, b) => a[0] - b[0]).slice(0, n).map(([d, v]) => Object.assign(v, {km: d}));
 }
+const nearestVenue = (name, c) => nearestVenues(name, c, 1)[0] || null;
 const say = msg => { view.msg = msg; view.mk = A.q + "|" + A.loc; update(); };   // a message goes away once the place changes
 let detailsP = null;
 function loadDetails() {   // ids, addresses, links: only when the map.json core was used (venues.json already has them)
@@ -845,6 +851,18 @@ async function openClosest(name) {   // no place yet: ask for one; else open the
   if (!v.i) { if (!view || view.k !== "closest") openView({k: "closest", sport: name}); say("Couldn't load the venue list. Try again, or open the map."); return; }
   trackEnd("closest-venue", "closest-venue");
   location.href = "./#" + new URLSearchParams({sport: name, venue: v.i, from: "start"});
+}
+async function listClosest(name, n, note) {   // "top 3": the n closest venues as links onto the map, with distances
+  const c = placeCentre(), vs = nearestVenues(name, c, n);
+  if (!vs.length) { note.textContent = "No venue listed yet for " + name + "."; return; }
+  if (!vs[0].i) await loadDetails();
+  const ul = document.createElement("ul"); ul.className = "plain";
+  for (const v of vs) {
+    const li = document.createElement("li"), a = document.createElement("a");
+    a.href = "./#" + new URLSearchParams({sport: name, venue: v.i || "", from: "start"}); a.textContent = v.n;
+    li.append(a, " (" + Math.round(v.km * 0.621) + " mi" + ")"); ul.append(li);
+  }
+  note.append("Closest " + name + " near " + (c.label || A.q) + ": ", ul);
 }
 let listFor = "";
 function renderSports2() {   // every sport of the map data (or the one tapped under "On the rise"), each with its own blurb; built once the data is in

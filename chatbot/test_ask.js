@@ -22,6 +22,7 @@ const Q = [
   ["Where can I hit against a wall in Oakland?", "walls"],
   ["Closest badminton courts to Sacramento?", "venues"],
   ["Is there pop tennis in LA?", "venues"],
+  ["i live in the valley, find me the closest paddle tennis courts please... top3", "venues", "Van Nuys Sherman Oaks"],
   ["Are there lit courts for evening tennis in Henderson?", "venues", "· lit"],
   ["Where can I play beach tennis in California?", "venues|clarify"],
   ["Any tennis tournaments I can watch near Redding this fall?", "events"],
