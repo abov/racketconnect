@@ -12,5 +12,9 @@ Only OSM and Overture are scripted. City rec pages, booking-platform club pages 
 - Instagram/Facebook/WhatsApp: no scraping (terms); found via search or community reports and stored as link-outs only.
 - Cadence adapts: sources that never yield get checked less often.
 
+## Progress
+- Step 1 (2026-12-17): `ingestion/build_source_registry.py` writes `docs/source_registry.csv`, a generated inventory (1,803 hosts, 7,259 seed citations; playtomic.com 1,012, seattle.gov 205). Kinds outside `event_sources.csv` are inferred from the host. Not in CI (a check would make every seed PR touch the file); rerun at each sync.
+- Next: add cadence/yield columns and feed `check_page_changes.py` from the registry, highest-fact hosts first.
+
 ## Consequences
 Rechecks become a scheduled job, not sessions. Needs a spend cap decision and a precision gate per kind. Robots.txt and rate limits honoured per domain via `ingestion/useragent.py`.
