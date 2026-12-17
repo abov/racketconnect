@@ -155,3 +155,9 @@ Follows the New Orleans/Baton Rouge pass (#1725). Searches (5, standard): LSU sq
 - **Squash, none found:** Shreveport, Lafayette (Red Lerille's lists racquetball), Lake Charles; Metairie Country Club lists tennis and golf only.
 - **Pop Tennis, Beach Tennis:** none found outside New Orleans/Baton Rouge either (regular tennis and pickleball only); the logged-empty rows from #1725 stand.
 - **Recheck next cycle:** US Squash club finder for Louisiana, Shreveport and Lafayette country clubs.
+
+## Minnesota (2026-12-17, stage 2: padel, Pop Tennis, Beach Tennis, coming soon)
+- **Padel:** The Heights Racquet & Social Club (Mendota Heights, 3 indoor courts) is pinned (#1809); news and padelbrowser.com name it as the state's only padel club. A search for Minneapolis/Minnesota padel "coming soon" or 2027 openings found none.
+- **Pop Tennis, Beach Tennis:** searched, none found (logged empty in `ci/parity_logged_empty.csv`).
+- **Coming soon (any sport):** Mankato Tourtellotte Park, 6 of its 12 pickleball courts rebuilt (city report: construction fall 2026, done 2027-07-15) as a "Planned" note on a new manual row; Monticello Bertram Chain of Lakes Athletic Park, 8 pickleball courts in Phase III "currently underway" (city page), a `venue_leads` row until a location is public. Seen only in search results, not pinned: Austin (8 courts, Rotary Centennial Park, groundbreaking April 2026), Burnsville (Alimagnet feasibility), Barnesville (Blue Eagle Park conversion, goal 2027), Saint Paul Dayton's Bluff court project (page read, no court detail). MPRB says future pickleball courts follow its capital plan, no sites named.
+- **Squash, table tennis, badminton, racquetball:** automatic pins only (2 squash, 5 table tennis, 4 badminton, 4 racquetball); Table Tennis Minnesota open play is in `social_events`. Recheck: US Squash club finder for Minnesota, Life Time clubs (see `gym_chain_scan.md`).
