@@ -4,6 +4,8 @@ Owner 2026-11-03: every new state (and country, ADR 0034) gets the same work the
 
 **Rule:** a region is not "done" until `python ci/region_parity.py --region XX --strict` exits 0 and every other zero in its column is either filled or logged below its section in `docs/event_group_search.md` / `docs/public_facility_scan.md` as "searched, empty". A required item that is truly empty (e.g. no three-wall court found) goes in `ci/parity_logged_empty.csv` (region, item, evidence, verified_on) so `--strict` passes. Put the printed column in the PR description.
 
+**Tiers (ADR 0068, proposed, report only):** `python ci/region_parity.py --tiers` shows each region at T1 (automatic pins live), T2 (public facilities + link-outs) or T3 (full parity = `--strict`). The rule above is unchanged: "done" means T3.
+
 ## 1. Data layer (one PR, mostly configuration)
 Stage 1 (ADR 0050): `python ci/region_parity.py --stage1 [--region XX]` checks only the items below that need no extract or research. It never says "done".
 - [ ] `ingestion/regions.json` entry (bbox, OSM relation checked on openstreetmap.org, `fips`, cache file) and the `regions` var in `transform/dbt_project.yml`; test points in `ci/check_regions.py` (cities inside, neighbours across each border, and a nearby foreign city as `None`).
