@@ -30,7 +30,7 @@ Date: 2026-12-17. One index of what is open, what is due, and where each detail 
 
 ## 4. Regions and scopes in progress
 
-- **Stage 2 and parity:** New York and Massachusetts (ADR 0056; MA walls, events and Pop/Beach Tennis sweep done 2026-12-16, street addresses open); Louisiana (ADR 0050, stage 2 started 2026-12-16); Iowa, Missouri and Wyoming (open items in `status.md`, item 0); Idaho and Utah (leads in `venue_leads.csv`).
+- **Stage 2 and parity:** New York and Massachusetts (ADR 0056; MA walls, events and Pop/Beach Tennis sweep done 2026-12-16, street addresses open); Louisiana (ADR 0050, stage 2 done 2026-12-17; open leads in `venue_leads.csv`); Iowa, Missouri and Wyoming (open items in `status.md`, item 0); Idaho and Utah (leads in `venue_leads.csv`).
 - **Stage 1 only, automatic pins waiting for research:** Arkansas, Kansas, Nebraska, Oklahoma, South Dakota, North Dakota, Montana (ADR 0050). Alaska's OSM relation and real borders are open (`status.md`, item 0).
 - **New countries and provinces:** Greenland (ADR 0054) and Iceland (ADR 0055) in progress; Quebec (ADR 0057) extract running; Ontario stage 1 (ADR 0060) with a Toronto pass requested 2026-12-17. Mexico is in `mexico_metro_trial.md` and ADR 0034.
 - **Checks:** `python ci/region_parity.py --region XX --strict` (ADR 0014, `new_region_checklist.md`). Runs in a cloud session after `cloud_bootstrap.py`; CA, NV, OR, WA, HI, NM and TX were rechecked there on 2026-12-17 with `osm_walls.csv` present (`status.md`, item 1).

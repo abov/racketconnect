@@ -55,6 +55,7 @@
       if (lat < 28.0 && lon < -109.0) return "America/Mazatlan";
       return "America/Mexico_City";
     }
+    if (r === "AK") return lon < -169.0 || lon > 170.0 ? "America/Adak" : "America/Anchorage";   // the Aleutians keep Hawaii-Aleutian time
     if (r === "KS") {
       const edge = lat >= 39.13 && lat < 39.57 ? -101.39 : lat >= 38.70 && lat < 39.13 ? -101.48 : lat >= 37.73 && lat < 38.70 ? -101.54 : -999;
       return lon < edge ? "America/Denver" : "America/Chicago";
