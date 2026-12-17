@@ -636,3 +636,531 @@ www1.ville.montreal.qc.ca  # City of Montreal, same city as montreal.ca; 403 to 
 book.padelfvr.ca  # booking site of Padel FVR (padelfvr.ca read)
 gomaniac.com  # Go Maniac, pickleball books and shirts (Pickleball Go Maniac)
 courtreserve.com  # CourtReserve booking software, linked by ProGym Pickleball
+
+# Export PR #1884 new-links review (2026-12-17, owner approved): Florida batch (3 Alaska). Each domain was matched by name against the venue it is linked from; pages were not opened, except those hidden in website_overrides.csv. Held back: linkstre.am, scacrusaders.com, peacemakersfc.com, mybsac.org, traveltennis.com (doubtful) and the bit.ly shortener.
+2xtremepong.com  # Broward Table Tennis Club, Hollywood
+904tennis.com  # 904 Tennis Shearwater, St Augustine
+akttc.squarespace.com  # Alaska Table Tennis, Anchorage
+aletennis.com  # ALE Tennis Academy, Miami
+allentenniscenter.net  # Arthur L. Allen Tennis Center, Naples
+allthingspickleball.blog  # All Things Pickleball, Lake Mary
+amateurjaialai.com  # Jai Alai court, North Miami
+ameliaislandtennis.com  # Cliff Drysdale Management at Omni Amelia Island, Fernandina Beach
+amelianationaltennis.com  # Amemia National Tennis, Fernandina Beach
+ameliawoodscondos.com  # Amelia Woods Beach & Racquet Club, Fernandina Beach
+anytimepadelusa.com  # Anytime Padel, Sarasota
+apopkagolfandtennis.com  # Apopka Golf & Tennis At Errol Estate, Apopka
+aquarinacountryclub.com  # Tennis At Aquarina, Melbourne Beach
+arrayatennis.com  # Arraya Tennis Academy, Key Biscayne
+asc-florida.com  # The Naples Tennis Club, Naples
+atlanticbeachandtennisclubfl.com  # Atlantic Beach and Tennis Club, St Augustine
+atlanticbeachcountryclub.com  # ABCC Tennis, Atlantic Beach
+auburndalefl.com  # Cindy Hummel Tennis Center, Auburndale
+avilacharitytennis.com  # Avila Charity Tennis Tournament, Tampa
+axistennis.com  # Axis Tennis Academy, Delray Beach
+b2atennis.com  # Base2Ace Tennis Academy, Lake Worth Beach
+backhand-city.com  # Backhand City, Coral Gables
+barbosatennis.com  # Barbosa Tennis, Miami
+bardmoorgolf.com  # Bardmoor Golf & Tennis Club, Seminole
+bartramspringsamenity.com  # Bartram Springs Tennis Court, Jacksonville
+bathandtennisclub.com  # Palm Beach Bath and Tennis Club, Palm Beach
+bauerinternationalgroup.com  # Sterling Oaks Tennis Community, Naples
+bay-colony.org  # Bay Colony Tennis Club, Naples
+bbcusta.net  # Bonita Bay Club West, Bonita Springs
+beachandtennisfl.com  # St. Augustine Beach & Tennis Club, St Augustine
+beachboyzpickleball.com  # Beach Boyz Private Pickleball Training Center, Fort Myers
+beachcluborlando.us  # Beach Club Orlando, Orlando
+beachtennisstore.com  # Beach Tennis, Miami Beach
+beachviewgolfclub.com  # Beachview Tennis Club, Sanibel
+belleisletennisacademy.com  # Belle Isle Tennis Academy, Belle Isle
+betterpickleball.com  # Better Pickleball, Tampa
+billclarktennis.com  # Bill Clark Tennis Academy, Hollywood
+blackwoodtennis.com  # Blackwood Tennis at Bridgetown, Fort Myers
+bluewaterbaytennis.com  # Bluewater Bay Tennis Association, Niceville
+bluewatertennis.com  # Bluewater Bay Tennis Center, Niceville
+bocabathtennis.com  # Boca Raton Bath & Tennis Club, Boca Raton
+bocabridgesracquetclub.com  # Boca Bridges Racquet Club, Boca Raton
+bocaratongolflesson.com  # Boca Raton Golf Lesson, Boca Raton
+bocatennisandgolfbags.com  # Boca Golf & Boca Tennis, Delray Beach
+bolttennisacademy.com  # Bolt Tennis Academy, Land O Lakes
+bonitalakes.com  # Bonita Lakes Tennis Courts, Miami
+book.squareup.com  # Prime Pickleball Courts, Port St Lucie
+bracetennis.com  # Eagle Creek Tennis Courts, Orlando
+bradstreetsports.com  # Bradstreet Sports, Lutz
+brctennis.net  # Brandywine Racquet Club, Deland
+breckenridgehomeowners.com  # Breckenridge Golf and Tennis Club, Estero
+brevardcounty.us  # Singleton Tennis Complex, Titusville
+brianpiccolotenniscenter.com  # Brian Piccolo Tennis Center, Hollywood
+brickellsoccerpadel-usa.matchpoint.com.es  # Brickell Soccer & Padel, Miami
+brookshireclub.com  # Brookshire Bath and Tennis Club, Fort Myers
+calienteresorts.com  # (unnamed), Land O Lakes
+canasracket.com  # Canas Racket, Aventura
+canastennis.com  # A1A Tennis at Indian Spring, Boynton Beach
+capecoralracquetclub.com  # Cape Coral Racquet Club, Cape Coral
+carrabelle.org  # Will S. Kendrick Park & Sports Center, Carrabelle
+carrollwoodcc.com  # Carrollwood Village Golf & Tennis Club-Pines / Cypress Course, Tampa
+caselytennis.com  # Casely Tennis Academy, Miami
+cedarstennisresort.com  # Cedars Tennis Resort & Club, Longboat Key
+celebrationpickleball.com  # Celebration Pickleball, Kissimmee
+celebrationtennis.com  # Celebration Tennis, Kissimmee
+celsiustennis.com  # Celsius Tennis Academy, Sarasota
+centralfloridatenn.wixsite.com  # Central Florida Tennis Academy, Orlando
+centralfltabletennis.com  # Central Florida Table Tennis Club, Orlando
+centraltennishamptons.com  # Memorial Tennis, Stuart
+cf.edu  # College of Central Florida, Ocala
+championspadelclub.playbypoint.com  # Champions Padel Club, Doral
+chips24hrhealth.com  # Chip's 24 Hour Health & Racquet Club, Gulf Breeze
+chowtennisacademy.com  # Tennis Courts, Homestead
+ci.boca-raton.fl.us  # Boca Raton Tennis Center, Boca Raton
+citrushills.com  # Skyview Tennis Center, Hernando
+cityofmiami.org  # Kirk Munroe Tennis Center, Miami
+cityofparklandtennis.com  # Rob Nickels Tennis at Parkland Tennis Center, Parkland
+cityofsebastian.org  # Friendship Park Tennis Court, Sebastian
+cityofwinterpark.org  # Winter Park Tennis Center, Winter Park
+clearonesports.com  # ClearOne Sports Centre, Orlando
+clearwater-fl.com  # McMullen Tennis Complex, Clearwater
+clearwatertennisclub.com  # Clearwater Tennis Club, Clearwater
+clermonttennis.com  # Lake County Tennis Academy, Clermont
+clubatindianlakes.com  # The Club At Indian Lakes Tennis Office, Boynton Beach
+clubcontinental.com  # Club Continental Tennis, Orange Park
+clubcourt.com  # Haile Plantation Golf & Country Club Tennis Center, Gainesville
+clubshula.com  # Tennis Courts, Miami Lakes
+cocoabeachracquetclub.com  # Racquet Club of Cocoa Beach, Cocoa Beach
+coj.net  # Huffman Boulevard Tennis Court, Jacksonville
+collegetennis.com  # College Tennis Academy, Brandon
+commodoretennis.com  # Commodore Tennis, Boca Raton
+continentalacademy.com  # Continental Tennis Center, Miami
+coralgables.com  # Biltmore Tennis Center, Coral Gables
+coralspring.org  # Cypress Tennis, Coral Springs
+cotw.net  # Coral Oaks Tennis Club, Pinecrest
+countrycreekmaster.com  # Country Creek Swim & Racquet Club, Altamonte Springs
+courtsidetennisclub.com  # Courtside Tennis Club, Venice
+covb.org  # Riverside Racquet Complex, Vero Beach
+cstennis.org  # Coral Springs Tennis, Coral Springs
+davidensigniatennis.com  # David Ensignia Tennis Academy, Pinecrest
+davidparktenniscenter.com  # David Park Tennis Center, Hollywood
+daviscup.com  # Davis Cup USA vs Brazil, Jacksonville
+dbshores.org  # Pickleball Courts, Daytona Beach
+dbtennis.com  # DB Tennis Club, Gainesville
+deerfield-beach.com  # Pioneer Park Tennis Center, Deerfield Beach
+delandtennisclub.com  # DeLand Tennis Club, Deland
+delraytennis.com  # Delray Beach Tennis Center, Delray Beach
+destintennisclub.com  # Destin Tennis Club, Miramar Beach
+diademjensenbeach.playbypoint.com  # Diadem Pickleball Complex Jensen Beach, Jensen Beach
+diadempickleballcomplex.com  # Diadem Pickleball Complex, Coconut Creek
+disneyworld.disney.go.com  # (unnamed), Davenport
+dominguezprotennis.com  # Dominguez Pro Tennis, Miramar
+dunesgolfsanibel.com  # Dunes Tennis, Sanibel
+duspadel.com  # DUS Padel, West Palm Beach
+eagleharboronline.com  # Eagle Harbor Tennis, Fleming Island
+eaglelandingonline.com  # Eagle Landing Tennis, Orange Park
+ectmanagement.com  # ECT Pickleball Courts, Niceville
+edgewaterbeachresort.com  # Edgewater Tennis, Panama City Beach
+efsctitans.com  # Efsc Melbourne Tennis Court, Melbourne
+elconracquetclub.com  # Racquet Club of El Conquistador, Bradenton
+elitecourtconstruction.com  # Elite Court Construction, Winter Springs
+elitejuniortennis.com  # Elite Junior Tennis, Tallahassee
+ellevensport.com  # Elleven Padel USA, Kissimmee
+emerald-pointe-racquet-club-fl-7.hub.biz  # Emerald Pointe Racquet Club, Punta Gorda
+englewoodtennisclub.com  # Englewood Tennis Club, Englewood
+epiphanypickleball.com  # Epiphany Pickleball, Mt Dora
+equalitemiami.com  # Equalité Miami, Miami Beach
+espnwwos.disney.go.com  # Tennis Complex, Kissimmee
+estaflorida.com  # Esta Tennis Academy, Kissimmee
+etadoraltennis.com  # European Tennis Academy, Doral
+eteamz.com  # Marsh Landing Tennis Center, Ponte Vedra Beach
+evertacademy.com  # Evert Tennis Academy, Boca Raton
+extremetennisacademy.com  # Extreme Tennis Academy, Miami
+fairexpo.com  # Fair Expo Pickleball, Miami
+fausports.com  # Florida Atlantic University - Boca Raton Campus (west courts, 11 courts), Boca Raton
+fgcuathletics.com  # FGCU Tennis Complex, Fort Myers
+firstcoasttennis.com  # First Coast Tennis Foundation, Fleming Island
+firstservetennishpacademy.com  # First Serve Tennis HP Academy, Coconut Creek
+fishhawkranchtennisclub.com  # FishHawk Ranch Tennis Club, Lithia
+fittennisacademy.com  # Fit Tennis Academy, Davie
+flaglerathletics.com  # Flagler College Tennis Center, St Augustine
+flamingotenniscenter.com  # Flamingo Park Tennis Center, Miami Beach
+floridagators.com  # Linder Stadium, Gainesville
+floridatenniscenterdaytona.com  # Florida Tennis Center, Daytona Beach
+floridatt.com  # Lakeland Table Tennis Association, Lakeland
+fm-tennis.com  # FM Tennis Performance Center, Boynton Beach
+fortgatlin.com  # Fort Gatlin Tennis Center, Orlando
+fortmyerstennis.com  # Fort Myers Tennis Academy, Fort Myers
+freedomfairways.com  # Freedom Fairways Golf Course & Tennis Club, Sun City Center
+freeporttennis.com  # Freeport Tennis, Freeport
+frescobol.com  # Vero Frescobol, Winter Garden
+friendsofmiamitennis.com  # Tamiami Tennis Ctr, Miami
+friendsoftennisinc.org  # Longboat Key Public Tennis Center, Longboat Key
+fscmocs.com  # Tennis Court, Lakeland
+fwbtenniscenter.com  # Fort Walton Beach Tennis Center, Fort Walton Beach
+gainesvilletabletennis.com  # Gainesville Table Tennis Community, Gainesville
+galaxytennis.com  # Tennis Galaxy, Apopka
+galindotennis.com  # Galindo Tennis Academy, Lakeland
+garfieldgarage1.placeweb.site  # Garfield Street Paddleball Courts, Hollywood
+gatewaygolf.com  # The Club At Gateway Tennis Center, Fort Myers
+gerardloglotennis.com  # Gerard Loglo Tennis Academy, Lake Worth Beach
+getatennis.com  # Marshall Tennis Academy, Bradenton
+glenkernan.com  # Glen Kernan Tennis, Jacksonville
+gltennisacademy.com  # Gerard Loglo Tennis Academy, Greenacres
+gmsportstennis.com  # GM Sports Tennis Academy, Miami Beach
+gohatters.com  # Mandy Stoll Tennis Center, DeLand
+goldeneaglecc.org  # Golden Eagle Tennis Club, Tallahassee
+goldenislestenniscenter.com  # Golden Isles Tennis Center, Hallandale Beach
+goldenocala.com  # Golden Ocala Tennis Courts, Ocala
+golfthevillages.com  # The Villages Golf and Tennis, The Villages
+golfview-grc.com  # Golfview Golf and Racquet Club, Fort Myers
+gomeztennisacademy.com  # Gomez Tennis Academy, Naples
+goodlettenniscenter.com  # Goodlet Tennis Center, Hialeah
+gousfbulls.com  # USF Varsity Tennis Courts, Tampa
+grandelakes.com  # Joey Puleri Tennis Professional, Orlando
+gsm-tennis.com  # Game Set Match Tennis Margate, Margate
+gtctennis.com  # GTC Tennis Academy & Consultancy, Pembroke Pines
+gtptampabay.t2t.org  # Tunnel to Towers Tennis - Pickleball - Golf Tournament Tampa Bay, FL, Oldsmar
+harbourislandtennis.com  # Harbour Island Tennis Centre, St Augustine
+hardrockstadium.com  # Hard Rock Stadium, Miami Gardens
+hccfl.edu  # The Tejas Pradip Patel Tennis Center, Tampa
+hcctennis.com  # Hcc Tennis Complex, Tampa
+headtennisprofessionals.com  # Head Tennis Professionals, Bradenton
+heathrowcc.com  # Heathrow Racquet Club, Lake Mary
+heritagebaytennis.com  # Heritage Bay Tennis Center, Naples
+heritageharborgolf.com  # Heritage Harbor Tennis Club, Lutz
+hiclubvacations.com  # River Island Fun Zone at Orange Lake Resort, Kissimmee
+hiddenhillsgc.com  # Hidden Hills Racquet Club, Jacksonville
+hillsboroughcounty.org  # Progress Village Park, Tampa
+holidaysurf.com  # My Destin Happy Place- Holiday Surf and Racquet Club-Condo 209, Destin
+hollybrook.com  # Hollybrook Tennis Court 1, Pembroke Pines
+holmesbeachfl.org  # Holmes Beach Tennis Courts, Holmes Beach
+hontennis.com  # Veterans Memorial Park, Palm Bay
+huntersgreen.com  # Hunter's Green Tennis, Tampa
+hurricanesports.com  # Neil Schiff Tennis Center, Coral Gables
+hurricanetenniscamp.com  # Hurricane Tennis Camp, Coral Gables
+i95padel.com  # i95 Padel Club Miami, Miami
+iconpadelclub.com  # Icon Padel Club, Aventura
+igpickleball.com  # Pickleball Lessons with Coach Igor, Port Richey
+imgacademy.com  # Img Academies Golf & Country Club, Bradenton
+inbrevard.com  # Junny Rios Martinez Tennis Court, Cocoa
+indianspringcc.com  # Canas Tennis Indian Spring Llc, Boynton Beach
+indiantrailstennisclub.org  # Indian Trails Tennis Club, Vero Beach
+infinitytennis-academy.com  # Infinity Tennis Academy, Lutz
+islamorada.fl.us  # Founder’s Park Islamorada Tennis, Islamorada
+islandcitytenniskeywest.com  # Island City Tennis, Key West
+jacksonvillebeach.org  # South Beach Park Tennis Court, Jacksonville Beach
+jakbeardsworthtennis.com  # Jak Beardsworth Tennis, Punta Gorda
+janeformansports.com  # The Jane Forman Tennis Academy, Miami
+jcpcdd.org  # Julington Creek Plantation Recreation Center & Tennis Courts, St Johns
+jetatennis.com  # JETA, Gainesville
+jimmypickle.playbypoint.com  # Jimmy Pickle - Pickleball Professional; Lakewood Ranch, Florida, Bradenton
+jonathanslanding.com  # Jonathan's Landing Golf & Tennis, Jupiter
+jonesvilletennis.com  # Jonesville Tennis, Gainesville
+jr-tennis.com  # Trombetta Tennis Academy, Hallandale Beach
+jrorangebowl.org  # Junior Orange Bowl Tennis, Coral Gables
+jrttennisacademy.com  # JRT Tennis Academy, Palmetto Bay
+jtcc.org  # San Jose Episcopal Day School, Jacksonville
+jupiterinletboatrentals.com  # Jupiter Bay Tennis Club, Jupiter
+jupitertennis.com  # Jupiter Tennis and Pickleball, Jupiter
+jupitertennisclub.com  # Jupiter Ocean and Racquet Club, Jupiter
+jvtennis.net  # jv tennis, Palmetto Bay
+kctennisacademy.com  # Kurt Collis Tennis Academy, DeLand
+keysgatehometown.com  # Keys Gate Tennis Club, Homestead
+keywestpickleball.org  # Key West Pickleball, Key West
+kondorpickleball.com  # Kondor Pickleball, Estero
+kparc.org  # Kings Point Tennis Ct, Sun City Center
+lagomarcc.com  # Lago Mar Tennis Shop, Plantation
+lakecitypickleball.com  # Lake City Pickleball, Lake City
+lakelandbeachtennis.com  # Lakeland Beach Tennis Club, Lakeland
+lakemaryfl.com  # Lake Mary Pickleball Courts, Lake Mary
+lakemarytennis.net  # Lake Mary Tennis Center, Lake Mary
+lakeparktennis.com  # LAKE PARK Tennis, West Palm Beach
+lakewoodranchgolf.com  # Lakewood Ranch Golf and Country Club Fitness Center, Lakewood Ranch
+landingsracquetclub.com  # Landings Racquet Club, Sarasota
+landingsygtc.com  # Landings Yacht Golf & Tennis Club Inc, Fort Myers
+largo.com  # Largo Tennis Club, Largo
+laspalmasracquet.com  # Las Palmas Racquet Club, Jacksonville
+lauderdaletennisclub.com  # Lauderdale Tennis Club, Fort Lauderdale
+lauderhill-fl.gov  # Wolk Park Tennis Center, Lauderhill
+laureloak.com  # Laurel Oak Country Club - Tennis Center, Sarasota
+legacygolfandtennis.com  # The Legacy Golf & Tennis Club, Port St. Lucie
+letsplaysarasota.com  # Payne Park Tennis Center, Sarasota
+lhptennisfl.com  # Lighthouse Point Tennis Center, Lighthouse Point
+lifetimefitness.com  # Lifetime Squash Boca Raton, Boca Raton
+longboatkeyclub.com  # Tennis Gardens at Longboat Key Club, Longboat Key
+longlakeranchcdd.org  # Long Lake Ranch Tennis, Lutz
+longwoodathleticclub.com  # Longwood Run Tennis Center, Sarasota
+lotusracquetclub.com  # Lotus Boca Raton Racquet Club, Boca Raton
+lpyrc.com  # Yatch & Racket Club, Pompano Beach
+m.tennislink.usta.com  # Gerri Braxton Tennis, Pembroke Pines
+madisensmatch.com  # Madisen's Match Tennis Charity Event, Fort Myers
+magallantennis.com  # Magallan Tennis Academy, Boca Raton
+manuelfabian.usptapro.com  # Miami Springs Tennis Courts, Miami Springs
+markscentercourttennis.com  # Mark's Center Court Tennis, Greenacres
+matchtoughacademy.com  # Camellia Park, Royal Palm Beach
+mattstennis.com  # Matt's Tennis, Altamonte Springs
+mbtennisacademy.com  # Miami Beach Tennis Center, Miami Beach
+mccourttennis.com  # McCourt Tennis Courts, Miami
+mdcinc.org  # Mdc Kendall Campus Tennis & Racquetball Courts, Miami
+meadowoodgolfandtennis.com  # Meadowood Golf and Tennis Maintenance, Fort Pierce
+melbourneflorida.org  # Fee Avenue Tennis Complex, Melbourne
+metennis.com  # Miami Elite Tennis Academy, Miami
+metrowestennis.com  # MetroWest Tennis, Orlando
+mgtennis.com  # Lake Cane Tennis Center, Orlando
+miamidade.gov  # Crandon Tennis Center, Key Biscayne
+miamigov.com  # Morningside Tennis Center, Miami
+miamipadel.com  # Canas Racket Padel, Miami
+miamishorestennis.com  # Miami Shores Tennis and Pickleball, Miami Shores
+miamisportsandtenniscamp.com  # Miami Sports & Tennis School, Miami
+miamisportscenter.us  # Tennis School Miami, Miami
+miamitennis.co  # Towngate Tennis Center, Pembroke Pines
+miamittc.com  # Miami Table Tennis Club, Doral
+miromarlakes.com  # Miromar Lakes Tennis Center, Miromar Lakes
+mission-bay.com  # Mission Bay Tennis Center, Boca Raton
+mjstennis.com  # MJS Tennis, Tampa
+monterracoopercity.com  # Monterra Tennis Courts, Hollywood
+mooretennisacademy.com  # Moore Tennis Academy, Lake Worth
+moors.com  # Moors Golf & Racquet Club, Milton
+mpcommunity.com  # Meadow Pointe Pickleball Court, Wesley Chapel
+myrainberrybay.com  # Rainberry Bay Tennis Club, Delray Beach
+mysticpointesports.com  # Mystic Pointe Sports, Aventura
+mytennisgame.net  # MY TENNIS GAME (MTG), Brandon
+mywinterhaven.com  # Winter Haven City Tennis Courts, Winter Haven
+naplesbeachhotel.com  # Mary C Watkins Tennis Center, Naples
+naplesgrande.com  # Naples Grande Tennis, Naples
+nassaupickleball365.com  # Nassau Pickleball 365, Yulee
+nfmcivic.com  # North Fort Myers Table Tennis, North Fort Myers
+nmnathletics.com  # UCF Tennis courts, Orlando
+noizypickleball.com  # Noizy Pickleball, Green Cove Springs
+northdalegolf.com  # Northdale Golf and Tennis Club, Tampa
+northmiamibeachacademy.com  # North Miami Beach Tennis Center, North Miami Beach
+northmiamifl.gov  # Sans Souci Tennis Center, North Miami
+northrivershorestennis.com  # North River Shores Tennis Club, Stuart
+nova-tennis-academy.com  # Nova Tennis Academy, Dania Beach
+nvtennisacademy.com  # Veres Tennis, Lake Worth Beach
+nxtpointworld.com  # NXTPOINT tennis academy - Mystic pointe tennis club, Aventura
+oaklandparkfl.org  # Dillon Tennis Center, Oakland Park
+oakleaftennis.com  # Oakleaf Tennis Courts, Orange Park
+ocalatennis.com  # Fort King Municipal Tennis Center, Ocala
+oceanreefs.com  # Health & Tennis Club At Ocean Reef, Key Largo
+ogtphaseone.com  # Oriole Golf & Tennis Phase I, Margate
+oldcoastpickleball.com  # Old Coast Pickleball, St Augustine
+onemorepickleballclub.com  # ONE+ OneMore Pickleball Club, St Cloud
+onepadel.us  # One Padel Indoor Club, Miami
+onetennisacademy.com  # One Tennis Academy, Boca Raton
+openpadel.club  # Open Padel Club by Lasaigues, Miramar
+optimumtennis.net  # Optimum Tennis, Coral Springs
+orlandotemple.usptapro.com  # Sandra W Freedman Tennis Complex, Tampa
+orlandotennisacademy.com  # Orlando Tennis Academy, Windermere
+orlandotenniscenter.com  # Orlando Tennis Center (OTC), Orlando
+p4tennis.com  # P4Tennis / Passion 4 Tennis, Miami
+padelclub.us  # Padel Club Palm Beach, West Palm Beach
+padelfever-usa.matchpoint.com.es  # Padel Fever, Sunrise
+padellifemiami.com  # Padel Life & Soccer, Hallandale Beach
+padelpointmiami.com  # Padel Point Miami, Miami Beach
+padelworldplay.com  # Padel World Play, Kissimmee
+padelx.us  # Padel X Miami, Miami
+palenciatennis.net  # Marshall Creek Cdd Tennis, St Augustine
+palhoa.com  # Hermitage Hall Pickleball Courts, Leesburg
+palmairegolfacademy.com  # Oaks Golf & Racquet Club /Fax, Pompano Beach
+palmbeachpadel.com  # Palm Beach Padel, West Palm Beach
+palmbeachtennis.us  # Phipps Ocean Park Tennis Center, Palm Beach
+palmcoasttenniscenter.com  # Palm Coast Tennis Center, Palm Coast
+palmettobay-fl.gov  # Coral Reef Tennis Center, Palmetto Bay
+palmgreens.org  # Palm Greens Tennis Shop, Delray Beach
+panamacityracquetclub.com  # Panama City Racquet Club, Panama City
+papajoesbayside.com  # Papa Joe's Pickleball, Panama City
+paradisetenniskeywest.com  # Paradise Tennis, Key West
+parks.fortlauderdale.gov  # Jimmy Evert Tennis Center, Fort Lauderdale
+parks.marionfl.org  # (unnamed), FL
+parks.onetgov.net  # Fort Gatlin Tennis Ctr, Orlando
+patchreefpark.org  # Patch Reef Covered Pickleball Courts, Boca Raton
+pbcpickleballpro.com  # Palm Beach County Pickleball Pro, Delray Beach
+pbgfl.com  # Palm Beach Gardens Tennis and Pickleball Center, Palm Beach Gardens
+pelican-bay-park.hub.biz  # Naples Tennis Academy, Naples
+pelicanlanding.org  # Pelican Landing Tennis Center, Bonita Springs
+pembrokelakescountryclub.com  # Pembroke Lakes Golf & Racquet Club, Pembroke Pines
+pensacolatabletennis.tripod.com  # Pensacola Table Tennis Club, Pensacola
+pensacolatennisandpickle.com  # Pensacola Tennis & Pickle, Pensacola
+performancepickleballacademy.com  # Performance Pickleball Academy, Fort Walton Beach
+petedpickleballcoaching.com  # Pete D Pickleball Coaching, Bonita Springs
+pgaresort.com  # PGA National Sports & Racquet Club, Palm Beach Gardens
+pickleballclublwr.com  # The Pickleball Club, Sarasota
+pickleballnaples.com  # Pickleball Courts at Fleischmann Park, Naples
+pickleballsensei.com  # Pickleball Courts, Ponce Inlet
+pickleballswfl.com  # Pickleball Academy of Southwest Florida, Naples
+pineridgeplantationcdd.com  # Pine Ridge Plantation Tennis Courts, Middleburg
+pkportrichey.com  # Pickleball Kingdom, Port Richey
+planettennisusa.us  # Planet Tennis USA, Dunedin
+plantation.org  # Frank Veltri Tennis Center, Plantation
+plantationbaygolf.com  # Plantation Bay Pickleball Court, Ormond Beach
+plantcitygov.com  # Plant City Tennis Center, Plant City
+playboyntonbeach.com  # Boynton Beach Tennis Center, Boynton Beach
+playcasinomiami.com  # Casino Miami, Miami
+playchipshot.com  # Chipshot Pickleball Daytona, Daytona Beach
+playtennisgainesville.com  # Play Tennis Gainesville, Gainesville
+playthefort.com  # The FORT Pickleball, Fort Lauderdale
+poloparkhoa.com  # Polo Park Tennis Court, Davenport
+pompanotenniscenter.com  # Pompano Beach Tennis Center, Pompano Beach
+portabellayachtandtennisclub.net  # Porta Bella Yacht & Tennis Club, Boca Raton
+positiveperformancetennis.com  # Positive Performance Tennis, Naples
+protennisacademy.net  # Pro Tennis Academy, Bradenton
+proworldacademy.com  # Proworld Tennis Academy, Delray Beach
+purepacetennis.com  # Pure Pace Tennis Academy, Dade City
+qhycc.com  # Queen's Harbour Tennis Courts, Jacksonville
+racquetarcade.club  # Racquet Arcade, Sebring
+racquetclubstpete.com  # Racquet Club of St. Petersburg, St Petersburg
+realpadelmiami.com  # Real Padel Miami, Miami
+recreation.fiu.edu  # FIU Tennis Courts, Miami
+recsports.ufl.edu  # Southwest Recreation Center, Gainesville
+reserve.palmspickle.com  # The Palms Indoor Pickleball, Boca Raton
+reunionresort.com  # Reunion Resort Tennis & Pickleball Center, Kissimmee
+rickmacci.com  # Rick Macci Tennis Academy, Boca Raton
+ritzmantennis.com  # Ritzman Tennis Courts, North Fort Myers
+rivieraschools.com  # Riviera Tennis Center, Miami
+rogerscotttennis.com  # Roger Scott Tennis Center, Pensacola
+rolling-hills-golf-tennis-no-6.hub.biz  # Rolling Hills Golf & Tennis No 6, Davie
+rosedalecountryclub.com  # Rosedale Country Club Careers, Myakka City
+rosemarybeach.com  # Rosemary Beach Racquet Club, Inlet Beach
+rtennisacademy.com  # Respect Tennis Academy, Coconut Grove
+sabalspringsgolf.com  # Sabal Springs Golf and Racquet Club, North Fort Myers
+saddlebrooktennis.com  # Harry Hopman Tennis Academy, Wesley Chapel
+saintjohnstennis.com  # St. Johns Tennis Academy, St Johns
+sandestin.com  # Sandestin Tennis Center, Miramar Beach
+sandevance.com  # San De Vance Golf & Tennis, Boca Raton
+sandpiper.clublink.com  # Sun City Center Golf & Racquet Club, Sun City Center
+sanmartennis.com  # SanMar Tennis, Panacea
+sanremopalmira.com  # San remo, Bonita Springs
+santarosa.fl.gov  # Holley Ball Park, playground & pickleball courts, Navarre
+sarasota-health-club.com  # Sarasota Racquetball Club, Sarasota
+sarasotaopenacademy.com  # Sarasota Open Tennis Academy, Sarasota
+sarasotapickleball.com  # Sarasota Pickleball Organization, Sarasota
+sarasotapickleballclub.com  # Sarasota Pickleball Club, Sarasota
+sarasotatennisandfitness.com  # Sarasota Tennis and Fitness, Sarasota
+sarasotatenniscamp.com  # Sekou Bangoura International Tennis Academy, Sarasota
+satellitebeach.org  # Satellite Beach Tennis Court, Satellite Beach
+savianotennis.com  # Saviano High Performance Tennis Academy, Davie
+sccfusa.com  # SCCF, Winter Park
+schoolyardtennis.com  # Schoolyard Tennis Academy, Miami
+seaoaksbeachandtennis.com  # Sea Oaks Tennis/Court Cond, Vero Beach
+seasidefl.com  # Seaside Swim & Tennis Club, Santa Rosa Beach
+seminolegrand.com  # Seminole Grand, Tallahassee
+seminolelake.net  # Seminole Lake Family Tennis Center, Seminole
+seminoles.com  # FSU Indoor Tennis Facility, Tallahassee
+serioustennisbehavior.com  # Serious Tennis Behavior, Tampa
+servingaces.club  # Serving Aces Tennis Academy, Kissimmee
+sevenlakesassoc.com  # Seven Lakes Golf & Tennis Community, Fort Myers
+seventennisacademy.com  # Seven Tennis Academy, Boca Raton
+sgitennis.com  # SGI - Tennis & Fitness at Northdale Golf & Tennis Club, Tampa
+shalimarpointetennisclub.com  # Shalimar Pointe Tennis Club, Shalimar
+shipwatchtennis.com  # Shipwatch Tennis Club, Largo
+siestakeytennis.com  # Siesta Key Beach Tennis Courts, Sarasota
+simeontennis.com  # Simeon Tennis, Miramar
+skypadelpty.com  # Sky Padel Pty, Panama City
+slammertennisworld.com  # Connerton Tennis Courts, Land O Lakes
+smartpadelhouse.com  # Miami Padel Federation, Miami
+snldistrict.org  # Sun N' Lake Racquet Club, Sebring
+soflopickle.org  # SoFlo Fil-AM Pickleball, Palm Beach Gardens
+solikperformancetennis.com  # Solik Performance Tennis, Jacksonville
+solsquash.com  # Sol Squash, Miami
+southolivetennis.com  # Friends of South Olive Tennis, West Palm Beach
+specialteegolf.com  # Special Tee Golf & Tennis, Orlando
+sportsvolusia.com  # David E Disney Tennis Center, DeLand
+standardhotels.com  # Ping Pong Table at The Standard Spa, Miami Beach
+starislandtennis.com  # Star Island Tennis, Kissimmee
+staugustinetenniscenter.com  # Treaty Park Tennis Courts, St Augustine
+stetson.edu  # Stetson University College of Law Tennis Courts, Saint Petersburg
+stgeorgeplantation.com  # Pelican Point Tennis Court, FL
+stjamesbay.com  # St. James Bay Golf & Pickleball Resort, Carrabelle
+stlucietrail.com  # St Lucie Trail Tennis Club, Port St Lucie
+stores.tennisplaza.com  # Tennis Plaza, Plantation
+stpetetenniscenter.com  # St Petersburg Tennis Center, St Petersburg
+strictlytennis.net  # SET/USA Tennis Inc Wholesale, Miami
+sunrisefl.gov  # Sunrise Tennis Club, Sunrise
+sunrisetabletennis.com  # Sunrise Table Tennis, Clearwater
+sweetwatercommunity.net  # sweetwater golf and tennis club, Haines City
+talgov.com  # Tom Brown Tennis Courts, Tallahassee
+talistennis.com  # Talis Tennis, Miami
+tampapickleballcrew.com  # Tampa Pickleball Crew, Tampa
+tarponcoveclub.com  # Tarpon Cove Yacht and Racquet Club, Naples
+tarponspringshomesonline.com  # Lake Tarpon Sail & Tennis Club One, Tarpon Springs
+tarpontennis.com  # Tarpon Tennis Club, Tarpon Springs
+tatistennisacademy.wixsite.com  # Tati's Tennis Academy, Miami
+tbpickleballacademy.com  # Lakeland Pickleball Academy, Lakeland
+tcmofflorida.com  # Tcm of Florida, Orlando
+technetennis.net  # Techne Tennis, Bradenton
+techtenniscenter.com  # Tech Tennis Center, Sunrise
+templeterrace.com  # Temple Terrace Tennis Center, Temple Terrace
+tennis-mentors.com  # Tennis Mentors, Port Saint Lucie
+tennis-miami.us  # Tennis Miami, Miami
+tennis4fun.org  # Velasco Tennis, Deerfield Beach
+tennisacademymiami.com  # Tennis Academy Miami, Miami
+tennisexperience.com.br  # Tennis Experience by Jeison Martins, Tampa
+tennisfitmiami.com  # TennisFIT, Miami
+tennisfitnesslove.com  # Tennis Fitness Love, Sarasota
+tennisforever.org  # Tennis Forever Limited Liability Company, Lake City
+tennisforuacademy.com  # Tennis For U Academy, Pembroke Pines
+tennisgoal.com  # Tennis Goal Pro Shop, Bradenton
+tennisinapopka.com  # Tennis Galaxy, Apopka
+tennismasterusa.com  # Tennis Master Academies, Miami Gardens
+tennismetro.com  # City Island Tennis Center, Daytona Beach
+tennisobtc.com  # Ormond Beach Tennis Center, Ormond Beach
+tennisonamelia.com  # Amelia Tennis Academy, Fernandina Beach
+tennispreserve.com  # Tennis Preserve, West Palm Beach
+tennistampabay.com  # Julian B Lane Tennis Courts, Tampa
+tennistournamentsofk.wix.com  # Taco Tennis Academy, Miami
+tennistraining.com  # Nunez Tennis Training, Aventura
+tennisvillasapartments.com  # Tennis Villas, Miami
+tenniswdw.com  # Disney Tennis, Kissimmee
+thealaskaclub.com  # Alaska Club - Eagle River, Eagle River
+thebeachclubpalmbeach.com  # The Beach Club Tennis Shop, Palm Beach
+theclubti.com  # Treasure Island Yacht And Tennis Club, St Petersburg
+thedistrictwpb.com  # Palm Beach Squash Club, West Palm Beach
+thelefe.com  # Grenelefe Golf and Tennis Resort, Haines City
+theoceanclubtennis.com  # The Ocean Club Tennis Center & Summer camp, Key Biscayne
+thepicklepad.com  # The Pickle Pad, Tallahassee
+theracquetcenter.org  # Boca Raton Tennis Courts, Boca Raton
+thestrandcc.com  # The Fitness Center at the Strand, Naples
+thetennisranch.com  # The Tennis Ranch, Lake Worth Beach
+thetennisreserve.com  # The Tennis Reserve, Southwest Ranches
+threeoakstennis.com  # Racquet Ball, Fort Myers
+thunderdomepickleball.com  # Thunderdome Pickleball, Estero
+timuquana.net  # TCC Tennis, Jacksonville
+titletowntennis.com  # Title Town Tennis, Yulee
+totstarttennis.com  # TotStart Tennis Academy, Tampa
+toughtennisacademy.com  # Tough Tennis Academy, Naples
+trailsracquetclub.com  # Trailside Tennis Club, Ormond Beach
+travelingtennispros.com  # Arbor Greene Tennis Courts, Tampa
+treasurebaygolfandtennis.com  # Treasure Bay Golf & Tennis, Treasure Island
+trevisobayvip.com  # Treviso Bay Tennis, Naples
+twinoakstennisclub.com  # Twin Oaks Tennis Club, Vero Beach
+ultraclub.me  # Ultra Padel Club, Miami
+unlimitedtennisclub.com  # Unlimited Tennis Club, Fort Myers
+urbanpadel.us  # Urban Padel, Miami
+usapa.org  # Pocahontas Park, Vero Beach
+usopnationalpickleballcenter.com  # USOP National Pickleball Center, Naples
+usptaplayer.com  # Tennis in Trinity & New Port Richey Florida, New Port Richey
+ussandarena.com  # US Sand Arena, Deerfield Beach
+ustanationalcampus.com  # USTA National Campus, Orlando
+valenciapalmshoa.com  # Valencia Palms Tennis Community, Delray Beach
+vanderbiltbeachrealestate.net  # Vanderbilt Yacht & Racquet Club, Naples
+vandykefarms.com  # Van Dyke Farms Tennis Center, Odessa
+vbttc.com  # Vero Beach Table Tennis, Vero Beach
+verobeachtennis.com  # Timber Ridge Tennis Club, Vero Beach
+victorypickleball.academy  # Victory Pickleball Academy, Ponte Vedra Beach
+villageofpalmsprings.org  # Palm Springs Pickleball Court, Palm Springs
+visitpensacola.com  # Pensacola Beach Tennis Courts, Gulf Breeze
+vitatennistampa.com  # Vita Tennis Tampa, Tampa
+wellingtonfl.gov  # Wellington Tennis Center, Wellington
+wellingtonseniorsclub.org  # Wellington Village Tennis Center, Wellington
+weplaypickleball.co  # (unnamed), Lithia
+westchasewca.com  # Westchase Swim & Tennis Center, Tampa
+westontennis.com  # Weston Racquet Club, Weston
+whiteliontennis.com  # White Lion Tennis School, Delray Beach
+wildaboutsportsacademy.com  # Wild About Sports Academy, Miami
+williamsislandclub.com  # Williams Island Tennis Club, Aventura
+woodfieldhuntclubbocaraton.com  # Woodfield Hunt Club Tennis, Boca Raton
+worldtenniscenter.com  # World Tennis Club, Naples
+wottc.com  # West Oaks Table Tennis Club, Ocoee
+wpb.org  # Howard Park Tennis Center, West Palm Beach
+wynwoodpadelclub.com  # Wynwood Padel Club, Miami
+xcelpadel.com  # Xcel Padel - America’s largest indoor padel & wellness social clubs, West Palm Beach
+yarcobr.com  # Yacht & Racquet Club Of Boca Raton, Inc., Boca Raton
+ymcacentralflorida.com  # YMCA tennis & racquet club/Titusville,Fl, Titusville
+ymcasuncoast.org  # John Geigle YMCA Tennis Courts, Palm Harbor
