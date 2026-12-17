@@ -2,6 +2,12 @@
 
 Read from each app's public page on 2026-10-16 (Playo from general knowledge: its Play Store page did not load). Re-check before quoting numbers.
 
+## Re-check 2026-12-17 (partial, public homepages, text only)
+- **Loaded and read:** Playo (booking + games; "5,000+ venues across 100+ cities" in India, UAE, Qatar, Australia, UK; no US locations shown; pickleball and padel listed), GoodRec (soccer, volleyball, basketball; "1M+ players across 50+ cities" in US, Canada, Ireland; per-spot prices about $9-24), Plei (soccer only; "500k+ players"; no city count on its homepage), ConnectPlayers (20+ sports; "60,000+ players registered"; only Toronto named).
+- **Not verified (HTTP 403 or empty page):** Pickleheads, Playtomic, OpenSports, UTR Sports. Rows below for them stand as of 2026-10-16/21.
+- **Not re-checked:** Hitch, Courtmate, Matched Point, Padel Mates, PairUp, RacketPal; no direct URLs were given, and no search for new 2026 entrants was possible. Next pass: give direct store URLs.
+- Change since October: GoodRec now claims 50+ cities (was 70+ in the table below, which may have counted differently) and 1M+ players; Plei now says 500k+ players. None of the four adds a racket sport, so the four differences below still hold.
+
 ## Who does what
 | App | What it does | Sports | Money |
 |---|---|---|---|
