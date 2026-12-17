@@ -378,3 +378,8 @@ Web searches (handball court, hitting wall, practice wall, tennis backboard) for
 - **Leads (`venue_leads`):** OKC Tennis Center padel (4 courts, June 2026, directory only; okctenniscenter.com shows no padel); Willa D. Johnson Rec Center leagues (court details missing); Bartlesville pickleball complex (headline only); park backboards in OKC and Norman (directory only).
 - **Not read yet:** Tulsa recdesk pickleball classes and the parks dashboard (Tulsa city pages give only totals: 32 new pickleball courts), OKC PerfectMind drop-in times, Norman, Edmond, Broken Arrow, Oklahoma City hotels/resorts, military, Pop and Beach Tennis (not searched).
 - **Logged empty:** upcoming watch events and social series (see `docs/event_group_search.md`); handball courts (none found).
+
+### Oklahoma, second pass (2026-12-17: Tulsa and Norman official pages)
+- **Added (`manual_venues_ok.csv`, 3 rows):** Hicks Park Community Center, Tulsa (outdoor pickleball courts; non-resident fee 25%); Westwood Tennis Center, Norman (12 outdoor + 2 indoor tennis courts; weekend pickleball $5).
+- **Leads:** Tulsa Whiteside/Reed community centers and Case Tennis Center (Tulsa Parks reports 32 new pickleball courts 2024-2026 without naming parks); Oklahoma racquetball list (dailyracquetball.com, updated 2025-12-04).
+- **Logged empty:** one-wall, three-wall, handball, backboard and social series (city pages give no wall or fixed schedule). Open: Tulsa tennis and park pages, Norman per-park pages, table tennis and badminton clubs.
