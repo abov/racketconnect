@@ -5,8 +5,9 @@ census-designated place) whose boundary contains the pin; if none does, the coun
 (one row per pin, lat/lon = the pin looked up), so the dbt model needs no spatial SQL and CI needs no boundary data.
 
 The boundaries are the reference table raw.census_boundaries (Census 2023, public domain; `ingestion/extract_census_boundaries.py` writes
-data/raw/census_boundaries.csv, `make load` loads it). Mexican pins use the Overture rows that `extract_overture_boundaries.py` adds to the
-same table (state_fips = ISO code like MX-BCN; a municipio is named without " County"). Nothing is downloaded here.
+data/raw/census_boundaries.csv, `make load` loads it). Pins outside the US use the Overture rows that `extract_overture_boundaries.py` adds to the
+same table for every non-US region in regions.json (ADR 0068; state_fips = ISO code like MX-BCN or CA-BC; a county-level unit is named
+without " County"). Nothing is downloaded here.
 
     python ingestion/place_from_boundaries.py
 
@@ -47,9 +48,9 @@ def main() -> None:
     con.execute("create temp table pin (venue_id varchar, lat double, lon double)")
     con.executemany("insert into pin values (?, ?, ?)", pins)
     con.execute("create temp table pin_geom as select *, st_point(lon, lat) as g from pin")
-    # county label: "<name> County" for a US county, the plain name for a Mexican municipio (state_fips like MX-BCN) or a BC regional district (CA-BC)
+    # county label: "<name> County" for a US Census county (numeric FIPS), the plain name for an Overture county-level unit (ISO code: MX-BCN municipio, CA-BC regional district)
     con.execute("""create temp table shape as select kind, state_fips, source,
-                          case when kind = 'county' and state_fips not like 'MX-%' and state_fips not like 'CA-%' then name || ' County' else name end as label,
+                          case when kind = 'county' and regexp_full_match(state_fips, '[0-9]+') then name || ' County' else name end as label,
                           st_geomfromtext(wkt) as geom from raw.census_boundaries""")
     if not con.execute("select count(*) from shape").fetchone()[0]:
         raise SystemExit("raw.census_boundaries is empty: run extract_census_boundaries.py, then load_raw.py")

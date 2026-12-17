@@ -60,7 +60,7 @@ make app         # http://localhost:8765
 
 - The dbt `regions` var in `transform/dbt_project.yml` mirrors `regions.json` (`init_fork.py` rewrites both; `python ci/check_regions.py --config-only` fails if they differ). Each region may carry `fips` (the two-digit Census state code, US only; `init_fork.py` takes it as an optional last value after the OSM relation); the Census steps below skip regions without one. Each region also needs its state line on the map: run `python ingestion/add_state_outline.py` after adding it (CI fails until `app/data/state_outline.json` has it).
 - `app/index.html` still starts on the owner's venues (`HOME_BOUNDS`, framed on the whole U.S., Canada and Mexico) and its text names the owner's regions.
-- The Census boundary and place-name steps (`make extract-boundaries`, `make city-boundaries`, `ingestion/build_places_lookup.py`) are US-only. Outside the US, replace the city source.
+- City fill (`make city-boundaries`) reads Census boundaries for US regions (`make extract-boundaries`) and Overture divisions for every non-US region in `regions.json` (`make extract-boundaries-intl`, ADR 0068; give a region that is one part of a country its ISO 3166-2 `subdivision`). `ingestion/build_places_lookup.py` is still per country.
 - Some docs and the About card text describe the owner's regions (California, Nevada and others).
 - Scheduled tasks and the agent workflows (refresh, issue triage) are tied to the owner's accounts. Leave them out until you have your own.
 
