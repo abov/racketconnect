@@ -503,6 +503,7 @@ vars:
     IS: {south: 63.0, west: -25.1, north: 67.4, east: -12.7}
     AK: {south: 51.0, west: -180.0, north: 71.6, east: -129.9, extra_bboxes: [[51.0, 172.0, 53.5, 180.0]]}
     FL: {south: 24.39, west: -87.64, north: 31.01, east: -79.97}
+    NC: {south: 33.74, west: -84.33, north: 36.60, east: -75.39}
     AL: {south: 30.13, west: -88.49, north: 35.02, east: -84.87}
     CT: {south: 40.94, west: -73.74, north: 42.07, east: -71.77}
     DE: {south: 38.44, west: -75.8, north: 39.85, east: -74.97}

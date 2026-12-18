@@ -338,6 +338,14 @@ POINTS = [
     (30.4383, -84.2807, "FL"),    # Tallahassee
     (30.6944, -87.2000, "FL"),    # Pensacola
     (31.4000, -84.5000, None),    # Georgia side of the line, outside Florida
+    (35.2271, -80.8431, "NC"),    # Charlotte
+    (35.7796, -78.6382, "NC"),    # Raleigh
+    (35.5951, -82.5515, "NC"),    # Asheville, the mountains
+    (34.2257, -77.9447, "NC"),    # Wilmington, the coast
+    (35.9568, -75.6240, "NC"),    # Nags Head, Outer Banks
+    (34.8526, -82.3940, "SC"),    # Greenville, South Carolina: across the line, in SC
+    (37.5407, -77.4360, "VA"),    # Richmond, Virginia: north of the line, in VA
+    (36.3134, -82.3535, "TN"),    # Johnson City, Tennessee: across the line, in TN
     (60.7212, -135.0568, None),   # Whitehorse, Yukon: inside Alaska's box, outside its polygon
     (64.7300, 177.5100, None),    # Anadyr, Chukotka: east of 180, north of the Aleutian box
 ]
