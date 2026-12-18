@@ -220,7 +220,7 @@ try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("c
   #list li.thisweek { position: sticky; top: 0; z-index: 2; border-bottom: 1px solid var(--line); background: var(--panel); padding-bottom: 4px; } #list li.thisweek .none { margin: 0; padding: 0 16px 6px; font-size: 11.5px; } #list li.thisweek .lh2 { margin: 0; padding: 6px 16px 2px; font-size: 11px; font-weight: 600; letter-spacing: .02em; color: var(--muted); }
   #list li.thisweek button { display: flex; gap: 6px; width: 100%; padding: 2px 16px; font-size: 11.5px; line-height: 1.4; white-space: nowrap; text-align: left; } #list li.thisweek .nm { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 11.5px; font-weight: 600; } #list li.thisweek .meta { flex: none; font-size: 11.5px; } #list li.thisweek .meta.when { color: var(--accent); }   /* "Coming up next": small type, one line per event */
   #list li.lh { padding: 8px 16px 4px; font-size: 12px; font-weight: 600; color: var(--muted); }
-  body.trips .playonly, body.trips .legend.playlegend, body.watch .playonly, body.watch .legend.playlegend, body.social .playonly, body.social .legend.playlegend { display: none; }
+  body.experiences .playonly, body.experiences .legend.playlegend, body.watch .playonly, body.watch .legend.playlegend, body.social .playonly, body.social .legend.playlegend { display: none; }
   summary { cursor: pointer; font-size: 12.5px; font-weight: 600; color: var(--accent); }
   summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   #sport option.nomap { color: color-mix(in srgb, var(--muted) 45%, var(--panel)); font-style: italic; }
@@ -470,7 +470,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
     <div class="tabs" role="group" aria-label="What are you looking for?">
       <button class="tab" id="modePlay" type="button" aria-pressed="true">Play</button>
       <button class="tab" id="modeWatch" type="button" aria-pressed="false">Events</button>
-      <button class="tab" id="modeTrips" type="button" aria-pressed="false" title="Experiences: camps, academies, resorts and tours" hidden>Experiences</button>
+      <button class="tab" id="modeExperiences" type="button" aria-pressed="false" title="Experiences: camps, academies, resorts and tours" hidden>Experiences</button>
     </div>
     <div class="dayrow" id="dayRow" role="group" aria-label="Day">
       <span class="k">Day</span>
@@ -754,7 +754,7 @@ function trackDemand(v) {
 // A pick (sport or filter) that leaves nothing on the map: where people look vs what we have.
 function trackEmpty() {
   try {
-    const none = state.mode === "play" ? !current.length : state.mode === "trips" ? !viewTrips.length : !viewEv.length;
+    const none = state.mode === "play" ? !current.length : state.mode === "experiences" ? !viewExperiences.length : !viewEv.length;
     if (none) trackD("empty-" + state.mode, state.sport >= 0 && sports[state.sport] ? sports[state.sport].n : "any sport");
   } catch (e) { /* ignore */ }
 }
@@ -833,7 +833,7 @@ const PROVIDER = {la_rap: "LA Recreation & Parks", mbbc_site: "Manhattan Beach B
   courtreserve: "CourtReserve", matchtime: "MatchTime", p1padel_site: "P1 Padel", vip_site: "Vegas Indoor Pickleball", darling_site: "Darling Tennis Center",
   ivgid: "Incline Village (IVGID)", washoetennis_site: "Washoe Tennis Club", vba_site: "Vegas Badminton Academy", reno_gov: "City of Reno", henderson_gov: "City of Henderson", washoe_county: "Washoe County Regional Parks", clark_county: "Clark County Parks & Recreation", suncity_summerlin: "Sun City Summerlin", lifetime_site: "Life Time", nlv_gov: "City of North Las Vegas"};
 
-let DATA, sports, venues, events = [], socials = [], socialPins = [], platforms = [], gear = [], trips = [];
+let DATA, sports, venues, events = [], socials = [], socialPins = [], platforms = [], gear = [], experiences = [];
 const state = {mode: "play", sport: -1, multi: new Set(), tier: new Set(), text: "", on: new Set(), today: false, now: false, at: false, dayKnown: false, offers: new Set(), solo: false, soloPub: false, mi: 0};   // mi: "within N miles" of the searched place or the Near me position (0 = any distance; a #mi= link, e.g. from the start-up questions, ADR 0045)   // solo = the hitting-alone filter: hitting-wall venues and court venues with walls on site, every wall type together   // tier: empty = all; else any of 1-3 = inferred competitive tier (sports[].t)
 const $ = id => document.getElementById(id);
 let sharedVenue = "";   // map id from a #venue= link, opened once the map is ready
@@ -887,7 +887,7 @@ document.addEventListener("visibilitychange", () => {
 function hideResume() { $("resume").hidden = true; }
 function showResume() {
   const n = state.on.size + state.offers.size;
-  const bits = [state.mode === "watch" ? "Events" : state.mode === "trips" ? "Experiences" : "", pickedSports().filter(i => sports[i]).map(i => sports[i].n).join(" + "), state.text ? "“" + state.text + "”" : "", n ? n + (n === 1 ? " filter" : " filters") : ""].filter(Boolean);
+  const bits = [state.mode === "watch" ? "Events" : state.mode === "experiences" ? "Experiences" : "", pickedSports().filter(i => sports[i]).map(i => sports[i].n).join(" + "), state.text ? "“" + state.text + "”" : "", n ? n + (n === 1 ? " filter" : " filters") : ""].filter(Boolean);
   if (!bits.length) return;
   const b = el("button", {class: "link", type: "button", text: "Start over"});
   b.addEventListener("click", () => {
@@ -1071,63 +1071,63 @@ function renderEventList(ul) {                                          // rows 
   return list;
 }
 
-// ---------- Experiences, formerly racket vacations (ADR 0036: camps, academies, resorts and tours; verified rows only, link-out only, nothing is booked here) ----------
-const TRIP_KIND = {resort: "Resort", camp: "Camp", academy: "Academy", tour: "Tour"};
-const TRIP_WHO = {guests: "Hotel guests only", anyone: "Open to non-guests", booking: "Open by booking"};
-const TRIP_COUNTRY = {US: "United States", MX: "Mexico"};
-function tripsFiltered() {
+// ---------- Experiences (ADR 0036, first named racket vacations: camps, academies, resorts and tours; verified rows only, link-out only, nothing is booked here) ----------
+const EXPERIENCE_KIND = {resort: "Resort", camp: "Camp", academy: "Academy", tour: "Tour"};
+const EXPERIENCE_WHO = {guests: "Hotel guests only", anyone: "Open to non-guests", booking: "Open by booking"};
+const EXPERIENCE_COUNTRY = {US: "United States", MX: "Mexico"};
+function experiencesFiltered() {
   const names = pickedNames();
-  return trips.filter(t => (!names || t.sp.some(x => names.has(x))) && textHit(evText(t)) && inRadius(t) && (!dayOn() || tripStatus(t) !== "no")).sort((a, b) => nearCmp(a, b) || a.co.localeCompare(b.co) || a.d.localeCompare(b.d) || a.n.localeCompare(b.n));
+  return experiences.filter(t => (!names || t.sp.some(x => names.has(x))) && textHit(evText(t)) && inRadius(t) && (!dayOn() || experienceStatus(t) !== "no")).sort((a, b) => nearCmp(a, b) || a.co.localeCompare(b.co) || a.d.localeCompare(b.d) || a.n.localeCompare(b.n));
 }
-function tripGeojson(list) {
-  return {type: "FeatureCollection", features: list.map(t => ({type: "Feature", properties: {k: trips.indexOf(t), name: t.n}, geometry: {type: "Point", coordinates: [t.x, t.y]}}))};
+function experienceGeojson(list) {
+  return {type: "FeatureCollection", features: list.map(t => ({type: "Feature", properties: {k: experiences.indexOf(t), name: t.n}, geometry: {type: "Point", coordinates: [t.x, t.y]}}))};
 }
 // Camp sessions (owner 2026-12-10, ADR 0047): `ss` = the camp's own dates; a picked day keeps a camp when a session overlaps it. No dates = stays, labelled.
-const tripStatus = t => DatePick.tripStatus(t, pick, USER_ZONE, new Date());
-const TRIP_NO_DATES = "Dates not listed: contact the organiser";
-function tripDayBadge(t) {
+const experienceStatus = t => DatePick.experienceStatus(t, pick, USER_ZONE, new Date());
+const EXPERIENCE_NO_DATES = "Dates not listed: contact the organiser";
+function experienceDayBadge(t) {
   if (!dayOn()) return null;
-  return tripStatus(t) === "yes" ? el("span", {class: "badge", text: "Session listed for " + (pick.mode === "today" ? "today" : pick.mode === "date" ? "that day" : "those days")}) : el("span", {class: "badge warn", text: TRIP_NO_DATES});
+  return experienceStatus(t) === "yes" ? el("span", {class: "badge", text: "Session listed for " + (pick.mode === "today" ? "today" : pick.mode === "date" ? "that day" : "those days")}) : el("span", {class: "badge warn", text: EXPERIENCE_NO_DATES});
 }
-function tripSessions(t) {   // sessions not yet ended, in the camp's own words of date; the year shown once per session
+function experienceSessions(t) {   // sessions not yet ended, in the camp's own words of date; the year shown once per session
   const today = DatePick.todayIn(USER_ZONE, new Date()).iso, md = {month: "short", day: "numeric"};
   return (t.ss || []).filter(x => (x[1] || x[0]) >= today).map(x => (x[2] ? x[2] + ": " : "") + (x[1] && x[1] !== x[0] ? fmtDate(x[0], md) + " to " + fmtDate(x[1], md) : fmtDate(x[0], md)) + ", " + (x[1] || x[0]).slice(0, 4));
 }
-const tripBadges = t => el("div", {}, el("span", {class: "badge ev", text: TRIP_KIND[t.k] || t.k}), ...t.sp.map(s => el("span", {class: "badge", text: s})), el("span", {class: "badge" + (t.w === "guests" ? " warn" : ""), text: TRIP_WHO[t.w] || t.w}), tripDayBadge(t));
-function tripNode(t) {
+const experienceBadges = t => el("div", {}, el("span", {class: "badge ev", text: EXPERIENCE_KIND[t.k] || t.k}), ...t.sp.map(s => el("span", {class: "badge", text: s})), el("span", {class: "badge" + (t.w === "guests" ? " warn" : ""), text: EXPERIENCE_WHO[t.w] || t.w}), experienceDayBadge(t));
+function experienceNode(t) {
   const box = el("div");
-  box.append(el("h2", {text: t.n, translate: "no"}), tripBadges(t));
-  box.append(el("p", {class: "meta", text: t.d + ", " + (TRIP_COUNTRY[t.co] || t.co)}));
+  box.append(el("h2", {text: t.n, translate: "no"}), experienceBadges(t));
+  box.append(el("p", {class: "meta", text: t.d + ", " + (EXPERIENCE_COUNTRY[t.co] || t.co)}));
   if (t.p) box.append(el("p", {text: t.p}));
-  const sess = tripSessions(t);
-  box.append(el("p", {class: "meta", text: sess.length ? "Session dates from the camp's own page: " + sess.join("; ") + ". Places and availability are not known: check with the organiser." : (t.ss ? "No upcoming session dates are listed. " : "") + "For dates and availability, contact this trip's organiser through its page."}));
+  const sess = experienceSessions(t);
+  box.append(el("p", {class: "meta", text: sess.length ? "Session dates from the camp's own page: " + sess.join("; ") + ". Places and availability are not known: check with the organiser." : (t.ss ? "No upcoming session dates are listed. " : "") + "For dates and availability, contact this experience's organiser through its page."}));
   const row = el("div", {class: "btnrow"}), info = t.u ? safeUrl(t.u) : "";
-  if (info) row.append(el("a", {class: "btn primary", href: info, "data-kind": "trip-page", target: "_blank", rel: "noopener noreferrer", text: "Official page"}));
+  if (info) row.append(el("a", {class: "btn primary", href: info, "data-kind": "experience-page", target: "_blank", rel: "noopener noreferrer", text: "Official page"}));
   box.append(row);
   box.append(el("p", {class: "meta", text: (t.k === "camp" ? "Day camp (no lodging unless the page says so); the pin is approximate. Checked " : "The pin shows the resort, not the courts. Checked ") + fmtDate(t.vo, {month: "short", day: "numeric", year: "numeric"})}));
   return box;
 }
-function showTrip(t, fly) {
+function showExperience(t, fly) {
   if (!t) return;
   if (fly) map.flyTo({center: [t.x, t.y], zoom: Math.max(map.getZoom(), 9), essential: true, offset: popupRoom()});
-  popup.setLngLat([t.x, t.y]).setDOMContent(tripNode(t)).addTo(map);
+  popup.setLngLat([t.x, t.y]).setDOMContent(experienceNode(t)).addTo(map);
 }
-function renderTripList() {
+function renderExperienceList() {
   const ul = $("list"); ul.replaceChildren();
-  viewTrips = tripsFiltered();
-  const shown = viewTrips.filter(inMapView);
+  viewExperiences = experiencesFiltered();
+  const shown = viewExperiences.filter(inMapView);
   if (shown.length) ul.append(el("li", {class: "lh", text: "Experiences: camps, academies, resorts and tours"}));
   for (const t of shown) {
     const btn = el("button", {type: "button"},
       el("div", {class: "nm", text: t.n, translate: "no"}),
-      el("div", {class: "meta", text: [distLabel(t), t.d + ", " + (TRIP_COUNTRY[t.co] || t.co)].filter(Boolean).join(" \u00b7 ")}),
-      tripBadges(t));
-    btn.addEventListener("click", () => showTrip(t, true));
+      el("div", {class: "meta", text: [distLabel(t), t.d + ", " + (EXPERIENCE_COUNTRY[t.co] || t.co)].filter(Boolean).join(" \u00b7 ")}),
+      experienceBadges(t));
+    btn.addEventListener("click", () => showExperience(t, true));
     ul.append(el("li", {}, btn));
   }
-  if (!viewTrips.length) ul.append(emptyItem("No experiences (camps, academies, resorts, tours) match these filters yet. Try all sports.", "Show all sports"));
+  if (!viewExperiences.length) ul.append(emptyItem("No experiences (camps, academies, resorts, tours) match these filters yet. Try all sports.", "Show all sports"));
   else if (!shown.length) ul.append(el("li", {class: "empty"}, el("p", {text: "Nothing in this view. Zoom out or pan the map to see more."})));
-  ul.append(el("li", {class: "meta"}, document.createTextNode("We list a trip only after reading its own page, and take no bookings. Know one we are missing? "),
+  ul.append(el("li", {class: "meta"}, document.createTextNode("We list an experience only after reading its own page, and take no bookings. Know one we are missing? "),
     el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: "Tell us about it"}), document.createTextNode(".")));
   updateCount();
 }
@@ -1310,7 +1310,7 @@ function wallNode(v) {
 }
 
 // ---------- map ----------
-let map, popup, current = [], mapReady = false, viewEv = [], viewSoc = [], viewTrips = [], shownVenue = null;   // shownVenue: the pin whose popup is open (the ask box answers "this place" from it)
+let map, popup, current = [], mapReady = false, viewEv = [], viewSoc = [], viewExperiences = [], shownVenue = null;   // shownVenue: the pin whose popup is open (the ask box answers "this place" from it)
 // One pin rule for the early pins (pins.json, before map.json) and the full ones: up 1 = not open yet, 2 = directory-only; g = sport family; h = hitting wall (2 = restricted access)
 const pinFeature = (k, q, x, y, up, ul, g, wallAc) => ({type: "Feature", id: k, properties: {k, q, up: up ? (ul ? 2 : 1) : 0, g, h: wallAc === undefined ? 0 : wallAccess({ac: wallAc}) === "restricted" ? 2 : 1}, geometry: {type: "Point", coordinates: [x, y]}});
 function geojson(list) {
@@ -1429,19 +1429,19 @@ function initMap() {
     map.on("mouseleave", "soc-pts", () => map.getCanvas().style.cursor = "");
     map.on("mouseenter", "ev-pts", () => map.getCanvas().style.cursor = "pointer");
     map.on("mouseleave", "ev-pts", () => map.getCanvas().style.cursor = "");
-    map.addSource("t", {type: "geojson", data: tripGeojson([])});
-    map.addLayer({id: "trip-pts", type: "circle", source: "t", layout: {visibility: "none"},
+    map.addSource("experiences", {type: "geojson", data: experienceGeojson([])});
+    map.addLayer({id: "experience-pts", type: "circle", source: "experiences", layout: {visibility: "none"},
       paint: {"circle-radius": 10, "circle-color": "#c2255c", "circle-stroke-color": "#fff", "circle-stroke-width": 2}});
-    map.addLayer({id: "trip-label", type: "symbol", source: "t", layout: {visibility: "none", "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"],
+    map.addLayer({id: "experience-label", type: "symbol", source: "experiences", layout: {visibility: "none", "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"],
       "text-size": 12, "text-offset": [0, 1.3], "text-anchor": "top", "text-max-width": 9},
       paint: {"text-color": "#6b1236", "text-halo-color": "#fff", "text-halo-width": 1.5}});
-    map.on("click", "trip-pts", e => showTrip(trips[e.features[0].properties.k], false));
-    map.on("mouseenter", "trip-pts", () => map.getCanvas().style.cursor = "pointer");
-    map.on("mouseleave", "trip-pts", () => map.getCanvas().style.cursor = "");
+    map.on("click", "experience-pts", e => showExperience(experiences[e.features[0].properties.k], false));
+    map.on("mouseenter", "experience-pts", () => map.getCanvas().style.cursor = "pointer");
+    map.on("mouseleave", "experience-pts", () => map.getCanvas().style.cursor = "");
     map.on("moveend", debounce(() => { greySportsOutOfView(); showPeople(); if ($("players").open) renderPlayers(); }, 150));   // the sport list, the "find people" callout and an open players box follow the zoomed view (a city, ZIP or Near me from the start page lands after the box opened)
-    map.on("moveend", debounce(() => state.mode === "play" ? renderList() : state.mode === "trips" ? renderTripList() : renderWatchList(), 150));   // Watch: the lists, the count and "Coming up next" all follow the view
+    map.on("moveend", debounce(() => state.mode === "play" ? renderList() : state.mode === "experiences" ? renderExperienceList() : renderWatchList(), 150));   // Watch: the lists, the count and "Coming up next" all follow the view
     mapReady = true;
-    applyMode(state.mode === "trips");   // a shared #mode=trips link frames its pins; the other modes open on the home view
+    applyMode(state.mode === "experiences");   // a shared #mode=experiences link frames its pins; the other modes open on the home view
     if (state.text) runSearch(true);   // a shared #q= link zooms to its result
     applyArea();
     const id = state.mode === "play" ? sharedVenue : "";
@@ -1762,7 +1762,7 @@ function setLayersFor(mode) {
   const show = (ids, on) => ids.forEach(id => map.setLayoutProperty(id, "visibility", on ? "visible" : "none"));
   show(["clusters", "cluster-count", "pts", "pts-glyph", "pts-status"], mode === "play");
   show(["ev-pts", "ev-label", "soc-pts", "soc-label"], mode === "watch");
-  show(["trip-pts", "trip-label"], mode === "trips");
+  show(["experience-pts", "experience-label"], mode === "experiences");
   $("wallLegend").hidden = !(mode === "play" && current.some(isWall));   // the wall pins' colours, listed in the map key only while some are on the map
 }
 function setKey(open) { $("mapkey").hidden = !open; $("keytoggle").setAttribute("aria-expanded", String(open)); }
@@ -1871,15 +1871,15 @@ async function placePoint(q) {
 }
 function noVenueNote(q, pl, pool, c, play) {
   const near = pool.length ? Math.round(Math.min(...pool.map(p => distKm(p, c)))) : null;
-  return (pl.typo ? "No match for “" + q + "”. Showing " : "") + pl.p[0] + ", " + pl.p[1] + (play ? ": no venues are mapped there yet." : state.mode === "trips" ? ": no camps, academies, resorts or tours are listed there yet." : ": no tournaments are listed there yet.") + (near !== null ? " The nearest one is about " + near + " km away." : "");
+  return (pl.typo ? "No match for “" + q + "”. Showing " : "") + pl.p[0] + ", " + pl.p[1] + (play ? ": no venues are mapped there yet." : state.mode === "experiences" ? ": no camps, academies, resorts or tours are listed there yet." : ": no tournaments are listed there yet.") + (near !== null ? " The nearest one is about " + near + " km away." : "");
 }
 let searchRun = 0;
 async function runSearch(zoom, open) {
   const my = ++searchRun, q = state.text, play = state.mode === "play";
   textOff = false; searchCentre = null; setSearchNote("");
-  const tr = state.mode === "trips";
-  const pins = () => play ? filtered() : tr ? tripsFiltered() : eventsFiltered();
-  const all = play ? venues : tr ? trips : upcomingEvents(), textOf = play ? (v => v.t) : evText;
+  const tr = state.mode === "experiences";
+  const pins = () => play ? filtered() : tr ? experiencesFiltered() : eventsFiltered();
+  const all = play ? venues : tr ? experiences : upcomingEvents(), textOf = play ? (v => v.t) : evText;
   let pts = null, maxZoom = 15, note = "";
   const zq = isZip(q) ? q : zipToken(q), rest = zq ? q.replace(zq, "").replace(/\s+/g, " ").trim() : "";   // "94105 padel": the ZIP sets the centre, "padel" still filters
   if (zq) {
@@ -1928,7 +1928,7 @@ async function runSearch(zoom, open) {
       else if (pl && !pl.typo || pl && !city) {
         const c = {lat: pl.p[2], lng: pl.p[3]}; searchCentre = c; maxZoom = play ? 11 : 8; pts = [{x: c.lng, y: c.lat}];
         note = noVenueNote(q, pl, pins(), c, play);
-        trackD("search-miss", "place-no-" + (play ? "venues" : tr ? "trips" : "events"));   // a real place with nothing listed: the coverage gap
+        trackD("search-miss", "place-no-" + (play ? "venues" : tr ? "experiences" : "events"));   // a real place with nothing listed: the coverage gap
       }
       else if (city) { pts = all.filter(x => x.c === city); note = "No match for “" + q + "”. Showing " + city + ", the closest name."; }
       else { note = "No match for “" + q + "”. Try a city, a venue name or a ZIP code."; trackD("search-miss", "no-match"); }
@@ -1999,8 +1999,8 @@ function applyMode(fit) {
   if (state.mode === "watch" && fit) {
     const list = eventsFiltered();
     if (list.length) { const b = new maplibregl.LngLatBounds(); list.forEach(ev => b.extend([ev.x, ev.y])); map.fitBounds(b, {padding: 90, maxZoom: 8, duration: 600}); }
-  } else if (state.mode === "trips" && fit) {
-    const list = tripsFiltered();
+  } else if (state.mode === "experiences" && fit) {
+    const list = experiencesFiltered();
     if (list.length) { const b = new maplibregl.LngLatBounds(); list.forEach(x => b.extend([x.x, x.y])); map.fitBounds(b, {padding: 90, maxZoom: 8, duration: 600}); }
   } else if (state.mode === "play" && fit) {
     const list = state.solo || wallSportNow() ? filtered() : [];   // hitting alone and the wall sports are sparse: fit the map to their pins
@@ -2096,20 +2096,20 @@ function updateCount() {
     return;
   }
   box.title = "";
-  if (state.mode === "trips") {
-    const nt = viewTrips.filter(pin).length;
-    const part = nt !== viewTrips.length;
-    box.replaceChildren(el("b", {text: fmt(nt)}), document.createTextNode((part ? " of " + fmt(viewTrips.length) : "") + noun(part ? viewTrips.length : nt, " experience", " experiences")));
+  if (state.mode === "experiences") {
+    const nt = viewExperiences.filter(pin).length;
+    const part = nt !== viewExperiences.length;
+    box.replaceChildren(el("b", {text: fmt(nt)}), document.createTextNode((part ? " of " + fmt(viewExperiences.length) : "") + noun(part ? viewExperiences.length : nt, " experience", " experiences")));
     return;
   }
-  const ne = viewEv.filter(pin).length, pe = ne !== viewEv.length;   // "N of M" like Play and Trips when some matches are outside the view
+  const ne = viewEv.filter(pin).length, pe = ne !== viewEv.length;   // "N of M" like Play and Experiences when some matches are outside the view
   box.replaceChildren(el("b", {text: fmt(ne)}), document.createTextNode((pe ? " of " + fmt(viewEv.length) : "") + noun(pe ? viewEv.length : ne, " tournament", " tournaments")));
 }
 function refresh() {
   renderActive();
-  if (state.mode === "trips") {
-    renderTripList();
-    if (map.getSource("t")) map.getSource("t").setData(tripGeojson(viewTrips));
+  if (state.mode === "experiences") {
+    renderExperienceList();
+    if (map.getSource("experiences")) map.getSource("experiences").setData(experienceGeojson(viewExperiences));
     renderWiz(); writeHash(); return;
   }
   if (state.mode === "watch") {
@@ -2134,7 +2134,7 @@ let wiz = null;   // {simple: controls folded, all: "Show everything" on, saved:
 const titleCase = t => t.replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 function wizPicks() {
   const out = [];
-  if (state.mode === "watch") out.push("Events"); else if (state.mode === "trips") out.push("Experiences");
+  if (state.mode === "watch") out.push("Events"); else if (state.mode === "experiences") out.push("Experiences");
   for (const i of pickedSports()) if (sports[i]) out.push(sports[i].n);
   if (state.solo) out.push("Hitting alone");
   if (!pickedSports().length && tierOn()) out.push([...state.tier].sort().map(t => ["", "Established", "Organized", "Casual"][t]).join(" + ") + " sports");
@@ -2157,8 +2157,8 @@ function renderWiz() {
   $("wizChips").hidden = !picks.length;
   $("wizNote").hidden = !thin;
   $("wizNote").textContent = "Hours, lights, cost and what places offer: only what is listed. Most places don't say, so some that fit are not shown.";
-  const n = state.mode === "trips" ? viewTrips.length : state.mode === "watch" ? viewEv.length : current.length;
-  const noun = state.mode === "trips" ? (n === 1 ? " experience" : " experiences") : state.mode === "watch" ? (n === 1 ? " tournament" : " tournaments") : (n === 1 ? " place" : " places");
+  const n = state.mode === "experiences" ? viewExperiences.length : state.mode === "watch" ? viewEv.length : current.length;
+  const noun = state.mode === "experiences" ? (n === 1 ? " experience" : " experiences") : state.mode === "watch" ? (n === 1 ? " tournament" : " tournaments") : (n === 1 ? " place" : " places");
   const only = picks.length > (state.mode === "play" ? 0 : 1);   // Events/Experiences alone is a tab, not a filter
   $("wizCount").replaceChildren(...(only ? [el("b", {text: fmt(n) + noun}), document.createTextNode(n === 1 ? " matches your picks" : " match your picks")]
     : [document.createTextNode("Showing everything: "), el("b", {text: fmt(n) + noun})]));
@@ -2199,7 +2199,7 @@ function writeHash() {
 }
 function readHash() {
   const p = Scope.expand(new URLSearchParams(location.hash.slice(1)));   // #scope=practice.wall fills the keys that pick stands for (ADR 0051); keys in the link win
-  if (p.get("mode") === "trips" && trips.length) state.mode = "trips";
+  if (["experiences", "trips"].includes(p.get("mode")) && experiences.length) state.mode = "experiences";   // #mode=trips links from before 2026-12-18 still open Experiences
   if (["watch", "social"].includes(p.get("mode"))) state.mode = "watch";   // #mode=social links (before the two views were merged) land on Watch & Social
   // old #mode=walls links land on the wall sport
   const s = p.get("sport") || (p.get("mode") === "walls" ? "1-wall Paddleball" : ""); if (s) setPicked(s.split("|").map(n => sports.findIndex(x => x.n === n)));   // "Tennis|Padel" = several sports
@@ -2270,8 +2270,8 @@ function syncPicker() {   // one day picker on the day row, for every tab
   $("dayKnownBox").hidden = !dayOn(); $("dayKnown").checked = state.dayKnown;
   const dn = $("dayNote"), what = DatePick.label(pick);
   dn.hidden = !dayOn();
-  dn.textContent = !dayOn() ? "" : state.mode === "trips"
-    ? "Showing camps with a session listed for " + what + ", by the dates on the camp's own page. Trips with no dates listed (resorts and most camps) stay, marked \"" + TRIP_NO_DATES + "\". Availability is not known: check with the organiser."
+  dn.textContent = !dayOn() ? "" : state.mode === "experiences"
+    ? "Showing camps with a session listed for " + what + ", by the dates on the camp's own page. Experiences with no dates listed (resorts and most camps) stay, marked \"" + EXPERIENCE_NO_DATES + "\". Availability is not known: check with the organiser."
     : state.mode === "watch"
     ? "Showing what is listed for " + what + ": tournaments by the dates the organiser lists. Listings with no readable day stay, marked \"Day not listed\". Unchecked; changes and holidays are not known."
     : "Showing places that list " + what + " among their open days (posted hours, listed days or an official open-play schedule, unchecked), whether public, members or private." + (state.dayKnown ? " Places with no days listed are hidden." : " Places with no days listed (most courts) stay, marked \"Days not listed\".") + " Open is not bookable: check the place's page.";
@@ -2281,7 +2281,7 @@ let dayVenuesKey = "", dayVenues = [];
 function listedCount(p) {   // how many listings (this tab, this sport) state the single-day pick `p`; places with no days listed never count (ruling 1)
   const keep = pick, kept = new Map(whenDays); pick = p; let n = 0;
   try {
-    if (state.mode === "trips") n = trips.filter(t => tripStatus(t) === "yes").length;
+    if (state.mode === "experiences") n = experiences.filter(t => experienceStatus(t) === "yes").length;
     else if (state.mode === "watch") n = upcomingEvents().filter(ev => eventAt(ev) === "yes").length;
     else {
       const key = state.sport + "|" + venues.length;
@@ -2296,7 +2296,7 @@ function syncDayNone() {
   if (!dayOn() || !DATA || listedCount(pick) > 0) return;
   box.hidden = false;
   box.append(el("p", {text: "Nothing listed for " + DatePick.label(pick) + (state.mode === "play" ? " (places with no days listed are not counted)" : "") + ". Other dates are not shown here as results."}));
-  const near = DatePick.nearestListed(listedCount, pick, USER_ZONE, new Date(), 60), unit = state.mode === "trips" ? "trips" : state.mode === "watch" ? "listings" : "places";
+  const near = DatePick.nearestListed(listedCount, pick, USER_ZONE, new Date(), 60), unit = state.mode === "experiences" ? "experiences" : state.mode === "watch" ? "listings" : "places";
   for (const [lead, x] of [["Previous listed", near.prev], ["Next listed", near.next]]) {
     if (!x) continue;
     const b = el("button", {type: "button", text: lead + ": " + DatePick.fmt(x.iso) + ", " + x.n + " " + unit});
@@ -2309,10 +2309,10 @@ function syncControls() {
   $("sport").value = String(state.sport); $("q").value = state.text;
   if (!state.text) { textOff = false; searchCentre = null; setSearchNote(""); }
   document.body.classList.toggle("watch", state.mode === "watch"); document.body.classList.toggle("social", state.mode === "watch");   // Watch & Social is one combined view
-  document.body.classList.toggle("trips", state.mode === "trips");
+  document.body.classList.toggle("experiences", state.mode === "experiences");
   const play = state.mode === "play";   // Filters belong to Play; the box stays as it was left while another tab is open
   $("filtersBtn").hidden = !play; $("filtersBox").hidden = !play || $("filtersBtn").getAttribute("aria-expanded") !== "true";
-  $("modePlay").setAttribute("aria-pressed", state.mode === "play"); $("modeWatch").setAttribute("aria-pressed", state.mode === "watch"); $("modeTrips").setAttribute("aria-pressed", state.mode === "trips");
+  $("modePlay").setAttribute("aria-pressed", state.mode === "play"); $("modeWatch").setAttribute("aria-pressed", state.mode === "watch"); $("modeExperiences").setAttribute("aria-pressed", state.mode === "experiences");
   if (HAS_PAID !== null) { $("chipPaid").hidden = !HAS_PAID; if (!HAS_PAID) state.on.delete("paid"); }
   if (HAS_UNLIT !== null) { $("chipUnlit").hidden = !HAS_UNLIT; if (!HAS_UNLIT) state.on.delete("unlit"); }
   for (const b of document.querySelectorAll("[data-k]")) b.setAttribute("aria-pressed", state.on.has(b.dataset.k));
@@ -2331,9 +2331,9 @@ function syncControls() {
 }
 function populateSports() {
   const sel = $("sport"); sel.replaceChildren();
-  if (state.mode === "trips") {
+  if (state.mode === "experiences") {
     const counts = {};
-    trips.forEach(t => t.sp.forEach(s => counts[s] = (counts[s] || 0) + 1));
+    experiences.forEach(t => t.sp.forEach(s => counts[s] = (counts[s] || 0) + 1));
     sel.append(el("option", {value: "-1", text: "All sports"}));
     sports.map((s, i) => [s, i]).sort((x, y) => x[0].n.localeCompare(y[0].n, undefined, {sensitivity: "base"})).forEach(([s, i]) => { if (counts[s.n] && tierOk(s)) sel.append(el("option", {value: String(i), text: s.n})); });
     if (state.sport >= 0 && !(counts[sports[state.sport].n] && tierOk(sports[state.sport]))) state.sport = -1;
@@ -2816,7 +2816,7 @@ function initControls() {
     if (state.sport !== before) sel.dispatchEvent(new Event("change")); else { renderActive(); refresh(); if (state.mode !== "play") applyMode(true); }
   });
   $("modePlay").addEventListener("click", () => setMode("play"));
-  $("modeTrips").addEventListener("click", () => setMode("trips"));   // stay-and-play trips (ADR 0036)
+  $("modeExperiences").addEventListener("click", () => setMode("experiences"));   // camps, academies, resorts and tours (ADR 0036)
   $("modeWatch").addEventListener("click", () => setMode("watch"));   // Watch: dated tournaments (pro or amateur) to watch; recurring series live in Play
   $("modeCourt").addEventListener("click", () => { closeFilters(false); openCourt("sport"); });
   // The sport list drops over the panel: a click or tab elsewhere, or Escape, closes it.
@@ -3071,8 +3071,8 @@ try { createMap(); } catch (e) { /* the map library did not load; initMap() trie
 loadVenueData().then(async d => {
   DATA = d; sports = d.sports; venues = d.venues; HAS_UNLIT = venues.some(v => v.f & 16); HAS_PAID = venues.some(v => v.f & 32); events = d.events || []; socials = d.social || []; platforms = d.platforms || []; gear = d.gear || []; /* d.hours stays in DATA */
   linkLeagueSeries();
-  trips = (d.vacations || []).map(x => Object.assign(x, {c: x.d}));   // c = destination, so search and "closest name" treat a trip like any pinned place
-  $("modeTrips").hidden = !trips.length;
+  experiences = (d.experiences || []).map(x => Object.assign(x, {c: x.d}));   // c = destination, so search and "closest name" treat an experience like any pinned place
+  $("modeExperiences").hidden = !experiences.length;
   venues.forEach((v, i) => {
     v.k = i; byKey[i] = v;
     v.m = v.p.reduce((a, p) => a | p[2], 0);

@@ -106,16 +106,16 @@ assert.deepStrictEqual(D.openDays(ven, D.dayOnly({mode: "range", from: "2026-12-
 assert.strictEqual(D.socialStatus(noTime, null, D.dayOnly({mode: "date", from: "2026-12-12", time: "10:00"}, wed, LA), LA, wed), "yes");   // day listed: a match, no time asked
 // camps (owner 2026-12-10): any session overlapping the picked days is a match; no stated dates = unk, never a guess
 const camp = {ss: [["2026-12-19", "2026-12-20"], ["2027-01-23", "2027-01-25", "Half-day camp"]]};
-assert.strictEqual(D.tripStatus(camp, D.dayOnly({mode: "date", from: "2026-12-19"}, wed, LA), LA, wed), "yes");
-assert.strictEqual(D.tripStatus(camp, D.dayOnly({mode: "date", from: "2026-12-21"}, wed, LA), LA, wed), "no");
-assert.strictEqual(D.tripStatus(camp, D.dayOnly({mode: "range", from: "2026-12-15", to: "2026-12-19"}, wed, LA), LA, wed), "yes");   // overlaps the first day
-assert.strictEqual(D.tripStatus(camp, D.dayOnly({mode: "range", from: "2027-01-25", to: "2027-01-30"}, wed, LA), LA, wed), "yes");   // overlaps the last day
-assert.strictEqual(D.tripStatus(camp, D.dayOnly({mode: "range", from: "2026-12-21", to: "2027-01-22"}, wed, LA), LA, wed), "no");    // between sessions
-assert.strictEqual(D.tripStatus(camp, D.dayOnly({mode: "weekend"}, wed, LA), LA, wed), "no");   // Sat 12 - Sun 13 Dec
-assert.strictEqual(D.tripStatus(camp, D.dayOnly({mode: "weekend"}, wed, LA), LA, d("2026-12-19T20:00:00Z")), "yes");
-assert.strictEqual(D.tripStatus({}, D.dayOnly({mode: "today"}, wed, LA), LA, wed), "unk");
-assert.strictEqual(D.tripStatus({ss: []}, D.dayOnly({mode: "today"}, wed, LA), LA, wed), "unk");
-assert.strictEqual(D.tripStatus(camp, D.dayOnly({mode: "any"}, wed, LA), LA, wed), "unk");
+assert.strictEqual(D.experienceStatus(camp, D.dayOnly({mode: "date", from: "2026-12-19"}, wed, LA), LA, wed), "yes");
+assert.strictEqual(D.experienceStatus(camp, D.dayOnly({mode: "date", from: "2026-12-21"}, wed, LA), LA, wed), "no");
+assert.strictEqual(D.experienceStatus(camp, D.dayOnly({mode: "range", from: "2026-12-15", to: "2026-12-19"}, wed, LA), LA, wed), "yes");   // overlaps the first day
+assert.strictEqual(D.experienceStatus(camp, D.dayOnly({mode: "range", from: "2027-01-25", to: "2027-01-30"}, wed, LA), LA, wed), "yes");   // overlaps the last day
+assert.strictEqual(D.experienceStatus(camp, D.dayOnly({mode: "range", from: "2026-12-21", to: "2027-01-22"}, wed, LA), LA, wed), "no");    // between sessions
+assert.strictEqual(D.experienceStatus(camp, D.dayOnly({mode: "weekend"}, wed, LA), LA, wed), "no");   // Sat 12 - Sun 13 Dec
+assert.strictEqual(D.experienceStatus(camp, D.dayOnly({mode: "weekend"}, wed, LA), LA, d("2026-12-19T20:00:00Z")), "yes");
+assert.strictEqual(D.experienceStatus({}, D.dayOnly({mode: "today"}, wed, LA), LA, wed), "unk");
+assert.strictEqual(D.experienceStatus({ss: []}, D.dayOnly({mode: "today"}, wed, LA), LA, wed), "unk");
+assert.strictEqual(D.experienceStatus(camp, D.dayOnly({mode: "any"}, wed, LA), LA, wed), "unk");
 const cnt = p1 => ({"2026-12-13": 3, "2026-12-20": 1}[p1.from] || 0), nl = D.nearestListed(cnt, D.dayOnly({mode: "date", from: "2026-12-16"}, wed, LA), LA, wed, 60);
 assert.deepStrictEqual(nl, {prev: {iso: "2026-12-13", n: 3}, next: {iso: "2026-12-20", n: 1}});
 assert.strictEqual(D.nearestListed(() => 0, D.dayOnly({mode: "today"}, wed, LA), LA, wed, 5).next, null);   // nothing near: no button

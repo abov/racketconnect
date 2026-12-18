@@ -222,7 +222,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
           <button type="button" class="chip" data-sc="practice.wall">Hitting walls</button>
           <button type="button" class="chip" data-sc="practice">Lessons</button>
           <button type="button" class="chip" data-sc="set.size">Court sizes</button>
-          <button type="button" class="chip" data-sc="trips" title="Camps, academies, resorts and tours">Experiences</button>
+          <button type="button" class="chip" data-sc="experiences" title="Camps, academies, resorts and tours">Experiences</button>
           <button type="button" class="chip" id="allSports">All sports</button>
         </div>
       </details>
@@ -342,8 +342,8 @@ function savedDay(d) {
   const c = DatePick.dayOnly(d); return {mode: c.mode, from: c.from, to: c.to};
 }
 // Older saved answers still open on their pick: the five/six cards of ADR 0046 (`a`), then Play / Spectate with a card and a dropdown (ADR 0051: `top`, `sub`, `opt`); since ADR 0058 the scope id itself (`sc`).
-const OLD_CARD = {join: "join", players: "set.players", practice: saved.pr === "wall" ? "practice.wall" : "practice.group", watch: "spectate", group: "set.book", trips: "trips"};
-const oldScope = typeof saved.sc === "string" ? saved.sc : saved.top !== undefined ? (saved.top === "play" ? (saved.sub ? saved.sub + (saved.opt ? "." + saved.opt : "") : "play") : saved.top) : OLD_CARD[saved.a] || "";
+const OLD_CARD = {join: "join", players: "set.players", practice: saved.pr === "wall" ? "practice.wall" : "practice.group", watch: "spectate", group: "set.book", trips: "experiences"};
+const oldScope = typeof saved.sc === "string" ? (saved.sc === "trips" ? "experiences" : saved.sc) : saved.top !== undefined ? (saved.top === "play" ? (saved.sub ? saved.sub + (saved.opt ? "." + saved.opt : "") : "play") : saved.top) : OLD_CARD[saved.a] || "";
 const FROM = location.hash === "#first" ? "first-visit" : location.hash === "#change" ? "change" : "link";   // index.html: #first on a first visit, #change from "Change my answers"
 const KINDS = Scope.JOIN_KINDS;
 const oldKinds = (Array.isArray(saved.kd) ? saved.kd : []).map(k => k in KINDS ? k : Object.keys(KINDS).find(g => typeof k === "string" && k.length === 1 && KINDS[g].offer.includes(k))).filter(Boolean);   // ADR 0051 saved offer letters
@@ -462,7 +462,7 @@ function matcher(mi = miNow()) {   // the filters the count applies, within `mi`
 function count(mi = miNow()) {
   if (!D) return null;
   const {names, sOk, near, of, prm, vOk} = matcher(mi), m = mode();
-  if (m === "trips") { const n = (D.vacations || []).filter(t => (!names || t.sp.some(x => names.has(x))) && near(t)).length; return {n, any: n}; }
+  if (m === "experiences") { const n = (D.experiences || []).filter(t => (!names || t.sp.some(x => names.has(x))) && near(t)).length; return {n, any: n}; }
   if (m === "watch") {   // as eventsFiltered on the map: upcoming, the sport, the picked day on the event's own calendar (no dates listed = stays), the distance
     const t = today(), now = new Date(), pick = dayOn() ? DatePick.dayOnly(DatePick.parse(DatePick.serialize(DatePick.dayOnly(A.d)), now, ZONE), now, ZONE) : null;
     const n = (D.events || []).filter(e => (!e.e || e.e >= t) && sOk(e.sp) && (!pick || DatePick.eventStatus(e, pick, ZONE, now) !== "no") && near(e)).length;
@@ -515,7 +515,7 @@ function zeroLink(z) {
   if (z.k === "venue") return z.v.i ? href(Scope.zeroParams(linkParams(), {venue: z.v.i})) : link();   // no id yet (map.json core): the click loads details.json first
   if (z.k === "wide") return href(Scope.zeroParams(linkParams(), {mi: z.mi}));
   if (z.k === "all") return href(Scope.zeroParams(linkParams(), {}));   // the place stays, so the map still centres there
-  const p = new URLSearchParams(["watch", "trips"].includes(mode()) ? {mode: mode()} : {});   // nothing matches: the map without the dead filters
+  const p = new URLSearchParams(["watch", "experiences"].includes(mode()) ? {mode: mode()} : {});   // nothing matches: the map without the dead filters
   if (has("where")) { if (A.loc) p.set("near", "1"); else if (arNow()) p.set("area", A.ar); else if (A.q) p.set("q", A.q); }
   return href(p);
 }
@@ -531,7 +531,7 @@ function soloWallCount(v) {
 function zeroLines(z, sp) {
   const m = mode(), sc = scopeNow(), ppl = sc === "set.players", s = sp.trim(), gap = s ? " " : "", num = x => x.toLocaleString("en-US");
   const within = ppl ? ["No ", s, gap + "groups within " + miNow() + " miles"] : ["None within " + miNow() + " miles", "", ""], A1 = !exact() ? "" : z.n === 1 ? "the 1 " : "all " + num(z.n || 0) + " ";
-  const noun = m === "watch" ? ["tournament", "tournaments"] : m === "trips" ? ["experience", "experiences"] : sc === "join" ? ["place to join in", "places to join in"] : ["place", "places"];
+  const noun = m === "watch" ? ["tournament", "tournaments"] : m === "experiences" ? ["experience", "experiences"] : sc === "join" ? ["place to join in", "places to join in"] : ["place", "places"];
   if (z.k === "venue") return [within, ["Closest: ", z.v.n, ", about " + num(z.mi) + " mi"]];
   if (z.k === "wide") {   // wider, said plainly: the distance now used, or that it is everything further away
     if (ppl) return [within, [z.mi ? "Show groups within " + z.mi + " mi" : "Show the nearest groups", "", ""]];   // only reached when no app lists the sport
@@ -557,7 +557,7 @@ function showText(c, z) {
     return pc.apps ? "Show " + pc.apps + (pc.apps === 1 ? " app that matches " : " apps that match ") + who : "Show " + sp + "groups and open play";
   }
   if (mode() === "watch") return "Show " + N + sp + (one ? "tournament" : "tournaments");
-  if (mode() === "trips") return "Show " + N + sp + (one ? "experience" : "experiences");
+  if (mode() === "experiences") return "Show " + N + sp + (one ? "experience" : "experiences");
   if (sc === "join") return N ? "Show " + N + sp + (one ? "place" : "places") + " to join in" : "Show " + sp + "things to join";
   return "Show " + (node.short || node.label.toLowerCase()) + (N ? " (" + N + (one ? "place" : "places") + ")" : "");
 }
@@ -750,7 +750,7 @@ const ROUTES = [   // first match wins: [scope id, pattern]
   ["set.players", /\b(partners?|opponents?|my level|same level|someone to (play|hit)|people to (play|hit)|play(ing)? with (someone|somebody|people|others)|players? (wanted|needed))\b|\b(need|find|finding|looking for|short|short of|missing)\b.*\b(players?|fourth|4th|subs?|people)\b/],
   ["practice.wall", /\b(wall|walls|backboard|rebound\w*|hit(ting)? alone|by myself|on my own|solo)\b/],
   ["practice", /\b(practi[cs]e|drills?|lessons?|coach\w*|learn\w*|teach\w*|instruct\w*)\b/],
-  ["trips", /\b(vacation\w*|experiences?|academ\w*|resorts?|holiday\w*|getaway|retreat|camps?)\b/],
+  ["experiences", /\b(vacation\w*|experiences?|academ\w*|resorts?|holiday\w*|getaway|retreat|camps?)\b/],
   ["spectate", /\b(watch\w*|spectat\w*|tickets?|pros?|professional|see a (match|game|tournament)|family|families|kids?|children|day out)\b/],   // a family day out is watching, never court booking
   ["join", /\b(join\w*|open play|drop.?ins?|pick.?up|leagues?|ladders?|tournaments?|meetups?|socials?|clinics?|find a game|get a game|something to do|things? to do|what'?s on|this weekend|weekend|tonight|today)\b/],
   ["set.book", /\b(friends|my group|our group|team|book\w*|reserv\w*|rent\w*|private court|find a court|courts?)\b/],
@@ -859,7 +859,7 @@ function update() {
   for (const b of document.querySelectorAll("[data-sf]")) b.setAttribute("aria-pressed", b.dataset.sf === A.sf);
   for (const b of document.querySelectorAll("[data-tog]")) b.setAttribute("aria-checked", !!A[b.dataset.tog]);
   $("useLoc").setAttribute("aria-pressed", A.loc); $("locTxt").textContent = A.loc ? "Using your location" : "Use my location";
-  $("whereQ").textContent = mode() === "trips" ? "Where from, or where to?" : "Where?";
+  $("whereQ").textContent = mode() === "experiences" ? "Where from, or where to?" : "Where?";
   $("area").hidden = ppl();
   $("distNote").hidden = !(A.mi && !radius());
   { const on = two && !view && f.includes("where") && !!radius();   // the distance in force, next to the place it is measured from (the chips are under "More options")
