@@ -94,6 +94,9 @@ seeds:
   - name: manual_venues_tx
     description: *manual_venues_region_doc
 
+  - name: manual_venues_nc
+    description: *manual_venues_region_doc
+
   - name: manual_venues_ut
     description: *manual_venues_region_doc
 
