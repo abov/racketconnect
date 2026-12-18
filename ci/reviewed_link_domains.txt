@@ -1164,3 +1164,165 @@ xcelpadel.com  # Xcel Padel - America’s largest indoor padel & wellness social
 yarcobr.com  # Yacht & Racquet Club Of Boca Raton, Inc., Boca Raton
 ymcacentralflorida.com  # YMCA tennis & racquet club/Titusville,Fl, Titusville
 ymcasuncoast.org  # John Geigle YMCA Tennis Courts, Palm Harbor
+# Export batch review, Canada (2026-12-18): homepage fetched with the project user agent (HTTP 200), title read; venue, club, association or municipal page. Not added: unreachable or bot-challenged (see the PR), parked, retail, bank, Google or Facebook login pages.
+albertatenniscentre.ca  # Canada, checked 2026-12-18 (homepage read)
+acetennisacademy.ca  # Canada, checked 2026-12-18 (homepage read)
+badmintonhouse.ca  # Canada, checked 2026-12-18 (homepage read)
+albertaracquetball.ca  # Canada, checked 2026-12-18 (homepage read)
+bobbytabletennis.weebly.com  # Canada, checked 2026-12-18 (homepage read)
+bactivebadminton.com  # Canada, checked 2026-12-18 (homepage read)
+atlanticpickleballclub.com  # Canada, checked 2026-12-18 (homepage read)
+brinery.ca  # Canada, checked 2026-12-18 (homepage read)
+brandon.ca  # Canada, checked 2026-12-18 (homepage read)
+c-ave.ca  # Canada, checked 2026-12-18 (homepage read)
+calgarypadel.ca  # Canada, checked 2026-12-18 (homepage read)
+c1dkbadminton.com  # Canada, checked 2026-12-18 (homepage read)
+calgarytennisclub.com  # Canada, checked 2026-12-18 (homepage read)
+calgary.ca  # Canada, checked 2026-12-18 (homepage read)
+canmoretennis.ca  # Canada, checked 2026-12-18 (homepage read)
+calgarypickleballclub.com  # Canada, checked 2026-12-18 (homepage read)
+aforza.ca  # Canada, checked 2026-12-18 (homepage read)
+coldlake.com  # Canada, checked 2026-12-18 (homepage read)
+crosscourtbadminton.com  # Canada, checked 2026-12-18 (homepage read)
+crosscourtpickleball.ca  # Canada, checked 2026-12-18 (homepage read)
+broadmoortennis.com  # Canada, checked 2026-12-18 (homepage read)
+cougardome.ca  # Canada, checked 2026-12-18 (homepage read)
+edmontonsquashclub.ca  # Canada, checked 2026-12-18 (homepage read)
+dsu.ca  # Canada, checked 2026-12-18 (homepage read)
+edmontonpickleballcenter.com  # Canada, checked 2026-12-18 (homepage read)
+edmontonpickleballclub.org  # Canada, checked 2026-12-18 (homepage read)
+garneau-tennis.com  # Canada, checked 2026-12-18 (homepage read)
+gptennisclub.com  # Canada, checked 2026-12-18 (homepage read)
+evolutionbadminton.ca  # Canada, checked 2026-12-18 (homepage read)
+greenfieldtennisclub.ca  # Canada, checked 2026-12-18 (homepage read)
+headstarttennis.com  # Canada, checked 2026-12-18 (homepage read)
+highriver.ca  # Canada, checked 2026-12-18 (homepage read)
+highrivertennis.com  # Canada, checked 2026-12-18 (homepage read)
+iconbadminton.ca  # Canada, checked 2026-12-18 (homepage read)
+grindtennis.com  # Canada, checked 2026-12-18 (homepage read)
+iqtpc.ca  # Canada, checked 2026-12-18 (homepage read)
+kildonantennisclub.ca  # Canada, checked 2026-12-18 (homepage read)
+lakeshoretennisclub.ca  # Canada, checked 2026-12-18 (homepage read)
+inspiretaekwondo.com  # Canada, checked 2026-12-18 (homepage read)
+mobileapp.courtreserve.com  # Canada, checked 2026-12-18 (homepage read)
+medicinehattennisclub.com  # Canada, checked 2026-12-18 (homepage read)
+megacourts.ca  # Canada, checked 2026-12-18 (homepage read)
+lakewoodtennis.com  # Canada, checked 2026-12-18 (homepage read)
+lunenburgtennis.ca  # Canada, checked 2026-12-18 (homepage read)
+mountpleasanttennis.ca  # Canada, checked 2026-12-18 (homepage read)
+ndtenniscanada.com  # Canada, checked 2026-12-18 (homepage read)
+nsfitness.ca  # Canada, checked 2026-12-18 (homepage read)
+okptc.ca  # Canada, checked 2026-12-18 (homepage read)
+padelalberta.org  # Canada, checked 2026-12-18 (homepage read)
+pickleballshippagan.pickleplanner.com  # Canada, checked 2026-12-18 (homepage read)
+pickleballcove.ca  # Canada, checked 2026-12-18 (homepage read)
+queencityjuniorsquash.weebly.com  # Canada, checked 2026-12-18 (homepage read)
+reddeerpickleball.com  # Canada, checked 2026-12-18 (homepage read)
+okotokstennis.com  # Canada, checked 2026-12-18 (homepage read)
+playpickleballregina.com  # Canada, checked 2026-12-18 (homepage read)
+redwillow.ca  # Canada, checked 2026-12-18 (homepage read)
+riverviewpickleball.com  # Canada, checked 2026-12-18 (homepage read)
+rockii.ca  # Canada, checked 2026-12-18 (homepage read)
+rothesaytennisclub.com  # Canada, checked 2026-12-18 (homepage read)
+saskatoonriverside.com  # Canada, checked 2026-12-18 (homepage read)
+squashalberta.com  # Canada, checked 2026-12-18 (homepage read)
+smashcity.ca  # Canada, checked 2026-12-18 (homepage read)
+stalberttennis.club  # Canada, checked 2026-12-18 (homepage read)
+rosedaletennis.net  # Canada, checked 2026-12-18 (homepage read)
+squashmoncton.com  # Canada, checked 2026-12-18 (homepage read)
+synergysport.ca  # Canada, checked 2026-12-18 (homepage read)
+strathcona.ca  # Canada, checked 2026-12-18 (homepage read)
+strathcona.ab.ca  # Canada, checked 2026-12-18 (homepage read)
+tennisalberta.com  # Canada, checked 2026-12-18 (homepage read)
+taylortenniscentre.ca  # Canada, checked 2026-12-18 (homepage read)
+tennis-dieppe.square.site  # Canada, checked 2026-12-18 (homepage read)
+tennislethbridge.ca  # Canada, checked 2026-12-18 (homepage read)
+tennismoncton.ca  # Canada, checked 2026-12-18 (homepage read)
+tennismanitoba.com  # Canada, checked 2026-12-18 (homepage read)
+tennistime.ca  # Canada, checked 2026-12-18 (homepage read)
+townofporthawkesbury.ca  # Canada, checked 2026-12-18 (homepage read)
+tenniscalgary.ca  # Canada, checked 2026-12-18 (homepage read)
+trurotennisclub.ca  # Canada, checked 2026-12-18 (homepage read)
+victoriabeachclub.com  # Canada, checked 2026-12-18 (homepage read)
+wpgsrc.ca  # Canada, checked 2026-12-18 (homepage read)
+wltc.ca  # Canada, checked 2026-12-18 (homepage read)
+yegpickleball.com  # Canada, checked 2026-12-18 (homepage read)
+wrasse-orb-5l87.squarespace.com  # Canada, checked 2026-12-18 (homepage read)
+ymcacalgary.org  # Canada, checked 2026-12-18 (homepage read)
+volvocarsnbtenniscenter.ca  # Canada, checked 2026-12-18 (homepage read)
+yycpickleball.com  # Canada, checked 2026-12-18 (homepage read)
+
+# Export link review, Canada batch (2026-12-18): homepage opened (title checked) unless noted; a page-level review of each venue still applies.
+acetennisacademy.ca
+aforza.ca
+albertaracquetball.ca
+albertasquashacademy.com
+albertatenniscentre.ca
+all.accor.com  # Accor hotel chain domain (ADR 0028 hotel courts); blocked to automated fetch (403), identity only
+bactivebadminton.com
+bobbytabletennis.weebly.com
+brandon.ca
+broadmoortennis.com
+c-ave.ca
+c1dkbadminton.com
+calgary.ca
+calgarypadel.ca
+calgarypickleballclub.com
+calgarytennisclub.com
+canmoretennis.ca
+coldlake.com
+crosscourtbadminton.com
+edmontonpickleballcenter.com
+edmontonpickleballclub.org
+edmontonsquashclub.ca
+ehs.wolfcreek.ab.ca
+evolutionbadminton.ca
+forestburg.ca
+garneau-tennis.com
+gptennisclub.com
+greenfieldtennisclub.ca
+grindtennis.com
+highriver.ca
+highrivertennis.com
+iconbadminton.ca
+inspiretaekwondo.com
+kildonantennisclub.ca
+lakeshoretennisclub.ca
+lakewoodtennis.com
+medicinehattennisclub.com
+megacourts.ca
+mobileapp.courtreserve.com
+mountpleasanttennis.ca
+ndtenniscanada.com
+okotokstennis.com
+okptc.ca
+padelalberta.org
+pickleballpaddlescanada.ca
+playpickleballregina.com
+queencityjuniorsquash.weebly.com
+reddeerpickleball.com
+redwillow.ca
+rockii.ca
+rosedaletennis.net
+saittrojans.com  # SAIT athletics domain; homepage blocked to automated fetch (403), identity only
+saskatoonriverside.com
+smashcity.ca
+squashalberta.com
+stalberttennis.club
+strathcona.ab.ca
+strathcona.ca
+synergysport.ca
+taylortenniscentre.ca
+tennisalberta.com
+tenniscalgary.ca
+tennislethbridge.ca
+tennismanitoba.com
+tuxedotennis.com
+ualberta.ca  # official university domain; homepage blocked to automated fetch (403), identity only
+victoriabeachclub.com
+winnipeg.ca  # City of Winnipeg official domain; homepage blocked to automated fetch (403), identity only
+wltc.ca
+wpgsrc.ca
+yegpickleball.com
+ymcacalgary.org
+yycpickleball.com
