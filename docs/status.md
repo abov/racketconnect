@@ -7,6 +7,7 @@ Moved out of `CLAUDE.md` on 2026-11-02 so every session does not load it. `CLAUD
 **Open, in order** (dated detail and past results: `docs/archive/session_digest.md`)
 
 *Doable now* (priority order; one task per session)
+- Region ids (ADR 0075, owner 2026-12-18): every region has a canonical `id` (country `BR`, subdivision `US-IN` / `CA-BC`) and `kind` in `regions.json`; stored keys unchanged (India key `IU`, id `IN`); new regions follow `docs/new_region_checklist.md` naming step; stored-key migration optional.
 - Recheck pause until 2027-01-15 (owner 2026-12-15): no recheck-only sessions or routine rechecks; spend the effort on events and venues in areas not searched yet (new regions first). Routine rules: `docs/tournament_run_parts.md` "Recheck pause".
 0. Localization (ADR 0072, owner 2026-12-18): pt-BR live (machine translated, labelled): honesty labels, `start.html`, all static `index.html` chrome and standalone JS sentences (380 keys). Next: JS sentences built around variables (hours, lessons, counts, search notes), `FORMAT` labels, guide body; then sports-sheet translations (ADR 0072 step 3); metric units for BR after.
 0. Brazil stage 2 (owner 2026-12-18: finish Brazil before India; ADR 0071): pass 1 done 2026-12-18 (Paineiras manual venues, Rio Open 2027 watch event, Belo Horizonte park walls, zip codes logged by design; `region_parity.py --region BR` is T2). Open for `--strict`: social series (no verified recurring public open play yet; see `docs/event_group_search.md`). India still waits for a region code (`IN` is Indiana).
