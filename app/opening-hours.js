@@ -81,6 +81,7 @@
       if (lon < (lat > -7.3 ? -57.0 : lat > -17.5 ? -53.5 : lat > -24.1 ? -50.9 : -57.7)) return lat > -13.0 && lon < -57.0 ? "America/Manaus" : "America/Cuiaba";
       return "America/Sao_Paulo";
     }
+    if (r === "IU") return "Asia/Kolkata";   // India: one zone, UTC+5:30, no daylight saving (ADR 0071)
     if (r === "GL") {
       if (lat > 75.0 && lon < -55.0) return "America/Thule";
       if (lon > -30.0) return lat >= 73.0 ? "America/Danmarkshavn" : "America/Scoresbysund";
