@@ -177,3 +177,5 @@ Padel: Coronado Padel Club (2920 Wolworth Ave, Omaha) appears only in a business
 ## Alaska Southeast panhandle (2026-12-18, stage 2 region 2)
 - **Searched, empty:** padel in Juneau, Ketchikan, Sitka, Petersburg, Wrangell, Haines, Skagway, Gustavus and Prince of Wales Island (search results named only pickleball and tennis courts). The one padel listing found is The Alaska Club's Juneau Valley gym (a directory's one outdoor court), which is a private club and excluded, as in the Anchorage pass.
 - **Not searched:** padel in Fairbanks and Kenai (outside this pass).
+## Alaska Fairbanks pass (2026-12-18, stage 2 region 1)
+- **Padel:** only PadelDir listings (The Alaska Club Fairbanks South, private club; Dan Ramras, a tennis court by petition and existing pin). No dedicated Fairbanks padel facility found. Nothing added.

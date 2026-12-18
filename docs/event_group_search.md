@@ -625,3 +625,6 @@ Sources read as text 2026-12-18: kgbak.us (Gateway Recreation Center, pickleball
 - **Leads, not recorded as series:** Sitka Sunday open gym at Blatchley (sport not named); Juneau Marie Drake Gym open gym (Mon/Wed/Fri 9 AM-12 PM; it is the Juneau city drop-in, so add it as a social series only once a street address is confirmed).
 - **Not added as a group:** no Ketchikan or Sitka pickleball group or club found on its own site (the Gateway drop-in is a borough program, recorded as a venue).
 - **Recheck next cycle:** Petersburg borough gym schedule, Wrangell Community Gym hours, Skagway Recreation Center and Sitka Blatchley open gym once a browser can read them.
+## Alaska Fairbanks pass (2026-12-18, stage 2 region 1)
+- **Events:** no dated Fairbanks event with a public https page was found in the search results; the one table-tennis event listing (UAF Wood Center, 2025) is too old to watch.
+- **Groups:** Fairbanks Racquetball group and Fairbanks Tennis Association were named in directories; neither has a public group page read here. No social series added.

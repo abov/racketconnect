@@ -403,3 +403,10 @@ Web searches (handball court, hitting wall, practice wall, tennis backboard) for
 - **Not pinned:** Ketchikan High courts and Crescent Harbor (Sitka) are already pinned automatically; Hames Center (Sitka) stays a lead (CourtSource and Pickleheads disagree on count and access).
 - **Unreachable from this container:** petersburgak.gov, wrangell.com (no response); skagway.org and ktn.gov (bot challenge). Haines pages returned 404; Haines has no gym or court page found.
 - **Logged empty:** Haines (no courts or gym schedule found), Gustavus (none found), Thorne Bay (none found), UAS Ketchikan and UAS Sitka (no recreation page found).
+## Fairbanks, North Pole and Interior pass (2026-12-18, stage 2 region 1)
+- **Added (`manual_venues_ak.csv`, 1 row):** Big Dipper Recreation Area pickleball, Fairbanks (outdoor, free; building point, inferred). Court count conflicts (5 CourtSource vs 10 Pickleheads); reported, not official.
+- **Leads (`venue_leads.csv`, 3 rows):** North Pole High School tennis court (directory only, public access unknown); Fairbanks Tennis Association (fairbankstennis.org returns 403 to automated reads); Fairbanks Interior Table Tennis Club at the UAF Patty Center (older listing).
+- **Blocked:** fairbanksnorthstarborough.gov did not resolve from this container, so the borough's Big Dipper page is unread. fairbankstennis.org returned 403.
+- **Not added:** UAF Student Recreation Center has no coordinates (Nominatim returned none); its open-court page lists three multi-purpose courts, and public day ticket is $12 per the memberships page, but free public drop-in is not stated. Stays a lead. The Alaska Club Fairbanks South is a private membership club (guest fees), excluded as private.
+- **Corrections noted:** PadelDir lists Dan Ramras as a padel court; the petition and the existing pin show a tennis court, so the padel label is treated as a misclassification. Delta Junction: no courts found; search hits were for Delta, British Columbia.
+- **Logged empty:** Delta Junction courts; squash, pop tennis and beach tennis in Fairbanks (only generic Meetup topic pages); padel in Fairbanks beyond the PadelDir listings.
