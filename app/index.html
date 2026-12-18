@@ -1915,14 +1915,14 @@ async function runSearch(zoom, open) {
       else {
         const c = {lat: z.at[0], lng: z.at[1]}; searchCentre = c; maxZoom = play ? 13 : 11;
         let pool = pins(), lead = "";
-        if (state.mi && !pool.length) { pts = [{x: c.lng, y: c.lat}]; note = "Nothing within " + state.mi + " mi of " + z.zip + " with the current filters. Turn off “Within " + state.mi + " mi” to see the nearest places."; refresh(); setSearchNote(note); if (zoom) fitTo(pts, play ? 11 : 9); return; }
+        if (state.mi && !pool.length) { pts = [{x: c.lng, y: c.lat}]; note = "Nothing within " + state.mi + " mi of " + z.zip + " with the current filters. Turn off “Within " + state.mi + " mi” to see the nearest places."; refresh(); setSearchNote(note); if (zoom) fitTo(pts, play ? 12.5 : 10.5); return; }
         if (rest && !pool.length) { textOff = true; pool = pins(); lead = "Nothing matches “" + rest + "” with the current filters. "; }
         const what = rest && !lead ? " matching “" + rest + "”" : "";
         let near = pool.filter(p => distKm(p, c) <= 6), within = near.length > 0, far = null;
         if (!within) {   // the map always lands on the ZIP; the nearest pins join the view only when they are close enough to still read as "around here"
           far = pool.length ? Math.round(Math.min(...pool.map(p => distKm(p, c)))) : null;
           near = pool.filter(p => distKm(p, c) <= 40).sort((a, b) => distKm(a, c) - distKm(b, c)).slice(0, 5);
-          if (!near.length) maxZoom = play ? 11 : 9;
+          if (!near.length) maxZoom = play ? 12.5 : 10.5;
         }
         pts = [{x: c.lng, y: c.lat}, ...near];
         note = lead + (z.exact ? "" : "ZIP " + zq + " is not in the list; centred on the nearest ZIP (" + z.zip + "). " + zipNote().trimStart() + (zipNote() ? " " : ""))
@@ -1950,7 +1950,7 @@ async function runSearch(zoom, open) {
       if (!cand.length) { try { pl = await placePoint(q); } catch (err) { pl = null; } if (my !== searchRun) return; }   // a city with no venue pins is still a place on the map
       if (cand.length) { pts = cand; note = "“" + q + "” matches " + cand.length + (cand.length === 1 ? " place" : " places") + ", but not with the current filters. Clear the filters to see " + (cand.length === 1 ? "it." : "them."); }
       else if (pl && !pl.typo || pl && !city) {
-        const c = {lat: pl.p[2], lng: pl.p[3]}; searchCentre = c; maxZoom = play ? 11 : 8; pts = [{x: c.lng, y: c.lat}];
+        const c = {lat: pl.p[2], lng: pl.p[3]}; searchCentre = c; maxZoom = play ? 12.5 : 10.5; pts = [{x: c.lng, y: c.lat}];
         note = noVenueNote(q, pl, pins(), c, play);
         trackD("search-miss", "place-no-" + (play ? "venues" : tr ? "experiences" : "events"));   // a real place with nothing listed: the coverage gap
       }
