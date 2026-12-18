@@ -190,7 +190,7 @@ These four ideas are marked "ask in the beta first" in CLAUDE.md. Nothing is bui
 10. Would you want an email when something changes at a spot you saved, or when a new court opens near you? How often is too often? (ADR 0025; "no" is a useful answer)
 11. Would a rough cost label ("Free / $ / $$ / $$$") on each place help you choose? Would you trust it if it said "estimated"? (No tier is built; members-only places would get none.)
 14. Would you tap a quick "how busy is it right now?" (empty / some / full) when you are at a court, if it took one tap and no sign-in? Would you trust the same from strangers before you drive there? (`docs/court_usage_plan.md`; nothing is built)
-15. Would you use a link to a racket-sport dating app (e.g. Date a Player) next to the player apps in Watch & Social, or would it feel out of place on a court map? (Link-out only, no accounts or matching; `docs/status.md`, after beta; nothing is built)
+15. Would you use a link to a racket-sport dating app (e.g. Date a Player, PickleMatch, PickleDate, Dink Date!, GRASS, or the dating options in Playtomic and DiNKR) next to the player apps in Watch & Social, or would it feel out of place on a court map? Have you tried any of them? (Link-out only, no accounts or matching; `docs/status.md`, after beta; nothing is built)
 
 ### Numbers (GoatCounter, directional only with 6 to 10 people; say so wherever they are shared)
 | Question | Measure | First target |
