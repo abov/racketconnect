@@ -1411,16 +1411,16 @@ function addOutlines() {
     const under = map.getLayer("waterway_tunnel") ? "waterway_tunnel" : undefined;
     map.addSource("state-outline", {type: "geojson", data: "data/state_outline.json"});   // covered-state lines (US Census, simplified); drawn under the pins
     map.addLayer({id: "state-outline-line", type: "line", source: "state-outline",
-                  paint: {"line-color": "#2f6f5e", "line-width": 0.6, "line-opacity": 0.7}}, under);
+                  paint: {"line-color": "#b4bbc3", "line-width": 0.6, "line-opacity": 0.85}}, under);
     map.addSource("mx-state-outline", {type: "geojson", data: "data/mx_state_outline.json"});   // Mexico's 32 federal entities (Overture divisions, simplified); a lighter line than the covered states
     map.addLayer({id: "mx-state-outline-line", type: "line", source: "mx-state-outline",
-                  paint: {"line-color": "#2f6f5e", "line-width": 0.5, "line-opacity": 0.35}}, under);
+                  paint: {"line-color": "#b4bbc3", "line-width": 0.6, "line-opacity": 0.85}}, under);
     map.addSource("us-ca-outline", {type: "geojson", data: "data/us_ca_outline.json"});   // the other US states and Canadian provinces (Overture divisions, simplified); same light line as Mexico's
     map.addLayer({id: "us-ca-outline-line", type: "line", source: "us-ca-outline",
-                  paint: {"line-color": "#2f6f5e", "line-width": 0.5, "line-opacity": 0.35}}, under);
+                  paint: {"line-color": "#b4bbc3", "line-width": 0.6, "line-opacity": 0.85}}, under);
     map.addSource("is-gl-outline", {type: "geojson", data: "data/is_gl_outline.json"});   // Iceland's 8 regions and Greenland's 5 municipalities (Overture divisions, simplified); outline only, no pins; same light line
     map.addLayer({id: "is-gl-outline-line", type: "line", source: "is-gl-outline",
-                  paint: {"line-color": "#2f6f5e", "line-width": 0.5, "line-opacity": 0.35}}, under);
+                  paint: {"line-color": "#b4bbc3", "line-width": 0.6, "line-opacity": 0.85}}, under);
 }
 function swapPre() {   // the real "v" layers are drawn (hidden): show them and drop the precomputed ones in the same frame
   map.setPaintProperty("clusters", "circle-opacity", 0.78); map.setPaintProperty("clusters", "circle-stroke-opacity", 0.9);
