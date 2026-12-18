@@ -1,0 +1,3 @@
+osm_type,osm_id,lat,lon,name,sport,surface,lit,access,fee,operator,courts,leisure,indoor,covered,building,website,phone,opening_hours,addr_housenumber,addr_street,addr_city,extracted_at,region
+way,9000000101,-23.5629,-46.6544,Quadra de Tenis Exemplo,tennis,clay,yes,yes,,,2,pitch,,,,,,,,,,2026-12-18T00:00:00+00:00,BR
+way,9000000102,-27.5969,-48.5495,Arena Exemplo Beach Tennis,tennis;beach_tennis,sand,no,customers,,,3,pitch,,,,,,,,,,2026-12-18T00:00:00+00:00,BR

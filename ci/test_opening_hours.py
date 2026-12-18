@@ -46,6 +46,13 @@ zones = [("CA", 34.0, -118.2, "America/Los_Angeles"), ("AZ", 33.4, -112.0, "Amer
          ("ID", 43.6, -116.2, "America/Boise"), ("ID", 47.7, -116.8, "America/Los_Angeles"), ("TX", 32.8, -96.8, "America/Chicago"),
          ("TX", 31.8, -106.4, "America/Denver"), ("UT", 40.7, -111.9, "America/Denver"), ("BC", 49.3, -123.1, "America/Vancouver"),
          ("MX", 32.5, -117.0, "America/Tijuana"), ("MX", 29.1, -110.9, "America/Hermosillo"), ("MX", 22.9, -109.9, "America/Mazatlan"), ("OR", 44.0, -116.96, "America/Boise")]
+zones += [("BR", -23.55, -46.63, "America/Sao_Paulo"), ("BR", -22.91, -43.21, "America/Sao_Paulo"), ("BR", -15.79, -47.88, "America/Sao_Paulo"),   # Sao Paulo, Rio, Brasilia
+          ("BR", -25.55, -54.58, "America/Sao_Paulo"), ("BR", -30.03, -51.23, "America/Sao_Paulo"), ("BR", -16.68, -49.25, "America/Sao_Paulo"),   # Foz do Iguacu, Porto Alegre, Goiania
+          ("BR", -2.44, -54.7, "America/Sao_Paulo"), ("BR", -1.46, -48.5, "America/Sao_Paulo"),   # Santarem and Belem (Para is Brasilia time)
+          ("BR", -3.12, -60.02, "America/Manaus"), ("BR", -8.76, -63.9, "America/Manaus"), ("BR", 2.82, -60.67, "America/Manaus"),   # Manaus, Porto Velho, Boa Vista
+          ("BR", -15.6, -56.1, "America/Cuiaba"), ("BR", -20.47, -54.62, "America/Cuiaba"), ("BR", -22.22, -54.81, "America/Cuiaba"),   # Cuiaba, Campo Grande, Dourados
+          ("BR", -20.78, -51.7, "America/Cuiaba"), ("BR", -9.97, -67.81, "America/Rio_Branco"), ("BR", -6.66, -69.87, "America/Rio_Branco"),   # Tres Lagoas, Rio Branco, Eirunepe
+          ("BR", -3.85, -32.42, "America/Noronha")]   # Fernando de Noronha
 zones += [("CO", 39.74, -104.99, "America/Denver"), ("NY", 40.71, -74.0, "America/New_York"), ("MA", 42.36, -71.06, "America/New_York"),
           ("MN", 44.98, -93.27, "America/Chicago"), ("LA", 29.95, -90.07, "America/Chicago"), ("IS", 64.15, -21.94, "Atlantic/Reykjavik"),
           ("KS", 39.05, -94.6, "America/Chicago"), ("KS", 37.69, -97.34, "America/Chicago"), ("KS", 39.35, -101.71, "America/Denver"),   # Goodland
