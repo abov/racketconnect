@@ -255,7 +255,7 @@ def zone_for(region: str, lat: float, lon: float) -> str:
 # Regions on one zone everywhere covered (the US ones ignore unofficial local practice such as Kenton, OK).
 _ONE_ZONE = {"CO": "America/Denver", "MT": "America/Denver", "WY": "America/Denver",
              "AR": "America/Chicago", "IA": "America/Chicago", "LA": "America/Chicago", "MN": "America/Chicago", "MO": "America/Chicago",
-             "OK": "America/Chicago", "MA": "America/New_York", "NY": "America/New_York", "IS": "Atlantic/Reykjavik",
+             "OK": "America/Chicago", "MA": "America/New_York", "NY": "America/New_York", "NC": "America/New_York", "IS": "Atlantic/Reykjavik",
              "AL": "America/Chicago", "MS": "America/Chicago", "IL": "America/Chicago", "WI": "America/Chicago",
              "GA": "America/New_York", "CT": "America/New_York", "DE": "America/New_York", "MD": "America/New_York", "ME": "America/New_York",
              "NH": "America/New_York", "NJ": "America/New_York", "OH": "America/New_York", "PA": "America/New_York", "RI": "America/New_York",
