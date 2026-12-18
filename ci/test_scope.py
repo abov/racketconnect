@@ -27,8 +27,8 @@ assert.strictEqual(S.params("nope"), null); assert.strictEqual(S.params("practic
 assert.strictEqual(S.params("practice.wall").offer, undefined);
 // filters: only what fits the pick (walls ignore sport; the wall pick has no date)
 assert.ok(!S.filtersFor("practice.wall").includes("sport")); assert.ok(S.filtersFor("new.circuit").includes("kind"));
-assert.ok(S.filtersFor("set.book").includes("surface")); assert.ok(S.filtersFor("spectate").includes("date")); assert.deepStrictEqual(S.filtersFor("play"), []);
-for (const id of ids) for (const f of S.filtersFor(id)) assert.ok(["sport", "where", "date", "kind", "setting", "surface", "lit", "free"].includes(f), id + " filter " + f);
+assert.deepStrictEqual(S.filtersFor("set.book"), ["sport", "where"]); assert.ok(S.filtersFor("spectate").includes("date")); assert.deepStrictEqual(S.filtersFor("play"), []);
+for (const id of ids) for (const f of S.filtersFor(id)) assert.ok(["sport", "where", "date", "kind"].includes(f), id + " filter " + f);
 // expand: scope fills missing keys, explicit keys win, unknown scope is ignored, other keys stay
 let q = S.expand(new URLSearchParams("scope=practice.group&sport=Tennis"));
 assert.strictEqual(q.get("offer"), "CG"); assert.strictEqual(q.get("sport"), "Tennis");
