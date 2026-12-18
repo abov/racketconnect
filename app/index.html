@@ -448,7 +448,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
   <div class="top">
     <header>
       <h1 translate="no"><img src="favicon.svg" alt="" width="24" height="24">RacketConnect</h1>
-      <button class="infobtn" id="openAbout" type="button" aria-haspopup="dialog" aria-label="About RacketConnect" title="About RacketConnect"><img src="favicon.svg" alt="" width="32" height="32"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button>
+      <button class="infobtn" id="openAbout" type="button" aria-haspopup="dialog" aria-label="About RacketConnect" title="About RacketConnect" data-i18n-attr="aria-label:about.open;title:about.open"><img src="favicon.svg" alt="" width="32" height="32"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.6v.1"/></svg></button>
     </header>
     <div class="searchrow">
       <div class="sugwrap">
@@ -621,43 +621,43 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
 <dialog id="about" aria-labelledby="aboutTitle">
-  <div class="dlg-h"><h2 id="aboutTitle">About RacketConnect</h2><button class="link" id="closeAbout" type="button">Close</button></div>
+  <div class="dlg-h"><h2 id="aboutTitle" data-i18n="about.title">About RacketConnect</h2><button class="link" id="closeAbout" type="button" data-i18n="about.close">Close</button></div>
   <div class="dlg-b">
-    <p class="lead">Find a court for any racket sport near you.</p>
-    <p>One free map of every racket sport in parts of the US, Canada, Mexico, Brazil and Iceland, from free parks to private clubs. Each place says how sure we are and when it was last checked. We link out and never book or charge: no bookings, payments or accounts.</p>
-    <p id="aboutMexico">Mexico is a pilot: partial coverage, ZIP search is US-only.</p>
-    <p id="aboutCanada">Canada: partial coverage, search by city.</p>
-    <p id="aboutColorado">Colorado: partial, clubs and facilities from Overture only; public park courts and walls pending the OSM extract.</p>
-    <p class="meta" id="aboutMN">Minnesota: automatic pins only (OpenStreetMap and Overture, labelled inferred), research not done.</p>
-    <p class="meta" id="aboutIA">Iowa: automatic pins only, research not done; pins load after the next extract.</p>
-    <p class="meta" id="aboutMO">Missouri: automatic pins only, research not done; pins load after the next extract.</p>
-    <p class="meta" id="aboutAR">Arkansas: automatic pins only, research not done; pins load after the next extract.</p>
-    <p class="meta" id="aboutKS">Kansas: automatic pins only, research not done; pins load after the next extract.</p>
-    <p class="meta" id="aboutNE">Nebraska: automatic pins only, research not done; pins load after the next extract.</p>
-    <p class="meta" id="aboutOK">Oklahoma: automatic pins only, research not done; pins load after the next extract.</p>
-    <p class="meta" id="aboutSD">South Dakota: automatic pins only, research not done; pins load after the next extract.</p>
-    <p class="meta" id="aboutND">North Dakota: automatic pins only, research not done; pins load after the next extract.</p>
-    <p class="meta" id="aboutMT">Montana: automatic pins only, research not done; pins load after the next extract.</p>
-    <p class="meta" id="aboutAK">Alaska: automatic pins only, research not done; pins load after the next extract. The Aleutians past 180 degrees are outside this view.</p>
-    <p class="meta" id="aboutWY">Wyoming: automatic pins only, research not done; pins load after the next extract.</p>
-    <p class="meta" id="aboutLA">Louisiana: automatic pins only (OpenStreetMap and Overture, labelled inferred), research not done.</p>
-    <p class="meta" id="aboutNY">New York: automatic pins only (OpenStreetMap and Overture, labelled inferred), research not done.</p>
-    <p class="meta" id="aboutMA">Massachusetts: automatic pins only (OpenStreetMap and Overture, labelled inferred), research not done.</p>
-    <h3>For players</h3>
-    <p>Find a court, see what is on to watch, and find groups to play with. <button class="link" id="aboutUse" type="button">Use the map</button></p>
-    <h3>For clubs and facilities</h3>
-    <p>Missing or wrong? Send your public page; we update when it backs it up. <a id="aboutClub" href="#" target="_blank" rel="noopener noreferrer">Fix or add your listing</a> (no sign-in)</p>
-    <h3>For companies and organizers</h3>
-    <p>Tournament, league or club event? Send the dates and your public page. <a id="aboutEvent" href="#" target="_blank" rel="noopener noreferrer">Add an event</a> (no sign-in)</p>
-    <h3>Can you trust it?</h3>
-    <p><button class="link" id="openCoverage" type="button">How complete is this data?</button> · <a href="dashboard/quality">Data scorecard</a> · <a href="run-history.html">Run history</a> · <a href="./?ask">Ask the data</a> · <a href="privacy.html">Privacy</a></p>
-    <div id="aboutSupport" hidden><h3>Support</h3>
-    <p><a id="supportLink" href="#" target="_blank" rel="noopener noreferrer">Support RacketConnect</a> on Ko-fi. Tips keep the map free; they are not tax-deductible.</p></div>
-    <h3>For builders</h3>
-    <p>Open data in, a tested dbt warehouse, one static file out. <a href="how-its-built.html">How it's built</a> · <a href="hub.html">Project hub</a></p>
-    <h3>Other languages</h3>
-    <p>Use your browser's Translate option. Place names stay as written, and machine translation can be wrong.</p>
-    <p class="meta">A listing or label changes only with public evidence. It cannot be bought, and there is no paid or featured placement.</p>
+    <p class="lead" data-i18n="about.lead">Find a court for any racket sport near you.</p>
+    <p data-i18n="about.intro">One free map of every racket sport in parts of the US, Canada, Mexico, Brazil and Iceland, from free parks to private clubs. Each place says how sure we are and when it was last checked. We link out and never book or charge: no bookings, payments or accounts.</p>
+    <p id="aboutMexico" data-i18n="about.region.mexico">Mexico is a pilot: partial coverage, ZIP search is US-only.</p>
+    <p id="aboutCanada" data-i18n="about.region.canada">Canada: partial coverage, search by city.</p>
+    <p id="aboutColorado" data-i18n="about.region.colorado">Colorado: partial, clubs and facilities from Overture only; public park courts and walls pending the OSM extract.</p>
+    <p class="meta" id="aboutMN" data-i18n="about.region.mn">Minnesota: automatic pins only (OpenStreetMap and Overture, labelled inferred), research not done.</p>
+    <p class="meta" id="aboutIA" data-i18n="about.region.ia">Iowa: automatic pins only, research not done; pins load after the next extract.</p>
+    <p class="meta" id="aboutMO" data-i18n="about.region.mo">Missouri: automatic pins only, research not done; pins load after the next extract.</p>
+    <p class="meta" id="aboutAR" data-i18n="about.region.ar">Arkansas: automatic pins only, research not done; pins load after the next extract.</p>
+    <p class="meta" id="aboutKS" data-i18n="about.region.ks">Kansas: automatic pins only, research not done; pins load after the next extract.</p>
+    <p class="meta" id="aboutNE" data-i18n="about.region.ne">Nebraska: automatic pins only, research not done; pins load after the next extract.</p>
+    <p class="meta" id="aboutOK" data-i18n="about.region.ok">Oklahoma: automatic pins only, research not done; pins load after the next extract.</p>
+    <p class="meta" id="aboutSD" data-i18n="about.region.sd">South Dakota: automatic pins only, research not done; pins load after the next extract.</p>
+    <p class="meta" id="aboutND" data-i18n="about.region.nd">North Dakota: automatic pins only, research not done; pins load after the next extract.</p>
+    <p class="meta" id="aboutMT" data-i18n="about.region.mt">Montana: automatic pins only, research not done; pins load after the next extract.</p>
+    <p class="meta" id="aboutAK" data-i18n="about.region.ak">Alaska: automatic pins only, research not done; pins load after the next extract. The Aleutians past 180 degrees are outside this view.</p>
+    <p class="meta" id="aboutWY" data-i18n="about.region.wy">Wyoming: automatic pins only, research not done; pins load after the next extract.</p>
+    <p class="meta" id="aboutLA" data-i18n="about.region.la">Louisiana: automatic pins only (OpenStreetMap and Overture, labelled inferred), research not done.</p>
+    <p class="meta" id="aboutNY" data-i18n="about.region.ny">New York: automatic pins only (OpenStreetMap and Overture, labelled inferred), research not done.</p>
+    <p class="meta" id="aboutMA" data-i18n="about.region.ma">Massachusetts: automatic pins only (OpenStreetMap and Overture, labelled inferred), research not done.</p>
+    <h3 data-i18n="about.players.h">For players</h3>
+    <p><span data-i18n="about.players.body">Find a court, see what is on to watch, and find groups to play with.</span> <button class="link" id="aboutUse" type="button" data-i18n="about.players.cta">Use the map</button></p>
+    <h3 data-i18n="about.clubs.h">For clubs and facilities</h3>
+    <p><span data-i18n="about.clubs.body">Missing or wrong? Send your public page; we update when it backs it up.</span> <a id="aboutClub" href="#" target="_blank" rel="noopener noreferrer" data-i18n="about.clubs.cta">Fix or add your listing</a> <span data-i18n="about.nosignin">(no sign-in)</span></p>
+    <h3 data-i18n="about.orgs.h">For companies and organizers</h3>
+    <p><span data-i18n="about.orgs.body">Tournament, league or club event? Send the dates and your public page.</span> <a id="aboutEvent" href="#" target="_blank" rel="noopener noreferrer" data-i18n="about.orgs.cta">Add an event</a> <span data-i18n="about.nosignin">(no sign-in)</span></p>
+    <h3 data-i18n="about.trust.h">Can you trust it?</h3>
+    <p><button class="link" id="openCoverage" type="button" data-i18n="about.trust.coverage">How complete is this data?</button> · <a href="dashboard/quality" data-i18n="about.trust.scorecard">Data scorecard</a> · <a href="run-history.html" data-i18n="about.trust.history">Run history</a> · <a href="./?ask" data-i18n="about.trust.ask">Ask the data</a> · <a href="privacy.html" data-i18n="about.trust.privacy">Privacy</a></p>
+    <div id="aboutSupport" hidden><h3 data-i18n="about.support.h">Support</h3>
+    <p><a id="supportLink" href="#" target="_blank" rel="noopener noreferrer" data-i18n="about.support.cta">Support RacketConnect</a> <span data-i18n="about.support.body">on Ko-fi. Tips keep the map free; they are not tax-deductible.</span></p></div>
+    <h3 data-i18n="about.builders.h">For builders</h3>
+    <p><span data-i18n="about.builders.body">Open data in, a tested dbt warehouse, one static file out.</span> <a href="how-its-built.html" data-i18n="about.builders.how">How it's built</a> · <a href="hub.html" data-i18n="about.builders.hub">Project hub</a></p>
+    <h3 data-i18n="about.languages.h">Other languages</h3>
+    <p data-i18n="about.languages.body">Use your browser's Translate option. Place names stay as written, and machine translation can be wrong.</p>
+    <p class="meta" data-i18n="about.promise">A listing or label changes only with public evidence. It cannot be bought, and there is no paid or featured placement.</p>
     <p class="meta" id="stats"></p>
     <p class="meta" id="attr"></p>
   </div>
@@ -709,6 +709,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 <script src="open-play.js"></script>
 <script src="date-pick.js"></script>
 <script src="scope.js"></script>
+<script src="i18n.js"></script>
 <script src="ask.js"></script>
 <script src="ask-widget.js"></script>
 <script type="importmap">{"imports":{"maplibre-gl":"https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs"},"integrity":{"https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs":"sha384-b/+WndgAfRx18rL8sxDgBQxaX8wwW5DoPPgbnWVjMsnTEEEIQYduyRhrDkAJRZmj"}}</script>

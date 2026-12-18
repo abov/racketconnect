@@ -133,6 +133,7 @@ jobs:
       - run: pip install ruff==0.16.9 && ruff check .  # real-bug rules only, pyproject.toml
       - run: python ci/check_docs_hub.py  # docs/README.md lists every doc in docs/, links resolve, web copy current
       - run: python ci/check_site_nav.py  # app/how-its-built.html, run-history.html and hub.html share one nav bar
+      - run: python ci/check_i18n.py && node ci/test_i18n.js  # UI string catalog: English keys used = en.json keys, About card text unchanged (ADR 0072)
       - if: steps.changes.outputs.code == 'true'
         run: python ci/check_regions.py --config-only  # dbt `regions` var equals ingestion/regions.json (ADR 0028)
       - if: steps.changes.outputs.code == 'true'
