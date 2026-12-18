@@ -1813,11 +1813,24 @@ function closestCity(q, items) {
   }
   return best && best.c;
 }
+// Same city name in two places ("Minneapolis" is also a Kansas town): zoom to the 3x3 block of 1-degree cells holding the most pins, so a lone namesake 700 km away cannot stretch the view across half the country
+function densestCluster(pts) {
+  const key = (x, y) => Math.floor(x) + "," + Math.floor(y), cells = new Map();
+  pts.forEach(p => cells.set(key(p.x, p.y), (cells.get(key(p.x, p.y)) || 0) + 1));
+  let best = null, bestN = 0;
+  for (const k of cells.keys()) {
+    const [cx, cy] = k.split(",").map(Number); let n = 0;
+    for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) n += cells.get((cx + dx) + "," + (cy + dy)) || 0;
+    if (n > bestN) { bestN = n; best = [cx, cy]; }
+  }
+  const near = pts.filter(p => Math.abs(Math.floor(p.x) - best[0]) <= 1 && Math.abs(Math.floor(p.y) - best[1]) <= 1);
+  return near.length ? near : pts;
+}
 // "reno" also matches Moreno Valley: zoom to the places whose city (or name) is exactly, then starts with, what was typed; the pins still show every match
 function focusOn(hits, q) {
   const city = x => (x.c || "").toLowerCase(), name = x => (x.n || "").toLowerCase();
   const exact = hits.filter(x => city(x) === q || name(x) === q);
-  if (exact.length) return exact;
+  if (exact.length) return exact.every(x => city(x) === q) ? densestCluster(exact) : exact;
   const starts = hits.filter(x => city(x).startsWith(q) || name(x).startsWith(q));
   return starts.length ? starts : hits;
 }
