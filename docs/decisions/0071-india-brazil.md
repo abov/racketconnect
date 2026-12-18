@@ -51,3 +51,4 @@ Demand check (GoatCounter, 2026-09-01 to 2026-12-18): 707 visits, 695 from the U
 
 ## Open
 - India: region code, border, Hindi/English search terms, half-hour time zone.
+- BR link review done (batches 1-5, 2026-12-18, `ci/reviewed_link_domains.txt`): of 405 BR website domains, 178 are released and 227 stay held. Held = dead/DNS-failed (flag for `website_usable`), 403/404/429/503 or proxy errors (may load from a browser-like check; retry later), Cloudflare/placeholder pages, link-in-bio, WhatsApp and platform hosts, redirects to unrelated sites, name mismatches. `region:BR` stays in `link_holdback.txt` until the owner decides about the held remainder.

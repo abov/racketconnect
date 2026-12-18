@@ -1492,3 +1492,20 @@ posto011.com.br  # Posto 011 - Esporte & Areia
 sgnh.com.br  # Sociedade Ginástica de Novo Hamburgo
 smashmacae.com.br  # Smash Macaé
 portoalegre.rs.gov.br  # Parque Tenístico Jose Montaury
+# Brazil stage 1 review, batch 5 (2026-12-18): last 44 domains (todysport..zfbeachtennis); fetched each, released only 200 + same host/org + page names the venue + racket sport; held the rest (dead, bot-blocked, WhatsApp, platform hosts, generic or unnamed venues)
+todysport.com.br  # Tody Sport
+toptenisjundiai.com.br  # Top Tenis & Beach
+tresfigueirastenisclube.com.br  # Três Figueiras Tênis Clube
+uptenisacademia.blogspot.com  # UP Tênis Academia
+vacchisports.com.br  # Vacchi Sports
+valtenisarena.com.br  # Val Tenis Arena
+vermelhotennis.com.br  # Academia Vermelho Tennis
+verticaltennis.com.br  # Vertical
+viapickleball.com.br  # Via Pickleball
+vinhedo.matchpointtabletennis.com.br  # Match Point Vinhedo
+vtacademy.com.br  # VTA Villegas Tennis Academy
+vtennisteam.com.br  # Vtennisteam - Sport Center
+w1tennislza.blogspot.com  # W1 Tennis Luziânia
+winner.com.br  # Winner Tennis
+winnertennis.com.br  # Winner Tennis
+wintennisteam.com.br  # Win - International Tennis Academy
