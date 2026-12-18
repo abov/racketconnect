@@ -546,14 +546,16 @@ function draw() {
 function mk(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 function sportChip(name) {
   const b = mk("button", "chip", name); b.type = "button"; b.dataset.n = name;
-  b.addEventListener("click", () => { A.s = A.s.length === 1 && A.s[0] === name ? [] : [name]; update(); });   // one sport at a time; a second tap clears it
+  b.addEventListener("click", () => {
+    if (ppl()) { A.s = [name]; update(); peopleGo(); return; }   // find people: one tap opens the sport's apps (owner 2026-12-18)
+    A.s = A.s.length === 1 && A.s[0] === name ? [] : [name]; update(); });   // one sport at a time; a second tap clears it
   return b;
 }
 function renderSports() {
   const extra = A.s.filter(n => !FIXED.includes(n) && !fresh.some(s => s.n === n) && byName(n));   // a typed or saved pick gets its own chip
   const any = mk("button", "chip", "Any sport"), more = mk("button", "chip more", "More sports");
   any.type = more.type = "button"; any.id = "anySport"; more.id = "moreSports"; more.setAttribute("aria-expanded", String(!$("sportMore").hidden)); more.setAttribute("aria-controls", "sportMore");
-  any.addEventListener("click", () => { A.s = []; update(); });
+  any.addEventListener("click", () => { A.s = []; update(); if (ppl()) peopleGo(); });
   more.addEventListener("click", () => { const open = $("sportMore").hidden; $("sportMore").hidden = !open; more.setAttribute("aria-expanded", String(open)); if (open) $("sq").focus(); else hideSportSugg(); });
   const ok = n => !ppl() || A.s.includes(n) || peopleOk(n), fr = fresh.filter(s => ok(s.n));   // find people: only sports with an app or a group behind them (a picked one stays visible)
   $("sports").replaceChildren(...[...FIXED.filter(n => byName(n) && ok(n)), ...extra].map(sportChip),
@@ -572,6 +574,7 @@ function hideSportSugg() { $("sportSugg").hidden = true; $("sportSugg").replaceC
 function pickSport(name) {
   A.s = [name];
   $("sq").value = ""; $("sqNote").textContent = name + " picked."; hideSportSugg(); renderSports(); update();
+  if (ppl() && peopleGo()) return;
   const chip = [...$("sports").querySelectorAll("[data-n]")].find(b => b.dataset.n === name); if (chip) chip.focus();
 }
 function suggestSport() {
@@ -799,6 +802,7 @@ function update() {
   for (const b of document.querySelectorAll("[data-mi]")) b.setAttribute("aria-pressed", +b.dataset.mi === miNow());
   for (const b of document.querySelectorAll("[data-kd]")) b.setAttribute("aria-pressed", A.kd.has(b.dataset.kd));
   $("useLoc").setAttribute("aria-pressed", A.loc); $("locTxt").textContent = A.loc ? "Using your location" : "Use my location";
+  $("sportQ").hidden = ppl();   // find people: the heading already asks for the sport
   $("whereQ").textContent = mode() === "experiences" ? "Where from, or where to?" : "Where?";
   $("distRow").hidden = !(two && !view && f.includes("where") && (distOpen || (A.mi && !radius()))); $("miChange").setAttribute("aria-expanded", distOpen);
   $("distNote").hidden = !(A.mi && !radius());
@@ -821,9 +825,14 @@ function update() {
   if (sv) renderSports2();
   if (ap) renderApps();
 }
+// Find people: the pick's player apps, listed on this page; false (and nothing done) when no app is behind the pick, so the button opens the map's groups instead.
+function peopleGo() {
+  if (view || !ppl() || !D || !peopleFor(A.s.length ? A.s : null).apps) return false;
+  trackEnd("show-apps"); openView({k: "apps"}); return true;
+}
 function go(n) { view = null; step = n; trackStep(n); hideSugg(); hideSportSugg(); renderSports(); update(); window.scrollTo(0, 0); const h = $("s" + step).querySelector("h1"); if (h) h.focus({preventScroll: true}); }
 $("now").addEventListener("click", e => {
-  if (!view && !zero && ppl() && D && peopleFor(A.s.length ? A.s : null).apps) { e.preventDefault(); trackEnd("show-apps"); openView({k: "apps"}); return; }   // find people: the apps are listed here, no map
+  if (!zero && peopleGo()) { e.preventDefault(); return; }   // find people: the apps are listed here, no map
   if (view && view.k === "closest") { e.preventDefault(); openClosest(view.sport); return; }
   if (zero && zero.k === "venue") {
     const z = zero; trackEnd("closest-venue");   // start-intent stays the pick's scope id

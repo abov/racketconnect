@@ -64,3 +64,6 @@ Owner 2026-12-18 ("should we remove the filters section from the start page? We 
 
 ## Note 2026-12-18 (later): screen 1 is the four goals
 Owner 2026-12-18 ("simplify screen 1 goal cards to reduce drop-off"; GoatCounter Dec 16-18, directional: about half of start-page opens left screen 1 without a pick, none left screen 2). Screen 1 now shows the four cards, "Just show me the map", the "More" fold and the ask box. "Most places to play" and "On the rise" (with their note) moved into the "More" fold, unchanged; the card lines are shorter ("Apps that match you with players", "Tournaments and games", "Open play, clinics, leagues, socials"; Find a court keeps the owner's wording). No event names change. Recheck the drop-off 2027-01-04.
+
+## Note 2026-12-18 (later): find people is one tap
+Owner 2026-12-18 ("simplify screen 2 for find people"). On Find people (`set.players`) a tap on a sport chip, "Any sport" or a typed sport opens that pick's app list at once (same `show-apps` event); the "Show N apps" button is no longer needed for it. A sport with no player app still only gets picked, and the button opens the map's groups as before. The "Which sport?" line is hidden there (the heading asks), and the note is shorter: "Tap a sport to see the apps that match players. We list the apps, not the players." Back from the list returns to the sport chips.
