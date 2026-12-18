@@ -453,7 +453,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 
   <div class="controls">
     <div id="wiz" role="region" aria-label="Your picks" hidden>
-      <div class="wizhead"><b>Your picks</b><a id="wizChange" href="start.html#change">Change my answers</a></div>
+      <div class="wizhead"><b id="wizHead">Your picks</b><a id="wizChange" href="start.html#change">Change my answers</a></div>
       <div id="wizChips" role="list" aria-label="Your answers"></div>
       <p class="meta" id="wizNote" hidden></p>
       <div class="wizfoot"><span id="wizCount" aria-live="polite"></span><button type="button" id="wizAll" role="switch" aria-checked="false">Show everything</button></div>
@@ -2184,6 +2184,10 @@ function renderWiz() {
   const n = state.mode === "experiences" ? viewExperiences.length : state.mode === "watch" ? viewEv.length : current.length;
   const noun = state.mode === "experiences" ? (n === 1 ? " experience" : " experiences") : state.mode === "watch" ? (n === 1 ? " tournament" : " tournaments") : (n === 1 ? " place" : " places");
   const only = picks.length > (state.mode === "play" ? 0 : 1);   // Events/Experiences alone is a tab, not a filter
+  const bare = !only && !wiz.all;   // "Just show me the map" from the questions: nothing picked, so no picks box and no "Show everything" (owner 2026-12-18)
+  $("wizHead").textContent = bare ? "The whole map" : "Your picks";
+  $("wizChange").textContent = bare ? "Narrow it down" : "Change my answers";
+  $("wizAll").hidden = bare;
   $("wizCount").replaceChildren(...(only ? [el("b", {text: fmt(n) + noun}), document.createTextNode(n === 1 ? " matches your picks" : " match your picks")]
     : [document.createTextNode("Showing everything: "), el("b", {text: fmt(n) + noun})]));
 }

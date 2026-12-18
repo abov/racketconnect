@@ -176,7 +176,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
   <header>
     <button type="button" class="back" id="prev" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <a class="brand" href="./#all"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1F5FA8"/><circle cx="12" cy="12" r="4" fill="#F2B134"/></svg>RacketConnect</a>
-    <a class="skip" id="skip" href="./#all" hidden>Just show me the map</a>
+    <a class="skip" id="skip" href="./#all&from=start" hidden>Just show me the map</a>
   </header>
   <main>
     <!-- Screen 1: four goals, two small panels, the quiet ways out (ADR 0058) -->
@@ -188,7 +188,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
         <button type="button" class="act" data-goal="watch"><svg viewBox="0 0 24 24" stroke="var(--ev)" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Watch a match</b><small>Tournaments and games</small></button>
         <button type="button" class="act" data-goal="join"><svg viewBox="0 0 24 24" stroke="var(--casual)" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 20 20"/><circle cx="18" cy="6" r="2"/></svg><b>Join in</b><small>Open play, clinics, leagues, socials</small></button>
       </div>
-      <a class="quiet" id="skip1" href="./#all">Just show me the map</a>
+      <a class="quiet" id="skip1" href="./#all&from=start">Just show me the map</a>
       <details class="fold" id="moreWays">
         <summary>More <span>walls, lessons, court sizes, popular sports</span></summary>
         <div class="chips" style="margin:0 0 10px">
@@ -278,7 +278,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
     <p class="sr" id="live" aria-live="polite"></p>
   </main>
   <footer id="foot" hidden>
-    <a class="btn" id="now" href="./#all"><span id="nowTxt">Show the map</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn" id="now" href="./#all&from=start"><span id="nowTxt">Show the map</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </footer>
 </div>
 <script src="venue-data.js"></script>
@@ -387,7 +387,7 @@ function linkParams() {
   return p;
 }
 function href(p) {
-  if (!p.toString()) return "./#all";   // always a hash, so index.html never sends the visitor back here
+  if (!p.toString()) return "./#all&from=start";   // always a hash, so index.html never sends the visitor back here; from=start: the map's simple view, even with no picks (owner 2026-12-18)
   p.set("from", "start");   // the map opens its simpler results view (ADR 0045 phase 3); the map never writes this key back, so shared links look as before
   return "./#" + p;
 }
