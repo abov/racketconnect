@@ -4,7 +4,8 @@
 with reviewed(a, b) as (
     values ('alcaraz-sf-adult-tennis-camp', 'alcaraz-sf-junior-tennis-camp'),  -- junior and adult camps, same club, different offers
            ('alcaraz-sd-adult-tennis-camp', 'alcaraz-sd-junior-tennis-camp'),  -- same, San Diego (Clairemont HS)
-           ('osu-nike-adult-tennis-camp', 'osu-nike-tennis-camp')              -- Oregon State: adult 18+ day camp vs youth 11-18 five-day camp, different offers
+           ('osu-nike-adult-tennis-camp', 'osu-nike-tennis-camp'),             -- Oregon State: adult 18+ day camp vs youth 11-18 five-day camp, different offers
+           ('nike-adult-tennis-steamboat', 'nike-tennis-steamboat-junior')    -- Steamboat Tennis & Pickleball Complex: adult 18+ weekend camp vs junior 8-18 day camp, different offers
 )
 select x.experience_key as experience_a, y.experience_key as experience_b, 'possible duplicate experience (same place, shared sport)' as problem
 from {{ ref('stg_experiences') }} x
