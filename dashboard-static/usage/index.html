@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RacketConnect usage (static draft)</title>
+<style>
+  :root { --ink:#1d2330; --muted:#5b6475; --line:#d9dde6; --accent:#1f6f8b; --accent2:#e07a2f; --bg:#f7f8fa; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:#fff; }
+  main { max-width: 960px; margin: 0 auto; padding: 24px 20px 64px; }
+  nav { font-size: 14px; color: var(--muted); margin-bottom: 8px; }
+  nav a { color: var(--accent); text-decoration: none; margin-right: 10px; }
+  nav a.current { color: var(--ink); font-weight: 600; }
+  h1 { font-size: 26px; margin: 8px 0 4px; }
+  h2 { font-size: 19px; margin: 36px 0 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+  p.note, .stamp { color: var(--muted); font-size: 14px; }
+  .stamp { background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
+  .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 16px 0; }
+  .kpi { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+  .kpi .v { font-size: 26px; font-weight: 650; }
+  .kpi .l { color: var(--muted); font-size: 13px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin: 8px 0 4px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; }
+  .bar-row { display: grid; grid-template-columns: 180px 1fr 70px; gap: 10px; align-items: center; margin: 5px 0; font-size: 14px; }
+  .bar-row .track { background: var(--bg); border-radius: 4px; height: 14px; overflow: hidden; }
+  .bar-row .fill { background: var(--accent); height: 100%; }
+  .bar-row .num { text-align: right; font-variant-numeric: tabular-nums; }
+  svg.trend { width: 100%; height: 220px; display: block; margin: 8px 0; }
+  .legend span { display:inline-block; margin-right: 14px; font-size: 13px; color: var(--muted); }
+  .legend i { display:inline-block; width: 12px; height: 3px; vertical-align: middle; margin-right: 5px; }
+  .empty { color: var(--muted); font-style: italic; }
+  footer { margin-top: 40px; color: var(--muted); font-size: 13px; }
+  @media (max-width: 560px) { .bar-row { grid-template-columns: 110px 1fr 56px; } }
+</style>
+</head>
+<body>
+<main>
+  <nav>
+    <a href="../">All dashboards</a>
+    <a class="current" href="#">Usage</a>
+    <a href="https://abov.github.io/racketconnect/">Map</a>
+    <a href="https://abov.github.io/racketconnect/hub.html">Hub</a>
+  </nav>
+
+  <h1>RacketConnect usage</h1>
+  <p class="note">What visitors do on the map, from anonymous GoatCounter counts (ADR 0013). No cookies, no visitor ids, no search text; every detail is a fixed list. Traffic is small and ad blockers hide some visits, so read the shapes and the order, not the exact numbers.</p>
+  <div class="stamp" id="stamp">Loading counts…</div>
+
+  <h2>Does the map deliver?</h2>
+  <div class="kpis" id="kpis"></div>
+  <p class="note">The link-out rate is link-outs divided by venues opened: of the visitors who looked at a venue, how many went on to its website, tickets or booking page. RacketConnect links out and takes no bookings, so this is the north-star number.</p>
+
+  <h2>Trend, by week</h2>
+  <div class="legend" id="trend-legend"></div>
+  <svg class="trend" id="trend" role="img" aria-label="Weekly picks, venue opens, link-outs and page views"></svg>
+
+  <h2>Funnel</h2>
+  <div id="funnel"></div>
+
+  <h2>"Find my court" questions</h2>
+  <p class="note">The question flow before the map. Started counts each time the questions open. Finished means the "Show ..." button; skipped means "Just show me the map". Typed answers (place, distance, location, the words of a typed question) are never counted.</p>
+  <div id="qf-totals"></div>
+  <div id="qf-steps"></div>
+  <div id="qf-picks"></div>
+
+  <h2>Who gets the clicks</h2>
+  <p class="note">Providers that get clicks are the ones whose pages are worth verifying first.</p>
+  <div id="linkout-domain"></div>
+  <div id="linkout-kind"></div>
+
+  <h2>What people want</h2>
+  <div id="picks"></div>
+  <div id="modes"></div>
+  <div id="filters"></div>
+
+  <h2>Where people find nothing</h2>
+  <div id="misses"></div>
+
+  <h2>Where and when</h2>
+  <p class="note">Interest, not play: a venue opened on a Tuesday morning does not mean anyone plays then.</p>
+  <div id="where"></div>
+  <div id="weekday"></div>
+
+  <h2>Most viewed (last 30 days)</h2>
+  <p class="note">Views, not play and not "busy". "Popular" only at 20 or more opens in the window, the same threshold the map uses.</p>
+  <div id="most-city"></div>
+
+  <h2>Sport and city</h2>
+  <p class="note">Sport filter on and venue city, from the venues visitors opened. The sport and city are one text value, shown as recorded. Last 30 days; "Popular" needs 20 or more opens, as above.</p>
+  <div id="sport-city"></div>
+
+  <h2>Link-outs by sport filter</h2>
+  <p class="note">Which sport filter was on when a visitor clicked out. A sport with clicks but few opens is a sign the link is doing the work, not the map.</p>
+  <div id="linkout-sport"></div>
+
+  <h2>Who sends visitors</h2>
+  <div id="refs"></div>
+
+  <h2>Which features are used</h2>
+  <p class="note">A feature at zero after a few weeks of traffic is a candidate to simplify or move.</p>
+  <div id="features"></div>
+
+  <footer>
+    Source: <code>data/usage_events.csv</code> and <code>data/usage_daily.csv</code> (counts and dates only), rolled up by <code>ingestion/usage_daily.py</code>. Definitions: <a href="https://github.com/abov/racketconnect/blob/main/docs/goat_analysis.md">docs/goat_analysis.md</a>.
+  </footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  // ---- CSV parsing (handles quoted fields) ----
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], field = "", inQ = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i];
+      if (inQ) {
+        if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+        else if (c === '"') inQ = false;
+        else field += c;
+      } else if (c === '"') inQ = true;
+      else if (c === ",") { row.push(field); field = ""; }
+      else if (c === "\n" || c === "\r") {
+        if (c === "\r" && text[i + 1] === "\n") i++;
+        row.push(field); field = "";
+        if (row.length > 1 || row[0] !== "") rows.push(row);
+        row = [];
+      } else field += c;
+    }
+    if (field !== "" || row.length) { row.push(field); rows.push(row); }
+    const [head, ...body] = rows;
+    return body.map(r => Object.fromEntries(head.map((h, i) => [h, r[i] ?? ""])));
+  }
+
+  const sum = (xs) => xs.reduce((a, b) => a + b, 0);
+  const fmt = (n) => (n ?? 0).toLocaleString("en-US");
+  const pct = (x) => x == null || !isFinite(x) ? "–" : Math.round(x * 100) + "%";
+
+  function weekStart(iso) {
+    const d = new Date(iso + "T00:00:00Z");
+    const day = (d.getUTCDay() + 6) % 7; // Monday = 0
+    d.setUTCDate(d.getUTCDate() - day);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function countBy(rows, event, keyFn) {
+    const m = new Map();
+    for (const r of rows) {
+      if (r.event !== event) continue;
+      const k = keyFn ? keyFn(r) : r.detail;
+      m.set(k, (m.get(k) || 0) + Number(r.count));
+    }
+    return [...m.entries()].map(([k, v]) => ({ key: k, value: v })).sort((a, b) => b.value - a.value || String(a.key).localeCompare(String(b.key)));
+  }
+
+  function total(rows, event) {
+    return sum(rows.filter(r => r.event === event).map(r => Number(r.count)));
+  }
+
+  // ---- Rendering helpers (textContent only; no HTML from data) ----
+  function el(tag, attrs = {}, text) {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v);
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function barList(container, items, label, valueLabel = "") {
+    container.replaceChildren();
+    if (!items.length) { container.append(el("p", { class: "empty" }, "No counts yet.")); return; }
+    const max = Math.max(...items.map(i => i.value), 1);
+    for (const it of items) {
+      const row = el("div", { class: "bar-row" });
+      row.append(el("div", {}, String(it.key || "(none)")));
+      const track = el("div", { class: "track" });
+      track.append(el("div", { class: "fill", style: `width:${(it.value / max) * 100}%` }));
+      row.append(track, el("div", { class: "num" }, fmt(it.value)));
+      container.append(row);
+    }
+    if (valueLabel) container.prepend(el("p", { class: "note" }, valueLabel));
+  }
+
+  function table(container, headers, rows) {
+    container.replaceChildren();
+    if (!rows.length) { container.append(el("p", { class: "empty" }, "No counts yet.")); return; }
+    const t = el("table");
+    const thead = el("tr");
+    headers.forEach((h, i) => thead.append(el("th", i ? { class: "n" } : {}, h)));
+    t.append(thead);
+    for (const r of rows) {
+      const tr = el("tr");
+      r.forEach((c, i) => tr.append(el("td", i ? { class: "n" } : {}, String(c))));
+      t.append(tr);
+    }
+    container.append(t);
+  }
+
+  function kpi(label, value) {
+    const d = el("div", { class: "kpi" });
+    d.append(el("div", { class: "v" }, value), el("div", { class: "l" }, label));
+    return d;
+  }
+
+  function renderTrend(events, daily) {
+    const weeks = new Map();
+    const add = (w, key, n) => {
+      if (!weeks.has(w)) weeks.set(w, { sport_picks: 0, venue_opens: 0, linkouts: 0, page_views: 0 });
+      weeks.get(w)[key] += n;
+    };
+    for (const r of events) {
+      const n = Number(r.count);
+      if (r.event === "sport-pick") add(weekStart(r.day), "sport_picks", n);
+      if (r.event === "venue-open") add(weekStart(r.day), "venue_opens", n);
+      if (r.event === "linkout") add(weekStart(r.day), "linkouts", n);
+    }
+    for (const r of daily) add(weekStart(r.day), "page_views", Number(r.page_views));
+    const keys = [...weeks.keys()].sort();
+    const series = [
+      { key: "page_views", label: "Page views", color: "#9aa3b2" },
+      { key: "sport_picks", label: "Sport picks", color: "#1f6f8b" },
+      { key: "venue_opens", label: "Venues opened", color: "#2e9e6a" },
+      { key: "linkouts", label: "Link-outs", color: "#e07a2f" },
+    ];
+    const legend = document.getElementById("trend-legend");
+    legend.replaceChildren(...series.map(s => {
+      const sp = el("span");
+      const i = el("i");
+      i.style.background = s.color;
+      sp.append(i, document.createTextNode(s.label));
+      return sp;
+    }));
+    const svg = document.getElementById("trend");
+    svg.replaceChildren();
+    if (keys.length < 1) return;
+    const W = 900, H = 220, pad = 30;
+    const max = Math.max(1, ...keys.flatMap(k => series.map(s => weeks.get(k)[s.key])));
+    const x = (i) => keys.length === 1 ? W / 2 : pad + (i * (W - 2 * pad)) / (keys.length - 1);
+    const y = (v) => H - pad - (v / max) * (H - 2 * pad);
+    const NS = "http://www.w3.org/2000/svg";
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    for (const s of series) {
+      const pts = keys.map((k, i) => `${x(i)},${y(weeks.get(k)[s.key])}`).join(" ");
+      const line = document.createElementNS(NS, "polyline");
+      line.setAttribute("points", pts);
+      line.setAttribute("fill", "none");
+      line.setAttribute("stroke", s.color);
+      line.setAttribute("stroke-width", "2");
+      svg.append(line);
+      keys.forEach((k, i) => {
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", x(i)); c.setAttribute("cy", y(weeks.get(k)[s.key])); c.setAttribute("r", "3");
+        c.setAttribute("fill", s.color);
+        const t = document.createElementNS(NS, "title");
+        t.textContent = `${s.label}, week of ${k}: ${weeks.get(k)[s.key]}`;
+        c.append(t);
+        svg.append(c);
+      });
+    }
+    const axis = document.createElementNS(NS, "text");
+    axis.setAttribute("x", pad); axis.setAttribute("y", H - 6); axis.setAttribute("font-size", "12");
+    axis.setAttribute("fill", "#5b6475");
+    axis.textContent = `Weeks from ${keys[0]} (max ${max})`;
+    svg.append(axis);
+  }
+
+  async function load() {
+    const [evText, dailyText] = await Promise.all([
+      fetch("data/usage_events.csv").then(r => { if (!r.ok) throw new Error("events " + r.status); return r.text(); }),
+      fetch("data/usage_daily.csv").then(r => { if (!r.ok) throw new Error("daily " + r.status); return r.text(); }),
+    ]);
+    const events = parseCSV(evText);
+    const daily = parseCSV(dailyText);
+    const days = daily.map(r => r.day).sort();
+    const through = days.at(-1) || "unknown";
+    document.getElementById("stamp").textContent =
+      `Usage counts through ${through} · ${days.length} days with data · static draft, not the Evidence page`;
+
+    // Headline numbers
+    const pageViews = sum(daily.map(r => Number(r.page_views)));
+    const opens = total(events, "venue-open");
+    const linkouts = total(events, "linkout");
+    const picks = total(events, "sport-pick");
+    document.getElementById("kpis").replaceChildren(
+      kpi("Page views", fmt(pageViews)),
+      kpi("Sport picks", fmt(picks)),
+      kpi("Venues opened", fmt(opens)),
+      kpi("Link-outs", fmt(linkouts)),
+      kpi("Link-out rate (target 25%)", pct(opens ? linkouts / opens : NaN)),
+    );
+
+    renderTrend(events, daily);
+
+    // Funnel
+    const steps = [
+      ["1. Picked a sport", picks],
+      ["2. Opened a venue", opens],
+      ["3. Clicked out to the venue or provider", linkouts],
+    ];
+    barList(document.getElementById("funnel"), steps.map(([k, v]) => ({ key: k, value: v })));
+
+    // Question flow (start-* events)
+    const startOpen = events.filter(r => r.event === "start-open");
+    const started = total(events, "start-open");
+    const firstVisits = sum(startOpen.filter(r => r.detail === "first-visit").map(r => Number(r.count)));
+    const changes = sum(startOpen.filter(r => r.detail === "change").map(r => Number(r.count)));
+    const finished = total(events, "start-finish");
+    const skipped = total(events, "start-skip");
+    const qfTotals = [
+      kpi("Started", fmt(started)),
+      kpi("Of those, first visits", fmt(firstVisits)),
+      kpi("Of those, Change my answers", fmt(changes)),
+      kpi("Finished", fmt(finished)),
+      kpi("Skipped", fmt(skipped)),
+      kpi("Completion rate", pct(started ? finished / started : NaN)),
+    ];
+    const qfBox = document.getElementById("qf-totals");
+    qfBox.replaceChildren(...qfTotals.map(k => { const d = k; return d; }));
+    qfBox.className = "kpis";
+
+    if (started > 0) {
+      // Reached per step: step-1 is every start; later steps come from start-step rows.
+      const reached = new Map([["step-1", started]]);
+      for (const [k, v] of countBy(events, "start-step").map(r => [r.key, r.value])) reached.set(k, v);
+      const stepKeys = [...reached.keys()].sort();
+      const endedRows = (ev) => new Map(countBy(events, ev).map(r => [r.key, r.value]));
+      const fin = endedRows("start-finish"), skip = endedRows("start-skip");
+      const rows = stepKeys.map((k, i) => {
+        const r = reached.get(k), f = fin.get(k) || 0, s = skip.get(k) || 0;
+        const next = i + 1 < stepKeys.length ? reached.get(stepKeys[i + 1]) : 0;
+        const left = Math.max(r - f - s - next, 0);
+        return [k.replace("step-", "Step "), fmt(r), fmt(f), fmt(s), fmt(left)];
+      });
+      table(document.getElementById("qf-steps"), ["Step", "Reached", "Finished", "Skipped", "Left or closed"], rows);
+
+      const picks = [];
+      for (const r of events) {
+        if (!["start-intent", "start-typed", "start-activity", "start-finish-via", "start-sport"].includes(r.event)) continue;
+        const answer = { "start-intent": "First question", "start-typed": "Typed question went to", "start-activity": "Activity (before ADR 0046)", "start-finish-via": "Button" }[r.event] || "Sport";
+        picks.push({ answer, pick: r.detail, n: Number(r.count) });
+      }
+      const agg = new Map();
+      for (const p of picks) {
+        const k = p.answer + "\u0000" + p.pick;
+        agg.set(k, (agg.get(k) || 0) + p.n);
+      }
+      const pickRows = [...agg.entries()].map(([k, n]) => { const [a, p] = k.split("\u0000"); return [a, p, fmt(n), n]; })
+        .sort((a, b) => a[0].localeCompare(b[0]) || b[3] - a[3] || a[1].localeCompare(b[1]))
+        .map(r => [r[0], r[1], r[2]]);
+      table(document.getElementById("qf-picks"), ["Answer", "Picked (at finish)", "Times"], pickRows.slice(0, 20));
+    } else {
+      document.getElementById("qf-steps").replaceChildren(el("p", { class: "empty" }, "No question-flow visits counted yet (events start 2026-12-08)."));
+      document.getElementById("qf-picks").replaceChildren();
+    }
+
+    barList(document.getElementById("linkout-domain"), countBy(events, "linkout-domain").slice(0, 10), "Link-outs by site");
+    barList(document.getElementById("linkout-kind"), countBy(events, "linkout-kind"), "Link-outs by kind");
+
+    barList(document.getElementById("picks"), countBy(events, "sport-pick").slice(0, 12), "Most picked sports");
+    barList(document.getElementById("modes"), countBy(events, "mode"), "Play, Watch or Trips");
+    barList(document.getElementById("filters"), countBy(events, "filter"), "Filters turned on");
+
+    barList(document.getElementById("misses"), countBy(events, "search-miss"), "Searches that found nothing, by reason");
+
+    barList(document.getElementById("where"), countBy(events, "demand-where").slice(0, 10), "Venue cities opened");
+    const parts = { mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat", sun: "Sun" };
+    const wd = countBy(events.filter(r => r.event === "demand-when"), "demand-when", r => r.detail.split("-")[0]);
+    const order = Object.keys(parts);
+    wd.sort((a, b) => order.indexOf(a.key) - order.indexOf(b.key));
+    barList(document.getElementById("weekday"), wd.map(r => ({ key: parts[r.key] || r.key, value: r.value })), "Venue looks by weekday");
+
+    // Most viewed: last 30 days by event day
+    const last = events.map(r => r.day).sort().at(-1);
+    const cutoff = new Date(new Date(last + "T00:00:00Z").getTime() - 30 * 86400000).toISOString().slice(0, 10);
+    const recent = events.filter(r => r.day > cutoff);
+    const mostCity = countBy(recent, "demand-where").slice(0, 15).map(r => ({
+      city: r.key, opens: r.value, popular: r.value >= 20 ? "yes" : "no",
+    }));
+    table(document.getElementById("most-city"), ["Venue city", "Opens, 30 days", "Popular (20+)"],
+      mostCity.map(r => [r.city, fmt(r.opens), r.popular]));
+
+    const sportCity = countBy(recent, "demand-sport-where").slice(0, 15).map(r => ({
+      label: r.key, opens: r.value, popular: r.value >= 20 ? "yes" : "no",
+    }));
+    table(document.getElementById("sport-city"), ["Sport (filter on) and city", "Opens, 30 days", "Popular (20+)"],
+      sportCity.map(r => [r.label, fmt(r.opens), r.popular]));
+
+    barList(document.getElementById("linkout-sport"), countBy(events, "linkout-sport").slice(0, 10), "Link-outs by sport filter");
+
+    barList(document.getElementById("refs"), countBy(events, "ref").slice(0, 10).map(r => ({ key: String(r.key).replace(/^ref /, ""), value: r.value })), "Shared links, by source");
+
+    const featureEvents = ["mode", "filter", "focus-on", "welcome-back", "this-week-open", "map-key", "sheet-up", "share",
+      "shortlist-add", "shortlist-open", "shortlist-copy", "players-open", "court-open", "suggest-change", "suggest-shown",
+      "suggest-pick", "osm-edit", "report-form", "tier", "ask-open", "ask-kind", "ask-map", "results-show-all", "results-more"];
+    const feat = featureEvents.map(f => {
+      const rows = events.filter(r => r.event === f);
+      const uses = sum(rows.map(r => Number(r.count)));
+      const lastDay = rows.map(r => r.day).sort().at(-1) || "–";
+      return [f, fmt(uses), lastDay];
+    }).sort((a, b) => Number(b[1].replace(/,/g, "")) - Number(a[1].replace(/,/g, "")) || a[0].localeCompare(b[0]));
+    table(document.getElementById("features"), ["Feature", "Uses", "Last used"], feat.map(r => [r[0], r[1], r[2]]));
+  }
+
+  load().catch(err => {
+    document.getElementById("stamp").textContent = "Could not load the usage CSVs: " + err.message;
+  });
+})();
+</script>
+</body>
+</html>
