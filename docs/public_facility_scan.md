@@ -431,3 +431,15 @@ Web searches (handball court, hitting wall, practice wall, tennis backboard) for
 - **No handball row:** Handball is not a sport on the sports sheet (`all_racquet.csv`, owner-managed), so the Mews handball courts are described here, not pinned as handball. Logged empty: 2027 tennis and badminton tournaments in NL (none found in the search). The 2027 Atlantic Table Tennis Championships (May 22, 2027, nltabletennis.com) are confirmed by the official page but name no venue (a search snippet says Rotary Paradise, not read on the page), so no watch event row yet.
 - **Retry:** Pickleball Canada club pages (Corner Brook, Mount Pearl) and Avalon Squash Club; the Table Tennis venue once the NLTTA page names it.
 - **Walls pass (2026-12-18):** the OSM walls extract for NL did not run: the Geofabrik PBF download was reset on every try, and Overpass was unreachable from the session. So the OSM layer is not searched. Pinned: Riverdale hitting wall (SJTA page, one-wall, paid club). Leads: a one-wall handball court at Paul Reynolds Centre (a CBC story from about 2016; the article did not load); no three-wall or backboard court found by search. Logged empty for three-wall and backboard only from web search, not from OSM, so both stay open until the extract runs.
+
+## Alaska gap sweep (2026-12-18, after rebase to a05f3f1b)
+
+Web search only (standard mode), one pass over the open gaps in the region 1-4 sections above. Pages that returned errors to automated reads are noted as such; search summaries are not treated as confirmation.
+
+- **Juneau pop and beach tennis:** searched, empty. Only pickleball and the open-gym ping-pong listing at the Juneau gyms (already recorded; CBJ's gym page shows Monday, Wednesday and Friday 9 AM to 12 PM drop-in). No pop or beach tennis listing found.
+- **Ketchikan and Sitka table tennis:** searched, empty. Ketchikan results are pickleball only. Sitka's Sunday open gym at Blatchley Middle School (from 19 July 2026) does not name ping pong; it stays a lead.
+- **Adak:** searched, no current courts. Old military racquetball and tennis courts are described as past facilities in poor condition; no current court found. Logged empty.
+- **Dutch Harbor (Unalaska) tennis:** the City parks page for Ounalashka Community Park (search summary: an outdoor basketball/tennis court) returned HTTP 520 to automated reads. Added as lead `ak-unalaska-ounalashka-park-tennis` (`venue_leads.csv`); not pinned. The Unalaska Community Center racquetball lead is unchanged.
+- **Yukon-Kuskokwim villages (Bethel):** searched, no tennis or pickleball courts found; reporting covers only a planned community gym at the fitness center. Logged empty.
+- **Northwest Arctic villages (Kotzebue, Nome):** searched, no confirmed tennis or pickleball courts. Kotzebue has four outdoor basketball courts in one directory, unconfirmed as lined for pickleball. Logged empty.
+- **SPARC Homer table tennis recheck:** KBBI calendar lists a Wednesday 5:45 to 6:45 PM ping-pong class (listing from February 2026, $4, ages 8 and up). No calendar past April 2026 was found, so the row is not renewed; recheck from SPARC (907-299-5115) or a public calendar.
