@@ -1326,3 +1326,28 @@ wpgsrc.ca
 yegpickleball.com
 ymcacalgary.org
 yycpickleball.com
+# Brazil stage 1 review, batch 1 (2026-12-18): page fetched with the project User-Agent; it loaded (HTTP 200), kept the listed host (or its blogspot country twin) and its text names the listed venue and a racket sport (or, for a club site, the club).
+4padel.com.br  # 4Padel Clube: Pádel, Fortaleza CE | Padel | Paddle
+aabbjf.com.br  # Associação Atlética Banco do Brasil
+academiacesarmolinari.com.br  # Academia de Tenis e Pickleball Cesar Molinari
+academiaenriqueperez.com.br  # Academia de Tênis Enrique Perez
+academiafairplay.com.br  # Academia FAIR PLAY de Tênis de Mesa
+academiamatchpoint.com.br  # Academia Match Point
+academiaprotennis.webquadras.com.br  # Pró Tennis
+academiastm.blogspot.com.br  # Academia Sergipana de Tênis de Mesa
+academiatennishall.com.br  # Dynamis Tennis Show
+acdnbtenisdemesa.blogspot.com.br  # Tênis de Mesa ACDNB Vila Formosa
+adktennis.com.br  # ADK Tennis
+aeccastelinho.com.br  # Pickleball Castelinho Franca/SP
+aeciatenisdemesa.com.br  # A&Cia TÊNis De Mesa
+ajtm.com.br  # AJTM - Associação Joinvilense de Tênis de Mesa
+alipiotennis.com.br  # Alipio Tennis
+amigosdotenis.com.br  # Amigos do Tênis
+apcefse.org.br  # Clube do Pessoal da Caixa
+apeffrescobol.blogspot.com.br  # Apef - Associação Pernambucana De Frescobol
+aqua.webquadras.com.br  # Aqua Padel Cristal
+arel.com.br  # AREL - Associação Recreativa e Esportiva Londrinen
+arenabc.com.br  # Arena BC
+arenaconexaofgtech.com.br  # Arena ConexÃO Fgtech - Beach Tennis
+arenaelite.lvbsistemas.com  # Arena Elite padel
+arenaepic.com.br  # Arena Epic de Pickleball

@@ -406,10 +406,13 @@ def main() -> None:
     def _link_key(url):   # scheme, "www." and a trailing slash do not matter: a line with a "/" holds back one exact link, a bare domain holds back every link on it
         return re.sub(r"^www\.", "", re.sub(r"^\w+://", "", url.strip().lower())).rstrip("/")
     held_links = {_link_key(h) for h in held if "/" in h and not h.startswith("region:")}
-    held_regions = {h[len("region:"):].upper() for h in held if h.startswith("region:")}   # "region:BR" holds back every website of that region's pins
+    reviewed = {l.split("#")[0].strip().lower() for l in (HOLDBACK.parent.parent / "ci" / "reviewed_link_domains.txt").read_text(encoding="utf-8").splitlines()} - {""}
+    held_regions = {h[len("region:"):].upper() for h in held if h.startswith("region:")}   # a domain on ci/reviewed_link_domains.txt is released   # "region:BR" holds back every website of that region's pins
     held_domains = {h for h in held if "/" not in h and not h.startswith("region:")}
+    def _domain(url):
+        return re.sub(r"^www\.", "", re.sub(r"^\w+://", "", url.strip().lower()).split("/")[0].split("?")[0])
     for v in out_venues:   # last step, so nothing derived from the site (lesson-likely, confidence) changes; the pin stays, only the link waits
-        if v["w"] and (v["r"] in held_regions or re.sub(r"^www\.", "", re.sub(r"^\w+://", "", v["w"].strip().lower()).split("/")[0].split("?")[0]) in held_domains
+        if v["w"] and ((v["r"] in held_regions and _domain(v["w"]) not in reviewed) or re.sub(r"^www\.", "", re.sub(r"^\w+://", "", v["w"].strip().lower()).split("/")[0].split("?")[0]) in held_domains
                        or _link_key(v["w"]) in held_links):
             v["w"] = ""
     out_venues.sort(key=lambda v: (v["y"], v["x"], v["i"]))   # id last: pins on the same spot keep one stable order, so the diff stays small
