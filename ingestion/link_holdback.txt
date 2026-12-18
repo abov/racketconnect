@@ -3,8 +3,8 @@
 # a person reviews, adds the domains to ci/reviewed_link_domains.txt, then deletes them here.
 # A line with a "/" holds back one exact link (scheme, www. and a trailing slash ignored); a bare domain holds back every link on it.
 # Brazil stage 1 (2026-12-18, owner: drop BR website links): 601 new domains, plus bit.ly/cutt.ly shortener links, exceed the limit of 50.
-# `region:BR` blanks the website of every BR pin (pins stay). Release in reviewed batches: review the domains, add them to
-# ci/reviewed_link_domains.txt, then list the rest by domain here and drop this line when all are reviewed.
+# `region:BR` blanks the website of every BR pin whose domain is not on ci/reviewed_link_domains.txt (pins stay). Release in reviewed
+# batches: fetch and read the pages, add the domains there; drop this line when all are reviewed.
 region:BR
 https://bit.ly/3Vrpufc  # shortener on New Smyrna Beach Tennis Center (redirects to a Google Form edit link); one exact link, other bit.ly links stay
 1800askdave.com
