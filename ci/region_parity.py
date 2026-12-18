@@ -161,7 +161,7 @@ def audit():
     m = {code: {} for code in REGIONS}
     pins = Counter(v["r"] for v in export["venues"])
     automatic = Counter(v["r"] for v in export["venues"] if v["q"] != "c")   # q: c confirmed/hand-curated name; p, i, u = automatic pins (business listing, inferred, unnamed)
-    street = Counter(v["r"] for v in export["venues"] if v.get("ns"))
+    street = Counter(v["r"] for v in export["venues"] if v.get("a"))   # a: the street address shown (OSM, Overture, official or inferred); "Near <street>" (ns) is not an address
     confirmed = Counter(v["r"] for v in export["venues"] if v["q"] == "c")
     hw = Counter(v["r"] for v in export["venues"] if v.get("hw") is not None)
     wall_pins = [v for v in export["venues"] if isinstance(v.get("hw"), dict)]
