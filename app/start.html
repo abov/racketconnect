@@ -442,38 +442,53 @@ function soloWallCount(v) {
   return (v.wl || []).filter(w => soloType(w[0])).reduce((s, w) => s + w[1], 0);
 }
 // The zero-case button as two lines of [before, name, after]: only the name (venue or sport) may truncate on screen; the full sentence is the link's aria-label and title.
+const NAMEMARK = "\u0001";
+// A sentence with a name in it, as [before, name, after]: only the name (a sport, with {sp} and its trailing space, or a venue, {v}) may truncate on screen.
+// The name is swapped in after translation, so a catalog may put it anywhere; a string without the slot is one plain line.
+function tsent(key, dflt, vars, name, spaced) {
+  const str = tr(key, dflt, Object.assign({}, vars, {[spaced ? "sp" : "v"]: name ? NAMEMARK + (spaced ? " " : "") : ""})), i = str.indexOf(NAMEMARK);
+  return i < 0 ? [str, "", ""] : [str.slice(0, i), name, str.slice(i + 1).replace(/\s+$/, "")];
+}
 function zeroLines(z, sp) {
-  const m = mode(), sc = scopeNow(), ppl = sc === "set.players", s = sp.trim(), gap = s ? " " : "", num = x => x.toLocaleString("en-US");
-  const within = ppl ? ["No ", s, gap + "groups within " + miNow() + " miles"] : ["None within " + miNow() + " miles", "", ""], A1 = !exact() ? "" : z.n === 1 ? "the 1 " : "all " + num(z.n || 0) + " ";
-  const noun = m === "watch" ? ["tournament", "tournaments"] : m === "experiences" ? ["experience", "experiences"] : sc === "join" ? ["place to join in", "places to join in"] : ["place", "places"];
-  if (z.k === "venue") return [within, ["Closest: ", z.v.n, ", about " + num(z.mi) + " mi"]];
+  const m = mode(), sc = scopeNow(), ppl = sc === "set.players", s = sp.trim(), num = x => x.toLocaleString("en-US");
+  const within = ppl ? tsent("start.z.nogroups", "No {sp}groups within {mi} miles", {mi: miNow()}, s, true) : [tr("start.z.none", "None within {mi} miles", {mi: miNow()}), "", ""], all1 = exact() && z.n === 1;
+  const noun = m === "watch" ? (all1 ? tr("start.noun.tournament", "tournament") : tr("start.noun.tournaments", "tournaments"))
+    : m === "experiences" ? (all1 ? tr("start.noun.experience", "experience") : tr("start.noun.experiences", "experiences"))
+    : sc === "join" ? (all1 ? tr("start.noun.joinplace", "place to join in") : tr("start.noun.joinplaces", "places to join in"))
+    : all1 ? tr("start.noun.place", "place") : tr("start.noun.places", "places");
+  const plural = m === "watch" ? tr("start.noun.tournaments", "tournaments") : m === "experiences" ? tr("start.noun.experiences", "experiences") : sc === "join" ? tr("start.noun.joinplaces", "places to join in") : tr("start.noun.places", "places");
+  const plain = t => [t, "", ""], showMap = plain(tr("start.show", "Show the map"));
+  const showN = () => !exact() ? "" : z.n === 1 ? tsent("start.z.show1", "Show the 1 {sp}{noun}", {noun}, s, true) : tsent("start.z.showall", "Show all {n} {sp}{noun}", {n: num(z.n || 0), noun}, s, true);   // "" when the count is not previewed
+  if (z.k === "venue") return [within, tsent("start.z.closest", "Closest: {v}, about {mi} mi", {mi: num(z.mi)}, z.v.n, false)];
   if (z.k === "wide") {   // wider, said plainly: the distance now used, or that it is everything further away
-    if (ppl) return [within, [z.mi ? "Show groups within " + z.mi + " mi" : "Show the nearest groups", "", ""]];   // only reached when no app lists the sport
-    const N = exact() && z.n ? num(z.n) + " " : "";
-    if (z.mi) return [within, [N ? "Show " + N + "within " + z.mi + " miles" : "Show what is within " + z.mi + " miles", "", ""]];
-    return [within, N ? ["Show " + A1, s, gap + noun[z.n === 1 ? 0 : 1]] : ["Show what is further away", "", ""]];
+    if (ppl) return [within, plain(z.mi ? tr("start.z.groupswithin", "Show groups within {mi} mi", {mi: z.mi}) : tr("start.z.nearestgroups", "Show the nearest groups"))];   // only reached when no app lists the sport
+    const N = exact() && z.n ? num(z.n) : "";
+    if (z.mi) return [within, plain(N ? tr("start.z.shownwithin", "Show {n} within {mi} miles", {n: N, mi: z.mi}) : tr("start.z.showwithin", "Show what is within {mi} miles", {mi: z.mi}))];
+    return [within, N ? showN() : plain(tr("start.z.further", "Show what is further away"))];
   }
-  if (z.k === "all") return [within, ["Show " + (A1 || "all "), s, gap + noun[z.n === 1 && A1 ? 0 : 1]]];
-  if (ppl) return [["No ", s, gap + "player apps or groups listed yet"], ["Show the map", "", ""]];
-  return [["No ", s, gap + noun[1] + (z.narrowed || (m === "play" && sc !== "set.book" && sc !== "join") ? " match this yet" : " listed yet")], ["Show the map", "", ""]];
+  if (z.k === "all") return [within, exact() ? showN() : tsent("start.z.showallnoun", "Show all {sp}{noun}", {noun: plural}, s, true)];
+  if (ppl) return [tsent("start.z.noapps", "No {sp}player apps or groups listed yet", {}, s, true), showMap];
+  return [z.narrowed || (m === "play" && sc !== "set.book" && sc !== "join") ? tsent("start.z.nomatch", "No {sp}{noun} match this yet", {noun: plural}, s, true) : tsent("start.z.nolisted", "No {sp}{noun} listed yet", {noun: plural}, s, true), showMap];
 }
 // The one button: what the map will show, with the count inside (the same number and noun as the map's "Your picks" line). Outside Watch a picked day drops the number (the preview does not apply days there), so it never overstates.
 function showText(c, z) {
-  if (view) return "Open the closest " + view.sport + " venue";
-  const sc = scopeNow(), node = Scope.find(sc), sp = has("sport") && !wall() && A.s.length === 1 ? A.s[0].toLowerCase() + " " : "";
+  if (view) return tr("start.z.open", "Open the closest {sport} venue", {sport: view.sport});
+  const sc = scopeNow(), node = Scope.find(sc), sp = has("sport") && !wall() && A.s.length === 1 ? A.s[0].toLowerCase() + " " : "";   // sp and N carry their own trailing space
   const n = c ? c.n : 0, N = !c || !exact() || (!n && !z && mode() === "play") ? "" : n.toLocaleString("en-US") + " ", one = N && n === 1;   // series but no place in range: no "0 places"
-  if (!node) return "Show the map";
+  const place = one ? tr("start.noun.place", "place") : tr("start.noun.places", "places");
+  if (!node) return tr("start.show", "Show the map");
   if (z) return zeroLines(z, sp).map(l => l.join("")).join(". ");   // zero: say so, then the wider search, the closest place, or that nothing is listed; never a far place as a nearby one
-  if (sc === "set.book") return "Show " + N + (one ? "place" : "places") + " to play" + (sp ? " " + sp.trim() : "");
+  if (sc === "set.book") return tr("start.st.play", "Show {N}{noun} to play {sp}", {N, noun: place, sp}).trim();
   if (sc === "set.players") {   // the apps first (owner 2026-12-17): the number is the apps the map's players box lists for the sport
-    const pc = peopleFor(A.s.length ? A.s : null), who = sp + "players";
-    if (!pc) return "Show ways to find " + who;
-    return pc.apps ? "Show " + pc.apps + (pc.apps === 1 ? " app that matches " : " apps that match ") + who : "Show " + sp + "groups and open play";
+    const pc = peopleFor(A.s.length ? A.s : null);
+    if (!pc) return tr("start.st.ways", "Show ways to find {sp}players", {sp});
+    return pc.apps ? (pc.apps === 1 ? tr("start.st.app1", "Show {n} app that matches {sp}players", {n: pc.apps, sp}) : tr("start.st.apps", "Show {n} apps that match {sp}players", {n: pc.apps, sp})) : tr("start.st.groups", "Show {sp}groups and open play", {sp});
   }
-  if (mode() === "watch") return "Show " + N + sp + (one ? "tournament" : "tournaments");
-  if (mode() === "experiences") return "Show " + N + sp + (one ? "experience" : "experiences");
-  if (sc === "join") return N ? "Show " + N + sp + (one ? "place" : "places") + " to join in" : "Show " + sp + "things to join";
-  return "Show " + (node.short || node.label.toLowerCase()) + (N ? " (" + N + (one ? "place" : "places") + ")" : "");
+  if (mode() === "watch") return tr("start.st.list", "Show {N}{sp}{noun}", {N, sp, noun: one ? tr("start.noun.tournament", "tournament") : tr("start.noun.tournaments", "tournaments")});
+  if (mode() === "experiences") return tr("start.st.list", "Show {N}{sp}{noun}", {N, sp, noun: one ? tr("start.noun.experience", "experience") : tr("start.noun.experiences", "experiences")});
+  if (sc === "join") return N ? tr("start.st.join", "Show {N}{sp}{noun} to join in", {N, sp, noun: place}) : tr("start.st.things", "Show {sp}things to join", {sp});
+  const what = node.short || node.label.toLowerCase();   // the scope's short name (scope.js) stays English until that file is converted
+  return N ? tr("start.st.whatn", "Show {what} ({N}{noun})", {what, N, noun: place}) : tr("start.st.what", "Show {what}", {what});
 }
 const where = () => A.loc ? "near you" : arNow() ? areaName(A.ar) : A.q ? (centre && centre.label) || A.q : "";
 

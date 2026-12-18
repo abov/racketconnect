@@ -80,11 +80,33 @@ for (const f of ["index.html", "start.html"]) {
       }
     }
   }
-  for (const m of h.matchAll(/\btr\("([\w.\-]+)",\s*("(?:[^"\\]|\\.)*")/g)) {
+  for (const m of h.matchAll(/\b(?:tr|tsent)\("([\w.\-]+)",\s*("(?:[^"\\]|\\.)*")/g)) {
     assert.ok(m[1] in en, f + ": key missing from en.json: " + m[1]);
     assert.strictEqual(en[m[1]], JSON.parse(m[2]), f + ": English default differs for " + m[1]);
     n++;
   }
+}
+// 6. start.html button sentences (zeroLines, showText): the I18n versions give the same English as the frozen old ones, over a matrix of states
+//    (fixture ci/fixtures/start_sentences_old.js). A line is [before, name, after]; with no name it is compared as one string.
+{
+  const grab = (src, re) => { const m = src.match(re); assert.ok(m, "not found: " + re); return m[0]; };
+  const startHtml = fs.readFileSync(path.join(app, "start.html"), "utf8"), oldSrc = fs.readFileSync(path.join(__dirname, "fixtures", "start_sentences_old.js"), "utf8");
+  const newSrc = grab(startHtml, /^const NAMEMARK[^\n]*\n/m) + grab(startHtml, /^function tsent\([\s\S]*?\n\}\n/m) + grab(startHtml, /^function zeroLines\(z, sp\) \{[\s\S]*?\n\}\n/m) + grab(startHtml, /^function showText\(c, z\) \{[\s\S]*?\n\}\n/m);
+  const SC = {"set.book": {label: "Find a court", short: "courts"}, "set.players": {label: "Find people"}, spectate: {label: "Watch a match", short: "events"}, join: {label: "Join in", short: "things to join"}, "practice.wall": {label: "Solo: find hitting walls", short: "hitting walls"}, experiences: {label: "Experiences"}, "practice.group": {label: "Group lessons", short: "group lessons"}};
+  const MODE = {spectate: "watch", experiences: "experiences"}, norm = ls => ls.map(l => l[1] === "" ? [l[0] + l[2]] : l);
+  I0._set(en, {}, "en");
+  let cases = 0;
+  for (const sc of Object.keys(SC)) for (const mi of [0, 25]) for (const ex of [true, false]) for (const sport of ["", "padel "]) for (const nn of [0, 1, 5, 1234]) for (const apps of [0, 1, 3]) for (const kind of ["wide", "all", "venue", "none"]) for (const narrowed of [false, true]) for (const view of [null, {sport: "Padel"}]) for (const wide of [0, 50]) {
+    const env = "const tr=(k,d,v)=>I18n.t(k,v,d);const scopeNow=()=>" + JSON.stringify(sc) + ",mode=()=>" + JSON.stringify(MODE[sc] || "play") + ",miNow=()=>" + mi + ",exact=()=>" + ex + ",view=" + JSON.stringify(view) + ",Scope={find:s=>(" + JSON.stringify(SC) + ")[s]},has=()=>true,wall=()=>false,A={s:[]},peopleFor=()=>({apps:" + apps + "});";
+    const mk = src => new Function("I18n", env + src + "\nreturn {zeroLines,showText};")(I0);
+    const o = mk(oldSrc), w = mk(newSrc), z = {k: kind, n: nn, mi: kind === "wide" ? wide : kind === "venue" ? 12 : 0, v: {n: "Padel Club"}, narrowed}, c = {n: nn}, zz = kind === "none" && nn === 0 && apps === 0 ? null : z;
+    const label = [sc, mi, ex, sport, nn, apps, kind, narrowed, !!view, wide].join("|");
+    assert.deepStrictEqual(norm(w.zeroLines(z, sport)), norm(o.zeroLines(z, sport)), "zeroLines " + label);
+    assert.strictEqual(w.showText(c, zz), o.showText(c, zz), "showText(z) " + label);
+    assert.strictEqual(w.showText(c, null), o.showText(c, null), "showText " + label);
+    cases += 3;
+  }
+  console.log("test_i18n: start.html sentences identical to the old English in " + cases + " checks");
 }
 const I = require(path.join(app, "i18n.js"));
 I._set({ "a.b": "Hello {name}, {n} left", only_en: "English only" }, { "a.b": "Olá {name}, faltam {n}" }, "pt-BR");
