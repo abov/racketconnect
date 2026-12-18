@@ -1,6 +1,6 @@
 # 0073. Simpler map controls: search, tabs, Sport and Filters
 
-Date: 2026-12-18. Status: proposed (owner 2026-12-18: "propose a plan to simplify the full map", then "Write the ADR first"). Builds on ADR 0045 phase 3 (the "Your picks" results view) and ADR 0058 (start page); step 2 partly supersedes 0045 phase 3. The data, the filters themselves, `#` link keys and the "label inferred data" rules are unchanged.
+Date: 2026-12-18. Status: proposed; step 1 built on phones (owner 2026-12-18: "propose a plan to simplify the full map", then "Write the ADR first", then "build step 1 for phones only"). Builds on ADR 0045 phase 3 (the "Your picks" results view) and ADR 0058 (start page); step 2 partly supersedes 0045 phase 3. The data, the filters themselves, `#` link keys and the "label inferred data" rules are unchanged.
 
 ## Context
 On a 390x844 phone the full map (`app/index.html`, no `from=start`) shows about 65 controls before the first result: place search and Near me; four sport-type chips (All, Established, Organized, Casual: our inferred classes); the Play / Events / Experiences tabs; a Day picker; the sport picker; a Filters button (9 groups: who can play and open now, indoor/outdoor, surface, lights, cost, what they offer, listing details, filters on, when); a count line ("56,760 of 56,781 venues · at least 149,600 courts · 1,393 hitting walls"); the map key; then the list.
@@ -30,3 +30,6 @@ The 2027-01-04 check-in (start-page drop-off) also counts map control taps and l
 ## Open questions for the owner
 - Step 1: keep the sport-type chips on desktop, or fold them there too?
 - Step 2: should the tabs become a compact segmented control or stay as now?
+
+## Note 2026-12-18: step 1 built for phones
+Owner ruling 2026-12-18: "build step 1 for phones only"; desktop stays as it was. On phones (max-width 800px, `placeControls()` in `app/index.html`): the sport-type chips sit at the top of the sport picker as "Show only (sport type, inferred)"; the Day picker sits at the top of Filters on Play (Events, Experiences and the start-page simple view keep it on top); a picked day or sport type shows as a removable chip under the sport row and counts in "Filters (n on)"; the map key opens from a "Key" row in Filters (with "Hide key" in the key); the count line shows venues only (the court basis stays in the key). Headless check at 390x844 on `#all`: 18 visible controls on the first screen before, 12 after; desktop unchanged; `#` links open as before. Both open questions above stay open.
