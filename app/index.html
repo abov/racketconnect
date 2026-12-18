@@ -15,20 +15,20 @@ try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("c
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#10151c" media="(prefers-color-scheme: dark)">
-<meta name="description" content="Find where to play racket sports in parts of the US, Canada, Mexico and Iceland: tennis, pickleball, padel, beach tennis and more, with honest notes on how complete the data is.">
+<meta name="description" content="Find where to play racket sports in parts of the US, Canada, Mexico, Brazil and Iceland: tennis, pickleball, padel, beach tennis and more, with honest notes on how complete the data is.">
 <!-- Pages URL appears here and in og:url / og:image: update all three when the repo is renamed (roadmap item 1). -->
 <link rel="canonical" href="https://abov.github.io/racketconnect/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="RacketConnect">
-<meta property="og:title" content="RacketConnect: where to play racket sports in parts of the US, Canada, Mexico and Iceland">
+<meta property="og:title" content="RacketConnect: where to play racket sports in parts of the US, Canada, Mexico, Brazil and Iceland">
 <meta property="og:description" content="Tennis, pickleball, padel, squash, badminton and more on one map, with honest notes on how complete the data is. Links out; no bookings or payments.">
 <meta property="og:url" content="https://abov.github.io/racketconnect/">
 <meta property="og:image" content="https://abov.github.io/racketconnect/share-card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="RacketConnect logo: a racket with a map pin. Where to play racket sports in parts of the US, Canada, Mexico and Iceland.">
+<meta property="og:image:alt" content="RacketConnect logo: a racket with a map pin. Where to play racket sports in parts of the US, Canada, Mexico, Brazil and Iceland.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="RacketConnect: where to play racket sports in parts of the US, Canada, Mexico and Iceland">
+<meta name="twitter:title" content="RacketConnect: where to play racket sports in parts of the US, Canada, Mexico, Brazil and Iceland">
 <meta name="twitter:description" content="Tennis, pickleball, padel, squash, badminton and more on one map, with honest notes on how complete the data is.">
 <meta name="twitter:image" content="https://abov.github.io/racketconnect/share-card.png">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.css" integrity="sha384-JF+nm1xJ1Wse+O5mj+7zpKoPWmNhYx6UJf/zX+dqkO6GfbdjW/xnduVFSSPStPdA" crossorigin="anonymous">
@@ -441,7 +441,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 <link rel="preload" href="https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/0-255.pbf" as="fetch" crossorigin="anonymous">
 </head>
 <body>
-<div id="loading" role="status"><div class="spin" aria-hidden="true"></div><div id="loadmsg">Finding courts in parts of the US, Canada, Mexico and Iceland...</div></div>
+<div id="loading" role="status"><div class="spin" aria-hidden="true"></div><div id="loadmsg">Finding courts in parts of the US, Canada, Mexico, Brazil and Iceland...</div></div>
 
 <aside id="panel" aria-label="Filters and results">
   <button id="sheetHandle" type="button" aria-expanded="false" aria-controls="panel" aria-label="Show more results"><span aria-hidden="true"></span></button>
@@ -616,7 +616,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
   <ul id="list"></ul>
 </aside>
 
-<main id="map" aria-label="Map of racket-sport venues in parts of the US, Canada, Mexico and Iceland"></main>
+<main id="map" aria-label="Map of racket-sport venues in parts of the US, Canada, Mexico, Brazil and Iceland"></main>
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -624,7 +624,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
   <div class="dlg-h"><h2 id="aboutTitle">About RacketConnect</h2><button class="link" id="closeAbout" type="button">Close</button></div>
   <div class="dlg-b">
     <p class="lead">Find a court for any racket sport near you.</p>
-    <p>One free map of every racket sport in parts of the US, Canada, Mexico and Iceland, from free parks to private clubs. Each place says how sure we are and when it was last checked. We link out and never book or charge: no bookings, payments or accounts.</p>
+    <p>One free map of every racket sport in parts of the US, Canada, Mexico, Brazil and Iceland, from free parks to private clubs. Each place says how sure we are and when it was last checked. We link out and never book or charge: no bookings, payments or accounts.</p>
     <p id="aboutMexico">Mexico is a pilot: partial coverage, ZIP search is US-only.</p>
     <p id="aboutCanada">Canada: partial coverage, search by city.</p>
     <p id="aboutColorado">Colorado: partial, clubs and facilities from Overture only; public park courts and walls pending the OSM extract.</p>
@@ -717,7 +717,7 @@ import * as maplibregl from "maplibre-gl";
 // ---------- anonymous usage counts (ADR 0013) ----------
 // GoatCounter: no cookies, no personal data, honours Do Not Track. OFF until the owner sets the site code (the part before .goatcounter.com).
 // Display name and scope for text built in script. The static <title>, <meta> and About text below repeat them: change both (docs/decisions/0029).
-const BRAND = "RacketConnect", REGION = "parts of the US, Canada, Mexico and Iceland";
+const BRAND = "RacketConnect", REGION = "parts of the US, Canada, Mexico, Brazil and Iceland";
 const GOATCOUNTER_CODE = "courts";
 // Support link (ADR 0063): the owner's Ko-fi page, e.g. "https://ko-fi.com/racketconnect". Empty = the About "Support" section stays hidden.
 // ingestion/build_hub_page.py reads this line for the hub footer, so set it here only, then `make hub`.
@@ -2865,7 +2865,7 @@ function showWallNote() {
   n.hidden = !(s && s.ws);
   if (!n.hidden) {
     $("wallnote-b").textContent = "Orange pins are hitting walls where " + s.n + " can be played" + (s.ws === 2 ? " (only walls marked public; the others are left out)" : "") + ": " + fmt(s.v) + (s.v === 1 ? " place" : " places") + " so far, inferred from the wall type, not confirmed play. Wall sizes are the sport's standard, not measured at each wall. "
-      + fmt(DATA.meta.walls_unchecked || 0) + " more handball and wall courts are mapped, but their wall type was not checked, so they are left out. Walls come from OpenStreetMap, city pages and visit reports across parts of the US, Canada, Mexico and Iceland; ones nobody has mapped or reported are missing.";
+      + fmt(DATA.meta.walls_unchecked || 0) + " more handball and wall courts are mapped, but their wall type was not checked, so they are left out. Walls come from OpenStreetMap, city pages and visit reports across parts of the US, Canada, Mexico, Brazil and Iceland; ones nobody has mapped or reported are missing.";
   }
   syncSportMore();
 }

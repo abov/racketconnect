@@ -1,8 +1,8 @@
 -- One row per venue (ADR 0032): court facilities (int_venue_court: OSM courts grouped by proximity, Overture places, hand-added rows;
 -- venue_kind 'courts') plus the hitting walls that stand at no listed venue (int_wall_venue; venue_kind 'hitting_wall', venue_source 'walls').
 -- Walls at a listed venue add their sports to it instead (bridge_venue_sport.in_wall). sport_count includes the wall sports.
--- subregion: the Mexican federal entity (ISO 3166-2, MX-BCN) containing an MX pin, from seeds/venue_subregion.csv
--- (ingestion/subregion_from_boundaries.py); null outside Mexico, and for an MX pin that moved since it was looked up.
+-- subregion: the ISO 3166-2 entity containing an MX, IS or BR pin (MX-BCN, IS-1, BR-SP), from seeds/venue_subregion.csv
+-- (ingestion/subregion_from_boundaries.py); null elsewhere, and for a pin that moved since it was looked up.
 select
     u.* exclude (sport_count),
     sr.subregion,

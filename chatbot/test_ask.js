@@ -69,7 +69,7 @@ const Q = [
   ["What does confirmed mean?", "about", "in person"],
   ["How do I add my club?", "about", "No sign-in"],
   ["The address for this court is wrong", "about", "missing or wrong", false],
-  ["Which states do you cover?", "about", "US, Canada, Mexico and Iceland"],
+  ["Which states do you cover?", "about", "US, Canada, Mexico, Brazil and Iceland"],
   ["Do you have courts in Mexico?", "about", "Mexico"],
   // issue 568: counts by state and by country
   ["How many venues do you have by state and by country?", "count", "By state: California"],

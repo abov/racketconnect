@@ -51,7 +51,7 @@
       ["The data is rebuilt about twice a month. Public access, hours and prices are often unknown, so I only say them when our data has them, and each place shows when it was last checked. If something is wrong, tell us and a reviewer will check it."],
       [{title: "Suggest a change", detail: "GitHub form", url: PRODUCT_URL.change}], ["What does confirmed mean?", "How do I add my club?"]],
     [/ (which|what) (states|regions|countries) | (do you|does it|does racketconnect|will you|are you going to) (cover|support|expand|add) | (mexico|canada|europe|texas|florida|new york|colorado|utah|idaho|montana|new mexico) | outside (of )?(california|the us|the u s|these states) /,
-      ["We cover parts of the US, Canada, Mexico and Iceland. In Mexico the border cities (Tijuana, Mexicali, Ensenada, Hermosillo, Nogales, San Luis Río Colorado) have automatic map data, and Mexico City, Guadalajara, Monterrey, Cancún, Playa del Carmen and Mérida have clubs added by hand from their own public pages. Coverage in Mexico is partial, and other places aren't on the map yet."],
+      ["We cover parts of the US, Canada, Mexico, Brazil and Iceland. In Mexico the border cities (Tijuana, Mexicali, Ensenada, Hermosillo, Nogales, San Luis Río Colorado) have automatic map data, and Mexico City, Guadalajara, Monterrey, Cancún, Playa del Carmen and Mérida have clubs added by hand from their own public pages. Coverage in Mexico is partial, and other places aren't on the map yet."],
       [], ["Pickleball in Reno", "Padel in Las Vegas", "Tennis in Seattle"]],
     [/ (is|are) (this|it|racketconnect|the (app|site|map|website)) (really |completely |a )?free | free to use | (do|will) i (need|have to) (.* )?(account|sign up|sign in|log in|login|pay|register) | (an |any )?account | sign up | sign in | log in | login | subscription | cost to use | how much (does|is) (racketconnect|the (app|site|map)|this (app|site|map)) /,
       ["RacketConnect is free to use. There are no accounts, no sign-in and no paid or featured placement. We link out to each venue's own page; we never take bookings or payments."],
@@ -69,7 +69,7 @@
       ["There is no app to download. RacketConnect is a website that works in your phone's browser, so you can open it and add it to your home screen if you like."],
       [], undefined],
     [/ (what is|what s|whats|what are|tell me about|explain|describe) (racketconnect|racket connect|this (site|app|map|website|tool|project|bot|chat|chatbot))( | for )| (what|how) (do|does) (racketconnect|this (site|app|map|website|tool)|you) (do|work|help) | what can i (do|use) (here|this|it) for | racketconnect is | (about|purpose of) (racketconnect|this (site|app|map|website)) /,
-      ["RacketConnect is one free map of racket-sport venues in parts of the US, Canada, Mexico and Iceland: tennis, pickleball, padel, squash, badminton, table tennis and the lesser-known sports. Use it to find a court, see events to watch, find groups to play with, and learn how to try a sport. Each place says how sure we are, and we link out to the venue's own page; we never take bookings or payments.", "This box is a simple helper with no AI model. It answers only from our own venue data."],
+      ["RacketConnect is one free map of racket-sport venues in parts of the US, Canada, Mexico, Brazil and Iceland: tennis, pickleball, padel, squash, badminton, table tennis and the lesser-known sports. Use it to find a court, see events to watch, find groups to play with, and learn how to try a sport. Each place says how sure we are, and we link out to the venue's own page; we never take bookings or payments.", "This box is a simple helper with no AI model. It answers only from our own venue data."],
       [], PRODUCT_CHIPS],
     [/ (how (do|can|would) i (use|search|filter|find|get around)|how to use|how does (the |this )?(map|site|app) work|what do (the )?(pins|markers|dots|colors|colours|icons|circles) mean|legend|orange pins|grey pins|gray pins) /,
       ["Pick a sport and zoom to your area, or type a city, ZIP or venue name in the search box; the list follows what the map shows. Tap a pin for its details, how sure we are, and the link to the venue's own page. Orange pins are stand-alone hitting walls. You can also switch between places to play, events to watch and groups."],
@@ -264,7 +264,7 @@
     }
     function whenAdd(sp, loc) {
       const lines = ["There's no date for new areas or sports yet: we add them when we can map them properly, and we'd rather say no date than guess one."];
-      lines.push(loc ? "We already cover " + loc.label + "; ask for a sport and I'll look." : "Today we cover parts of the US, Canada, Mexico and Iceland.");
+      lines.push(loc ? "We already cover " + loc.label + "; ask for a sport and I'll look." : "Today we cover parts of the US, Canada, Mexico, Brazil and Iceland.");
       lines.push("Tell us where you'd like us next below; requests help us decide, and you'll get a notification when we reply.");
       return {kind: "opening", lines, items: [ASK_ITEM], chips: loc ? sportChips(loc) : ["Which states do you cover?"]};
     }
