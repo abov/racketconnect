@@ -619,3 +619,6 @@ Sources read as search summaries 2026-12-18; official pages read only where they
 - **Leads, not recorded:** Nome Rec Center pickleball 7:00-7:55 pm on some weeknights (summer 2026 calendars; winter schedule not found); Kodiak Ice Rink public pickleball times (Sun 2-4 pm, Wed 7-9 pm, Fri 10 am-noon, from one directory that conflicts with another on fee).
 - **Not searched:** Adak, Kodiak outlying villages, padel and beach tennis, squash, table tennis, Yukon-Kuskokwim villages, Northwest Arctic villages.
 - **Recheck next cycle:** Nome Nugget community calendar for winter 2026-27 (Rec Center open gym and pickleball); Kodiak City parks page for the ice rink courts; Unalaska amenities page when it loads again (racquetball fee and pass rules).
+## Alaska Fairbanks pass (2026-12-18, stage 2 region 1)
+- **Events:** no dated Fairbanks event with a public https page was found in the search results; the one table-tennis event listing (UAF Wood Center, 2025) is too old to watch.
+- **Groups:** Fairbanks Racquetball group and Fairbanks Tennis Association were named in directories; neither has a public group page read here. No social series added.
