@@ -2170,6 +2170,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 45b9316e6dc521e8857011cfe543f2b3,42.419867,-71.165141,street_only,Grove Street,Arlington,,way/1000428634,2026-12-16
 45bece7b3dfdc5fb700676d940f44438,49.218887,-123.183396,street_only,Fraser River Trail,Vancouver,,way/54209751,2026-12-07
 45c55249e77ba6d97fc07401e31f4713,38.738111,-90.739297,street_only,Applerock Drive,O’Fallon,,way/390509256,2026-12-16
+45cbc22e5080d75bac7cb45242d12878,60.006049,-111.894048,street_only,Conibear Crescent,Fort Smith,,way/238803038,2026-12-18
 45cc4d99b8bce61948fb8ee2eebb2f84,42.420823,-71.083841,street_only,Emerald Street,Malden,,way/1546854220,2026-12-16
 45d05bd6af04d85bd6d946fe37736924,42.141683,-72.057201,street_only,Library Lane,Sturbridge,,way/702221031,2026-12-16
 45d5e5d5324989ed856d7508fbba36ee,48.049599,-92.830676,street_only,Shady Grove Lane,Orr,,way/1296661106,2026-12-15
@@ -2537,6 +2538,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 52270d64146ed0bc9ea6b0cc8b4ffccf,36.232501,-115.293543,city_only,,Las Vegas,,,2026-10-17
 522a826b621b4c24c1abf27b335352f8,45.499503,-122.812875,address,2800 Southwest Hocken Avenue,Beaverton,0,way/187354176,2026-11-04
 522ed4a20e1fe0e7361f1aec446e13a6,36.635347,-93.224549,street_only,Sunset Road,Branson,,way/262599838,2026-12-16
+5235ee18f27e50249025c1d4bf6a0430,62.447264,-114.389637,street_only,Wıìlıìdeh (50th) Avenue,Yellowknife,,way/1546533343,2026-12-18
 523c850498c27d6100f13d7956ddc3d7,50.11682,-122.960352,street_only,Eagle Ridge Crescent,Whistler Resort Municipality,,way/177011331,2026-12-07
 5249ae72ad0543f913ee70d16323d64b,37.14797,-121.63693,street_only,Casa Lane,Morgan Hill,,way/212104093,2026-10-16
 52506763d4bfe8000699b41f8b0ddfb7,43.123048,-77.591502,street_only,Rue de Ville,Town of Brighton,,node/10557322819,2026-12-16
@@ -4739,6 +4741,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 9a40f92ac9cd25bbe0bb7f4278704948,45.859427,-74.125594,city_only,,Sainte-Anne-des-Lacs,,,2026-12-17
 9a6ed86213e9f939909a99f4a0e75250,35.269489,-90.470873,street_only,Main Street,Earle,,way/623164254,2026-12-16
 9a7ee77f83a3eb105e8cb6594e0ffe6a,42.729957,-73.715668,street_only,Hillside Drive,City of Watervliet,,way/142575600,2026-12-16
+9a8d59991ba6f5e5084d0b05a2c6eea7,68.36053,-133.727426,street_only,Firth Street,Inuvik,,way/849376318,2026-12-18
 9a9e029f8d2102d8dc1af2d04890a541,38.692644,-90.479979,street_only,Greenbough Drive,Maryland Heights,,way/1474903483,2026-12-16
 9aa52e95a8d639aa8c525968ed206c03,20.657238,-103.428238,street_only,Calle Fuente de Agua Azul,Zapopan,,way/297312209,2026-11-18
 9ab869acaf62a9e5a582da08f1148c21,19.443214,-99.202518,address,Calle Lago Andrómaco 53,Ciudad de México,79,way/251841818,2026-11-10
@@ -6586,6 +6589,7 @@ d87e8ce86c7a20a367988c8be601fd3b,50.129892,-122.964117,street_only,Valley Trail,
 d88a14e63f02de7263b1cc1de22d9d81,44.91748,-92.947778,street_only,Rimbley Road,Woodbury,,way/483976240,2026-12-15
 d88e1394fd5147240b634a74095bd68e,39.71877,-105.693112,street_only,Main Street,Georgetown,,way/297125839,2026-12-15
 d8922208860d0bdc56f2cf0d2ddab180,20.827099,-156.329383,street_only,Kula Highway,Pukalani,,way/504586515,2026-11-04
+d89d35f072c95813b2b227805b38dfaf,62.452616,-114.381645,street_only,Matonabee Street,Yellowknife,,way/166749391,2026-12-18
 d8a924d9d1bbd5933b9b664cb3d1d296,42.998639,-77.569532,street_only,Southern Meadow,Town of Mendon,,way/1207805549,2026-12-16
 d8b02fba0897407ab2456a40c971c4d5,42.294923,-71.315381,street_only,Central Street,Wellesley,,node/10017100971,2026-12-16
 d8b85d25e8c7f93e0374944dc7b5a77e,46.27675,-73.551936,city_only,,Saint-Jean-de-Matha,,,2026-12-17
