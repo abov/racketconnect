@@ -443,3 +443,7 @@ Web search only (standard mode), one pass over the open gaps in the region 1-4 s
 - **Yukon-Kuskokwim villages (Bethel):** searched, no tennis or pickleball courts found; reporting covers only a planned community gym at the fitness center. Logged empty.
 - **Northwest Arctic villages (Kotzebue, Nome):** searched, no confirmed tennis or pickleball courts. Kotzebue has four outdoor basketball courts in one directory, unconfirmed as lined for pickleball. Logged empty.
 - **SPARC Homer table tennis recheck:** KBBI calendar lists a Wednesday 5:45 to 6:45 PM ping-pong class (listing from February 2026, $4, ages 8 and up). No calendar past April 2026 was found, so the row is not renewed; recheck from SPARC (907-299-5115) or a public calendar.
+
+## North Carolina (2026-12-18, stage 1: config only, not scanned)
+- Config and data layer only (owner ruling 2026-12-18 lifts the new-state pause for North Carolina alone; no other state approved). OSM relation 224045 (admin_level 4, US-NC, fips 37) checked on the OSM REST API 2026-12-18; bbox from Nominatim 2026-12-18; border built with `ingestion/osm_border.py`; outline added to `app/data/state_outline.json`.
+- Not yet searched: public facilities, city and county parks, campuses, YMCA and gym chains, walls, handball, padel, pop, beach, squash, table tennis, badminton and racquetball scans. Empty by "not yet searched", not by a search; the research pass is still to do.
