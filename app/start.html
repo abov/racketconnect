@@ -557,7 +557,7 @@ function renderSports() {
   any.type = more.type = "button"; any.id = "anySport"; more.id = "moreSports"; more.setAttribute("aria-expanded", String(!$("sportMore").hidden)); more.setAttribute("aria-controls", "sportMore");
   any.addEventListener("click", () => { A.s = []; update(); if (ppl()) peopleGo(); });
   more.addEventListener("click", () => { const open = $("sportMore").hidden; $("sportMore").hidden = !open; more.setAttribute("aria-expanded", String(open)); if (open) $("sq").focus(); else hideSportSugg(); });
-  const ok = n => !ppl() || A.s.includes(n) || peopleOk(n), fr = fresh.filter(s => ok(s.n));   // find people: only sports with an app or a group behind them (a picked one stays visible)
+  const ok = n => !ppl() || A.s.includes(n) || peopleOk(n), fr = scopeNow() === "join" ? [] : fresh.filter(s => ok(s.n));   // join in: no "New to you?" row (owner 2026-12-18)   // find people: only sports with an app or a group behind them (a picked one stays visible)
   $("sports").replaceChildren(...[...FIXED.filter(n => byName(n) && ok(n)), ...extra].map(sportChip),
     ...(fr.length ? [mk("span", "brk"), mk("span", "lbl", "New to you?"), ...fr.map(s => sportChip(s.n))] : []), mk("span", "brk"), any, more);
 }

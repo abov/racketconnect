@@ -67,3 +67,6 @@ Owner 2026-12-18 ("simplify screen 1 goal cards to reduce drop-off"; GoatCounter
 
 ## Note 2026-12-18 (later): find people is one tap
 Owner 2026-12-18 ("simplify screen 2 for find people"). On Find people (`set.players`) a tap on a sport chip, "Any sport" or a typed sport opens that pick's app list at once (same `show-apps` event); the "Show N apps" button is no longer needed for it. A sport with no player app still only gets picked, and the button opens the map's groups as before. The "Which sport?" line is hidden there (the heading asks), and the note is shorter: "Tap a sport to see the apps that match players. We list the apps, not the players." Back from the list returns to the sport chips.
+
+## Note 2026-12-18 (later): join in asks what, which sport and where
+Owner 2026-12-18 ("simplify screen 2 for join in"). Join in (`join`) drops the "Which day?" question (`filters: ["kind", "sport", "where"]`): the map's own date picker does it, and without a day the button keeps its number. The rotating "New to you?" sports are not shown there either; "More sports" still finds any sport.

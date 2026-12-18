@@ -9,7 +9,7 @@
   const TREE = {
     play: {label: "Play", map: {}},
     spectate: {label: "Watch a match", short: "events", map: {mode: "watch"}, filters: ["sport", "where", "date"], note: "Only events with a date we checked on the organiser's page."},
-    join: {label: "Join in", short: "things to join", map: {lead: "games", offer: "ODCLGETS"}, filters: ["kind", "sport", "where", "date"], note: "Only what venues and organisers list. We link out; there is no sign-up here."},
+    join: {label: "Join in", short: "things to join", map: {lead: "games", offer: "ODCLGETS"}, filters: ["kind", "sport", "where"], note: "Only what venues and organisers list. We link out; there is no sign-up here."},
     practice: {label: "Practice", map: {offer: "CLG"}, filters: ["sport", "where"], note: "Lessons and clinics are only what venues list. Hitting walls are under Solo.",
       opts: {
         private: {label: "Private lessons", short: "private lessons", map: {offer: "L"}, filters: ["sport", "where"], note: "Only venues whose own page lists private lessons (ADR 0044). Coverage is thin."},

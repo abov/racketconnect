@@ -39,7 +39,7 @@ q = S.expand(new URLSearchParams("sport=Padel")); assert.strictEqual(q.toString(
 assert.deepStrictEqual(S.GOALS, {court: "set.book", people: "set.players", watch: "spectate", join: "join"});
 for (const id of Object.values(S.GOALS)) assert.ok(S.find(id), id);
 assert.deepStrictEqual(S.params("join"), {lead: "games", offer: "ODCLGETS"}); assert.deepStrictEqual(S.params("set.book"), {});
-assert.deepStrictEqual(S.filtersFor("join"), ["kind", "sport", "where", "date"]);
+assert.deepStrictEqual(S.filtersFor("join"), ["kind", "sport", "where"]);
 assert.strictEqual(Object.values(S.JOIN_KINDS).map(k => k.offer).join(""), "ODCLGETS");
 q = S.expand(new URLSearchParams("scope=join&offer=S")); assert.strictEqual(q.get("offer"), "S"); assert.strictEqual(q.get("lead"), "games");
 // zero within the distance limit (ADR 0058 note 2026-12-16, widen): find people and join in widen, never one far venue; watch and experiences drop mi; courts open the closest place
