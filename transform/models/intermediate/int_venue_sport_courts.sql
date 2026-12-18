@@ -67,15 +67,24 @@ unioned as (
     select venue_id, sport_id, courts, 0, 0, 0 from manual_also
 ),
 
+-- seeds/venue_sport_blocks.csv: a sport the also-played rule adds to a named pin that no public page supports there. Keyed by venue_id
+-- (a hash of the court group, so a moved group gets a new id and the row stops matching); no dim_venue join, which would make a cycle here.
+venue_sport_block as (
+    select b.venue_id, d.sport_id
+    from {{ ref('venue_sport_blocks') }} b
+    join {{ ref('dim_sport') }} d on d.sport_name = trim(b.sport)
+),
+
 base as (
     select
-        venue_id,
-        sport_id,
-        max(courts)                                           as courts,
-        max(in_osm) = 1                                       as in_osm,
-        max(in_places) = 1                                    as in_places,
-        max(in_manual) = 1                                    as in_manual
-    from unioned
+        u.venue_id,
+        u.sport_id,
+        max(u.courts)                                         as courts,
+        max(u.in_osm) = 1                                     as in_osm,
+        max(u.in_places) = 1                                  as in_places,
+        max(u.in_manual) = 1                                  as in_manual
+    from unioned u
+    where not exists (select 1 from venue_sport_block k where k.venue_id = u.venue_id and k.sport_id = u.sport_id)
     group by 1, 2
 ),
 

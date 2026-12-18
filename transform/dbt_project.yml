@@ -126,6 +126,7 @@ seeds:
         verified_on: varchar
     venue_city_official:     # all text
     venue_street_official:   # all text
+    venue_sport_blocks:      # all text
       +column_types:
         venue_id: varchar
         lat: varchar
