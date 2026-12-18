@@ -1,6 +1,6 @@
 # RacketConnect
 
-> A free map of racket-sport venues in parts of the US, Canada, Mexico and Iceland: find a court, watch a match, try a new sport, find people to play with. It links out to venues and organizers; it takes no bookings or payments. Unlike court finders for one sport or booking apps for clubs only, it lists every place (free parks, hitting walls, rec centers, clubs) for every racket sport, with an honest confirmed/reported/inferred label and date on each.
+> A free map of racket-sport venues in parts of the US, Canada, Mexico, Brazil and Iceland: find a court, watch a match, try a new sport, find people to play with. It links out to venues and organizers; it takes no bookings or payments. Unlike court finders for one sport or booking apps for clubs only, it lists every place (free parks, hitting walls, rec centers, clubs) for every racket sport, with an honest confirmed/reported/inferred label and date on each.
 > Mexico is a pilot: the border cities (Tijuana, Mexicali, Ensenada, Hermosillo, Nogales and San Luis Río Colorado) have automatic OpenStreetMap and Overture data, and Mexico City, Guadalajara, Monterrey, Cancún, Playa del Carmen, Mérida and Querétaro have clubs added by hand from their own public pages. Coverage there is partial, and ZIP search is US-only.
 
 Everything is public and static. The whole dataset is one JSON file, rebuilt about twice a month. Keys are single letters to keep it small, so read the data dictionary first.

@@ -1,6 +1,6 @@
 # RacketConnect
 
-A free map of places to play every racket sport: tennis, pickleball, padel, squash, badminton, table tennis and more. It covers parts of the US, Canada, Mexico and Iceland.
+A free map of places to play every racket sport: tennis, pickleball, padel, squash, badminton, table tennis and more. It covers parts of the US, Canada, Mexico, Brazil and Iceland.
 
 **[Open the live map](https://abov.github.io/racketconnect/)**
 

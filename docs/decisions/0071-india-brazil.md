@@ -39,10 +39,15 @@ Demand check (GoatCounter, 2026-09-01 to 2026-12-18): 707 visits, 695 from the U
 - `BR` in `ingestion/regions.json` (relation 59470 verified on the OSM REST API and Nominatim; border built in 6 s, bounds equal Nominatim's) and the dbt `regions` var; `defer` true.
 - Outline in `state_outline.json`, 5,594 Overture localities of 1,000+ people in `places.json` (`build_places_lookup.py --br`; Overture has no `county` subtype for Brazil, municipios are localities; Brasilia is only a macrohood there), Brazil country pick in the app (appears once BR pins exist), `start.html` country list.
 - Border test points (Sao Paulo, Rio, Brasilia, Manaus, Florianopolis, Noronha, Foz do Iguacu vs Ciudad del Este, Tabatinga vs Leticia, Santana do Livramento vs Rivera, Asuncion), CI fixture rows, Portuguese search terms (`tenis de praia`, `quadra de tenis`, `raquetebol` ...), five-zone time lookup in `ingestion/opening_hours.py` and `app/opening-hours.js` (approximate lines; replace with a state lookup once BR sub-regions exist).
-- Region sentence and About copy stay US/Canada/Mexico-only until BR pins are live (as ADR 0034 and 0070).
+- Region sentence and About copy stay US/Canada/Mexico-only until BR pins are live (as ADR 0034 and 0070): now live, see the next section.
+
+## Built (BR pins live, 2026-12-18)
+- Border (`add-border.yml`), raw data (`add-region-raw.yml`: OSM courts and parents; Overture places come from the shared release file, 2,272 BR places; no BR address source, so no Overture address ships) and the Nominatim reverse-geocode PR (#2016) are done. Three dbt tests failed on the first BR load and were fixed in #2005: the two tennis-name tests now know the Portuguese "tenis/tênis" (the 13 places were tagged correctly), and two adjacent "Quadras" OSM pitches are one facility (`court_group_merge.csv`).
+- 5,858 BR pins (2,875 unnamed, all labelled inferred). City: Overture `locality` polygons (`extract_overture_boundaries.py --country BR` -> `census_boundaries_br.csv`, 6,362 localities) fill 1,824 pins; the rest have no city (outside every locality, no county layer). Sub-regions: all 5,858 pins carry an ISO 3166-2 state (`BR-SP` ...; Overture `region` polygons via `subregion_from_boundaries.py --region BR`; `br_entities` seed, `assert_subregion_known`, `assert_br_pins_have_subregion`).
+- Region sentence now reads "the US, Canada, Mexico, Brazil and Iceland". Stage 1 parity misses only the state picker and ZIP codes, as Mexico and Iceland do.
+- BR website links are held back (`region:BR` in `ingestion/link_holdback.txt`; owner 2026-12-18): 601 new domains and shortener links exceed `ci/check_new_links.py`'s limit. BR pins reach the map with the next `export-venues.yml` PR, not in the BR PR (a local export also held the NC pins of another PR). Release the links in reviewed batches.
+- `venues.json` 13.4 MB -> 15.1 MB (65,049 venues; pins.json 0.85 MB, map.json 4.0 MB, details.json 3.5 MB); `export_app_data.py` + split take 6 s, full dbt build about 1.5 min. Still under the ADR 0067 trigger (about 90k venues); BR adds about 12% to the payload.
+- Still to do: the BR five-zone time lookup could become a state lookup now that sub-regions exist; pin accuracy sample flagged one sport mismatch (Beach Tennis name, Tennis pin) and one 3 m dupe, warn only.
 
 ## Open
-- `add-border.yml` for BR (uploads `br_border.wkt` to the `raw-data` release), then `add-region-raw.yml` for BR (OSM courts, parents, walls, Overture places and addresses; an Overture BR address source's licence is checked before any address ships).
-- Load, build, `make app-data`, reverse geocoding and city fill (Overture `locality` polygons; no counties, so a pin outside every locality has no city), venue sub-regions (ISO 3166-2, `BR-SP` ...), pin accuracy check, then the region sentence.
-- `venues.json` size and build time after the extract (ADR 0066/0067).
 - India: region code, border, Hindi/English search terms, half-hour time zone.

@@ -604,6 +604,14 @@ seeds:
       - name: entity_name
         tests: [not_null]
 
+  - name: br_entities
+    description: Brazil's 26 states and the Federal District, keyed by ISO 3166-2 code (BR-AC to BR-TO; ADR 0071).
+    columns:
+      - name: subregion
+        tests: [unique, not_null]
+      - name: entity_name
+        tests: [not_null]
+
   - name: mx_entities
     description: Mexico's 32 federal entities (31 states and Mexico City) plus Greenland's 5 municipalities (ADR 0054), keyed by ISO 3166-2 code (docs/mexico_states_outline.md).
     columns:
@@ -905,7 +913,7 @@ seeds:
     description: >
       Player-matching apps and sites shown under "Find people to play with" (social phase A, ADR 0015). Link-outs only: nothing is
       scraped, no member data is stored. `evidence` quotes the public page read on `verified_on`; none of them is checked for a
-      player pool in parts of the US, Canada, Mexico and Iceland, and the app says so.
+      player pool in parts of the US, Canada, Mexico, Brazil and Iceland, and the app says so.
     columns:
       - name: platform
         tests: [unique, not_null]
@@ -1269,7 +1277,7 @@ models:
       - name: venue_id
         tests: [unique, not_null]
       - name: subregion
-        description: ISO 3166-2 subregion for an MX pin (Mexican federal entity, e.g. MX-BCN) or an IS pin (Icelandic region, IS-1 to IS-8); null elsewhere (seeds/venue_subregion.csv). Checked by assert_subregion_known.
+        description: ISO 3166-2 subregion for an MX pin (Mexican federal entity, e.g. MX-BCN) an IS pin (Icelandic region, IS-1 to IS-8) or a BR pin (Brazilian state, e.g. BR-SP); null elsewhere (seeds/venue_subregion.csv). Checked by assert_subregion_known.
       - name: venue_kind
         description: courts = a court facility; hitting_wall = a wall pin that stands at no listed venue (ADR 0032).
         tests:
