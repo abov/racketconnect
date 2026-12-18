@@ -843,6 +843,10 @@ const PROVIDER = {la_rap: "LA Recreation & Parks", mbbc_site: "Manhattan Beach B
 let DATA, sports, venues, events = [], socials = [], socialPins = [], platforms = [], gear = [], experiences = [];
 const state = {mode: "play", sport: -1, multi: new Set(), tier: new Set(), text: "", on: new Set(), today: false, now: false, at: false, dayKnown: false, offers: new Set(), solo: false, soloPub: false, mi: 0};   // mi: "within N miles" of the searched place or the Near me position (0 = any distance; a #mi= link, e.g. from the start-up questions, ADR 0045)   // solo = the hitting-alone filter: hitting-wall venues and court venues with walls on site, every wall type together   // tier: empty = all; else any of 1-3 = inferred competitive tier (sports[].t)
 const $ = id => document.getElementById(id);
+// Phones: the floating search pill sits on <body>, not inside the rounded, scrolling sheet. iOS Safari clips a fixed child to its scroller's rounded corners, which hid the search box and Near me on iPhones. Desktop: back in the panel.
+{ const top = document.querySelector("#panel > .top"), panel = $("panel"), mq = matchMedia("(max-width: 800px)");
+  const place = () => { if (mq.matches) { if (top.parentNode !== document.body) document.body.insertBefore(top, panel); } else if (top.parentNode !== panel) panel.insertBefore(top, panel.querySelector(".controls")); };
+  place(); mq.addEventListener("change", place); }
 let sharedVenue = "";   // map id from a #venue= link, opened once the map is ready
 let areaPick = "";   // #area=<US|CA|MX|GL|IS> (a country) or <US|CA|MX>-<code> (a state or province, e.g. US-TX, CA-BC, MX-BCN), from the start page's drop-down: zooms like the search box's place picks
 let userPos = null, askNear = false;   // {lat, lng} after a successful "Near me"
