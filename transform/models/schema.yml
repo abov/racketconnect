@@ -82,6 +82,9 @@ seeds:
   - name: manual_venues_or
     description: *manual_venues_region_doc
 
+  - name: manual_venues_ab
+    description: *manual_venues_region_doc
+
   - name: manual_venues_qc
     description: *manual_venues_region_doc
 
