@@ -1835,14 +1835,20 @@ function focusOn(hits, q) {
   return starts.length ? starts : hits;
 }
 function setSearchNote(t) { const n = $("searchnote"); n.textContent = t; n.hidden = !t; }
+// Phones: the map row ends where the sheet starts (the sheet overlaps it by 16px), and the floating search pill covers its top ~60px, so a fit keeps pins clear of both instead of centring them under the pill
+function fitPad(n) {
+  if (!phoneWidth()) return n;
+  const h = map.getContainer().clientHeight, top = Math.min(72, Math.round(h * 0.3)), bottom = Math.min(28, Math.round(h * 0.1));
+  return {top: Math.max(n, top), bottom: Math.max(n, bottom), left: n, right: n};
+}
 function fitTo(pts, maxZoom) {
   if (!mapReady || !pts.length) return;
   const b = new maplibregl.LngLatBounds(); pts.forEach(p => b.extend([p.x, p.y]));
   const c = map.getContainer(), pad = Math.min(90, Math.floor(Math.min(c.clientWidth, c.clientHeight) / 4));
-  popup.remove(); map.fitBounds(b, {padding: pad, maxZoom, duration: 600});
+  popup.remove(); map.fitBounds(b, {padding: fitPad(pad), maxZoom, duration: 600});
 }
 // Zoom helpers: place picks only move the map (the pins are never filtered), and the page starts on HOME_BOUNDS (every venue, Mexico included).
-function zoomTo(b) { if (!mapReady) return; popup.remove(); map.fitBounds(b, {padding: 20, duration: 600}); }
+function zoomTo(b) { if (!mapReady) return; popup.remove(); map.fitBounds(b, {padding: fitPad(20), duration: 600}); }
 function zipNote() { const o = [hasCa && "Canada", hasMx && "Mexico", hasBr && "Brazil", hasGl && "Greenland", hasIs && "Iceland"].filter(Boolean); return o.length ? " Only US ZIP codes are searchable; for " + o.join(" or ") + ", search the city." : ""; }   // Canadian postal codes and Mexican codes are not searched
 function zoomHome() { zoomTo(HOME_BOUNDS); }
 // Search suggestions also list the countries and states below (placeList); picking one runs placeGo, which zooms the map directly.
@@ -1853,7 +1859,7 @@ function initPlace(mx, ca, gl, is, br) {
     ...Object.entries(STATE_NAMES).filter(([k]) => have.has(k) || STAGE1.has(k)).sort((x, y) => x[1].localeCompare(y[1])).map(([k, n]) => ({code: k, name: n, what: "State"}))];
   placeGo = (code, isState) => {   // "CA" is both Canada and California, so the kind is passed in
     trackD("place-pick", code);
-    if (isState) { if (STATE_BOUNDS[code]) { if (mapReady) { popup.remove(); map.fitBounds(STATE_BOUNDS[code], {padding: 20, duration: 600}); } } else fitTo(pts(venues.filter(v => v.r === code)), 8); }   // no hand-drawn box (the newer states, the provinces): frame its pins
+    if (isState) { if (STATE_BOUNDS[code]) { if (mapReady) { popup.remove(); map.fitBounds(STATE_BOUNDS[code], {padding: fitPad(20), duration: 600}); } } else fitTo(pts(venues.filter(v => v.r === code)), 8); }   // no hand-drawn box (the newer states, the provinces): frame its pins
     else if (code === "MX") fitTo(pts(mx), 8); else if (code === "BR") fitTo(pts(br), 4); else if (code === "GL") fitTo(pts(gl), 6); else if (code === "IS") fitTo(pts(is), 6); else if (code === "CA") fitTo(pts(ca), 4); else zoomTo(US_BOUNDS);   // "United States" frames every state we cover
   };
 }
