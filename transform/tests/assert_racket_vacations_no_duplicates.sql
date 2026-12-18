@@ -3,7 +3,8 @@
 -- If they really are different offers at one place, add the pair to `reviewed`.
 with reviewed(a, b) as (
     values ('alcaraz-sf-adult-tennis-camp', 'alcaraz-sf-junior-tennis-camp'),  -- junior and adult camps, same club, different offers
-           ('alcaraz-sd-adult-tennis-camp', 'alcaraz-sd-junior-tennis-camp')   -- same, San Diego (Clairemont HS)
+           ('alcaraz-sd-adult-tennis-camp', 'alcaraz-sd-junior-tennis-camp'),  -- same, San Diego (Clairemont HS)
+           ('osu-nike-adult-tennis-camp', 'osu-nike-tennis-camp')              -- Oregon State: adult 18+ day camp vs youth 11-18 five-day camp, different offers
 )
 select x.vacation_key as vacation_a, y.vacation_key as vacation_b, 'possible duplicate vacation (same place, shared sport)' as problem
 from {{ ref('stg_racket_vacations') }} x
