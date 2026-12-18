@@ -173,3 +173,6 @@ Padel: Coronado Padel Club (2920 Wolworth Ave, Omaha) appears only in a business
 ## Padel guard ruling (owner 2026-12-17)
 - `assert_padel_has_supporting_signal` is a warning for every region (one rule for every region, ADR 0034); the MX exemption is gone because nothing is exempt. Unconfirmed Padel pins show labelled inferred. Trigger: the export-venues run on 2026-12-17 failed on 55 Florida padel rows (OSM tag or name word only) once Florida's raw data was in the release; PR CI uses fixtures, so main stayed green.
 - The warning count is the to-do list for confirming or rejecting padel pins; a confirm or reject still lives in `manual_venues` / `place_sport_overrides`.
+
+## Alaska Fairbanks pass (2026-12-18, stage 2 region 1)
+- **Padel:** only PadelDir listings (The Alaska Club Fairbanks South, private club; Dan Ramras, a tennis court by petition and existing pin). No dedicated Fairbanks padel facility found. Nothing added.
