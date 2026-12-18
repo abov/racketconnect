@@ -48,9 +48,12 @@
   if (typeof window !== "undefined") window.I18n = api;
   if (typeof module !== "undefined") module.exports = Object.assign(api, { _set: function (e, c, l) { en = e; cat = c; lang = l || "en"; } });
   if (typeof document === "undefined") return;
+  /* Strings built in JS call t() before any fetch can finish, so English is read synchronously once (same-origin, small, cached;
+     a failure leaves en empty and t() shows the key, which CI would have caught). Static markup keeps its English in the HTML. */
+  try { var x = new XMLHttpRequest(); x.open("GET", "i18n/en.json", false); x.send(); if (x.status === 200 || (x.status === 0 && x.responseText)) en = JSON.parse(x.responseText); } catch (e) {}
   var want = chosen();
   if (!want) return;                       /* English: the HTML already says it */
-  api.ready = Promise.all([load("en"), load(want)]).then(function (r) {
+  api.ready = Promise.all([Promise.resolve(en), load(want)]).then(function (r) {
     if (!r[1]) return;
     en = r[0] || {}; cat = r[1]; lang = want;
     document.documentElement.lang = want;

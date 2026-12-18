@@ -1,10 +1,10 @@
-// Offline test for app/i18n.js and every converted surface (About, map key, honesty labels, filter labels) (ADR 0072): `node ci/test_i18n.js`.
+// Offline test for app/i18n.js and every converted surface (About, map key, honesty labels, filter labels, start page) (ADR 0072): `node ci/test_i18n.js`.
 // The English catalog must equal the literal English text left in app/index.html (byte for byte), so converting
 // a surface cannot change what English visitors read. Also covers t(): fallback, {name} substitution.
 const fs = require("fs"), path = require("path"), assert = require("assert");
 const app = path.join(__dirname, "..", "app");
 const en = JSON.parse(fs.readFileSync(path.join(app, "i18n", "en.json"), "utf8"));
-const html = fs.readFileSync(path.join(app, "index.html"), "utf8");
+const html = ["index.html", "start.html"].map(f => fs.readFileSync(path.join(app, f), "utf8")).join("\n");   // every converted page
 let n = 0;
 // 1. Static markup, whole page: every element with data-i18n carries exactly the English text of its catalog entry.
 for (const m of html.matchAll(/<(\w+)[^>]*\sdata-i18n="([^"]+)"[^>]*>([^<]*)<\/\1>/g)) {
@@ -56,9 +56,28 @@ const T = [
   ["soon.line.club", null, "Not open yet, per the club"],
   ["soon.more.lead", {when: "2026-12-01"}, "Not open yet, and not confirmed by the club's own page: a directory or press listing (checked 2026-12-01) says it is coming. The location is approximate and the court count, address and date may change or never happen."],
   ["soon.more.club", {when: "recently"}, "Not open yet. The club's own page (checked recently) says it is coming; court counts, address and opening date can change, and the pin may be approximate. Check the club before you go."],
+  ["start.sport.any", null, "Any sport"], ["start.sport.more", null, "More sports"], ["start.sport.none", null, "No sport by that name yet."],
+  ["start.n.place", {n: "1"}, "1 place"], ["start.n.places", {n: "1,204"}, "1,204 places"], ["start.n.noplaces", null, "no places yet"],
+  ["start.sport.picked", {name: "Padel"}, "Padel picked."],
+  ["start.loc.finding", null, "Finding you…"], ["start.loc.using", null, "Using your location"],
+  ["start.loc.blocked", null, "Location is off or blocked. Type a city, ZIP or venue name instead."],
+  ["start.place.none", {q: "Xyz"}, "No city, ZIP, venue, state or country called \u201cXyz\u201d is on the map yet. Search by city, ZIP, venue, state or country name. Covered: parts of the US, Canada, Mexico, Brazil and Iceland."],
+  ["start.ask.nofind", {q: "Fresno"}, "We couldn't find Fresno. Pick a city or ZIP from the list, or use your location."],
+  ["start.view.h", {sport: "Padel"}, "Closest Padel venue"],
+  ["start.view.sub", {sport: "Padel"}, "Tell us where you are. We open the nearest venue we list for Padel."],
+  ["start.view.open", {sport: "Padel"}, "Open the closest Padel venue"],
+  ["start.mi.within", {mi: 25, place: "you"}, "Within 25 mi of you"], ["start.mi.anyfrom", {place: "Fresno, CA"}, "Any distance from Fresno, CA"],
+  ["start.apps.h.sport", {sports: "Tennis or Padel"}, "Apps that match Tennis or Padel players"], ["start.apps.h", null, "Apps that match players"],
+  ["start.apps.read", {when: "2026-12-01"}, "read 2026-12-01"],
+  ["start.closest.none", {sport: "Padel"}, "No venue listed yet for Padel."],
+  ["start.closest.list", {sport: "Padel", place: "Fresno"}, "Closest Padel near Fresno:"],
+  ["start.mi.n", {n: 3}, "3 mi"], ["start.showmap", null, "Show the map"],
+  ["start.head.book", null, "Which sport, and where?"], ["start.head.players", null, "Which sport do you want to find a player for?"],
 ];
 for (const [k, v, old] of T) { assert.strictEqual(I0.t(k, v || undefined), old, k); n++; }
 assert.strictEqual(I0.t("soon.line.club") + " " + I0.t("soon.checked", {when: "2026-12-01"}), "Not open yet, per the club (checked 2026-12-01)");
+// English must be loaded before the first JS-built string (2026-12-18: popups showed raw keys until i18n.js read en.json itself).
+assert.ok(/open\("GET", "i18n\/en\.json", false\)/.test(fs.readFileSync(path.join(app, "i18n.js"), "utf8")), "i18n.js must read en.json synchronously");
 const I = require(path.join(app, "i18n.js"));
 I._set({ "a.b": "Hello {name}, {n} left", only_en: "English only" }, { "a.b": "Olá {name}, faltam {n}" }, "pt-BR");
 assert.strictEqual(I.t("a.b", { name: "Ana", n: 3 }), "Olá Ana, faltam 3");
