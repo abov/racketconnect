@@ -1,0 +1,32 @@
+# 0072. Localization: when and how the map speaks other languages
+
+Date: 2026-12-18. Status: proposed (owner asked 2026-12-18: "consider when and how we update for the countries' language so this can be used by people from their own country outside of US"). Follows ADR 0071 (Brazil first, English UI for v1) and ADR 0034 (Mexico: Spanish UI is a later ADR). Nothing built.
+
+## Context
+The UI is English only: `app/index.html` (289 KB, strings inline), `app/start.html`, `app/ask.js` (an English question parser, 70 KB), About, privacy and how-it-works pages, `llms.txt`, the issue forms and the sports sheet (names and 63 blurbs). There is no string catalog, `<html lang>` is fixed to `en`, and the page loads a Latin-only font. Venue `rules` text and event titles are kept in the source language (English or local) by rule. GoatCounter has a country split (API `stats/locations`): 2026-09-01 to 2026-12-18 it shows 695 of 707 visits from the US and none from Brazil, India or Mexico, so there is no usage signal yet.
+
+## Decision (proposed)
+**Order: catalog first, then Portuguese, then the rest. Do not translate before there are pins to use.**
+1. **Groundwork (English only, no visible change; about 3-4 sessions).** A `t(key, vars)` helper and catalogs in `app/i18n/<lang>.json`, English fallback for any missing key; move UI chrome strings (filters, popups, buttons, About, empty states, the start page) behind it. Numbers, dates, distances and lists go through `Intl` (units stay metric where the country uses it; miles stay for the US). `<html lang>` and `hreflang` follow the chosen language. `ci/check_i18n.py`: an English key missing from the code or unused fails; a missing key in another language only warns. Can run in parallel with Brazil's extract.
+2. **Portuguese (pt-BR) UI (about 2-3 sessions), before any Brazil hand-checked metro research.** Research that people in Brazil cannot read is not usable by them. Covers the map, start page, About, privacy page and the suggest-a-change form. Language comes from `?lang=` or the browser language, with a visible switcher; the choice is kept in the browser only (no cookie, no account).
+3. **Sports sheet.** Add pt-BR (and es) name and blurb columns to the Google Sheet, synced by `make sync-sports`; sport names already have aliases (`sport_aliases.csv`: "Tenis de mesa", "Frescobol"). A missing translation shows the English blurb.
+4. **Ask the data (`ask.js`) stays English-only at first** and says so in the other languages; it is an English pattern parser, so localizing it is its own task (2-4 sessions, or route it through the question rewriter of ADR 0061 if that handles Portuguese: test first).
+5. **Spanish (MX) comes almost free** once the catalog exists (about 1-2 sessions); this lifts ADR 0034's "Spanish UI later".
+6. **Hindi and other scripts (India) last.** Needs a font subset or system fallback for Devanagari (the loaded font is Latin only), search that works across scripts (`fold` strips accents but does not transliterate), and Hindi aliases in the sports sheet. English is widely used for sports venues in India, so this waits on demand.
+
+## Rules
+- Machine translations are labelled as such in the page (a small "machine translated, tell us what's wrong" note linking the suggest-a-change form) until a native speaker has reviewed that language; never shown as reviewed. Reviews arrive as issues or PRs through the existing form.
+- Data content is not translated: venue `rules`, event titles, venue and place names stay as written in the source (honesty over polish); the popup shows the source language ("from the venue's page, in Portuguese") when it differs from the UI.
+- Inferred labels, confirmation levels and access words ("members only", "inferred") are the highest-priority strings to translate exactly, because they carry the honesty rules.
+- English stays the default for any visitor with no clear signal; no automatic redirect.
+- Cost: $0 hosting; translations drafted in sessions (no API spend); the catalogs are small (a few hundred UI keys plus 63 blurbs per language).
+
+## When
+- **Groundwork** after Brazil's pins are live (the extract is queued), as one task per session (CLAUDE.md).
+- **Portuguese UI** next, as part of Brazil's usable launch, ahead of Brazil metro research. The trigger is the owner's goal (usable outside the US), not a traffic threshold; GoatCounter's country split is the check afterwards (an exit test: Brazilian visits and `place-pick` BR picks after launch).
+- **Spanish** after Portuguese; **Hindi** when India starts and demand shows.
+
+## Open
+- Owner: confirm pt-BR (not pt-PT) and that machine-translated-and-labelled is acceptable until a reviewer exists.
+- Whether `ask.js` is worth localizing or the chatbot (ADR 0061/0062) already answers in the visitor's language.
+- Font and `lang` handling for Devanagari (India).

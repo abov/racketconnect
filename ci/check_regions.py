@@ -348,6 +348,19 @@ POINTS = [
     (36.3134, -82.3535, "TN"),    # Johnson City, Tennessee: across the line, in TN
     (60.7212, -135.0568, None),   # Whitehorse, Yukon: inside Alaska's box, outside its polygon
     (64.7300, 177.5100, None),    # Anadyr, Chukotka: east of 180, north of the Aleutian box
+    (-23.5505, -46.6333, "BR"),   # Sao Paulo (ADR 0071)
+    (-22.9068, -43.1729, "BR"),   # Rio de Janeiro
+    (-15.7939, -47.8828, "BR"),   # Brasilia
+    (-3.1190, -60.0217, "BR"),    # Manaus, deep in the Amazon
+    (-27.5954, -48.5480, "BR"),   # Florianopolis
+    (-3.8547, -32.4247, "BR"),    # Fernando de Noronha, far offshore
+    (-25.5469, -54.5882, "BR"),   # Foz do Iguacu
+    (-25.5163, -54.6162, None),   # Ciudad del Este, Paraguay, across the Parana from Foz do Iguacu
+    (-4.2530, -69.9380, "BR"),    # Tabatinga
+    (-4.2153, -69.9406, None),    # Leticia, Colombia, next to Tabatinga
+    (-30.8895, -55.5329, "BR"),   # Santana do Livramento
+    (-30.9000, -55.5500, None),   # Rivera, Uruguay, the twin town across the street
+    (-25.2637, -57.5759, None),   # Asuncion, Paraguay, inside Brazil's box
 ]
 
 

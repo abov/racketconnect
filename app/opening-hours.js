@@ -75,6 +75,12 @@
     if (r === "NE") return lon < (lat >= 42.09 ? -101.0 : lat >= 41.74 ? -100.85 : -101.25) ? "America/Denver" : "America/Chicago";
     if (r === "SD") return lon < (lat >= 45.0 ? -100.5 : lat >= 44.17 ? -100.36 : lat >= 43.8 ? -101.06 : -101.23) ? "America/Denver" : "America/Chicago";
     if (r === "ND") return (lat < 46.45 && lon < -100.6) || (lat < 47.6 && lon < -101.85) ? "America/Denver" : "America/Chicago";
+    if (r === "BR") {   // keep in step with ingestion/opening_hours.py zone_for (approximate lines, no daylight saving)
+      if (lon > -34.0) return "America/Noronha";
+      if (lon < -66.6 && lat < -3.0) return "America/Rio_Branco";
+      if (lon < (lat > -7.3 ? -57.0 : lat > -17.5 ? -53.5 : lat > -24.1 ? -50.9 : -57.7)) return lat > -13.0 && lon < -57.0 ? "America/Manaus" : "America/Cuiaba";
+      return "America/Sao_Paulo";
+    }
     if (r === "GL") {
       if (lat > 75.0 && lon < -55.0) return "America/Thule";
       if (lon > -30.0) return lat >= 73.0 ? "America/Danmarkshavn" : "America/Scoresbysund";

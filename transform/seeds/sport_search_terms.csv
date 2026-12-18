@@ -4,6 +4,8 @@ term,sport,reliability
 360ball,360Ball,ambiguous
 4 wall paddleball,4-wall Paddleball,ambiguous
 academia de tenis,Tennis,distinctive
+arena beach tennis,Beach Tennis,distinctive
+arena de beach tennis,Beach Tennis,distinctive
 australian racquetball,Australian Racquetball,ambiguous
 badminton,Badminton,distinctive
 badmintondeild,Badminton,distinctive
@@ -45,10 +47,13 @@ canchas de tenis,Tennis,distinctive
 club de padel,Padel,distinctive
 club de squash,Squash,distinctive
 club de tenis,Tennis,distinctive
+clube de padel,Padel,distinctive
+clube de tenis,Tennis,distinctive
 clubes de tenis,Tennis,distinctive
 crossminton,Crossminton,distinctive
 downside ball game,Downside Ball Game,ambiguous
 eclipseball,Eclipseball,ambiguous
+escola de tenis,Tennis,distinctive
 escuela de tenis,Tennis,distinctive
 floor pro mini tennis,Floor Pro Mini Tennis,ambiguous
 frescoball,Frescoball,ambiguous
@@ -80,6 +85,7 @@ micro pickleball,Micro Pickleball,ambiguous
 miniten thug,Miniten Thug,ambiguous
 naked tennis,Naked Tennis,ambiguous
 outdoor racquetball,Outdoor Racquetball,ambiguous
+paddle tennis,Pop Tennis,distinctive
 paddleball,4-wall Paddleball,distinctive
 padel,Padel,distinctive
 padel pingpong,Padel Pingpong,ambiguous
@@ -118,12 +124,19 @@ pickle ball,Pickleball,distinctive
 pickleball,Pickleball,distinctive
 picklebol,Pickleball,distinctive
 ping pong,Table Tennis,distinctive
+pingue pongue,Table Tennis,distinctive
 pitton,Pitton,ambiguous
 platform tennis,Platform Tennis,distinctive
 pop tenis,Pop Tennis,ambiguous
 pop tennis,Pop Tennis,distinctive
 pro sunball,Pro Sunball,ambiguous
 qianball,Qianball,ambiguous
+quadra de beach tennis,Beach Tennis,distinctive
+quadra de padel,Padel,distinctive
+quadra de raquetebol,Racquetball,distinctive
+quadra de tenis,Tennis,distinctive
+quadras de beach tennis,Beach Tennis,distinctive
+quadras de tenis,Tennis,distinctive
 racket club,Tennis,distinctive
 racket hockey,Racket Hockey,ambiguous
 racquet club,Tennis,distinctive
@@ -133,6 +146,7 @@ raketa,Smashball,ambiguous
 rapidball,Rapidball,ambiguous
 raquetball,Racquetball,distinctive
 raquetbol,Racquetball,distinctive
+raquetebol,Racquetball,distinctive
 real tennis,Real Tennis,ambiguous
 ricochet,Ricochet,ambiguous
 riftball,Riftball,ambiguous
@@ -162,6 +176,7 @@ tenis criollo,Tenis criollo,ambiguous
 tenis de campo,Tennis,distinctive
 tenis de mesa,Table Tennis,distinctive
 tenis de playa,Beach Tennis,distinctive
+tenis de praia,Beach Tennis,distinctive
 tennis,Tennis,distinctive
 tennis baseball,Tennis Baseball,ambiguous
 tennis de table,Table Tennis,distinctive

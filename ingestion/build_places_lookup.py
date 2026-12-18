@@ -9,6 +9,7 @@ The Gazetteer names carry a legal suffix ("Truckee town", "Fresno city", "Alpine
 Mexico (ADR 0034): `python ingestion/build_places_lookup.py --mx` (offline) replaces the MX rows with the border-pilot cities below, each a city-centre point that must fall inside the Overture
 municipio or locality of the same name in census_boundaries_mx.csv in the shared raw folder (a municipio's own centroid is far from its city: Tijuana's is 20 km south). A plain run keeps the MX rows.
 Mexico beyond the pilot: `--mx-divisions` (needs network, ~1 min, same S3 access as the places extract) keeps the pilot rows and adds every Overture `locality` of 1,000 people or more and every municipio (about 6,000: Ciudad de México, Cancún, Mérida, Los Cabos ...) plus "Mexico City" (owner 2026-12-17, ADR 0034 note).
+Brazil (ADR 0071): `--br` (network, ~1 min) replaces the BR rows with every Overture `locality` of 1,000 people or more (Brazil's Overture divisions have no `county` subtype; municipios are localities), one row per name, the most populous wins. `--fill` adds the rest from venue cities (Brasilia is only a macrohood in Overture).
 Greenland: `--gl` (network) replaces the GL rows with every Overture locality (189). `--fill` (offline) only re-runs the venue-city fill below on the current file.
 Every write ends with the venue-city fill (owner 2026-12-17, "all cities of every region"): a city name that venues in app/data/venues.json carry (`c`) but the lists above lack (Brooklyn, Boise, Honolulu, Saint Paul, counties, Mexican municipios) gets a row at the median of its pins, when any venue carries it.
 British Columbia (ADR 0042): `--ca` (offline) replaces the BC rows with the Overture localities of census_boundaries_ca.csv (`extract_overture_boundaries.py --country CA`); a plain run keeps them.
@@ -34,7 +35,7 @@ from overpass import REGIONS
 from useragent import HEADERS as UA
 
 URL = "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_place_national.zip"
-NON_CENSUS = ("MX", "BC", "QC", "ON", "IS", "GL")   # regions the Census list does not cover: a plain run keeps their rows
+NON_CENSUS = ("MX", "BR", "BC", "QC", "ON", "IS", "GL")   # regions the Census list does not cover: a plain run keeps their rows
 STATES = set(REGIONS)  # region codes from ingestion/regions.json
 SUFFIX = re.compile(r"\s+(city|town|village|borough|municipality|CDP|city and borough|urban county|consolidated government \(balance\)|metropolitan government \(balance\)|unified government \(balance\))$", re.I)
 OUT = Path(__file__).resolve().parent.parent / "app" / "data" / "places.json"
@@ -86,6 +87,27 @@ def mx_division_places(pilot: list) -> list:
     for alias, name in MX_ALIASES.items():
         if name in by and alias.lower() not in seen:
             out.append([alias, "MX", by[name][2], by[name][3]])
+    return out
+
+
+BR_MIN_POP = 1000
+
+
+def br_places() -> list:
+    """Brazil (ADR 0071): every Overture `locality` division with BR_MIN_POP people or more as [name, "BR", lat, lon] (one row per name, the most populous wins; network, same S3 access as the places extract)."""
+    from extract_overture_places import BUCKET, latest_release, overture_connection
+    con = overture_connection()
+    con.execute("install spatial; load spatial")
+    rows = con.execute(f"""select names.primary, round(st_y(geometry), 3), round(st_x(geometry), 3)
+        from read_parquet('s3://{BUCKET}/release/{latest_release()}/theme=divisions/type=division/*', hive_partitioning=1)
+        where country = 'BR' and subtype = 'locality' and names.primary is not null and population >= ? order by population desc nulls last, 1""", [BR_MIN_POP]).fetchall()
+    if not rows:
+        raise SystemExit("no Brazilian localities in the Overture divisions")
+    seen, out = set(), []
+    for name, lat, lon in rows:
+        if name.lower() not in seen:
+            seen.add(name.lower())
+            out.append([name, "BR", lat, lon])
     return out
 
 
@@ -195,6 +217,9 @@ def main() -> None:
     if "--mx-divisions" in sys.argv:   # Mexico beyond the pilot (network, from the Overture divisions); the current MX rows are the pilot and stay
         pilot = [p for p in old if p[1] == "MX" and p[0] in {c[0] for c in MX_CITIES}]
         write([p for p in old if p[1] != "MX"] + mx_division_places(pilot))
+        return
+    if "--br" in sys.argv:   # Brazil (network, from the Overture divisions)
+        write([p for p in old if p[1] != "BR"] + br_places())
         return
     if "--gl" in sys.argv:   # Greenland (network, from the Overture divisions)
         write([p for p in old if p[1] != "GL"] + is_places("GL"))

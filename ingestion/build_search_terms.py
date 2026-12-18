@@ -31,7 +31,7 @@ DISTINCTIVE = {
 # Extra spellings people use in business names; (term, sport on the sheet)
 EXTRA = [("pickle ball", "Pickleball"), ("racquet club", "Tennis"), ("racket club", "Tennis"),
          ("ping pong", "Table Tennis"), ("paddleball", "4-wall Paddleball")]
-# Words in the other languages of covered regions (French: QC/NB/ON; Icelandic: IS; Danish: GL; Spanish: MX and the US), written
+# Words in the other languages of covered regions (French: QC/NB/ON; Icelandic: IS; Danish: GL; Spanish: MX and the US; Portuguese: BR), written
 # the way normalize_name leaves them: accents folded (o for ö), and letters strip_accents cannot fold (ð, þ, æ, ø) turned into a
 # space, so "borðtennis" is "bor tennis". All distinctive. Most matter because a compound or phrase would otherwise read as plain
 # tennis ("tennis de table", "borðtennis" -> Tennis) or miss ("Tennishöllin" has no standalone "tennis").
@@ -51,6 +51,12 @@ LOCAL_TERMS = [
     ("badmintonklub", "Badminton"), ("badmintonhal", "Badminton"), ("squashklub", "Squash"), ("padelklub", "Padel"),
     # Spanish
     ("club de padel", "Padel"), ("canchas de padel", "Padel"), ("club de squash", "Squash"),
+    # Portuguese (Brazil, ADR 0071): "tenis de mesa" and "frescobol" are in the Spanish/alias terms already
+    ("tenis de praia", "Beach Tennis"), ("arena de beach tennis", "Beach Tennis"), ("arena beach tennis", "Beach Tennis"),
+    ("quadra de beach tennis", "Beach Tennis"), ("quadras de beach tennis", "Beach Tennis"),
+    ("quadra de tenis", "Tennis"), ("quadras de tenis", "Tennis"), ("clube de tenis", "Tennis"), ("escola de tenis", "Tennis"),
+    ("raquetebol", "Racquetball"), ("quadra de raquetebol", "Racquetball"),
+    ("pingue pongue", "Table Tennis"), ("quadra de padel", "Padel"), ("clube de padel", "Padel"),
 ]
 DISTINCTIVE |= {t for t, _ in LOCAL_TERMS}
 

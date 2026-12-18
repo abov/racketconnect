@@ -243,6 +243,14 @@ def zone_for(region: str, lat: float, lon: float) -> str:
         return "America/Denver" if lon < edge else "America/Chicago"
     if region == "ND":   # the southwest (Stark, Dunn, Billings, Golden Valley, Slope, Bowman, Adams, Hettinger, Grant, Sioux) is Mountain (approximate)
         return "America/Denver" if (lat < 46.45 and lon < -100.6) or (lat < 47.6 and lon < -101.85) else "America/Chicago"
+    if region == "BR":   # no daylight saving since 2019; approximate lines (a state-level lookup replaces them once BR sub-regions exist, ADR 0071)
+        if lon > -34.0:
+            return "America/Noronha"        # Fernando de Noronha and Atol das Rocas (UTC-2); the mainland ends at about 34.8 W
+        if lon < -66.6 and lat < -3.0:
+            return "America/Rio_Branco"     # Acre and the far southwest of Amazonas (UTC-5)
+        if lon < (-57.0 if lat > -7.3 else -53.5 if lat > -17.5 else -50.9 if lat > -24.1 else -57.7):
+            return "America/Manaus" if lat > -13.0 and lon < -57.0 else "America/Cuiaba"   # Amazonas, Roraima, Rondonia, Mato Grosso, Mato Grosso do Sul (UTC-4)
+        return "America/Sao_Paulo"          # Brasilia time (UTC-3): the rest of the country
     if region == "GL":
         if lat > 75.0 and lon < -55.0:
             return "America/Thule"          # Pituffik
