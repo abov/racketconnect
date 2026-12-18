@@ -31,4 +31,4 @@ Then run `make build` (needs Python, dbt and DuckDB; see the README) and include
 - Keep changes small: one venue or one batch of related rows per pull request.
 
 See [ADR 0007](docs/decisions/0007-confirmation-levels-and-leads.md) and [ADR 0008](docs/decisions/0008-contributors-and-confirmation-workflow.md).
-By contributing you agree your contribution is released under the [MIT license](LICENSE).
+By contributing you agree your contribution is released under the [PolyForm Noncommercial License 1.0.0](LICENSE), and that the owner may also license it to others, commercial use included.
