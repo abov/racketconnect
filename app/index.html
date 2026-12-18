@@ -201,9 +201,9 @@ try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("c
   @media (max-width: 800px) { .drop #tiers { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); } .drop #tiersLbl { display: inline-flex; align-items: center; font-size: 12px; color: var(--muted); }
     #filtersBox > #dayRow { padding: 4px 0 6px; } #keytoggle { display: none !important; } #keyClose { display: inline; float: right; font-size: 13px; } }
   @media (min-width: 801px) { body.wiz-simple #tiers, body.wiz-simple #tiernote, body.wiz-simple .tabs, body.wiz-simple .sportrow, body.wiz-simple #activeRow, body.wiz-simple .watchrow { display: none !important; } }
-  /* ADR 0073 step 2, phones only: one layout with or without from=start. The picks box keeps only its note (under the chip row); "Change my answers" sits in the chip row. */
+  /* ADR 0073 steps 2-3, phones only: one layout with or without from=start. The "Your picks" box does not show; its listed-only note sits under the chip row and "Change my answers" in the chip row. */
   #activeRow .wizlink { display: none; }
-  @media (max-width: 800px) { #wiz { padding: 0; } #wiz > :not(#wizNote) { display: none !important; } #wiz:has(#wizNote[hidden]) { display: none; }
+  @media (max-width: 800px) { #wiz { display: none !important; }
     #activeRow .wizlink { display: inline-flex; align-items: center; flex: none; margin-left: auto; padding: 0 4px; font-size: 13px; font-weight: 600; white-space: nowrap; } }
   @media (pointer: coarse) { #wiz .wizhead a { padding: 12px 0; } #wizAll { min-height: 44px; } }
   #activeRow .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 3px 6px 3px 10px; font-size: 13px; background: var(--chip-on); border-color: var(--accent); }
@@ -871,9 +871,8 @@ function placeControls() {
   if (dayInFilters()) { if (!was) fb.prepend(...day); }
   else if (was) document.querySelector(".sportrow").before(...day);
   $("keyRow").hidden = !phone;
-  const w = $("wiz"), ar = $("activeRow");   // step 2: on phones the picks box (only its note shows) sits under the chip row
-  const ctl = document.querySelector("#panel .controls");
-  if (phone) { if (w.previousElementSibling !== ar) ar.after(w); } else if (ctl.firstElementChild !== w) ctl.prepend(w);
+  const wn = $("wizNote"), ar = $("activeRow");   // step 3: on phones the picks box does not show; its listed-only note sits under the chip row
+  if (phone) { if (wn.previousElementSibling !== ar) ar.after(wn); } else if (wn.parentNode !== $("wiz")) $("wizChips").after(wn);
   return was !== (day[0].parentNode === fb);   // true when the day row moved: the "Filters (N on)" count and chips follow it
 }
 placeControls(); phoneMq.addEventListener("change", () => { placeControls(); if (DATA) { renderActive(); updateCount(); } });
