@@ -638,7 +638,9 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
     <h3>For companies and organizers</h3>
     <p>Tournament, league or club event? Send the dates and your public page. <a id="aboutEvent" href="#" target="_blank" rel="noopener noreferrer">Add an event</a> (no sign-in)</p>
     <h3>Can you trust it?</h3>
-    <p><button class="link" id="openCoverage" type="button">How complete is this data?</button> · <a href="dashboard/quality">Data scorecard</a> · <a href="run-history.html">Run history</a> · <a href="./?ask">Ask the data</a></p>
+    <p><button class="link" id="openCoverage" type="button">How complete is this data?</button> · <a href="dashboard/quality">Data scorecard</a> · <a href="run-history.html">Run history</a> · <a href="./?ask">Ask the data</a> · <a href="privacy.html">Privacy</a></p>
+    <div id="aboutSupport" hidden><h3>Support</h3>
+    <p><a id="supportLink" href="#" target="_blank" rel="noopener noreferrer">Support RacketConnect</a> on Ko-fi. Tips keep the map free; they are not tax-deductible.</p></div>
     <h3>For builders</h3>
     <p>Open data in, a tested dbt warehouse, one static file out. <a href="how-its-built.html">How it's built</a> · <a href="hub.html">Project hub</a></p>
     <h3>Other languages</h3>
@@ -705,6 +707,10 @@ import * as maplibregl from "maplibre-gl";
 // Display name and scope for text built in script. The static <title>, <meta> and About text below repeat them: change both (docs/decisions/0029).
 const BRAND = "RacketConnect", REGION = "the western, central and northeastern US, British Columbia and parts of Mexico";
 const GOATCOUNTER_CODE = "courts";
+// Support link (ADR 0063): the owner's Ko-fi page, e.g. "https://ko-fi.com/racketconnect". Empty = the About "Support" section stays hidden.
+// ingestion/build_hub_page.py reads this line for the hub footer, so set it here only, then `make hub`.
+const KOFI_URL = "";
+if (KOFI_URL) { document.getElementById("supportLink").href = KOFI_URL; document.getElementById("aboutSupport").hidden = false; }
 const ANALYTICS_ON = !!GOATCOUNTER_CODE && navigator.doNotTrack !== "1" && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
 // Owner visits: open the live URL with #owner once per browser to tag them (paths get an "owner" prefix, e.g. /owner/ and owner/event/...), #owner-off to stop. Nothing is stored beyond a local flag.
 let OWNER = false;
@@ -809,6 +815,7 @@ document.addEventListener("click", ev => {
   if (u.hostname === "github.com" && u.pathname.includes("/issues/new")) track("suggest-change");
   else if (u.hostname === "docs.google.com" && u.pathname.includes("/forms/")) track("report-form");
   else if (u.hostname.endsWith("openstreetmap.org")) track("osm-edit");
+  else if (u.hostname === "ko-fi.com") track("support-click");   // a tip link, not a venue link-out
   else {
     const host = u.hostname.replace(/^www\./, "");
     track("linkout", host);   // domain only, so we learn which providers get used; the north-star total stays this one path

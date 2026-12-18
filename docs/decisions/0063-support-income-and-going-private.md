@@ -27,6 +27,7 @@ The owner wants RacketConnect to stay free, asks about (1) a donation button and
 - Before the link goes live: settle hosting and visibility (step 2), check her city's license rule, and publish a short privacy page (GoatCounter, the outbound support link, no cookies).
 - Keep the code public while income is tips only: tips don't need private code, and going private would end free CI and free Pages.
 - Revisit going private, and the host, before the first paid listing, sponsor, ad or data sale, since those are what make the seeds and research worth protecting. If that time comes, prefer a custom domain on Cloudflare Pages or GitHub Pro, and first cut CI minutes (fewer scheduled runs) so the private allowance covers them.
+- **Built 2026-12-18 (link off):** `app/privacy.html` (GoatCounter, local storage, third-party hosts, Ko-fi) is live and linked from About and the hub footer. The About "Support" section and the hub footer link stay hidden until `KOFI_URL` in `app/index.html` is set to the owner's Ko-fi page; then `make hub` and ship. Clicks count as the GoatCounter event `support-click`.
 - Ads stay last: only if listings and sponsors don't work, and only with a new ADR on privacy and consent.
 
 ## Going private: owner decision (2026-12-18)
