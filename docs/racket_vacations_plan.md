@@ -1,13 +1,13 @@
-# Racket sport vacations chip (draft)
+# Experiences chip (first named Racket sport vacations; draft)
 
-Drafted 2026-11-05 from the owner's idea in chat: a separate top-level chip for racket sport vacations. Data layer and chip built 2026-11-05 (seed, models, tests, export; `#mode=trips` in `app/index.html`, chip hidden while no verified row exists). The Mexico rows are unverified leads from search results, kept in the seed as `status = lead` and not exported.
+Drafted 2026-11-05 from the owner's idea in chat: a separate top-level chip for experiences (camps, academies, resorts and tours). Data layer and chip built 2026-11-05 (seed, models, tests, export; `#mode=trips` in `app/index.html`, chip hidden while no verified row exists). The Mexico rows are unverified leads from search results, kept in the seed as `status = lead` and not exported.
 
 ## Proposal
 
-- **Chip:** a third mode beside "Places to play" and "Events & meetups" (`index.html`, the `modePlay` / `modeWatch` pattern; `#mode=trips`). It shows vacation pins on the map and a list below, filterable by sport, link-out only (no bookings, ADR 0007 rules unchanged).
+- **Chip:** a third mode beside "Places to play" and "Events & meetups" (`index.html`, the `modePlay` / `modeWatch` pattern; `#mode=trips`). It shows experience pins on the map and a list below, filterable by sport, link-out only (no bookings, ADR 0007 rules unchanged).
 - **Data:** new seed `transform/seeds/racket_vacations.csv`, one row per offer, exported to `app/data/vacations.json` (like `watch_events.csv` -> events). Columns: `vacation_key, name, kind (resort | camp | academy | tour), destination, country, lat, lon, sports, who_can_play (guests | anyone | booking), price_note, info_url, evidence, verified_on, status (verified | lead)`.
 - **Honesty:** only `verified` rows (own page or a dated news item, with `evidence` + `verified_on`) show; `lead` rows stay in the seed. Same bar as the border pilot.
-- **Not a duplicate of venues:** a resort's courts can stay a venue pin (as in `docs/hawaii_resorts.md`); the vacation row is the trip framing (stay + play, camps, clinics) and links to the venue where one exists.
+- **Not a duplicate of venues:** a resort's courts can stay a venue pin (as in `docs/hawaii_resorts.md`); the experience row is the trip framing (stay + play, camps, clinics) and links to the venue where one exists.
 
 ## Decisions
 
