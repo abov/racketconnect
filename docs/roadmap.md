@@ -48,7 +48,7 @@ Date: 2026-12-17. One index of what is open, what is due, and where each detail 
 - `community_reports_plan.md`: steps 1-3 built; one-time `REPORTS_CSV_URL` setup pending.
 - `court_usage_plan.md`: demand counts built; opt-in use reports and public data not started.
 - `search_interest_plan.md`: built; quarterly by hand (see 2).
-- `racket_vacations_plan.md`: data layer and chip built; more verified rows as found.
+- `experiences_plan.md`: data layer and chip built; more verified rows as found.
 - `greenland_iceland_plan.md`: in progress (ADRs 0054, 0055).
 - `monetization_ideas.md`: ideas only; revisit after the beta, ADR first.
 - `ux_polish.md`: marked "proposal, no code changed", but `status.md` says visual polish is DONE (2026-10-23). The owner needs to confirm which is true.

@@ -38,4 +38,4 @@ To change the data, see the [data guide](docs/data_guide.md). Every command: [do
 - [How it's built](docs/architecture.md): the data pipeline and its checks.
 - Dashboards: [data quality](https://abov.github.io/racketconnect/dashboard/quality) and [usage](https://abov.github.io/racketconnect/dashboard/usage) and [operations](https://abov.github.io/racketconnect/dashboard/ops) (production; local and testing links in [dashboard/README.md](dashboard/README.md)).
 - Data for builders and AI tools: [`venues.json`](app/data/venues.json), the [data dictionary](app/data-dictionary.md), [`llms.txt`](app/llms.txt).
-- Map data comes from OpenStreetMap and Overture Maps ([NOTICE.md](NOTICE.md)). License: [MIT](LICENSE).
+- Map data comes from OpenStreetMap and Overture Maps ([NOTICE.md](NOTICE.md)). License: [PolyForm Noncommercial 1.0.0](LICENSE) (free for noncommercial use; work up to 2026-12-18 also MIT, [LICENSE-MIT](LICENSE-MIT)).

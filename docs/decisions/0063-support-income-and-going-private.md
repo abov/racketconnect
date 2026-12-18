@@ -1,6 +1,6 @@
 # 0063. Support button, later income, and when to make the code private
 
-Date: 2026-12-17. Status: proposed (the owner makes each choice below; her steps for Dec 18 to Dec 24, 2026 are at the end). Builds on `docs/monetization_ideas.md` (brainstorm, 2026-10-29) and `docs/running_costs.md`.
+Date: 2026-12-17. Status: proposed; going private decided 2026-12-18 (see "Going private: owner decision"). The owner makes each other choice below; her steps for Dec 18 to Dec 24, 2026 are at the end). Builds on `docs/monetization_ideas.md` (brainstorm, 2026-10-29) and `docs/running_costs.md`.
 
 ## Context
 The owner wants RacketConnect to stay free, asks about (1) a donation button and what it takes in legal, payment and effort terms, (2) moving later to ads or other income, and (3) when to make the codebase private. Today the site is a static page on GitHub Pages from the public repo `abov/racketconnect` (MIT license), CI runs free in that public repo, usage is counted by GoatCounter with no cookies, and the site takes no bookings or payments (CLAUDE.md). She is not a nonprofit. Facts below were checked on 2026-12-17 at the linked pages; prices change, so recheck before signing up.
@@ -28,6 +28,14 @@ The owner wants RacketConnect to stay free, asks about (1) a donation button and
 - Keep the code public while income is tips only: tips don't need private code, and going private would end free CI and free Pages.
 - Revisit going private, and the host, before the first paid listing, sponsor, ad or data sale, since those are what make the seeds and research worth protecting. If that time comes, prefer a custom domain on Cloudflare Pages or GitHub Pro, and first cut CI minutes (fewer scheduled runs) so the private allowance covers them.
 - Ads stay last: only if listings and sponsors don't work, and only with a new ADR on privacy and consent.
+
+## Going private: owner decision (2026-12-18)
+- **Stay public for now.** GitHub Pro is not an option today, and on GitHub Free a private repo loses Pages, branch protection on `main` and unlimited Actions minutes. CI ran about 2,050 minutes in the week to 2026-12-18 (run wall time), against 2,000 a month for a private Free repo; paying the overage (~$30-40/month) would cost more than Pro.
+- **Why waiting costs little:** the map already publishes the venue data (`venues.json` is downloadable from the site), the near-term income ideas (tips, affiliate links, labelled sponsored or claimed listings) don't need private code, and commits so far stay MIT wherever copied.
+- **License (owner decision 2026-12-18):** future work is under PolyForm Noncommercial 1.0.0 (`LICENSE`), repo still public; work up to commit 7f35e59 stays MIT too (`LICENSE-MIT`). OSM-derived data stays under ODbL share-alike and Overture under its own licenses (`NOTICE.md`), whatever the code license.
+- **Trigger to go private:** before selling any data product (reports, API, data feed, ADR 0023/0025), since the seeds and research history are then the product. Prefer GitHub Pro (simplest, same address) once income covers it.
+- **Fallback without Pro (worked out 2026-12-18, not built):** rename this repo (e.g. `racketconnect-src`) and make it private; a new public repo named `racketconnect` serves only the built site from `gh-pages`, so the address stays `abov.github.io/racketconnect/`. `pages.yml` pushes the build there with a token limited to that repo. Drop `/dbt-docs/` or publish it without SQL (it contains every model's code). Point the visitor issue links (`app/index.html`, `app/ask.js`, `app/ask-widget.js`) at the public repo's issues (copy the templates; `ask-issues.yml` reads them with the token), and the hub's and how-its-built's GitHub doc links at `all-docs.html`. CI then needs a self-hosted runner (e.g. a free cloud VM) or deep cuts (site builds only on `app/` changes, `eval-match` daily instead of per PR, far fewer PRs). Branch protection is gone; sessions keep merging only on a green `dbt-build` (`ship-pr`), and CLAUDE.md says so.
+- **Before any income, whichever path:** UptimeRobot's free plan is non-commercial (ADR 0037); replace or upgrade it.
 
 ## Consequences
 Tips are a small, honest start that changes nothing about how the map works. Taking money makes RacketConnect a small business for tax purposes, so records start with the first tip. Staying public keeps the $0 hosting and CI in `docs/running_costs.md`; anyone can copy the code and data, as today. The going-private question returns with the first paid feature, and then has a real monthly cost.

@@ -430,21 +430,21 @@ def main() -> None:
         zn = zone_at(lat, lon)
         if zn: events[-1]["z"] = zn          # the Today filter reads the date on the pin's own clock
 
-    # Racket sport vacations (ADR 0036): verified rows only, link-out only. `sp` is the offer's sports as a list of names.
+    # Experiences, formerly racket vacations (ADR 0036): verified rows only, link-out only. `sp` is the offer's sports as a list of names.
     # `ss` = camp session dates as the camp's own page states them, [[start, end] or [start, end, label]] (owner 2026-12-10, ADR 0047); absent = not listed, never guessed.
     sessions = {}
     for vid, start, end, lab in con.execute("""
-            select vacation_id, start_date, end_date, session_label from marts.mart_vacation_sessions order by vacation_id, start_date, end_date""").fetchall():
+            select experience_id, start_date, end_date, session_label from marts.mart_experience_sessions order by experience_id, start_date, end_date""").fetchall():
         sessions.setdefault(vid, []).append([str(start), str(end)] + ([lab] if lab else []))
-    vacations = []
+    experiences = []
     for (vid, name, kind, dest, country, lat, lon, sps, who, price, info, verified) in con.execute("""
-            select vacation_id, vacation_name, kind, destination, country, lat, lon, sports, who_can_play, price_note, info_url, verified_on
-            from marts.mart_racket_vacations order by country, destination, vacation_name""").fetchall():
+            select experience_id, experience_name, kind, destination, country, lat, lon, sports, who_can_play, price_note, info_url, verified_on
+            from marts.mart_experiences order by country, destination, experience_name""").fetchall():
         vac = {"n": name, "k": kind, "d": dest, "co": country, "y": round(float(lat), 5), "x": round(float(lon), 5),
                "sp": [s.strip() for s in sps.split(";") if s.strip()], "w": who, "u": info, "vo": str(verified)}
         if price: vac["p"] = price
         if vid in sessions: vac["ss"] = sessions[vid]
-        vacations.append(vac)
+        experiences.append(vac)
 
     # Social get-togethers: recurring series (not dates), link-out only. Audience and age focus are organizer-stated; absent keys mean "not stated", never a guess (ADR 0021).
     social, social_slots = [], 0
@@ -496,7 +496,7 @@ def main() -> None:
         "sports_with_venues": sum(1 for s in sports if s["v"] > 0),
         "events": len(events),
         "social": len(social),
-        "vacations": len(vacations),
+        "experiences": len(experiences),
         "hitting_walls": sum(1 for v in out_venues if v.get("kd")),
         "walls": int(walls_total),
         "walls_unchecked": int(walls_unchecked),
@@ -505,7 +505,7 @@ def main() -> None:
     }
     check_region_drop(out_venues, allow_drop)
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(dump_lines({"meta": meta, "sports": sports, "venues": out_venues, "hours": hours_table, "events": events, "social": social, "vacations": vacations, "platforms": platforms, "gear": gear}),
+    OUT.write_text(dump_lines({"meta": meta, "sports": sports, "venues": out_venues, "hours": hours_table, "events": events, "social": social, "experiences": experiences, "platforms": platforms, "gear": gear}),
                    encoding="utf-8", newline=NL)   # LF on Windows too: the merge driver and .gitattributes expect it
     size = OUT.stat().st_size / 1e6
     with_hours = sum(1 for v in out_venues if v.get("oh"))

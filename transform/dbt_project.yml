@@ -175,9 +175,9 @@ seeds:
         tickets_url: varchar
         source_note: varchar
         age_focus: varchar
-    racket_vacations:        # all text; the staging model casts the date and coordinates
+    experiences:        # all text; the staging model casts the date and coordinates
       +column_types:
-        vacation_key: varchar
+        experience_key: varchar
         name: varchar
         kind: varchar
         destination: varchar
@@ -191,9 +191,9 @@ seeds:
         evidence: varchar
         verified_on: varchar
         status: varchar
-    vacation_sessions:       # all text; stg_vacation_sessions casts the dates
+    experience_sessions:       # all text; stg_experience_sessions casts the dates
       +column_types:
-        vacation_key: varchar
+        experience_key: varchar
         start_date: varchar
         end_date: varchar
         session_label: varchar

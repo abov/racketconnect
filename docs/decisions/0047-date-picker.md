@@ -32,11 +32,11 @@ A date picker on every path, with these rules:
 ## Experiences: camp session dates are shown (owner ruling 2026-12-10)
 Owner 2026-12-10, in their words: "yes, show the camp dates". This overrides the 2026-12-09 ruling below and cancels the planned `price_note` trim (slice 3, ruling 7).
 - Session dates stay in the camp rows' `price_note`, untouched.
-- Structured dates live in a new seed, `transform/seeds/vacation_sessions.csv`: one start-end pair per session, only for camps whose own page states them, each with `evidence` + `verified_on`. Resorts and "dates not posted" camps get no rows; nothing is guessed. `stg_vacation_sessions` -> `mart_vacation_sessions` -> `vacations[].ss` in the export; `assert_vacation_sessions_valid` checks the keys, kinds and dates.
+- Structured dates live in a new seed, `transform/seeds/experience_sessions.csv`: one start-end pair per session, only for camps whose own page states them, each with `evidence` + `verified_on`. Resorts and "dates not posted" camps get no rows; nothing is guessed. `stg_experience_sessions` -> `mart_experience_sessions` -> `vacations[].ss` in the export; `assert_experience_sessions_valid` checks the keys, kinds and dates.
 - With a day picked, the Experiences tab keeps a camp when any session overlaps the picked days (`DatePick.tripStatus`, tested in `ci/test_date_pick.py`). Trips with no stated dates stay, marked "Dates not listed: contact the organiser". The trip popup lists the upcoming sessions and says availability is not known.
 
 ### Superseded: no dates, the operator is the contact (owner ruling 2026-12-09)
-Experiences carry no dates in our data, and we do not add any (no new seed, no date columns on `racket_vacations.csv`, ADR 0036). The date picker does not filter experiences, and the page states nothing about a trip's dates or availability. Each trip shows its operator's link with a friendly line such as:
+Experiences carry no dates in our data, and we do not add any (no new seed, no date columns on `experiences.csv`, ADR 0036). The date picker does not filter experiences, and the page states nothing about a trip's dates or availability. Each trip shows its operator's link with a friendly line such as:
 
 > For dates and availability, please contact this trip's organiser directly. Their details are on their page.
 
@@ -70,8 +70,8 @@ No new data or export fields are needed: venue `hs/oh/hv/op`, event `s/e/d/z` an
 - "Based on" label on every result; venues with no hours shown by default with a hide toggle and a separate count (today "Open now" and "At a time" drop them); "Nothing listed for this date" with no fallback; alternatives as separate buttons (nearest listed dates, wider time window, wider area); events with unconfirmed or missing dates shown apart with "Dates not listed".
 - Files: `app/index.html`, `app/date-pick.js`, tests for the alternatives. No `venues.json`. Size M; risk: the nearest-date scan stays cheap and is never shown as results for the picked date.
 
-**Slice 3: experiences** (phase 3, Decision item 5). Replaced 2026-12-10: the owner chose to show camp dates (see Experiences above); built as the `vacation_sessions` seed and the camp day filter, no `price_note` trim. The plan below is kept for the record.
-- Operator contact line in `tripNode` and the trip list rows; trim the session dates from the 7 camp rows' `price_note` in `transform/seeds/racket_vacations.csv` (owner 2026-12-09, ADR 0036); update the 0036 and 0047 headers.
+**Slice 3: experiences** (phase 3, Decision item 5). Replaced 2026-12-10: the owner chose to show camp dates (see Experiences above); built as the `experience_sessions` seed and the camp day filter, no `price_note` trim. The plan below is kept for the record.
+- Operator contact line in `tripNode` and the trip list rows; trim the session dates from the 7 camp rows' `price_note` in `transform/seeds/experiences.csv` (owner 2026-12-09, ADR 0036); update the 0036 and 0047 headers.
 - `venues.json` must be committed: full `make build`, `make app-data`, `ci/check_export_fresh.py`. Size S; risk: camp dates are what a camp visitor wants, so the contact line has to carry it. Can ship before slice 2.
 
 **Slice 4: remember and measure** (phase 4, Decision item 7).

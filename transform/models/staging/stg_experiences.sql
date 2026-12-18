@@ -1,10 +1,10 @@
--- Racket sport vacations: stay-and-play resorts, camps, academies and tours, curated in seeds/racket_vacations.csv.
+-- Experiences: stay-and-play resorts, camps, academies and tours, curated in seeds/experiences.csv.
 -- Link-out only (ADR 0007, 0036): `info_url` is the provider's own page; nothing is booked or sold here.
 -- `status` = verified (own page or a dated news item, with evidence + verified_on) or lead (stays in the seed, never shown).
 select
-    trim(vacation_key)                                        as vacation_key,
-    md5('vacation/' || trim(vacation_key))                   as vacation_id,
-    trim(name)                                                as vacation_name,
+    trim(experience_key)                                        as experience_key,
+    md5('experience/' || trim(experience_key))                 as experience_id,   -- internal join key only (not exported)
+    trim(name)                                                as experience_name,
     lower(trim(kind))                                         as kind,
     trim(destination)                                         as destination,
     upper(trim(country))                                      as country,
@@ -17,4 +17,4 @@ select
     nullif(trim(evidence), '')                                as evidence,
     cast(verified_on as date)                                 as verified_on,
     lower(trim(status))                                       as status
-from {{ ref('racket_vacations') }}
+from {{ ref('experiences') }}

@@ -74,7 +74,7 @@ from courtconnect.events where event = 'linkout-domain' group by 1 order by 2 de
 ```
 
 ```sql linkout_kind
-select detail as kind, sum(count) as clicks
+select case when detail = 'trip-page' then 'experience-page' else detail end as kind, sum(count) as clicks   -- 'trip-page' = experience-page before the 2026-12-18 rename
 from courtconnect.events where event = 'linkout-kind' group by 1 order by 2 desc, 1
 ```
 
@@ -89,7 +89,7 @@ from courtconnect.events where event = 'sport-pick' group by 1 order by 2 desc, 
 ```
 
 ```sql modes
-select detail as mode, sum(count) as switches
+select case when detail = 'trips' then 'experiences' else detail end as mode, sum(count) as switches
 from courtconnect.events where event = 'mode' group by 1 order by 2 desc
 ```
 
@@ -104,7 +104,7 @@ from courtconnect.events where event in ('empty-play', 'empty-watch') group by 1
 ```
 
 ```sql misses
-select detail as reason, sum(count) as times
+select case when detail = 'place-no-trips' then 'place-no-experiences' else detail end as reason, sum(count) as times
 from courtconnect.events where event = 'search-miss' group by 1 order by 2 desc
 ```
 
@@ -257,7 +257,7 @@ No provider-level link-outs counted yet.
 
 <BarChart data={picks} x=sport y=picks title="Most picked sports" swapXY=true />
 
-<BarChart data={modes} x=mode y=switches title="Play, Watch or Trips" />
+<BarChart data={modes} x=mode y=switches title="Play, Watch or Experiences" />
 
 {#if filters.length > 0}
 
@@ -286,7 +286,7 @@ Sports and searches that left the map empty are the next facility scans and data
 
 <BarChart data={misses} x=reason y=times title="Searches that found nothing, by reason" />
 
-`no-match` is a typed search that matched no place or venue, `zip-outside` is a ZIP code outside the covered regions, and `place-no-venues` / `place-no-events` is a known place with nothing to show for the current mode.
+`no-match` is a typed search that matched no place or venue, `zip-outside` is a ZIP code outside the covered regions, and `place-no-venues` / `place-no-events` / `place-no-experiences` (`place-no-trips` before 2026-12-18) is a known place with nothing to show for the current mode.
 
 {/if}
 

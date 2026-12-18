@@ -82,6 +82,9 @@ seeds:
   - name: manual_venues_or
     description: *manual_venues_region_doc
 
+  - name: manual_venues_ab
+    description: *manual_venues_region_doc
+
   - name: manual_venues_qc
     description: *manual_venues_region_doc
 
@@ -960,12 +963,12 @@ seeds:
               arguments:
                 values: ['confirmed', 'dates_not_confirmed']
 
-  - name: vacation_sessions
+  - name: experience_sessions
     description: >
       Camp session dates (start-end pairs) as the camp's own page states them, one row per session (owner 2026-12-10, ADR 0047). Only camps whose page
       lists dates; resorts and "dates not posted" rows have none. `session_label` is optional (e.g. "Half-day camp"). Each row keeps `evidence` + `verified_on`.
     columns:
-      - name: vacation_key
+      - name: experience_key
         tests: [not_null]
       - name: start_date
         tests: [not_null]
@@ -976,13 +979,13 @@ seeds:
       - name: verified_on
         tests: [not_null]
 
-  - name: racket_vacations
+  - name: experiences
     description: >
-      Racket sport vacations (stay-and-play resorts, camps, academies, tours) in regions already on the map, curated by hand, one row per offer
+      Experiences (stay-and-play resorts, camps, academies, tours) in regions already on the map, curated by hand, one row per offer
       (ADR 0036). A discovery list only: every row links out to the provider; nothing is booked or sold here. Only `status = verified` rows (own page or a
       dated news item, with `evidence` + `verified_on`) reach the map; `lead` rows stay in the seed. `who_can_play` says whether non-guests can play.
     columns:
-      - name: vacation_key
+      - name: experience_key
         tests: [unique, not_null]
       - name: kind
         tests:
@@ -1953,14 +1956,14 @@ models:
       - name: is_upcoming
         data_type: boolean
 
-  - name: mart_racket_vacations
-    description: Racket sport vacations the map may show (verified rows only, ADR 0036). Link-out only; who_can_play says whether non-guests can play.
+  - name: mart_experiences
+    description: Experiences the map may show (verified rows only, ADR 0036). Link-out only; who_can_play says whether non-guests can play.
     config:
       contract: {enforced: true}
     columns:
-      - name: vacation_id
+      - name: experience_id
         data_type: varchar
-      - name: vacation_name
+      - name: experience_name
         data_type: varchar
       - name: kind
         data_type: varchar
@@ -1985,18 +1988,18 @@ models:
       - name: verified_on
         data_type: date
 
-  - name: mart_vacation_sessions
-    description: Session dates of the vacations the map shows (camps only, the camp's own dates; owner 2026-12-10, ADR 0047). Availability is not known.
+  - name: mart_experience_sessions
+    description: Session dates of the experiences the map shows (camps only, the camp's own dates; owner 2026-12-10, ADR 0047). Availability is not known.
     config:
       contract: {enforced: true}
     columns:
-      - name: vacation_id
+      - name: experience_id
         data_type: varchar
         tests:
           - relationships:
               arguments:
-                to: ref('mart_racket_vacations')
-                field: vacation_id
+                to: ref('mart_experiences')
+                field: experience_id
       - name: start_date
         data_type: date
       - name: end_date
@@ -2155,13 +2158,13 @@ models:
       Matches and tournaments people can go and watch, curated in seeds/watch_events.csv, each with a link to the organizer's own page.
       Nothing is sold or reserved; info_url and tickets_url are link-outs.
 
-  - name: stg_vacation_sessions
-    description: Camp session dates from seeds/vacation_sessions.csv, dates cast; checked by assert_vacation_sessions_valid.
+  - name: stg_experience_sessions
+    description: Camp session dates from seeds/experience_sessions.csv, dates cast; checked by assert_experience_sessions_valid.
 
-  - name: stg_racket_vacations
+  - name: stg_experiences
     description: >
-      Racket sport vacations curated in seeds/racket_vacations.csv, each with a link to the provider's own page. Includes unverified leads;
-      mart_racket_vacations keeps the verified rows. Nothing is booked or sold.
+      Experiences curated in seeds/experiences.csv, each with a link to the provider's own page. Includes unverified leads;
+      mart_experiences keeps the verified rows. Nothing is booked or sold.
 
   - name: stg_social_events
     description: >

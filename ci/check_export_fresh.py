@@ -80,11 +80,11 @@ def main(argv=None):
         if r["series_name"] not in exported_social:
             (pending if pending_ok(r, today, strict) else problems).append(f"social series missing from venues.json: {r['series_name']}")
 
-    with open(seeds / "racket_vacations.csv", encoding="utf-8", newline="") as f:
+    with open(seeds / "experiences.csv", encoding="utf-8", newline="") as f:
         expected_vac = {r["name"] for r in csv.DictReader(f) if r["status"].strip().lower() == "verified"}
-    exported_vac = {v["n"] for v in data.get("vacations", [])}
+    exported_vac = {v["n"] for v in data.get("experiences", [])}
     for name in sorted(expected_vac - exported_vac):
-        problems.append(f"verified racket vacation missing from venues.json: {name}")
+        problems.append(f"verified experience missing from venues.json: {name}")
 
     # venue_hours rows (the venue's own page, ADR 0043) must show on the pin: oh text, hs schedule and hv label. Skipped for a row whose pin is not in the export (fixture data).
     with open(seeds / "venue_hours.csv", encoding="utf-8", newline="") as f:
