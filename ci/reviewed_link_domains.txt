@@ -1164,9 +1164,3 @@ xcelpadel.com  # Xcel Padel - America’s largest indoor padel & wellness social
 yarcobr.com  # Yacht & Racquet Club Of Boca Raton, Inc., Boca Raton
 ymcacentralflorida.com  # YMCA tennis & racquet club/Titusville,Fl, Titusville
 ymcasuncoast.org  # John Geigle YMCA Tennis Courts, Palm Harbor
-# 2026-12-17 owner released the five doubtful Florida domains from export #1884
-linkstre.am
-mybsac.org
-peacemakersfc.com
-scacrusaders.com
-traveltennis.com
