@@ -8,11 +8,13 @@
    "<0.1 mi", guide miLabel); use I18n.n() when metric lands for non-US regions. */
 (function () {
   "use strict";
-  var AVAILABLE = [];
+  var AVAILABLE = ["pt-BR"];
   var cat = {}, en = {}, lang = "en";
-  function t(key, vars) {
-    var s = Object.prototype.hasOwnProperty.call(cat, key) ? cat[key] : Object.prototype.hasOwnProperty.call(en, key) ? en[key] : key;
-    return vars ? s.replace(/\{(\w+)\}/g, function (m, k) { return Object.prototype.hasOwnProperty.call(vars, k) ? String(vars[k]) : m; }) : s;
+  /* t(key, vars, dflt): dflt is the English text written at the call site, used when no catalog has the key, so English
+     needs no fetch; ci/test_i18n.js proves every dflt equals en.json. {name} placeholders are filled from vars. */
+  function t(key, vars, dflt) {
+    var has = Object.prototype.hasOwnProperty, s = has.call(cat, key) ? cat[key] : has.call(en, key) ? en[key] : dflt !== undefined ? dflt : key;
+    return vars ? s.replace(/\{(\w+)\}/g, function (m, k) { return has.call(vars, k) ? String(vars[k]) : m; }) : s;
   }
   function pick(tag) {
     if (!tag) return "";
@@ -42,19 +44,33 @@
   function load(l) {
     return fetch("i18n/" + l + ".json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
+  /* Visible switcher + machine-translation note (ADR 0072). Plain links with ?lang=; chosen() saves the choice in localStorage. */
+  function mount(el) {
+    if (!el || typeof document === "undefined") return;
+    var base = location.pathname + location.search.replace(/([?&])lang=[^&]*&?/, "$1").replace(/[?&]$/, ""), join = base.indexOf("?") < 0 ? "?" : "&";
+    var h = '<span lang="en">' + (lang === "en" ? "<b>English</b>" : '<a href="' + base + join + 'lang=en" hreflang="en">English</a>') + "</span> · " +
+      '<span lang="pt-BR">' + (lang === "pt-BR" ? "<b>Português</b>" : '<a href="' + base + join + 'lang=pt-BR" hreflang="pt-BR">Português</a>') + "</span>";
+    if (lang !== "en") h += '<br><span>' + t("lang.mt", null, "Machine translated, may contain errors.") + ' <a href="https://github.com/abov/racketconnect/issues/new?title=Translation%20(' + lang + ')" target="_blank" rel="noopener noreferrer">' + t("lang.report", null, "Report a problem") + "</a></span>";
+    el.innerHTML = h;
+  }
   function nf(x, opts) { try { return new Intl.NumberFormat(lang, opts).format(x); } catch (e) { return String(x); } }
   function df(d, opts) { try { return new Intl.DateTimeFormat(lang, opts).format(d); } catch (e) { return String(d); } }
-  var api = { t: t, apply: apply, n: nf, d: df, lang: function () { return lang; }, available: AVAILABLE, pick: pick, ready: Promise.resolve() };
+  var api = { t: t, mount: mount, apply: apply, n: nf, d: df, lang: function () { return lang; }, available: AVAILABLE, pick: pick, ready: Promise.resolve() };
   if (typeof window !== "undefined") window.I18n = api;
   if (typeof module !== "undefined") module.exports = Object.assign(api, { _set: function (e, c, l) { en = e; cat = c; lang = l || "en"; } });
   if (typeof document === "undefined") return;
   var want = chosen();
-  if (!want) return;                       /* English: the HTML already says it */
+  if (!want) {   /* English: the HTML already says it; keys built in JS (I18n.t(key) with no default) read en.json, so load it and let callers await ready */
+    var mt = function () { mount(document.getElementById("langRow")); };
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mt); else mt();
+    api.ready = load("en").then(function (r) { en = r || {}; });
+    return;
+  }
   api.ready = Promise.all([load("en"), load(want)]).then(function (r) {
     if (!r[1]) return;
     en = r[0] || {}; cat = r[1]; lang = want;
     document.documentElement.lang = want;
-    var go = function () { apply(document); };
+    var go = function () { apply(document); var m = document.getElementById("langRow"); if (m) mount(m); };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
   });
 })();

@@ -2,7 +2,7 @@
 
 FAIL: an English key used in app/ code (data-i18n="...", data-i18n-attr="attr:key", t("key")) but missing from
 app/i18n/en.json; an en.json key used nowhere; I18n AVAILABLE in app/i18n.js not equal to the catalog files.
-WARN (exit 0): a key missing from another language's catalog, or a key only in that catalog.
+WARN (exit 0, pt-BR gaps included): a key missing from another language's catalog, or a key only in that catalog.
 Run: python ci/check_i18n.py
 """
 import json
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent / "app"
-SKIP = {"i18n.js"}  # the helper's own doc comments mention data-i18n
+SKIP = {"i18n.js"}  # the helper's own doc comments mention data-i18n; its own t("lang.*") calls are read below
 
 
 def used_keys():
@@ -23,9 +23,11 @@ def used_keys():
         found = re.findall(r'data-i18n="([^"]+)"', s)
         for spec in re.findall(r'data-i18n-attr="([^"]+)"', s):
             found += [p.split(":", 1)[1] for p in spec.split(";") if ":" in p]
-        found += re.findall(r'\bI18n\.t\(\s*["\']([\w.\-]+)["\']', s)
+        found += re.findall(r'\b(?:I18n\.t|tr)\(\s*["\']([\w.\-]+)["\']', s)
         for k in found:
             keys.setdefault(k, f.name)
+    for k in re.findall(r'\bt\(\s*"(lang\.[\w.\-]+)"', (APP / "i18n.js").read_text(encoding="utf-8")):
+        keys.setdefault(k, "i18n.js")
     return keys
 
 
@@ -50,6 +52,9 @@ def main():
         extra = sorted(set(c) - set(en))
         if miss:
             warns.append(f"{lang}: {len(miss)} keys missing (English shown): {', '.join(miss[:5])}{' ...' if len(miss) > 5 else ''}")
+        for k in sorted(set(en) & set(c)):
+            if sorted(re.findall(r"\{\w+\}", en[k])) != sorted(re.findall(r"\{\w+\}", c[k])):
+                errors.append(f"{lang}: placeholders differ from English in {k}")
         if extra:
             warns.append(f"{lang}: {len(extra)} keys not in en.json: {', '.join(extra[:5])}")
     for w in warns:

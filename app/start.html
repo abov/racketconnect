@@ -152,28 +152,28 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
   <header>
     <button type="button" class="back" id="prev" aria-label="Back" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <a class="brand" href="./#all"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#1F5FA8"/><circle cx="12" cy="12" r="4" fill="#F2B134"/></svg>RacketConnect</a>
-    <a class="skip" id="skip" href="./#all&from=start" hidden>Just show me the map</a>
+    <a class="skip" id="skip" href="./#all&from=start" hidden data-i18n="start.skip">Just show me the map</a>
   </header>
   <main>
     <!-- Screen 1: four goals, two small panels, the quiet ways out (ADR 0058) -->
     <section id="s1">
-      <div class="head"><h1 tabindex="-1">What are you up for?</h1><p class="sub">Pick one to get started.</p></div>
-      <div class="acts" role="group" aria-label="What are you up for?">
-        <button type="button" class="act" data-goal="court"><svg viewBox="0 0 24 24" stroke="var(--accent)" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14M3 12h18"/></svg><b>Find a court</b><small>Tennis, padel, pickleball and 80 more</small></button>
-        <button type="button" class="act" data-goal="people"><svg viewBox="0 0 24 24" stroke="var(--soc)" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2.7 6 6"/></svg><b>Find people to play with</b><small>Apps that match you with players</small></button>
-        <button type="button" class="act" data-goal="watch"><svg viewBox="0 0 24 24" stroke="var(--ev)" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>Watch a match</b><small>Tournaments and games</small></button>
-        <button type="button" class="act" data-goal="join"><svg viewBox="0 0 24 24" stroke="var(--casual)" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 20 20"/><circle cx="18" cy="6" r="2"/></svg><b>Join in</b><small>Open play, clinics, leagues, socials</small></button>
+      <div class="head"><h1 tabindex="-1" data-i18n="start.h1">What are you up for?</h1><p class="sub" data-i18n="start.sub">Pick one to get started.</p></div>
+      <div class="acts" role="group" aria-label="What are you up for?" data-i18n-attr="aria-label:start.h1">
+        <button type="button" class="act" data-goal="court"><svg viewBox="0 0 24 24" stroke="var(--accent)" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14M3 12h18"/></svg><b data-i18n="start.court">Find a court</b><small data-i18n="start.court.sub">Tennis, padel, pickleball and 80 more</small></button>
+        <button type="button" class="act" data-goal="people"><svg viewBox="0 0 24 24" stroke="var(--soc)" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2.7 6 6"/></svg><b data-i18n="start.people">Find people to play with</b><small data-i18n="start.people.sub">Apps that match you with players</small></button>
+        <button type="button" class="act" data-goal="watch"><svg viewBox="0 0 24 24" stroke="var(--ev)" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b data-i18n="start.watch">Watch a match</b><small data-i18n="start.watch.sub">Tournaments and games</small></button>
+        <button type="button" class="act" data-goal="join"><svg viewBox="0 0 24 24" stroke="var(--casual)" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 20 20"/><circle cx="18" cy="6" r="2"/></svg><b data-i18n="start.join">Join in</b><small data-i18n="start.join.sub">Open play, clinics, leagues, socials</small></button>
       </div>
-      <a class="quiet" id="skip1" href="./#all&from=start">Just show me the map</a>
+      <a class="quiet" id="skip1" href="./#all&from=start" data-i18n="start.skip">Just show me the map</a>
       <form id="askF" autocomplete="off">
-        <div class="field" style="margin-top:4px"><input id="tq" type="search" enterkeyhint="go" aria-label="Or ask in your own words" aria-describedby="tqNote" placeholder="Or ask in your own words"><button type="submit" class="go">Go</button></div>
+        <div class="field" style="margin-top:4px"><input id="tq" type="search" enterkeyhint="go" aria-label="Or ask in your own words" aria-describedby="tqNote" placeholder="Or ask in your own words" data-i18n-attr="aria-label:start.ask;placeholder:start.ask"><button type="submit" class="go" data-i18n="start.go">Go</button></div>
       </form>
       <p class="note" id="tqNote" aria-live="polite"></p>
     </section>
 
     <!-- Every sport on the map's sports list, or one of them -->
     <section id="sv" hidden>
-      <div class="head"><h1 tabindex="-1" id="svH">All the sports</h1><p class="sub" id="svSub">Pick one to learn about it or to find the closest venue.</p></div>
+      <div class="head"><h1 tabindex="-1" id="svH" data-i18n="start.sports.h">All the sports</h1><p class="sub" id="svSub" data-i18n="start.sports.sub">Pick one to learn about it or to find the closest venue.</p></div>
       <ul class="sportlist" id="sportList"></ul>
       <p class="note" id="svAll" hidden><button type="button" class="link" id="svAllBtn">See all 80+ sports</button></p>
     </section>
@@ -187,39 +187,39 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
 
     <!-- Screen 2: one screen per goal. Sport first, then place, then a day where it fits; nothing else (owner 2026-12-18): the map has the other filters. Only the blocks that fit the pick are shown. -->
     <section id="s2" hidden>
-      <div class="head"><h1 tabindex="-1" id="h2">Which sport, and where?</h1><p class="sub" id="scopeNote" aria-live="polite"></p></div>
+      <div class="head"><h1 tabindex="-1" id="h2" data-i18n="start.s2.h">Which sport, and where?</h1><p class="sub" id="scopeNote" aria-live="polite"></p></div>
 
       <div class="blk" data-f="kind">
         <div class="chips" role="group" aria-label="What sounds fun? None picked means all of these" id="kinds"></div>
       </div>
 
       <div class="blk" data-f="sport">
-        <p class="q" id="sportQ">Which sport?</p>
+        <p class="q" id="sportQ" data-i18n="start.which">Which sport?</p>
         <div class="chips" id="sports" role="group" aria-labelledby="sportQ"></div>
         <div id="sportMore" hidden>
           <div class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
-            <input id="sq" type="search" autocomplete="off" enterkeyhint="done" aria-label="Type your sport" aria-describedby="sqNote" aria-controls="sportSugg" placeholder="Type a sport, e.g. Beach Tennis"></div>
+            <input id="sq" type="search" autocomplete="off" enterkeyhint="done" aria-label="Type your sport" aria-describedby="sqNote" aria-controls="sportSugg" placeholder="Type a sport, e.g. Beach Tennis" data-i18n-attr="aria-label:start.type;placeholder:start.type.ph"></div>
           <ul class="sugg" id="sportSugg" hidden></ul>
-          <p class="note"><button type="button" class="link" id="browseAll">Browse all 80+ sports</button></p>
+          <p class="note"><button type="button" class="link" id="browseAll" data-i18n="start.browse">Browse all 80+ sports</button></p>
         </div>
         <p class="note" id="sqNote" aria-live="polite"></p>
       </div>
 
       <div class="blk" data-f="where">
-        <p class="q" id="whereQ" style="margin-top:10px">Where?</p>
-        <button type="button" class="locbtn" id="useLoc" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span id="locTxt">Use my location</span></button>
+        <p class="q" id="whereQ" style="margin-top:10px" data-i18n="start.where">Where?</p>
+        <button type="button" class="locbtn" id="useLoc" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg><span id="locTxt" data-i18n="start.useloc">Use my location</span></button>
         <div class="field"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg>
-          <input id="wq" type="search" autocomplete="off" enterkeyhint="search" aria-label="City, ZIP or venue name" aria-describedby="wqNote locNote" aria-controls="sugg" placeholder="or a city, ZIP or venue name"></div>
+          <input id="wq" type="search" autocomplete="off" enterkeyhint="search" aria-label="City, ZIP or venue name" aria-describedby="wqNote locNote" aria-controls="sugg" placeholder="or a city, ZIP or venue name" data-i18n-attr="aria-label:start.city;placeholder:start.city.ph"></div>
         <ul class="sugg" id="sugg" hidden></ul>
-        <p class="note" id="locNote" aria-live="polite">Your location only centers the map. It is never stored or sent anywhere.</p>
+        <p class="note" id="locNote" aria-live="polite" data-i18n="start.locnote">Your location only centers the map. It is never stored or sent anywhere.</p>
         <p class="note" id="wqNote" aria-live="polite"></p>
         <p class="note miline" id="miLine" hidden><span id="miTxt"></span> · <button type="button" class="link" id="miChange" aria-controls="distRow" aria-expanded="false">change</button></p>
       </div>
 
       <div class="blk" data-f="date">
-        <p class="q" id="dayQ">Which day?</p>
+        <p class="q" id="dayQ" data-i18n="start.day">Which day?</p>
         <div class="chips" role="group" aria-labelledby="dayQ">
-          <button type="button" class="chip" data-day="any" aria-pressed="true">Any day</button><button type="button" class="chip" data-day="today" aria-pressed="false">Today</button><button type="button" class="chip" data-day="weekend" aria-pressed="false">This weekend</button><button type="button" class="chip" data-day="date" aria-pressed="false">Pick a date</button>
+          <button type="button" class="chip" data-day="any" aria-pressed="true" data-i18n="start.day.any">Any day</button><button type="button" class="chip" data-day="today" aria-pressed="false" data-i18n="start.day.today">Today</button><button type="button" class="chip" data-day="weekend" aria-pressed="false" data-i18n="start.day.weekend">This weekend</button><button type="button" class="chip" data-day="date" aria-pressed="false" data-i18n="start.day.date">Pick a date</button>
         </div>
         <div class="dayrow">
           <input type="date" id="dpFrom" aria-label="Date (today or later)" hidden>
@@ -228,26 +228,29 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
       </div>
 
       <div class="blk" id="distRow" hidden>   <!-- the distance, opened from "change" under the place; every other filter is on the map (owner 2026-12-18) -->
-          <p class="q" id="distQ" style="margin-top:4px">How far will you go?</p>
+          <p class="q" id="distQ" style="margin-top:4px" data-i18n="start.far">How far will you go?</p>
           <div class="dist" role="group" aria-labelledby="distQ">
             <button type="button" class="chip" data-mi="5" aria-pressed="false">5 mi</button><button type="button" class="chip" data-mi="10" aria-pressed="false">10 mi</button><button type="button" class="chip" data-mi="25" aria-pressed="false">25 mi</button><button type="button" class="chip" data-mi="50" aria-pressed="false">50 mi</button><button type="button" class="chip" data-mi="0" aria-pressed="true">Any</button>
           </div>
-          <p class="note" id="distNote" hidden>The distance limit needs your location or a city or ZIP.</p>
+          <p class="note" id="distNote" hidden data-i18n="start.distnote">The distance limit needs your location or a city or ZIP.</p>
       </div>
     </section>
     <p class="sr" id="live" aria-live="polite"></p>
   </main>
+  <p class="note" id="langRow" style="text-align:center"></p>
   <footer id="foot" hidden>
-    <a class="btn" id="now" href="./#all&from=start"><span id="nowTxt">Show the map</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn" id="now" href="./#all&from=start"><span id="nowTxt" data-i18n="start.show">Show the map</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </footer>
 </div>
 <script src="venue-data.js"></script>
 <script src="opening-hours.js"></script>
 <script src="date-pick.js"></script>
 <script src="scope.js"></script>
+<script src="i18n.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
+const tr = (k, d, v) => I18n.t(k, v, d);   // ADR 0072: English default at the call site
 // Answers stay in this browser (localStorage, try/catch: blocked storage just forgets). The location itself is never stored: only "use it" (loc).
 const store = {
   get() { try { return JSON.parse(localStorage.getItem("cc.start") || "null"); } catch { return null; } },
@@ -543,11 +546,11 @@ $("svAllBtn").addEventListener("click", () => openView({k: "sports"}));
 // ---------- place ----------
 $("useLoc").addEventListener("click", () => {
   if (A.loc) { A.loc = false; pos = null; update(); return; }
-  if (!navigator.geolocation) { $("locNote").textContent = "This browser cannot share a location. Type a city or ZIP instead."; return; }
-  $("locTxt").textContent = "Finding you…";
+  if (!navigator.geolocation) { $("locNote").textContent = tr("start.noloc", "This browser cannot share a location. Type a city or ZIP instead."); return; }
+  $("locTxt").textContent = tr("start.finding", "Finding you…");
   navigator.geolocation.getCurrentPosition(p => {
     pos = {lat: p.coords.latitude, lng: p.coords.longitude}; A.loc = true; A.q = ""; setArea(""); centre = null; $("wq").value = ""; hideSugg(); update();
-  }, () => { $("locTxt").textContent = "Use my location"; $("locNote").textContent = "Location is off or blocked. Type a city, ZIP or venue name instead."; }, {timeout: 10000, maximumAge: 300000});
+  }, () => { $("locTxt").textContent = tr("start.useloc", "Use my location"); $("locNote").textContent = tr("start.locoff", "Location is off or blocked. Type a city, ZIP or venue name instead."); }, {timeout: 10000, maximumAge: 300000});
 });
 async function loadPlaces() {
   if (!places) places = await fetch("data/places.json").then(r => r.ok ? r.json() : []).catch(() => []);
@@ -601,7 +604,7 @@ async function suggest() {
   const ul = $("sugg");
   if (!out.length) {   // nothing found: say so and what is covered, instead of an empty box
     const li = document.createElement("li"); li.className = "none";
-    li.textContent = "No city, ZIP, venue, state or country called \u201c" + raw + "\u201d is on the map yet. Search by city, ZIP, venue, state or country name. Covered: parts of the US, Canada, Mexico, Brazil and Iceland.";
+    li.textContent = tr("start.nomatch", "No city, ZIP, venue, state or country called \u201c{q}\u201d is on the map yet. Search by city, ZIP, venue, state or country name. Covered: parts of the US, Canada, Mexico, Brazil and Iceland.", {q: raw});
     ul.replaceChildren(li); ul.hidden = false; return;
   }
   ul.replaceChildren(...out.map(s => {
@@ -696,9 +699,9 @@ $("askF").addEventListener("submit", async e => {
   } else if (named) { trackD("start-typed", "scopes"); A.s = [named]; pickScope("set.book"); renderSports(); update(); }   // just a sport: its courts
   else if (RACKET.test(t)) {
     trackD("start-typed", "chatbot");
-    const a = document.createElement("a"); a.href = "ask.html#q=" + encodeURIComponent(raw.slice(0, 300)); a.textContent = "Ask it in the chat";   // the # part never reaches a server
+    const a = document.createElement("a"); a.href = "ask.html#q=" + encodeURIComponent(raw.slice(0, 300)); a.textContent = tr("start.askchat", "Ask it in the chat");   // the # part never reaches a server
     note.append("That isn't one of the options above. ", a, " (answers from our own listings).");
-  } else { trackD("start-typed", "none"); note.textContent = "We can't answer that here. Pick one of the options above."; }
+  } else { trackD("start-typed", "none"); note.textContent = tr("start.cant", "We can't answer that here. Pick one of the options above."); }
 });
 
 // ---------- screens ----------
@@ -737,7 +740,7 @@ function update() {
   if ($("anySport")) $("anySport").setAttribute("aria-pressed", !A.s.length);
   for (const b of document.querySelectorAll("[data-mi]")) b.setAttribute("aria-pressed", +b.dataset.mi === miNow());
   for (const b of document.querySelectorAll("[data-kd]")) b.setAttribute("aria-pressed", A.kd.has(b.dataset.kd));
-  $("useLoc").setAttribute("aria-pressed", A.loc); $("locTxt").textContent = A.loc ? "Using your location" : "Use my location";
+  $("useLoc").setAttribute("aria-pressed", A.loc); $("locTxt").textContent = A.loc ? tr("start.usingloc", "Using your location") : tr("start.useloc", "Use my location");
   $("sportQ").hidden = ppl() || scopeNow() === "set.book";   // find people and find a court: the heading already asks for the sport
   $("whereQ").textContent = mode() === "experiences" ? "Where from, or where to?" : "Where?";
   $("distRow").hidden = !(two && !view && f.includes("where") && (distOpen || (A.mi && !radius()))); $("miChange").setAttribute("aria-expanded", distOpen);
@@ -832,7 +835,7 @@ async function openClosest(name) {   // no place yet: ask for one; else open the
 }
 async function listClosest(name, n, note) {   // "top 3": the n closest venues as links onto the map, with distances
   const c = placeCentre(), vs = nearestVenues(name, c, n);
-  if (!vs.length) { note.textContent = "No venue listed yet for " + name + "."; return; }
+  if (!vs.length) { note.textContent = tr("start.novenue", "No venue listed yet for {n}.", {n: name}); return; }
   if (!vs[0].i) await loadDetails();
   const ul = document.createElement("ul"); ul.className = "plain";
   for (const v of vs) {
@@ -853,12 +856,12 @@ function renderSports2() {   // every sport of the map data, each with its own b
     const li = document.createElement("li"), n = document.createElement("b"), d = document.createElement("small"), a = document.createElement("div");
     li.className = "srow"; a.className = "racts"; n.textContent = s.n; d.textContent = s.d || ""; if (!only) li.append(n); if (s.d) li.append(d);
     const url = s.u && /^https:\/\//.test(s.u.l || "") ? s.u.l : "", learn = document.createElement(url ? "a" : "button");   // the About this sport link-out; no link of its own: the map's About panel
-    learn.textContent = "Learn more";
+    learn.textContent = tr("start.learn", "Learn more");
     if (url) { learn.href = url; learn.target = "_blank"; learn.rel = "noopener noreferrer"; }
     else { learn.type = "button"; learn.addEventListener("click", () => { trackEnd("learn-more", "all-sports"); location.href = "./#" + new URLSearchParams({sport: s.n, from: "start"}); }); }
     a.append(learn);
-    if (s.v > 0) { const c = document.createElement("button"); c.type = "button"; c.textContent = "Closest venue"; c.addEventListener("click", () => openClosest(s.n)); a.append(c); }
-    else { const m = document.createElement("span"); m.className = "none"; m.textContent = "No venue listed yet"; a.append(m); }
+    if (s.v > 0) { const c = document.createElement("button"); c.type = "button"; c.textContent = tr("start.closest", "Closest venue"); c.addEventListener("click", () => openClosest(s.n)); a.append(c); }
+    else { const m = document.createElement("span"); m.className = "none"; m.textContent = tr("start.nonelisted", "No venue listed yet"); a.append(m); }
     li.append(a); return li;
   }));
 }

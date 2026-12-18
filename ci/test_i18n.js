@@ -59,11 +59,44 @@ const T = [
 ];
 for (const [k, v, old] of T) { assert.strictEqual(I0.t(k, v || undefined), old, k); n++; }
 assert.strictEqual(I0.t("soon.line.club") + " " + I0.t("soon.checked", {when: "2026-12-01"}), "Not open yet, per the club (checked 2026-12-01)");
+// 5. start.html (whole page) and tr("key", "English default") call sites in both pages: defaults and static text equal en.json.
+for (const f of ["index.html", "start.html"]) {
+  const h = fs.readFileSync(path.join(app, f), "utf8");
+  if (f === "start.html") {
+    for (const m of h.matchAll(/<(\w+)[^>]*\sdata-i18n="([^"]+)"[^>]*>([^<]*)<\/\1>/g)) {
+      assert.ok(m[2] in en, f + ": key missing from en.json: " + m[2]);
+      assert.strictEqual(en[m[2]], m[3], f + ": English text differs for " + m[2]);
+      n++;
+    }
+    for (const m of h.matchAll(/<\w+[^>]*>/g)) {
+      const am = m[0].match(/data-i18n-attr="([^"]+)"/);
+      if (!am) continue;
+      for (const kv of am[1].split(";")) {
+        const [a, k] = kv.split(":");
+        const lit = m[0].match(new RegExp("\\s" + a + '="([^"]*)"'));
+        assert.ok(lit, f + ": attribute " + a + " missing: " + m[0].slice(0, 80));
+        assert.strictEqual(lit[1], en[k], f + ": attribute " + a + " differs for " + k);
+        n++;
+      }
+    }
+  }
+  for (const m of h.matchAll(/\btr\("([\w.\-]+)",\s*("(?:[^"\\]|\\.)*")/g)) {
+    assert.ok(m[1] in en, f + ": key missing from en.json: " + m[1]);
+    assert.strictEqual(en[m[1]], JSON.parse(m[2]), f + ": English default differs for " + m[1]);
+    n++;
+  }
+}
 const I = require(path.join(app, "i18n.js"));
 I._set({ "a.b": "Hello {name}, {n} left", only_en: "English only" }, { "a.b": "Olá {name}, faltam {n}" }, "pt-BR");
 assert.strictEqual(I.t("a.b", { name: "Ana", n: 3 }), "Olá Ana, faltam 3");
 assert.strictEqual(I.t("only_en"), "English only");        // missing in the language: English
 assert.strictEqual(I.t("nope.key"), "nope.key");            // missing everywhere: the key, visible
 assert.strictEqual(I.t("a.b", { name: "Ana" }), "Olá Ana, faltam {n}");
-assert.strictEqual(I.pick("pt-BR"), "");                    // nothing available yet: stays English
+assert.strictEqual(I.pick("pt-BR"), "pt-BR");
+assert.strictEqual(I.pick("pt"), "pt-BR");
+assert.strictEqual(I.pick("pt-PT"), "pt-BR");               // no pt-PT catalog: the Portuguese we have (ADR 0072)
+assert.strictEqual(I.pick("fr"), "");                       // not available: stays English
+assert.strictEqual(I.t("zz.k", null, "Default {a}"), "Default {a}");
+assert.strictEqual(I.t("zz.k", { a: 1 }, "Default {a}"), "Default 1");
+assert.ok(n >= 200, "converted sites: " + n);
 console.log("test_i18n ok: " + n + " elements match en.json");
