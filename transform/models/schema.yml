@@ -890,7 +890,7 @@ seeds:
     description: >
       Player-matching apps and sites shown under "Find people to play with" (social phase A, ADR 0015). Link-outs only: nothing is
       scraped, no member data is stored. `evidence` quotes the public page read on `verified_on`; none of them is checked for a
-      player pool in the western, central and northeastern US, British Columbia or Mexico, and the app says so.
+      player pool in parts of the US, Canada, Mexico and Iceland, and the app says so.
     columns:
       - name: platform
         tests: [unique, not_null]
