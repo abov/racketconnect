@@ -492,7 +492,7 @@ const exact = () => !dayOn() || mode() === "watch";   // a picked day is preview
 // Zero within the distance limit (ADR 0058 notes 2026-12-16): never a dead "Show 0" link. Scope.zeroRule picks the fallback:
 // {k:"wide", mi, n} (find people, join in): the next wider distance with anything in it (50 mi, then no limit), every filter kept; never one far venue;
 // {k:"venue"} (courts, lessons, walls): the closest named, non-members place that passes the same filters, at any distance, straight-line from the place centre; its link keeps the filters;
-// {k:"all", n} (watch, vacations): the map has no "open this event" key, so the link drops `mi`; {k:"none"}: nothing matches anywhere.
+// {k:"all", n} (watch, experiences): the map has no "open this event" key, so the link drops `mi`; {k:"none"}: nothing matches anywhere.
 function zeroCase(c0) {
   if (!c0 || c0.any !== 0 || view) return null;
   if (ppl()) { const pc = peopleFor(A.s.length ? A.s : null); if (pc && pc.apps) return null; }   // find people: apps match players anywhere, so a place with no group in range is no dead end
