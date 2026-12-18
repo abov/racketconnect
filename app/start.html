@@ -171,7 +171,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
       <p class="note" id="tqNote" aria-live="polite"></p>
     </section>
 
-    <!-- Every sport on the map's sports list, or one of them (a tap on "On the rise") -->
+    <!-- Every sport on the map's sports list, or one of them -->
     <section id="sv" hidden>
       <div class="head"><h1 tabindex="-1" id="svH">All the sports</h1><p class="sub" id="svSub">Pick one to learn about it or to find the closest venue.</p></div>
       <ul class="sportlist" id="sportList"></ul>
@@ -476,7 +476,7 @@ const where = () => A.loc ? "near you" : arNow() ? areaName(A.ar) : A.q ? (centr
 
 
 
-// ---------- sport chips: the same seven, then "Any sport" and "More sports" (the rotating "New to you?" pair is gone, owner 2026-12-18; "On the rise" under More is the way to a new sport) ----------
+// ---------- sport chips: the same seven, then "Any sport" and "More sports" (the rotating "New to you?" pair is gone, owner 2026-12-18) ----------
 const FIXED = ["Tennis", "Padel", "Pickleball", "Table Tennis", "Badminton", "Squash", "Racquetball"];   // fixed order (owner 2026-12-16)
 const byName = n => sports.find(s => s.n === n);
 function mk(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
@@ -843,7 +843,7 @@ async function listClosest(name, n, note) {   // "top 3": the n closest venues a
   note.append("Closest " + name + " near " + (c.label || A.q) + ": ", ul);
 }
 let listFor = "";
-function renderSports2() {   // every sport of the map data (or the one tapped under "On the rise"), each with its own blurb; built once the data is in
+function renderSports2() {   // every sport of the map data, each with its own blurb; built once the data is in
   const only = view.only || "", key = sports.length + "|" + only;
   $("svH").textContent = only || "All the sports";
   $("svSub").textContent = only ? (Scope.RISING.includes(only) ? "Our sports list labels it a growing sport. That is the list's label, not a measured trend." : "") : "Pick one to learn about it or to find the closest venue.";
