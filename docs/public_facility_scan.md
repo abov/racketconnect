@@ -390,3 +390,9 @@ Web searches (handball court, hitting wall, practice wall, tennis backboard) for
 - **Leads (`venue_leads.csv`, 14 rows):** Anchorage muni.org pages were blocked (Cloudflare 403) so every Anchorage count is unverified; Adair-Kennedy Park courts (Juneau, official news, no address); Big Dipper and UAF (Fairbanks), Gateway (Ketchikan), Hames (Sitka), Kenai, Soldotna (counts conflict across directories).
 - **Logged empty (walls, indoor and outdoor):** one-wall, three-wall, backboard, handball and hitting walls, in both the OSM extract and hand-added. Searches for Anchorage, Fairbanks, Juneau, Mat-Su, Kenai, Ketchikan and Sitka found only basketball backboards, climbing walls and private clubs (The Alaska Club, excluded as private).
 - **Not searched:** squash and padel in Fairbanks, Ketchikan, Sitka and Kenai; table tennis outside Anchorage.
+
+## Alaska western and Bush pass (2026-12-18, stage 2 region 4)
+- **Added (`manual_venues_ak.csv`, 0 rows):** nothing pinned. Every court found is a directory or newspaper listing, or a city page the scan could not read.
+- **Leads (`venue_leads.csv`, 3 rows):** Unalaska Community Center racquetball (city amenities page returned HTTP 520, so the two-court detail is from a search snippet); Nome Rec Center pickleball (Nome Nugget calendars, summer 2026 only); Kodiak Ice Rink pickleball (two directories disagree on fee and count; CourtSource returned HTTP 429).
+- **Logged empty:** Bethel (no city or recreation courts found; the search hit Bethel, Maine); Kotzebue (school gym open basketball only, per a May 2025 city report); Dillingham (only the city website; no courts); UAF Kuskokwim Campus in Bethel (no gym or open-play information; search results covered Fairbanks only).
+- **Not searched:** Adak, Kodiak outlying communities, Dutch Harbor tennis, Yukon-Kuskokwim villages, Northwest Arctic communities other than Kotzebue, and wall sports beyond the searches above.
