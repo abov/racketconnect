@@ -14,7 +14,7 @@
 --   city: a pin with none takes, in order: a person-checked city (seeds/venue_city_official.csv), the nearest Overture address city (<= radius),
 --         the hand-added row's city, a cached Nominatim town, the parent's addr:city, the nearest Overture city within 1 km, then within 5 km,
 --         then the Census place containing the pin (else its county) from seeds/venue_place_boundary.csv.
--- A venue that already has an address from OSM or Overture is never overwritten. Privacy rule (owner, 2026-10-16): home-like pins get a city,
+-- A venue that already has an address from OSM or Overture is never overwritten, except by a row in seeds/venue_street_official.csv (checked to be the same pin). Privacy rule (owner, 2026-10-16): home-like pins get a city,
 -- never a street (`address_withheld` counts what was held back).
 --   home signals: OSM building = house / detached / residential / semidetached_house / bungalow on the court, or an unnamed
 --   venue with no court marked public (an unnamed private court, or one nobody tagged, in a residential area: unclear = fail safe).
@@ -139,6 +139,16 @@ official as (
     select mm.effective_venue_id as venue_id, min(o.address_line) as address_line
     from {{ ref('venue_address_official') }} o
     join {{ ref('int_manual_venue_match') }} mm on mm.venue_key = o.venue_key
+    group by 1
+),
+
+-- a street the City's own pages give for a named park pin whose tagged address is wrong (seeds/venue_street_official.csv);
+-- counts only while the pin is where it was checked. This is the one place a tagged or Overture address is replaced.
+pin_street as (
+    select o.venue_id, min(o.address_line) as address_line
+    from {{ ref('venue_street_official') }} o
+    join v on v.venue_id = o.venue_id
+    where abs(v.lat - cast(o.lat as double)) < 0.0003 and abs(v.lon - cast(o.lon as double)) < 0.0003
     group by 1
 ),
 
@@ -280,12 +290,14 @@ select
     v.venue_id,
     fl.is_home_like,
     case
+        when ps.address_line is not null then ps.address_line
         when v.address_line is not null then v.address_line
         when o.address_line is not null then o.address_line
         when v.name_source = 'enclosing_feature' and pp.address_line is not null then pp.address_line
         when not fl.is_home_like then coalesce(n.address_line, nm.address_line)
     end                                                       as address_line,
     case
+        when ps.address_line is not null                                          then 'official'
         when v.address_line is not null and coalesce(cf.court_has_address, false) then 'osm'
         when v.address_line is not null                                           then 'overture_place'
         when o.address_line is not null                                           then 'official'
@@ -316,6 +328,7 @@ left join nominatim_city nc on nc.venue_id = v.venue_id
 left join parent_pick pp on pp.venue_id = v.venue_id
 left join nominatim_street ns on ns.venue_id = v.venue_id
 left join official o on o.venue_id = v.venue_id
+left join pin_street ps on ps.venue_id = v.venue_id
 left join manual_city mc on mc.venue_id = v.venue_id
 left join nearby_city ny on ny.venue_id = v.venue_id
 left join official_city oc on oc.venue_id = v.venue_id

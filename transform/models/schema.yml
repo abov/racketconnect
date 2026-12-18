@@ -519,6 +519,26 @@ seeds:
       - name: verified_on
         tests: [not_null]
 
+  - name: venue_street_official
+    description: >
+      Street address of a named pin whose own address (OSM or Overture) the City's own pages place elsewhere, read from the City's
+      court list and park polygon and checked to lie inside the park (int_venue_address, address_source official). Keyed by venue_id with
+      the pin's lat/lon: a row is ignored if the pin has moved. This overrides the pin's tagged address, so use it only where a public
+      page for the place names the street and the pin sits inside that place. Public pages only (ADR 0007); evidence says which page and when.
+    columns:
+      - name: venue_id
+        tests: [unique, not_null]
+      - name: lat
+        tests: [not_null]
+      - name: lon
+        tests: [not_null]
+      - name: address_line
+        tests: [not_null]
+      - name: evidence
+        tests: [not_null]
+      - name: verified_on
+        tests: [not_null]
+
   - name: venue_place_boundary
     description: >
       The US Census place (incorporated city or census-designated place) whose boundary contains a pin that no other source gives a city,
