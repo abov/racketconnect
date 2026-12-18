@@ -261,6 +261,7 @@ try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("c
   .soc-item.compact[open] > summary > span { white-space: normal; }   /* the open row shows the whole name and schedule */
   .soc-item.compact > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
   .maplibregl-popup-content .btnrow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+  .maplibregl-popup-content .btnrow.cta { margin: 8px 0 2px; } .maplibregl-popup-content .cta a.btn { padding: 7px 14px; }
   .maplibregl-popup-content a.btn { display: inline-block; padding: 5px 12px; border-radius: var(--r-sm); border: 1px solid var(--accent); transition: background-color var(--ease), opacity var(--ease); color: var(--accent); text-decoration: none; font-weight: 600; }
   .maplibregl-popup-content a.btn.primary { background: var(--accent); color: var(--on-accent); }
   .maplibregl-popup-content .sharerow { margin: 6px 0 0; display: flex; align-items: center; gap: 8px; }
@@ -1330,6 +1331,7 @@ function wallNode(v) {
   box.append(el("h2", {text: v.n || "Handball / wall court", translate: "no"}));
   box.append(el("div", {}, ...w.t.map(t => el("span", {class: "badge ev", text: wallTypeLabel(w, t)})), ...w.sp.map(s => el("span", {class: "badge", text: s}))));
   box.append(el("p", {class: "meta", text: [w.wn ? w.wn + " walls (one pin)" : "", w.nv ? "Near " + w.nv : "", place + (tag ? " · " + tag : "")].filter(Boolean).join(" · ")}));
+  box.append(ctaRow(v));
   box.append(el("p", {}, el("b", {text: "Suits (inferred from the wall type): "}), document.createTextNode(v.p.map(p => sports[p[0]].n).join(", "))));
   box.append(el("p", {class: "meta", text: ["Access: " + (WALL_ACCESS_LABEL[w.ac] || "Not known") + (w.cf === "tagged" && acc !== "unknown" ? " (OSM tag, not checked)" : ""),
     "Lights: " + triState(w.l), "Free: " + triState(w.f), w.su ? "Surface: " + w.su : ""].filter(Boolean).join(" · ")}));
@@ -1672,6 +1674,20 @@ function addressNotes(v) {
   if (!v.a && v.ns) out.push("No street address known (inferred): the road name is the nearest street to the pin, not an address.");
   return out;
 }
+// One row of link-out buttons under the place name, in view on a phone without scrolling: the filled one is "Book on <site>" when a curated court-booking
+// link exists (seeds/venue_actions.csv), else the website on file, else directions. Only links we hold are shown; nothing is guessed.
+const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function ctaRow(v) {
+  const btn = (href, text, kind, main) => el("a", {class: "btn" + (main ? " primary" : ""), href, "data-kind": kind, target: "_blank", rel: "noopener noreferrer", text});
+  const bk = !noPrograms() && (v.ac || []).find(a => a[0] === "court_booking" && safeUrl(a[2]));
+  const web = v.w ? safeUrl(v.w) : "", ll = v.y + "," + v.x;
+  const dir = IOS ? "https://maps.apple.com/?daddr=" + ll + "&q=" + encodeURIComponent(v.n || "Courts") : "https://www.google.com/maps/dir/?api=1&destination=" + ll;
+  const row = el("div", {class: "btnrow cta"});
+  if (bk) row.append(btn(safeUrl(bk[2]), "Book on " + (PROVIDER[bk[3]] || "the booking site"), "book", true));
+  if (web) row.append(btn(web, "Website", "website", !bk));
+  row.append(btn(dir, "Directions", "directions", !bk && !web));
+  return row;
+}
 function venueNode(v) {
   const box = el("div"), more = [];                                       // more = the long explanations, kept one tap away in the details section
   const leaving = ev => { const a = ev.target.closest && ev.target.closest("a[target=_blank]"); if (a && !a.closest("details.srcs")) lastOut = v; };   // a link-out (not a correction form): remember the place for the welcome-back card
@@ -1699,6 +1715,7 @@ function venueNode(v) {
   const {place, tag} = placeOf(v);
   if (place) head.append(el("p", {class: "meta", text: place + (tag ? " · " + tag : "")}));
   more.push(...addressNotes(v));
+  head.append(ctaRow(v));
   if (v.al) more.push("Also listed as: " + v.al);
   const sp = sportParts(v);
   plays.append(el("p", {}, el("b", {text: "Plays: "}), venueIcons(v), document.createTextNode(sp.main)));
@@ -1744,8 +1761,6 @@ function venueNode(v) {
   if (v.lk && !(v.o || "").includes("L") && !noPrograms()) plays.append(el("p", {}, el("b", {text: "Private lessons: "}), document.createTextNode("likely (inferred from the name; not confirmed). Ask the venue" + (v.w ? " or check its website." : "."))));
   if (v.o && !noPrograms()) plays.append(el("p", {}, el("b", {text: "Offers: "}), document.createTextNode([...v.o].sort((a, b) => "OCLGDTES".indexOf(a) - "OCLGDTES".indexOf(b)).map(c => OFFER[c]).join(", "))));
   if (v.ru) plays.append(el("p", {}, el("b", {text: "Notes: "}), document.createTextNode(v.ru)));
-  const url = v.w ? safeUrl(v.w) : "";
-  if (url) go.append(el("p", {}, el("a", {href: url, "data-kind": "website", target: "_blank", rel: "noopener noreferrer", text: "Website"})));
   go.append(directionsNode(v.y, v.x, v.n, false));
   go.append(shareNode(v));
   const ps = [state.sport, ...v.p.map(p => p[0])].find(i => i >= 0 && v.p.some(p => p[0] === i) && peopleCount(i));   // the picked sport if played here, else the first sport here that has groups or apps

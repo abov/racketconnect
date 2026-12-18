@@ -15,7 +15,7 @@ The [usage dashboard](https://abov.github.io/racketconnect/dashboard/usage) show
 |---|---|
 | `event/venue-open`, `event/linkout`, `event/sport`, `event/suggest-change`, `event/osm-edit`, `event/report-form` | the ADR 0013 set; `linkout` stays one total path (the north star) |
 | `event/linkout-domain/<domain>` | which provider got the click |
-| `event/linkout-kind/<kind>` | website, tickets, event-page, signup, details, or `act-<type>` for a venue's join links |
+| `event/linkout-kind/<kind>` | website, tickets, event-page, signup, details, `act-<type>` for a venue's join links, and `book` / `website` / `directions` for the button row under a place name (from 2026-12-18) |
 | `event/linkout-sport/<sport>` | the sport filter that was active at the click (not the venue clicked) |
 | `event/sport-pick/<sport>` | a sport was picked (same as `event/sport`, but one row per sport) |
 | `event/empty-play/<sport>`, `event/empty-watch/<sport>` | a sport or filter pick left nothing on the map (`any sport` when none was picked) |
