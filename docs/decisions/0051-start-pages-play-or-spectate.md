@@ -49,7 +49,7 @@ No new data and no new page type: both read the `sports` block of the map data (
 - Practice results say "only what's listed". Thin lesson data (18 CA and 22 TX tennis venues so far) is accepted for launch; more is added later (owner 2026-12-11).
 
 ## Open questions: decided (owner 2026-12-11: "you pick", so the recommended defaults)
-- **Racket vacation / Try a new sport:** a small "Planning a trip?" link under the page-1 cards keeps vacations. "Try a new sport" lives in the page-1 blurb ("Show me them all") and the "Not sure which sport?" switch in the sport filter.
+- **Experiences / Try a new sport:** a small "Planning a trip?" link under the page-1 cards keeps experiences. "Try a new sport" lives in the page-1 blurb ("Show me them all") and the "Not sure which sport?" switch in the sport filter.
 - **Spectate:** stays a card; page 2 for Spectate is the Watch filters directly, so there is no one-item page.
 - **Page 3:** a dropdown, as the owner asked (a native select is fine on phones). Revisit with a card list only if the usage dashboard shows drop-off there.
 - **Overlap:** "Find players for my set game" and "Find set games that need players" stay separate options (0046 kept them apart).
