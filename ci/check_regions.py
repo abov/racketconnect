@@ -432,8 +432,17 @@ def check_is_gl_outline() -> int:
     return not ok
 
 
+def check_br_state_outline() -> int:
+    """app/data/br_state_outline.json draws Brazil's 27 federative units (BR-AC ... BR-TO). Rebuild with `python ingestion/build_br_state_outline.py`."""
+    fc = json.loads((Path(__file__).resolve().parent.parent / "app" / "data" / "br_state_outline.json").read_text(encoding="utf-8"))
+    n = len({f["properties"]["code"] for f in fc["features"]})
+    ok = n == 27
+    print(f"{'ok  ' if ok else 'FAIL'} br_state_outline.json has {n} lines (want 27 federative units)")
+    return not ok
+
+
 def main() -> int:
-    bad = check_dbt_var() + check_outlines() + check_us_ca_outline() + check_is_gl_outline()
+    bad = check_dbt_var() + check_outlines() + check_us_ca_outline() + check_is_gl_outline() + check_br_state_outline()
     if "--config-only" in sys.argv:
         return 1 if bad else 0
     # region_at skips a region with no OSM relation and no cached border (stage 1, ADR 0050), so a point that expects such a region

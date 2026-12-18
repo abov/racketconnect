@@ -1418,6 +1418,9 @@ function addOutlines() {
     map.addSource("us-ca-outline", {type: "geojson", data: "data/us_ca_outline.json"});   // the other US states and Canadian provinces (Overture divisions, simplified); same light line as Mexico's
     map.addLayer({id: "us-ca-outline-line", type: "line", source: "us-ca-outline",
                   paint: {"line-color": "#b4bbc3", "line-width": 0.6, "line-opacity": 0.85}}, under);
+    map.addSource("br-state-outline", {type: "geojson", data: "data/br_state_outline.json"});   // Brazil's 27 federative units (Overture divisions, simplified); same light line
+    map.addLayer({id: "br-state-outline-line", type: "line", source: "br-state-outline",
+                  paint: {"line-color": "#b4bbc3", "line-width": 0.6, "line-opacity": 0.85}}, under);
     map.addSource("is-gl-outline", {type: "geojson", data: "data/is_gl_outline.json"});   // Iceland's 8 regions and Greenland's 5 municipalities (Overture divisions, simplified); outline only, no pins; same light line
     map.addLayer({id: "is-gl-outline-line", type: "line", source: "is-gl-outline",
                   paint: {"line-color": "#b4bbc3", "line-width": 0.6, "line-opacity": 0.85}}, under);
