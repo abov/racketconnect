@@ -34,3 +34,18 @@ https://bit.ly/3WV0wST
 https://bit.ly/AnandaPlaytomic
 https://bit.ly/ClubPadelCoatepec
 https://bit.ly/skbadmintonsjlinktree
+
+# Canada batch (2026-12-18): not reviewed or failed review; the pin stays, only the link waits.
+eptc.ws  # betting spam page (XX88 ad title) 2026-12-18
+custta.com  # WHOIS-verification parking page, not a club 2026-12-18
+albertatabletennisjuniorhope.com  # domain does not resolve 2026-12-18
+ottotennisacademy.com  # domain does not resolve 2026-12-18
+pvtennis.club  # domain does not resolve 2026-12-18
+racketsandpaddles.com  # domain does not resolve 2026-12-18
+reddeerpotteryclub.wixsite.com  # 404 on the homepage; pottery club, not a racket sport 2026-12-18
+trailcourts.yolasite.com  # free site host, blocked to automated fetch (403); owner review needed 2026-12-18
+iqtpc.ca  # connection reset on two tries; not reviewed 2026-12-18
+sunridgebadminton.ca  # connection reset on two tries; not reviewed 2026-12-18
+tennisu.ca  # connection reset on two tries; not reviewed 2026-12-18
+topshots.ca  # connection reset on two tries; not reviewed 2026-12-18
+wheatcitytennispickleball.com  # connection reset on two tries; not reviewed 2026-12-18
