@@ -335,6 +335,7 @@ venue_id,lat,lon,subregion,source,checked_on
 0a4db2bbff276f0ee2c85a30b99d560b,-22.725955,-47.291682,BR-SP,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 0a50e68729e29c74176d2b13547aaba6,-15.544991,-47.332657,BR-GO,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 0a55ecd4ec8190e76580d362b8b41615,-15.247525,-40.266486,BR-BA,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
+0a564bef28ce8a9b5ebecffd1effc527,-19.94771,-43.904299,BR-MG,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 0a61900725ee695e9864f0be4a72b409,-25.436534,-49.330455,BR-PR,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 0a61d6e5964bbac2960570b8dc701c11,20.822952,-89.751823,MX-YUC,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-11-24
 0a650781472d8856778488b271565584,-23.723076,-46.543449,BR-SP,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
@@ -598,6 +599,7 @@ venue_id,lat,lon,subregion,source,checked_on
 114fe7ffa0b919d777c64582d4ebb9cf,-23.417733,-46.315679,BR-SP,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 1153d3813c97fce0096c6aa224d48988,-23.637057,-46.630913,BR-SP,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 115a1d03d39de4394b6daf1ad511a26e,-5.496629,-47.431472,BR-MA,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
+116326eb3e589632b798e2e0bd7b37bd,-23.598995,-46.703987,BR-SP,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 116eca7e7e79d49d5e72785c3b92cce1,25.619747,-103.40613,MX-COA,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 117aa526341b17c2c6701dbeac5191c4,-23.62722,-46.63755,BR-SP,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 117b7c6a93228ef5e7215fa90b43c71e,-23.27647,-45.902164,BR-SP,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
@@ -3389,6 +3391,7 @@ venue_id,lat,lon,subregion,source,checked_on
 5cd95d6caa66ab43361d84c9a1d1a664,-22.396339,-41.821912,BR-RJ,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 5cddd5be2c4a7fdf62239761dd1857fb,-22.703916,-47.680804,BR-SP,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 5ce9901ff8a0d237704f83376110f8bc,-23.00066,-47.017109,BR-SP,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
+5cea9c055efa3c23d1a513af42b56d30,-23.598995,-46.703987,BR-SP,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 5ced1ac2d06aaa61fa9174f1c40ff582,31.326464,-113.584169,MX-SON,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 5cf4f0492ddcbbed091d9c5d043155c9,-18.561663,-46.513901,BR-MG,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 5cf60e26c162fa3de20fb67fa2b091a4,-23.085099,-47.181681,BR-SP,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
@@ -5147,6 +5150,7 @@ venue_id,lat,lon,subregion,source,checked_on
 8f7c2333312ab3976768a3e0e2f90fe9,21.941736,-102.300993,MX-AGU,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 8f813d690126004b9a435d5cf76c2a28,-17.878502,-51.732643,BR-GO,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 8f84a74942ebae5ae339b6c6bd0b7946,-23.539669,-47.434541,BR-SP,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
+8f85f0d1be84e9ae46fdba3024224ad8,-23.598995,-46.703987,BR-SP,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 8f8791b616287319e781eb4912294e6d,-12.513231,-55.755618,BR-MT,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
 8f8fff26b8609db50e04b13c5143a2f0,19.635758,-99.126318,MX-MEX,Overture Maps divisions municipio boundary (CDLA-Permissive),2026-12-02
 8f9533fda0f92f2fdbea171b65c6269c,-22.792063,-47.085308,BR-SP,Overture Maps divisions region boundary (CDLA-Permissive),2026-12-18
