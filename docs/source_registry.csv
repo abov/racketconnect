@@ -9,7 +9,7 @@ brec.org,venue_page,event_sources,active,72,manual_venues social_events venue_ac
 sfrecpark.org,city_rec,inferred,in_use,59,manual_venues,2026-11-25,59,2026-11-25,,,,,14,2026-12-09,https://sfrecpark.org/1446/Tennis-Court-Directory
 sandiego.gov,city_rec,inferred,in_use,57,manual_venues open_play_schedule venue_leads venue_name_official,2026-12-04,57,2026-12-04,,,,,14,2026-12-18,https://www.sandiego.gov/park-and-recreation/centers/recctr/carmelvalley
 lifetime.life,other,inferred,in_use,56,manual_venues social_events venue_actions venue_leads venue_name_official venue_website_official,2026-12-16,56,2026-12-16,,,,,14,2026-12-30,https://www.lifetime.life/locations/nv/henderson-green-valley.html
-padelbrowser.com,other,inferred,in_use,55,manual_venues racket_vacations venue_leads,2026-12-15,55,2026-12-15,,,,,14,2026-12-29,https://www.padelbrowser.com/padel-courts/the-padel-hub
+padelbrowser.com,other,inferred,in_use,55,manual_venues experiences venue_leads,2026-12-15,55,2026-12-15,,,,,14,2026-12-29,https://www.padelbrowser.com/padel-courts/the-padel-hub
 portland.gov,city_rec,inferred,in_use,51,manual_venues venue_actions venue_fee venue_leads,2026-11-04,51,2026-11-04,,,,,14,2026-11-18,https://www.portland.gov/parks/sports/tennis
 honolulu.gov,city_rec,inferred,in_use,43,manual_venues manual_walls venue_court_counts venue_leads,2026-11-11,43,2026-11-11,,,,,14,2026-11-25,https://www.honolulu.gov/dpr/tennis-courts/
 tualatinhillsparks.org,city_rec,inferred,in_use,43,manual_venues,2026-11-11,43,2026-11-11,,,,,14,2026-11-25,https://www.tualatinhillsparks.org/198/Outdoor-Tennis-Courts
@@ -83,7 +83,7 @@ baypadel.us,organizer,event_sources,active,12,manual_venues venue_actions venue_
 genesishealthclubs.com,other,inferred,in_use,12,manual_venues venue_actions venue_leads,2026-11-12,12,2026-11-12,,,,,14,2026-11-26,https://www.genesishealthclubs.com/location/highpoint/
 gismaps.glendaleaz.com,other,inferred,in_use,12,manual_venues,2026-11-10,12,2026-11-10,,,,,14,2026-11-24,https://gismaps.glendaleaz.com/gisserver/rest/services/Parks_Rec/Parks_Parkfinder_PT_Production/FeatureServer/0
 saltlakecounty.gov,city_rec,inferred,in_use,12,manual_venues venue_actions venue_leads,2026-11-28,12,2026-11-28,,,,,14,2026-12-12,https://www.saltlakecounty.gov/parks-recreation/facilities-and-golf/Recreation-Centers/Taylorsville
-ussportscamps.com,other,inferred,in_use,12,racket_vacations,2026-11-25,12,2026-11-25,,,,,14,2026-12-09,https://www.ussportscamps.com/tennis/nike/nike-tennis-camp-at-royal-lahaina-resort
+ussportscamps.com,other,inferred,in_use,12,experiences,2026-11-25,12,2026-11-25,,,,,14,2026-12-09,https://www.ussportscamps.com/tennis/nike/nike-tennis-camp-at-royal-lahaina-resort
 ymcasv.org,other,inferred,in_use,12,manual_venues,2026-11-25,12,2026-11-25,,,,,14,2026-12-09,https://www.ymcasv.org/locations/central-ymca
 flagstaff.az.gov,city_rec,inferred,in_use,11,manual_venues social_events venue_actions,2026-11-04,11,2026-11-04,,,,,14,2026-11-18,https://www.flagstaff.az.gov/1923/Parks
 saanich.ca,other,inferred,in_use,11,manual_venues venue_actions venue_leads,2026-11-26,11,2026-11-26,,,,,14,2026-12-10,https://www.saanich.ca/EN/main/parks-recreation-community/recreation/schedules/racquet-sports.html
@@ -122,7 +122,7 @@ btcaliclub.com,organizer,event_sources,active,8,venue_actions venue_leads watch_
 centrobasco.net,other,inferred,in_use,8,manual_venues,2026-10-18,8,2026-10-18,,,,,30,2026-11-17,http://www.centrobasco.net
 cityoflamesa.gov,city_rec,inferred,in_use,8,manual_venues venue_leads,2026-11-25,8,2026-11-25,,,,,30,2026-12-25,https://www.cityoflamesa.gov/1704/Courts
 csus.edu,school,inferred,in_use,8,venue_name_official venue_website_official,2026-11-18,8,2026-11-18,,,,,30,2026-12-18,https://www.csus.edu/
-fairmont.com,other,inferred,in_use,8,manual_venues racket_vacations venue_actions venue_leads,2026-11-20,8,2026-11-20,,,,,30,2026-12-20,https://fairmont.com/orchid-hawaii/activities/tennis
+fairmont.com,other,inferred,in_use,8,manual_venues experiences venue_actions venue_leads,2026-11-20,8,2026-11-20,,,,,30,2026-12-20,https://fairmont.com/orchid-hawaii/activities/tennis
 folsom.ca.us,other,inferred,in_use,8,manual_venues,2026-10-23,8,2026-10-23,,,,,30,2026-11-22,https://www.folsom.ca.us/government/parks-recreation/facilities/sports-complex
 gif.gl,other,inferred,in_use,8,manual_venues venue_actions,2026-12-15,8,2026-12-15,,,,,30,2027-01-14,https://gif.gl/om-gif/specialforbund-og-klubber-uden-specialforbund/specialforbund/badminton/
 guhsd.net,other,inferred,in_use,8,venue_website_official,2026-11-17,8,2026-11-17,,,,,30,2026-12-17,https://www.guhsd.net/schools
@@ -186,7 +186,7 @@ mountainview.gov,city_rec,inferred,in_use,6,venue_name_official venue_website_of
 newtonma.myrec.com,other,inferred,in_use,6,manual_venues social_events,2026-12-17,6,2026-12-17,,,,,30,2027-01-16,https://newtonma.myrec.com/info/activities/program_details.aspx?ProgramID=30200
 oakbay.ca,other,inferred,in_use,6,manual_venues venue_leads,2026-11-26,6,2026-11-26,,,,,30,2026-12-26,https://www.oakbay.ca/parks-recreation/facilities-fields/bookings/book-a-court/
 padelcalifornia.us,other,inferred,in_use,6,manual_venues venue_actions venue_leads venue_setting,2026-12-01,6,2026-12-01,,,,,30,2026-12-31,https://padelcalifornia.us
-palmaspickleballresort.com,club_site,event_sources,active,6,manual_venues racket_vacations social_events venue_actions watch_events,2026-12-01,6,2026-11-13,,,,,30,2026-12-31,https://palmaspickleballresort.com
+palmaspickleballresort.com,club_site,event_sources,active,6,manual_venues experiences social_events venue_actions watch_events,2026-12-01,6,2026-11-13,,,,,30,2026-12-31,https://palmaspickleballresort.com
 powayusd.com,other,inferred,in_use,6,venue_website_official wall_websites,2026-11-17,6,2026-11-17,,,,,30,2026-12-17,https://www.powayusd.com/apps/pages/high-schools
 proudtobe.pusd.org,other,inferred,in_use,6,venue_name_official venue_website_official,2026-11-18,6,2026-11-18,,,,,30,2026-12-18,https://ProudToBe.pusd.org/
 rocklinusd.org,other,inferred,in_use,6,venue_name_official venue_website_official,2026-11-18,6,2026-11-18,,,,,30,2026-12-18,http://www.rocklinusd.org
@@ -197,7 +197,7 @@ streetpaddle.co,other,inferred,in_use,6,venue_actions,2026-10-20,6,2026-10-20,,,
 sunriseparks.specialdistrict.org,city_rec,inferred,in_use,6,venue_name_official venue_website_official,2026-11-18,6,2026-11-18,,,,,30,2026-12-18,https://sunriseparks.specialdistrict.org/brooktree-park
 usabadminton.org,governing_body,event_sources,active,6,watch_events,2026-12-15,6,2026-11-15,,,,,7,2026-12-22,https://usabadminton.org/18599-2/
 uspa-tournaments.worldpadelrating.com,platform,event_sources,active,6,venue_leads watch_events,2026-12-01,6,2026-10-19,,,,,30,2026-12-31,https://uspa-tournaments.worldpadelrating.com/en-US/tournaments?country=US
-visitloscabos.travel,other,inferred,in_use,6,manual_venues racket_vacations venue_leads,2026-11-12,6,2026-11-12,,,,,30,2026-12-12,https://www.visitloscabos.travel/blog/post/ace-your-next-getaway-with-los-cabos-thriving-court-sports-scene/
+visitloscabos.travel,other,inferred,in_use,6,manual_venues experiences venue_leads,2026-11-12,6,2026-11-12,,,,,30,2026-12-12,https://www.visitloscabos.travel/blog/post/ace-your-next-getaway-with-los-cabos-thriving-court-sports-scene/
 ymcanyc.org,other,inferred,in_use,6,manual_venues venue_actions,2026-12-16,6,2026-12-16,,,,,30,2027-01-15,https://ymcanyc.org/locations/west-side-ymca
 yorbalindaca.gov,city_rec,inferred,in_use,6,manual_venues venue_website_official,2026-11-25,6,2026-11-25,,,,,30,2026-12-25,https://www.yorbalindaca.gov/917/Las-Palomas-Park-Pickleball-Courts
 abbotsford.ca,other,inferred,in_use,5,manual_venues venue_leads,2026-12-15,5,2026-12-15,,,,,30,2027-01-14,https://www.abbotsford.ca/gymnasium
@@ -304,7 +304,7 @@ northpadelclub.ca,other,inferred,in_use,4,manual_venues social_events,2026-12-17
 oem.com.mx,other,inferred,in_use,4,venue_leads,2026-11-26,4,2026-11-26,,,,,30,2026-12-26,https://oem.com.mx/lavozdelafrontera/deportes/celebran-con-exito-torneo-de-raquetbol-24878439
 olabeachtennis.com,organizer,event_sources,active,4,social_events venue_actions watch_events,2026-12-02,4,2026-10-19,,,,,7,2026-12-09,https://olabeachtennis.com/products/ola-open-play-access
 padeln9ne.com,other,inferred,in_use,4,manual_venues venue_leads,2026-11-25,4,2026-11-25,,,,,30,2026-12-25,https://www.padeln9ne.com/sorrento-valley
-palladiumhotelgroup.com,other,inferred,in_use,4,manual_venues racket_vacations,2026-11-25,4,2026-11-25,,,,,30,2026-12-25,https://www.palladiumhotelgroup.com/en/hotels/mexico/rivieramaya/grand-palladium-colonial-resort-spa/activities-entertainment
+palladiumhotelgroup.com,other,inferred,in_use,4,manual_venues experiences,2026-11-25,4,2026-11-25,,,,,30,2026-12-25,https://www.palladiumhotelgroup.com/en/hotels/mexico/rivieramaya/grand-palladium-colonial-resort-spa/activities-entertainment
 pdcpickleballclub.com,other,inferred,in_use,4,manual_venues player_groups social_events venue_leads,2026-11-20,4,2026-11-20,,,,,30,2026-12-20,https://www.pdcpickleballclub.com/
 pdx.edu,school,inferred,in_use,4,manual_venues venue_actions,2026-12-04,4,2026-12-04,,,,,30,2027-01-03,https://www.pdx.edu/recreation/drop-sports
 pendletonnet.com,other,inferred,in_use,4,manual_venues social_events venue_actions,2026-11-17,4,2026-11-17,,,,,30,2026-12-17,https://www.pendletonnet.com/
@@ -322,7 +322,7 @@ recreation.ucla.edu,school,inferred,in_use,4,manual_venues,2026-11-25,4,2026-11-
 recwell.berkeley.edu,school,inferred,in_use,4,manual_venues,2026-11-25,4,2026-11-25,,,,,30,2026-12-25,https://recwell.berkeley.edu/facilities/recreational-sports-facility-rsf/
 roundrocktexas.gov,city_rec,inferred,in_use,4,manual_venues venue_leads,2026-12-08,4,2026-12-08,,,,,30,2027-01-07,https://www.roundrocktexas.gov/city-departments/parks-and-recreation/facilities/tennis-and-pickleball-complex/
 rvymca.org,other,inferred,in_use,4,manual_venues venue_leads,2026-11-14,4,2026-11-14,,,,,30,2026-12-14,https://rvymca.org/branch/rogue-valley/
-sandos.com,other,inferred,in_use,4,manual_venues racket_vacations,2026-11-05,4,2026-11-05,,,,,30,2026-12-05,https://www.sandos.com/blog/new-pickleball-courts
+sandos.com,other,inferred,in_use,4,manual_venues experiences,2026-11-05,4,2026-11-05,,,,,30,2026-12-05,https://www.sandos.com/blog/new-pickleball-courts
 saratoga.ca.us,other,inferred,in_use,4,venue_name_official venue_website_official,2026-11-18,4,2026-11-18,,,,,30,2026-12-18,https://www.saratoga.ca.us/588/Azule-Park
 sopitas.com,other,inferred,in_use,4,manual_venues,2026-11-06,4,2026-11-06,,,,,30,2026-12-06,https://www.sopitas.com/mientras-tanto/5-lugares-en-la-cdmx-para-aprender-a-jugar-ping-pong/amp/
 southbaytt.com,organizer,event_sources,active,4,social_events watch_events,2026-12-09,4,2026-11-24,,,,,7,2026-12-16,https://southbaytt.com/services/weekly-club-tournaments/
@@ -354,7 +354,7 @@ bookings.padel.haus,other,inferred,in_use,3,venue_actions,2026-12-16,3,2026-12-1
 brctennisclub.com,organizer,event_sources,active,3,manual_venues venue_hours watch_events,2026-12-08,3,2026-10-17,,,,,7,2026-12-15,https://www.brctennisclub.com/
 calipadel.com,other,inferred,in_use,3,manual_venues player_groups venue_leads,2026-12-02,3,2026-12-02,,,,,30,2027-01-01,https://www.calipadel.com
 campbellriver.ca,other,inferred,in_use,3,manual_venues,2026-11-26,3,2026-11-26,,,,,30,2026-12-26,https://campbellriver.ca/parks-recreation-culture/facilities/outdoor-facilities
-carlosalcarazcamps.com,other,inferred,in_use,3,racket_vacations,2026-11-25,3,2026-11-25,,,,,30,2026-12-25,https://carlosalcarazcamps.com/camps/usa/
+carlosalcarazcamps.com,other,inferred,in_use,3,experiences,2026-11-25,3,2026-11-25,,,,,30,2026-12-25,https://carlosalcarazcamps.com/camps/usa/
 carriagehouselasvegas.com,other,inferred,in_use,3,manual_venues venue_actions,2026-11-14,3,2026-11-14,,,,,30,2026-12-14,https://www.carriagehouselasvegas.com/amenities-services/tennis-pickleball
 casablancajuriquilla.com,other,inferred,in_use,3,manual_venues venue_actions,2026-11-20,3,2026-11-20,,,,,30,2026-12-20,https://casablancajuriquilla.com/
 casagrandeaz.gov,city_rec,inferred,in_use,3,manual_venues venue_hours,2026-12-08,3,2026-12-08,,,,,30,2027-01-07,https://casagrandeaz.gov/500/Dave-White-Regional-Park
@@ -363,7 +363,7 @@ centralsaanich.ca,other,inferred,in_use,3,manual_venues venue_leads,2026-11-27,3
 chicousd.org,other,inferred,in_use,3,wall_websites,2026-11-18,3,2026-11-18,,,,,30,2026-12-18,https://www.chicousd.org/
 cityoffullerton.com,city_rec,inferred,in_use,3,manual_venues,2026-10-21,3,2026-10-21,,,,,30,2026-11-20,https://www.cityoffullerton.com/government/departments/parks-recreation/facilities/tennis-center
 claremontclub.com,other,inferred,in_use,3,manual_venues venue_hours venue_leads,2026-12-08,3,2026-12-08,,,,,30,2027-01-07,https://www.claremontclub.com/
-clubmed.us,other,inferred,in_use,3,manual_venues racket_vacations,2026-11-05,3,2026-11-05,,,,,30,2026-12-05,https://www.clubmed.us/l/pickleball-cancun
+clubmed.us,other,inferred,in_use,3,manual_venues experiences,2026-11-05,3,2026-11-05,,,,,30,2026-12-05,https://www.clubmed.us/l/pickleball-cancun
 conquerpadel.com,other,inferred,in_use,3,manual_venues venue_leads,2026-12-15,3,2026-12-15,,,,,30,2027-01-14,https://www.conquerpadel.com
 coronado.ca.us,other,inferred,in_use,3,manual_venues venue_leads,2026-11-25,3,2026-11-25,,,,,30,2026-12-25,https://www.coronado.ca.us/Facilities/Facility/Details/Coronado-Cays-Park-12
 corvallisoregon.gov,city_rec,inferred,in_use,3,manual_venues,2026-11-05,3,2026-11-05,,,,,30,2026-12-05,https://www.corvallisoregon.gov/node/66857
@@ -1123,7 +1123,7 @@ bakersfieldcountryclub.com,other,inferred,in_use,1,manual_venues,,0,,,,,,90,,htt
 balconestennisacademy.com,other,inferred,in_use,1,venue_actions,2026-12-11,1,2026-12-11,,,,,60,2027-02-09,https://www.balconestennisacademy.com/programs
 bandon.com,other,inferred,in_use,1,venue_leads,2026-11-14,1,2026-11-14,,,,,60,2027-01-13,https://bandon.com/activities/
 bapa.wildapricot.org,other,inferred,in_use,1,player_groups,2026-11-25,1,2026-11-25,,,,,60,2027-01-24,https://bapa.wildapricot.org/Places-to-Play
-barcelo.com,other,inferred,in_use,1,racket_vacations,2026-11-20,1,2026-11-20,,,,,60,2027-01-19,https://www.barcelo.com/en-au/allegro-cozumel/sports/
+barcelo.com,other,inferred,in_use,1,experiences,2026-11-20,1,2026-11-20,,,,,60,2027-01-19,https://www.barcelo.com/en-au/allegro-cozumel/sports/
 barriere.ca,other,inferred,in_use,1,venue_leads,2026-11-26,1,2026-11-26,,,,,60,2027-01-25,https://barriere.ca/p/parks
 bayarearacquetclub.com,other,inferred,in_use,1,venue_actions,2026-12-11,1,2026-12-11,,,,,60,2027-02-09,https://www.bayarearacquetclub.com/
 baycitytx.gov,city_rec,inferred,in_use,1,venue_website_official,2026-11-18,1,2026-11-18,,,,,60,2027-01-17,https://www.baycitytx.gov/560/Special-Use-Parks
@@ -1315,7 +1315,7 @@ fiteq.org,other,inferred,in_use,1,venue_leads,2026-10-25,1,2026-10-25,,,,,60,202
 fitmax.com.mx,other,inferred,in_use,1,manual_venues,2026-11-12,1,2026-11-12,,,,,60,2027-01-11,https://fitmax.com.mx/
 fitness.unr.edu,school,inferred,in_use,1,manual_venues,2026-11-25,1,2026-11-25,,,,,60,2027-01-24,https://fitness.unr.edu/Home/About
 form.jotform.com,other,inferred,in_use,1,venue_leads,2026-12-15,1,2026-12-15,,,,,60,2027-02-13,https://form.jotform.com/260874422270354
-fox10phoenix.com,other,inferred,in_use,1,racket_vacations,2026-11-25,1,2026-11-25,,,,,60,2027-01-24,https://www.fox10phoenix.com/video/fmc-4zxyu0i9ovbkcmwr.amp
+fox10phoenix.com,other,inferred,in_use,1,experiences,2026-11-25,1,2026-11-25,,,,,60,2027-01-24,https://www.fox10phoenix.com/video/fmc-4zxyu0i9ovbkcmwr.amp
 franklin.smmusd.org,other,inferred,in_use,1,wall_websites,2026-11-17,1,2026-11-17,,,,,60,2027-01-16,https://franklin.smmusd.org
 fremontunified.org,other,inferred,in_use,1,wall_websites,2026-11-17,1,2026-11-17,,,,,60,2027-01-16,https://fremontunified.org/blacow/
 fresha.com,other,inferred,in_use,1,venue_leads,2026-11-26,1,2026-11-26,,,,,60,2027-01-25,https://www.fresha.com/lp/en/bt/gym-and-fitness/in/mx-leon/ca%C3%B1ada-del-refugio
@@ -1566,7 +1566,7 @@ pradoview.cnusd.k12.ca.us,school,inferred,in_use,1,wall_websites,2026-11-17,1,20
 premierracquetclubs.squarespace.com,other,inferred,in_use,1,manual_venues,2026-12-17,1,2026-12-17,,,,,60,2027-02-15,https://premierracquetclubs.squarespace.com/pickleball-downsview
 prescott-az.gov,city_rec,inferred,in_use,1,manual_venues,2026-11-13,1,2026-11-13,,,,,60,2027-01-12,https://prescott-az.gov/rec-services/recreation-areas-prescott/parks/pioneer-park/
 prescottpickleball.org,other,inferred,in_use,1,venue_hours,2026-12-08,1,2026-12-08,,,,,60,2027-02-06,https://www.prescottpickleball.org/contact-us
-press.fourseasons.com,other,inferred,in_use,1,racket_vacations,2026-11-05,1,2026-11-05,,,,,60,2027-01-04,https://press.fourseasons.com/puntamita/hotel-facts/
+press.fourseasons.com,other,inferred,in_use,1,experiences,2026-11-05,1,2026-11-05,,,,,60,2027-01-04,https://press.fourseasons.com/puntamita/hotel-facts/
 princegeorgecitizen.com,other,inferred,in_use,1,venue_leads,2026-12-15,1,2026-12-15,,,,,60,2027-02-13,https://www.princegeorgecitizen.com/local-sports/fall-racket-sport-programs-coming-to-prince-george-7517684
 princerupert.ca,other,inferred,in_use,1,venue_leads,2026-11-27,1,2026-11-27,,,,,60,2027-01-26,https://www.princerupert.ca/services/recreation
 propadel.com.mx,other,inferred,in_use,1,manual_venues,2026-11-06,1,2026-11-06,,,,,60,2027-01-05,https://propadel.com.mx
@@ -1746,7 +1746,7 @@ utrsports.net,other,inferred,in_use,1,player_platforms,2026-10-21,1,2026-10-21,,
 uv.mx,other,inferred,in_use,1,venue_leads,2026-11-24,1,2026-11-24,,,,,60,2027-01-23,https://www.uv.mx/daduv/seccion/academias-deportivas
 vacations.aircanada.com,other,inferred,in_use,1,venue_leads,2026-10-17,1,2026-10-17,,,,,60,2026-12-16,https://vacations.aircanada.com/en/accommodation-details/LASBAL/horseshoe-las-vegas
 valentineschool.org,other,inferred,in_use,1,wall_websites,2026-11-18,1,2026-11-18,,,,,60,2027-01-17,https://www.valentineschool.org/
-vallarta.villadelpalmar.com,other,inferred,in_use,1,racket_vacations,2026-11-05,1,2026-11-05,,,,,60,2027-01-04,https://vallarta.villadelpalmar.com/blog/news/spend-a-great-day-playing-pickleball
+vallarta.villadelpalmar.com,other,inferred,in_use,1,experiences,2026-11-05,1,2026-11-05,,,,,60,2027-01-04,https://vallarta.villadelpalmar.com/blog/news/spend-a-great-day-playing-pickleball
 valleyvistaracquetclub.org,other,inferred,in_use,1,venue_leads,2026-10-10,1,2026-10-10,,,,,60,2026-12-09,http://valleyvistaracquetclub.org/
 vanguardia.com.mx,other,inferred,in_use,1,venue_leads,2026-12-15,1,2026-12-15,,,,,60,2027-02-13,https://vanguardia.com.mx/deportes/saltillo-recibe-a-mas-de-200-jugadores-en-el-torneo-estatal-de-padel-en-el-nuo-sportcomplex-BO19426412
 vcweplayhard.com,other,inferred,in_use,1,manual_venues,2026-11-11,1,2026-11-11,,,,,60,2027-01-10,https://vcweplayhard.com/information/facilities/vc-tennis-center

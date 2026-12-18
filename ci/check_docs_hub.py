@@ -27,7 +27,7 @@ FOLDER_ONLY = {
     "player_finding_plan.md",
     "product_brief.md",
     "public_facility_scan.md",
-    "racket_vacations_plan.md",
+    "experiences_plan.md",
     "recheck_queue_plan.md",
     "search_interest_plan.md",
     "self_service_plan.md",

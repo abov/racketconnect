@@ -1,11 +1,11 @@
-# Experiences chip (first named Racket sport vacations; draft)
+# Experiences chip (first named Experiences; draft)
 
-Drafted 2026-11-05 from the owner's idea in chat: a separate top-level chip for experiences (camps, academies, resorts and tours). Data layer and chip built 2026-11-05 (seed, models, tests, export; `#mode=trips` in `app/index.html`, chip hidden while no verified row exists). The Mexico rows are unverified leads from search results, kept in the seed as `status = lead` and not exported.
+Drafted 2026-11-05 from the owner's idea in chat: a separate top-level chip for experiences (camps, academies, resorts and tours). Data layer and chip built 2026-11-05 (seed, models, tests, export; `#mode=experiences` (old `#mode=trips` links still work) in `app/index.html`, chip hidden while no verified row exists). The Mexico rows are unverified leads from search results, kept in the seed as `status = lead` and not exported.
 
 ## Proposal
 
-- **Chip:** a third mode beside "Places to play" and "Events & meetups" (`index.html`, the `modePlay` / `modeWatch` pattern; `#mode=trips`). It shows experience pins on the map and a list below, filterable by sport, link-out only (no bookings, ADR 0007 rules unchanged).
-- **Data:** new seed `transform/seeds/racket_vacations.csv`, one row per offer, exported to `app/data/vacations.json` (like `watch_events.csv` -> events). Columns: `vacation_key, name, kind (resort | camp | academy | tour), destination, country, lat, lon, sports, who_can_play (guests | anyone | booking), price_note, info_url, evidence, verified_on, status (verified | lead)`.
+- **Chip:** a third mode beside "Places to play" and "Events & meetups" (`index.html`, the `modePlay` / `modeWatch` pattern; `#mode=experiences` (old `#mode=trips` links still work)). It shows experience pins on the map and a list below, filterable by sport, link-out only (no bookings, ADR 0007 rules unchanged).
+- **Data:** new seed `transform/seeds/experiences.csv`, one row per offer, exported to `app/data/vacations.json` (never built; the list is `experiences` in `venues.json`) (like `watch_events.csv` -> events). Columns: `experience_key, name, kind (resort | camp | academy | tour), destination, country, lat, lon, sports, who_can_play (guests | anyone | booking), price_note, info_url, evidence, verified_on, status (verified | lead)`.
 - **Honesty:** only `verified` rows (own page or a dated news item, with `evidence` + `verified_on`) show; `lead` rows stay in the seed. Same bar as the border pilot.
 - **Not a duplicate of venues:** a resort's courts can stay a venue pin (as in `docs/hawaii_resorts.md`); the experience row is the trip framing (stay + play, camps, clinics) and links to the venue where one exists.
 
@@ -40,7 +40,7 @@ Same seed, `kind = camp`; the camp's own page, read as text, is the evidence. Op
 - Searched, nothing: Spanish-language camp search for Los Cabos, Playa del Carmen and Puerto Vallarta found no dated tennis/padel/pickleball camps (a Vidanta kids' camp is not racket-specific). Texas has no dated Nike camps (SMU, Dill Dinkers, Pickleball Kingdom, Chicken N Pickle all "coming soon"). No Arizona or Nevada camp with its own dated page found beyond the Padel Pals report.
 - Playtomic Experiences listings are inside its app (login), so they are not a source (ADR 0007).
 - To re-check: ussportscamps.com California and Texas listings, carlosalcarazcamps.com/camps/usa, Padel Pals' own page once found.
-- Refresh 2026-12-18 (camp and resort pages re-read as text): TTC Palms January session moved to Jan 22-24, 2027; Mission Viejo back to lead (no active sessions); UH Manoa clinics ended; Alcaraz San Diego now dated (Clairemont HS, Jul 12-16 / 12-15, 2027, two verified rows), Los Angeles still pre-registration, Dallas (TAG Training Ground) dates TBC. Nike leads unchanged. Fairmont, Barcelo and Four Seasons pages returned 403 (rows unchanged). Past session rows stay in `vacation_sessions.csv` as history (the map hides ended sessions). Not yet in the seed, for the per-region pass: dated Nike camps on the California tennis listing (Pepperdine, Irvine Valley, La Quinta, CalTech, Claremont McKenna, Cate, Stanford, UC Santa Cruz, USD, Cal State Stanislaus, TTC Palms adult tennis, Granlibakken Lake Tahoe) and the Hyatt Regency Monterey adult pickleball camp.
+- Refresh 2026-12-18 (camp and resort pages re-read as text): TTC Palms January session moved to Jan 22-24, 2027; Mission Viejo back to lead (no active sessions); UH Manoa clinics ended; Alcaraz San Diego now dated (Clairemont HS, Jul 12-16 / 12-15, 2027, two verified rows), Los Angeles still pre-registration, Dallas (TAG Training Ground) dates TBC. Nike leads unchanged. Fairmont, Barcelo and Four Seasons pages returned 403 (rows unchanged). Past session rows stay in `experience_sessions.csv` as history (the map hides ended sessions). Not yet in the seed, for the per-region pass: dated Nike camps on the California tennis listing (Pepperdine, Irvine Valley, La Quinta, CalTech, Claremont McKenna, Cate, Stanford, UC Santa Cruz, USD, Cal State Stanislaus, TTC Palms adult tennis, Granlibakken Lake Tahoe) and the Hyatt Regency Monterey adult pickleball camp.
 
 ## Out of scope for now: destinations off the map (from general knowledge, unchecked; revisit after the December beta)
 
@@ -49,6 +49,6 @@ Beach tennis camps (Italy's Adriatic coast, Brazil, Spain, Portugal), padel camp
 ## Build order (each a separate PR)
 
 1. ADR 0036 (drafted).
-2. Seed + staging/mart model + tests + `make app-data` export (no UI). Done: `racket_vacations.csv`, `stg_racket_vacations`, `mart_racket_vacations`, `assert_racket_vacations_*`, `vacations` key in `venues.json`.
-3. Chip, map layer and list, with `#mode=trips` share links. Done: pins and list follow the sport menu, search and map view; popup links out to the provider's own page.
+2. Seed + staging/mart model + tests + `make app-data` export (no UI). Done: `experiences.csv`, `stg_experiences`, `mart_experiences`, `assert_experiences_*`, `experiences` key in `venues.json`.
+3. Chip, map layer and list, with `#mode=experiences` (old `#mode=trips` links still work) share links. Done: pins and list follow the sport menu, search and map view; popup links out to the provider's own page.
 4. First verified batch: Mexico resorts above, then Hawaii.

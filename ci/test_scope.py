@@ -42,9 +42,9 @@ assert.deepStrictEqual(S.params("join"), {lead: "games", offer: "ODCLGETS"}); as
 assert.deepStrictEqual(S.filtersFor("join"), ["kind", "sport", "where", "date"]);
 assert.strictEqual(Object.values(S.JOIN_KINDS).map(k => k.offer).join(""), "ODCLGETS");
 q = S.expand(new URLSearchParams("scope=join&offer=S")); assert.strictEqual(q.get("offer"), "S"); assert.strictEqual(q.get("lead"), "games");
-// zero within the distance limit (ADR 0058 note 2026-12-16, widen): find people and join in widen, never one far venue; watch and vacations drop mi; courts open the closest place
+// zero within the distance limit (ADR 0058 note 2026-12-16, widen): find people and join in widen, never one far venue; watch and experiences drop mi; courts open the closest place
 assert.strictEqual(S.zeroRule("set.players"), "widen"); assert.strictEqual(S.zeroRule("join"), "widen"); assert.strictEqual(S.zeroRule("new.circuit"), "widen");
-assert.strictEqual(S.zeroRule("spectate"), "all"); assert.strictEqual(S.zeroRule("trips"), "all");
+assert.strictEqual(S.zeroRule("spectate"), "all"); assert.strictEqual(S.zeroRule("experiences"), "all");
 assert.strictEqual(S.zeroRule("set.book"), "venue"); assert.strictEqual(S.zeroRule("practice.wall"), "venue"); assert.strictEqual(S.zeroRule("practice"), "venue");
 const at = t => m => t[m] || 0; let asked = [];
 assert.deepStrictEqual(S.widen(25, at({50: 4, 0: 90})), {mi: 50, n: 4});   // step by step: 50 before no limit
