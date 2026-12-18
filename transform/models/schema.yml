@@ -64,6 +64,9 @@ seeds:
   - name: manual_venues_mx
     description: *manual_venues_region_doc
 
+  - name: manual_venues_nc
+    description: *manual_venues_region_doc
+
   - name: manual_venues_ne
     description: *manual_venues_region_doc
 
