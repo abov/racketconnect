@@ -1075,14 +1075,15 @@ function eventNode(ev) {
   box.append(el("p", {}, el("b", {text: fmtRange(ev)})));
   const cityPin = /city/.test(ev.pr);
   box.append(el("p", {class: "meta", text: (cityPin ? ev.c + " · venue TBA (pin shows the city)" : ev.v + ", " + ev.c)}));
+  const row = el("div", {class: "btnrow cta"});
+  const info = ev.u ? safeUrl(ev.u) : "", tix = ev.k ? safeUrl(ev.k) : "";
+  if (tix) row.append(ctaBtn(tix, "Tickets", "tickets", true));
+  if (info) row.append(ctaBtn(info, "Event page", "event-page", !tix));
+  if (!cityPin && !pinIsArea(ev.pr)) row.append(dirBtn(ev.y, ev.x, ev.v, !tix && !info, pinIsApprox(ev.pr)));
+  box.append(row);
   if (SCREENING.has(ev.f)) box.append(el("p", {class: "meta", text: "Shown on a screen here; not played at this venue."}));
   else box.append(el("p", {class: "meta", text: "Likely lit (inferred: events are usually lit; check the event page)"}));
   if (ev.t) box.append(el("p", {text: ev.t}));
-  const row = el("div", {class: "btnrow"});
-  const info = ev.u ? safeUrl(ev.u) : "", tix = ev.k ? safeUrl(ev.k) : "";
-  if (tix) row.append(el("a", {class: "btn primary", href: tix, "data-kind": "tickets", target: "_blank", rel: "noopener noreferrer", text: "Tickets"}));
-  if (info) row.append(el("a", {class: "btn", href: info, "data-kind": "event-page", target: "_blank", rel: "noopener noreferrer", text: "Event page"}));
-  box.append(row);
   box.append(el("p", {class: "meta", text: "Checked " + fmtDate(ev.vo, {month: "short", day: "numeric"})}));
   return box;
 }
@@ -1226,6 +1227,8 @@ function socialDetails(s) {                                              // ever
 function socialNode(g) {
   const compact = phoneWidth() && g.items.length > 1, box = el("div", compact ? {class: "soc-pop"} : {});
   box.append(el("h2", {text: g.v, translate: "no"}), el("p", {class: "meta", text: g.c, translate: "no"}));
+  const pr = g.items[0].pr;
+  if (!pinIsArea(pr)) box.append(el("div", {class: "btnrow cta"}, dirBtn(g.y, g.x, g.v, !g.items.some(s => s.g || s.u), pinIsApprox(pr))));
   for (const s of g.items) {
     if (!compact) {
       box.append(el("div", {class: "soc-item"}, el("p", {}, el("b", {text: s.n, translate: "no"})), socialBadges(s), el("p", {}, el("b", {text: s.sc})), ...socialDetails(s)));
@@ -1677,15 +1680,21 @@ function addressNotes(v) {
 // One row of link-out buttons under the place name, in view on a phone without scrolling: the filled one is "Book on <site>" when a curated court-booking
 // link exists (seeds/venue_actions.csv), else the website on file, else directions. Only links we hold are shown; nothing is guessed.
 const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const ctaBtn = (href, text, kind, main) => el("a", {class: "btn" + (main ? " primary" : ""), href, "data-kind": kind, target: "_blank", rel: "noopener noreferrer", text});
+function dirBtn(y, x, name, main, approx) {   // Apple Maps on iOS, Google Maps elsewhere
+  const ll = y + "," + x;
+  return ctaBtn(IOS ? "https://maps.apple.com/?daddr=" + ll + "&q=" + encodeURIComponent(name || "Courts") : "https://www.google.com/maps/dir/?api=1&destination=" + ll, approx ? "Directions (pin approximate)" : "Directions", "directions", main);
+}
+// Event and social pins: a city or town centre is not the venue, so no Directions button there; a pin the source calls approximate says so on the button
+const pinIsArea = pr => /^(city|town|area)/i.test(pr || "");
+const pinIsApprox = pr => /approx|not placed|not pinned|not surveyed|street|campus|landmark|park centre/i.test(pr || "");
 function ctaRow(v) {
-  const btn = (href, text, kind, main) => el("a", {class: "btn" + (main ? " primary" : ""), href, "data-kind": kind, target: "_blank", rel: "noopener noreferrer", text});
   const bk = !noPrograms() && (v.ac || []).find(a => a[0] === "court_booking" && safeUrl(a[2]));
-  const web = v.w ? safeUrl(v.w) : "", ll = v.y + "," + v.x;
-  const dir = IOS ? "https://maps.apple.com/?daddr=" + ll + "&q=" + encodeURIComponent(v.n || "Courts") : "https://www.google.com/maps/dir/?api=1&destination=" + ll;
+  const web = v.w ? safeUrl(v.w) : "";
   const row = el("div", {class: "btnrow cta"});
-  if (bk) row.append(btn(safeUrl(bk[2]), "Book on " + (PROVIDER[bk[3]] || "the booking site"), "book", true));
-  if (web) row.append(btn(web, "Website", "website", !bk));
-  row.append(btn(dir, "Directions", "directions", !bk && !web));
+  if (bk) row.append(ctaBtn(safeUrl(bk[2]), "Book on " + (PROVIDER[bk[3]] || "the booking site"), "book", true));
+  if (web) row.append(ctaBtn(web, "Website", "website", !bk));
+  row.append(dirBtn(v.y, v.x, v.n, !bk && !web));
   return row;
 }
 function venueNode(v) {
