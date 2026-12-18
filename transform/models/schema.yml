@@ -539,6 +539,21 @@ seeds:
       - name: verified_on
         tests: [not_null]
 
+  - name: venue_sport_blocks
+    description: >
+      A sport the derived 'also played' rule adds to a named pin's courts that no public page supports there (int_venue_sport_courts).
+      Keyed by venue_id (a hash of the court group: a moved group gets a new id and the row stops matching). Public pages only (ADR 0007);
+      evidence says which page and when, and whether the decision was the owner's.
+    columns:
+      - name: venue_id
+        tests: [not_null]
+      - name: sport
+        tests: [not_null]
+      - name: evidence
+        tests: [not_null]
+      - name: verified_on
+        tests: [not_null]
+
   - name: venue_place_boundary
     description: >
       The US Census place (incorporated city or census-designated place) whose boundary contains a pin that no other source gives a city,
