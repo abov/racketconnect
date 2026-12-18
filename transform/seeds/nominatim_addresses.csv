@@ -887,6 +887,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 1dcb0c60291867192b882bc31a48612f,42.654139,-73.722542,street_only,Van Rensselaer Drive,City of Rensselaer,,way/125241714,2026-12-16
 1dd13604f3a1d368d6b4120d822cf4d5,45.908963,-94.642291,street_only,County Highway 49,Swanville,,way/1173078498,2026-12-15
 1dd5428b427e5a9350ed228b91927b02,45.65336,-118.813202,address,1415 Southwest Perkins Avenue,Pendleton,0,way/1164995189,2026-11-18
+1dd681912b97b9cc2b3ddbcf6175467a,64.0004,-21.183783,address,Skólamörk 2,Hveragerðisbær,0,way/219769763,2026-12-18
 1de20573d2ae0d2eeb1d6fe88be8b1db,40.75634,-73.487728,street_only,Aerospace Boulevard,Bethpage,,way/1453804261,2026-12-16
 1de76f8039a0fdb64a84cb2fbfb6dd96,44.895978,-92.9466,street_only,Cobblestone Road,Woodbury,,way/361783520,2026-12-15
 1de82f37eaa654d9cd42c0b9443ef469,40.758703,-73.754269,street_only,49th Road,New York,,way/1159215817,2026-12-16
@@ -2468,6 +2469,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 4f79b6027df97c4f1e76fdc1d996fef0,44.911814,-93.341168,street_only,West 50th Street,Edina,,way/1293717322,2026-12-15
 4f7d57ea828f3c66b52472854120b213,43.469962,-111.978739,street_only,Knight Way,Ammon,,way/956597661,2026-11-25
 4f8b648168d1e1e4b53b1324b237903f,19.298596,-99.139517,too_far,,Ciudad de México,164,way/54443745,2026-11-10
+4fa4bebd7a69cc0e352c2252792308ce,64.074651,-21.961493,street_only,Garðavegur,Hafnarfjarðarkaupstaður,,way/188107161,2026-12-18
 4fad7fc0932da3c4ec03e83f1f2821fc,39.907319,-105.086826,street_only,Transit Way,Broomfield,,way/1490422291,2026-12-15
 4fb177d75bfa5d2595cf3b9d4e2b7630,42.261723,-71.037518,street_only,Howe Street,Milton,,way/1479044456,2026-12-16
 4fc1c89beff3a9b30df927a63c222699,39.481907,-119.839643,city_only,,Reno,,,2026-10-17
@@ -4636,6 +4638,7 @@ venue_id,lat,lon,status,address_line,city,distance_m,osm_ref,queried_on
 970d2df19c67a904de3d7dbd259a7e91,49.340819,-123.023088,street_only,Lyddon Road,District of North Vancouver,,way/398630221,2026-12-07
 971399195f0a9b14781712071b2753a5,42.982014,-78.865414,street_only,Oliver Street,Town of Tonawanda,,way/1046622686,2026-12-16
 972329fd5835a4ca8ecae0a7e7469796,29.900876,-91.917247,street_only,Grassy Mere Road,Avery Island,,way/1583816801,2026-12-16
+9723943d152e53bd3a9737deb8659677,64.117851,-21.851684,address,Traðarland 1,Reykjavíkurborg,0,way/101587611,2026-12-18
 97525533c164a9f737c1b86caf24256b,45.656134,-73.301745,street_only,Rue Rachel,Saint-Amable,,way/1482554472,2026-12-17
 975e8bee9a5f4ba1674b8660e6319451,43.492887,-73.777259,street_only,Library Avenue,Town of Warrensburg,,way/1499923054,2026-12-16
 976dc5927ec7bce039f82f23758defc9,30.44256,-91.052286,street_only,Ashbourne Drive,Baton Rouge,,way/340497619,2026-12-16
@@ -5211,6 +5214,7 @@ aa1f32316b4840f8314acdfd2f299d00,40.78731,-73.192222,street_only,Clayton Street,
 aa2aa10dfcd3cca185f3e660db460755,36.085572,-115.262237,street_only,West Russell Road,Spring Valley,,way/1072948783,2026-10-16
 aa2dc4e69c9fcf9ef7049b19ccf8d2cc,48.773873,-123.474473,street_only,Fulford-Ganges Road,Salt Spring Island Electoral Area,,way/1539312048,2026-11-26
 aa330d4b663032f9dd84f5f8f9d61e78,43.16811,-77.486522,street_only,Embury Road,Town of Penfield,,way/324575222,2026-12-16
+aa34bbe0dc934506f2a014d7e417cb13,64.321401,-22.08084,address,Vesturgata 130,Akraneskaupstaður,37,node/5621025383,2026-12-18
 aa39fa8dee4ef55bfb9b82059947686e,26.073441,-98.271591,street_only,Boulevard Toteco,Reynosa,,way/1529458259,2026-11-18
 aa3eee1a0a8e17c5feacc94c1dbc3064,30.410832,-91.929996,street_only,Broussard Lane,Arnaudville,,way/1583816285,2026-12-16
 aa48ffc4adc5cc6ab639394b43be312a,42.194933,-73.441146,street_only,Orange Trail,Egremont,,way/1089755514,2026-12-16
@@ -5276,6 +5280,7 @@ ac24e88c366a221a9f04e5b50e712783,35.261384,-120.689642,street_only,Drake Circle,
 ac2df518208f5c92183818667adede3a,42.104892,-79.363445,street_only,Loomis Bay Road,Town of Busti,,way/139931119,2026-12-16
 ac310e4ebf59a1cfd14998bd2c0158e9,42.579557,-70.843311,street_only,Hull Street,Beverly,,way/251572084,2026-12-16
 ac3946dd9ec74e377b01b9421cf6b376,21.399987,-157.97767,street_only,Waihona Street,Pearl City,,way/1195891403,2026-11-02
+ac3978679c246aca13ef0a66c6dc51bb,63.969657,-22.573071,address,Flugvallarbraut 701,Njarðvík,0,way/35956640,2026-12-18
 ac3dc6f0d51dc1c2a35bbf0eaeb6c375,33.511417,-112.08342,address,710 West Camelback Road,Phoenix,25,node/2140464396,2026-11-05
 ac45c465880d40ef8b2dbb2f0ef954b8,36.047625,-115.233953,too_far,,Las Vegas,154,way/131768574,2026-10-16
 ac4dbcb31640628ca5bb5619fbf57093,39.126329,-119.767737,city_only,,Carson City,,,2026-10-17
@@ -7403,6 +7408,7 @@ f3d1dab437f66353ff30db70c77052ec,42.29882,-75.479669,street_only,Greenlawn Avenu
 f3daf5da4f9817c099f20d93904d7448,37.139916,-92.766785,street_only,South Water Street,Seymour,,way/398438927,2026-12-16
 f3e058108a29d0c60220dccd835f87e8,40.90735,-73.004562,street_only,Patchogue-Mount Sinai Road,Coram,,way/1341618429,2026-12-16
 f3e0d94f668ea4ce9299fdb29c1361a9,34.736269,-92.256971,street_only,Hanger Street,Little Rock,,way/487092300,2026-12-16
+f3e3f353a4b6ca6bc8665c1526dcb3af,64.007357,-22.575673,address,Heiðarhvammur 10,Keflavík,10,way/504454664,2026-12-18
 f3fd62bcb4d2f0c28db16a2ff31c4306,40.814366,-73.600556,street_only,Polo Boxwood Trail,Village of Old Westbury,,way/1283704071,2026-12-16
 f404971cec0603effec01c2698cb3506,19.275206,-99.156431,street_only,Calle Cedros,Ciudad de México,,way/52462071,2026-11-10
 f410e562aba6d5771557104bb37fcaea,43.040425,-76.306433,street_only,1st Street,Village of Camillus,,way/1509218824,2026-12-16
