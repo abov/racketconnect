@@ -200,7 +200,11 @@ try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("c
   #tiersLbl, #keyRow[hidden], #keyClose { display: none; }
   @media (max-width: 800px) { .drop #tiers { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); } .drop #tiersLbl { display: inline-flex; align-items: center; font-size: 12px; color: var(--muted); }
     #filtersBox > #dayRow { padding: 4px 0 6px; } #keytoggle { display: none !important; } #keyClose { display: inline; float: right; font-size: 13px; } }
-  body.wiz-simple #tiers, body.wiz-simple #tiernote, body.wiz-simple .tabs, body.wiz-simple .sportrow, body.wiz-simple #activeRow, body.wiz-simple .watchrow { display: none !important; }
+  @media (min-width: 801px) { body.wiz-simple #tiers, body.wiz-simple #tiernote, body.wiz-simple .tabs, body.wiz-simple .sportrow, body.wiz-simple #activeRow, body.wiz-simple .watchrow { display: none !important; } }
+  /* ADR 0073 step 2, phones only: one layout with or without from=start. The picks box keeps only its note (under the chip row); "Change my answers" sits in the chip row. */
+  #activeRow .wizlink { display: none; }
+  @media (max-width: 800px) { #wiz { padding: 0; } #wiz > :not(#wizNote) { display: none !important; } #wiz:has(#wizNote[hidden]) { display: none; }
+    #activeRow .wizlink { display: inline-flex; align-items: center; flex: none; margin-left: auto; padding: 0 4px; font-size: 13px; font-weight: 600; white-space: nowrap; } }
   @media (pointer: coarse) { #wiz .wizhead a { padding: 12px 0; } #wizAll { min-height: 44px; } }
   #activeRow .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 3px 6px 3px 10px; font-size: 13px; background: var(--chip-on); border-color: var(--accent); }
   #activeRow .chip::after { content: "\00d7"; font-size: 16px; line-height: 1; color: var(--muted); }
@@ -858,7 +862,7 @@ const $ = id => document.getElementById(id);
 // while Play is on (Events and Experiences, and the simple view from the start page, keep it on top), and the map key opens from a Filters row. Desktop: everything back as before.
 // Nodes move, their listeners stay. Runs on load, on the media change, in syncControls (every mode change) and when the simple view turns on or off.
 const phoneMq = matchMedia("(max-width: 800px)");
-const dayInFilters = () => phoneMq.matches && state.mode === "play" && !document.body.classList.contains("wiz-simple");
+const dayInFilters = () => phoneMq.matches && state.mode === "play";   // step 2: phones have one layout, from=start included
 function placeControls() {
   const phone = phoneMq.matches, tiers = $("tiers"), note = $("tiernote"), list = $("sportList");
   if (phone) { if (tiers.parentNode !== list.parentNode) list.before(tiers, note); }
@@ -867,6 +871,9 @@ function placeControls() {
   if (dayInFilters()) { if (!was) fb.prepend(...day); }
   else if (was) document.querySelector(".sportrow").before(...day);
   $("keyRow").hidden = !phone;
+  const w = $("wiz"), ar = $("activeRow");   // step 2: on phones the picks box (only its note shows) sits under the chip row
+  const ctl = document.querySelector("#panel .controls");
+  if (phone) { if (w.previousElementSibling !== ar) ar.after(w); } else if (ctl.firstElementChild !== w) ctl.prepend(w);
   return was !== (day[0].parentNode === fb);   // true when the day row moved: the "Filters (N on)" count and chips follow it
 }
 placeControls(); phoneMq.addEventListener("change", () => { placeControls(); if (DATA) { renderActive(); updateCount(); } });
@@ -2219,6 +2226,7 @@ function renderWiz() {
   $("wizAll").hidden = bare;
   $("wizCount").replaceChildren(...(only ? [el("b", {text: fmt(n) + noun}), document.createTextNode(n === 1 ? " matches your picks" : " match your picks")]
     : [document.createTextNode("Showing everything: "), el("b", {text: fmt(n) + noun})]));
+  renderActiveRow();   // phones: the chip row carries the "Change my answers" wording
 }
 function initWiz() {
   wiz = {simple: true, all: false, saved: ""};
@@ -2318,7 +2326,8 @@ function renderActiveRow() {
     b.addEventListener("click", () => { off(); if (!done) { syncControls(); reSearch(false); } });
     return b;
   }));
-  row.hidden = !items.length;
+  if (wiz && phoneMq.matches) row.append(el("a", {class: "wizlink", href: "start.html#change", text: $("wizChange").textContent}));   // step 2, phones: the start page's "Change my answers" beside the chips
+  row.hidden = !items.length && !(wiz && phoneMq.matches);
 }
 function accessWord(v) { return v.f & 2 && v.f & 8 ? "Public and members" : v.f & 2 ? "Public" : v.f & 8 ? "Private / members" : "Access not stated"; }
 function syncPicker() {   // one day picker on the day row, for every tab
