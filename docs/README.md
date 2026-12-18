@@ -35,7 +35,7 @@ Every doc, runbook, monitor and tool, grouped by purpose, with a search box. Doc
 
 ### Live pages
 
-[Map](https://abov.github.io/racketconnect/), ["Find my court" questions](https://abov.github.io/racketconnect/start.html) (first visit, ADR 0045, 0058), [project hub](https://abov.github.io/racketconnect/hub.html), [how it's built](https://abov.github.io/racketconnect/how-its-built.html), [run history](https://abov.github.io/racketconnect/run-history.html), [database docs and lineage](https://abov.github.io/racketconnect/dbt-docs/#!/overview) (dbt docs, built from sample data), and for builders and AI tools the [data dictionary](../app/data-dictionary.md) and [`llms.txt`](../app/llms.txt).
+[Map](https://abov.github.io/racketconnect/), ["Find my court" questions](https://abov.github.io/racketconnect/start.html) (first visit, ADR 0045, 0058), [project hub](https://abov.github.io/racketconnect/hub.html), [how it's built](https://abov.github.io/racketconnect/how-its-built.html), [privacy](https://abov.github.io/racketconnect/privacy.html) (ADR 0063), [run history](https://abov.github.io/racketconnect/run-history.html), [database docs and lineage](https://abov.github.io/racketconnect/dbt-docs/#!/overview) (dbt docs, built from sample data), and for builders and AI tools the [data dictionary](../app/data-dictionary.md) and [`llms.txt`](../app/llms.txt).
 
 ### Understand it
 - [Source repository](https://github.com/abov/racketconnect) and [`../README.md`](../README.md): what it is, quick start, how to edit the data. Reports and PRs: [`../CONTRIBUTING.md`](../CONTRIBUTING.md).

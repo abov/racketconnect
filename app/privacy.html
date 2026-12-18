@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RacketConnect privacy</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#10151c" media="(prefers-color-scheme: dark)">
+<meta name="description" content="What RacketConnect counts, what it never collects, and which other sites a visit talks to.">
+<link rel="canonical" href="https://abov.github.io/racketconnect/privacy.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RacketConnect">
+<meta property="og:title" content="RacketConnect privacy">
+<meta property="og:description" content="What RacketConnect counts and what it never collects.">
+<meta property="og:url" content="https://abov.github.io/racketconnect/privacy.html">
+<meta property="og:image" content="https://abov.github.io/racketconnect/share-card.png">
+<style>
+  /* Same tokens and fonts as index.html so the two pages read as one site. No cookies, no third-party requests. */
+  @font-face { font-family: "Plus Jakarta Sans"; font-style: normal; font-weight: 500 800; font-display: swap; src: url(fonts/plus-jakarta-sans-latin.woff2) format("woff2"); }
+  :root {
+    --font-body: system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --font-head: "Plus Jakarta Sans", var(--font-body);
+    --bg: #fbfaf7; --panel: #ffffff; --text: #1f2328; --muted: #59636e; --line: #d6d1c4; --accent: #1F5FA8; --on-accent: #ffffff;
+    --warn: #855700; --hi: #F2B134; --tint: #e6eefa;
+    --r-sm: 8px; --r-md: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #10151c; --panel: #171e27; --text: #e6edf3; --muted: #9aa3ad; --line: #3a424d; --accent: #6aa5ee; --on-accent: #0d1117;
+            --warn: #d29922; --tint: #1b3556; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.6 var(--font-body); color: var(--text); background: var(--bg); }
+  a { color: var(--accent); }
+  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+  header { border-bottom: 3px solid var(--hi); background: linear-gradient(180deg, color-mix(in srgb, var(--hi) 16%, var(--panel)), var(--panel)); }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+  header .wrap { padding-top: 14px; padding-bottom: 18px; }
+  .back { font-size: 14px; }
+  h1, h2, h3 { font-family: var(--font-head); letter-spacing: -.015em; line-height: 1.25; }
+  h1 { font-size: clamp(26px, 6vw, 34px); font-weight: 800; margin: 10px 0 6px; color: var(--accent); }
+  h2 { font-size: 21px; font-weight: 700; margin: 36px 0 10px; }
+  h3 { font-size: 16px; font-weight: 700; margin: 0 0 4px; }
+  .lede { font-size: 17px; color: var(--muted); margin: 0; max-width: 60ch; }
+  main { padding-bottom: 48px; }
+  p { margin: 8px 0; max-width: 68ch; }
+  .meta { color: var(--muted); font-size: 13.5px; }
+
+  li { margin: 4px 0; max-width: 68ch; }
+</style>
+<link rel="stylesheet" href="site-nav.css">
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <nav class="site-nav" aria-label="RacketConnect pages">
+      <a href="./">Map</a>
+      <a href="how-its-built.html">How it&rsquo;s built</a>
+      <a href="dashboard/quality">Data quality</a>
+      <a href="hub.html">Hub</a>
+      <a href="run-history.html">Run history</a>
+      <a href="https://github.com/abov/racketconnect">Source</a>
+    </nav>
+    <h1>Privacy</h1>
+    <p class="lede">RacketConnect is a free map. It has no accounts, sets no cookies, takes no bookings or payments, and never sells or shares data about visitors.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <h2>What we count</h2>
+  <p>We use <a href="https://www.goatcounter.com/">GoatCounter</a> to count visits, so we know which sports and places people look for. It sets no cookies and does not store IP addresses. It records:</p>
+  <ul>
+    <li>the page, the referring site, browser type, screen size and country;</li>
+    <li>some clicks, as fixed labels: which sport or filter was picked, which website a link went to (the domain only), and the city of a venue that was opened, never who opened it;</li>
+    <li>a question you type in the Ask box, but only if you press &ldquo;Send this question to us&rdquo;. Emails, links and phone numbers are cut out first.</li>
+  </ul>
+  <p>Nothing is counted when your browser sends Do Not Track, and nothing typed is sent unless you press that button.</p>
+
+  <h2>What stays in your browser</h2>
+  <p>Your last map view and the answers to the &ldquo;Find my court&rdquo; questions are kept in your browser&rsquo;s local storage so the map opens where you left it. They never leave your device; clear your browser&rsquo;s site data to remove them.</p>
+
+  <h2>Other sites a visit talks to</h2>
+  <ul>
+    <li>GitHub Pages hosts the site; OpenFreeMap serves the map tiles; unpkg serves the map library; GoatCounter counts visits. Like any website, these see your IP address when your browser asks them for files.</li>
+    <li>Links to clubs, booking apps, events and GitHub open those sites, which have their own privacy rules.</li>
+    <li id="supportPrivacy">The &ldquo;Support RacketConnect&rdquo; link opens Ko-fi, which handles any tip and its payment details. RacketConnect never sees or stores them. Tips keep the map free; they are not tax-deductible.</li>
+  </ul>
+
+  <h2>Questions</h2>
+  <p>Open an issue on <a href="https://github.com/abov/racketconnect/issues">GitHub</a> (no personal details needed). Updated 2026-12-18.</p>
+</main>
+</body>
+</html>

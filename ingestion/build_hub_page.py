@@ -33,6 +33,15 @@ REPO = "https://github.com/abov/racketconnect"
 SITE = "https://abov.github.io/racketconnect/"
 
 
+def support_link():
+    """Footer support link from KOFI_URL in app/index.html (ADR 0063), the one place it is set; "" while unset."""
+    m = re.search(r'^const KOFI_URL = "([^"]*)";', (Path(__file__).resolve().parents[1] / "app" / "index.html").read_text(encoding="utf-8"), re.M)
+    url = m.group(1) if m else ""
+    if not url.startswith("https://ko-fi.com/"):
+        return ""
+    return f' · <a href="{html.escape(url)}" target="_blank" rel="noopener noreferrer">Support RacketConnect</a> (Ko-fi; tips keep the map free, not tax-deductible)'
+
+
 def slug(text):
     """GitHub-style heading id, so old #anchors into docs/README.md work on the page too."""
     return re.sub(r"\s", "-", re.sub(r"[^\w\s-]", "", text.lower()).strip())
@@ -211,7 +220,7 @@ __BODY__
 </main>
 
 <footer>
-  <div class="wrap">__NOTE__This page is generated from <a href="https://github.com/abov/racketconnect/blob/main/docs/__SRC__">docs/__SRC__</a>. It sets no cookies and requests nothing from other sites.</div>
+  <div class="wrap">__NOTE__This page is generated from <a href="https://github.com/abov/racketconnect/blob/main/docs/__SRC__">docs/__SRC__</a>. It sets no cookies and requests nothing from other sites. <a href="privacy.html">Privacy</a>__SUPPORT__</div>
 </footer>
 __SCRIPT__<script>
 // Filter: hides list items and table rows that do not contain every typed word; headings stay.
@@ -249,7 +258,7 @@ def render(src="README.md"):
     page = head + (script if search else "") + tail
     return (page.replace("__NAV__", NAV).replace("__TITLE__", html.escape(title)).replace("__LEDE__", lede)
             .replace("__TOC__", jump).replace("__BODY__", body).replace("__FIND__", FIND if search else "")
-            .replace("__NOTE__", note + " " if note else "").replace("__SRC__", src).replace("__OUT__", out)
+            .replace("__NOTE__", note + " " if note else "").replace("__SUPPORT__", support_link()).replace("__SRC__", src).replace("__OUT__", out)
             .replace("__PAGETITLE__", html.escape(page_title)).replace("__DESC__", html.escape(desc)))
 
 
