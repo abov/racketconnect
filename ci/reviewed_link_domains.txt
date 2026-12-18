@@ -1351,3 +1351,144 @@ arenabc.com.br  # Arena BC
 arenaconexaofgtech.com.br  # Arena ConexÃO Fgtech - Beach Tennis
 arenaelite.lvbsistemas.com  # Arena Elite padel
 arenaepic.com.br  # Arena Epic de Pickleball
+# Brazil stage 1 review, batch 2 (2026-12-18): same test as batch 1 (page loaded, kept its host or a blogspot/webnode twin, text names the listed venue). Held: unreachable, link-in-bio platforms, placeholder pages, name mismatches.
+arenaguaruja.com.br  # Arena Guarujá
+arenapadel.com.br  # Arena Padel
+arenasaocaetano.net.br  # Arena São Caetano - Beach Tennis
+arenasquash.com.br  # Arena Squash
+arenawinners.com.br  # Arena Winners
+atitudesportpraia.com.br  # Atitude Sport Praia - Beach Tennis, Volêi - Alugue
+atmfoz.org.br  # Tenis de Mesa Gresfi Domingo Fernandez
+attenis.com.br  # ATTênis
+ayasports.com.br  # AYA SPORTS
+badbons.com.br  # Badminton Badbons
+badminton.org.br  # Federação de Badminton
+barratennis.com.br  # Barra Tennis Artigos Esportivos
+bartontenis.com.br  # Academia Barton Tênis
+bienalsquash.com  # Bienal Squash - Aulas e Locações
+bluehattennisacademy.com.br  # Blue Hat Tennis Academy
+brooklintennis.com.br  # Brooklin tennis
+cachoeirastenis.com.br  # Cachoeiras Tênis
+casalechi.com  # Casalechi Tennis
+cesaotenisclub.com.br  # Cesão Tênis Club
+christotenniscoach.com.br  # Christo Tennis Coach
+citysports.com.br  # City Sports Empreend
+clubedeteniscatanduva.com.br  # Clube de Tênis Catanduva
+copacabanaesportes.com.br  # Copacabana Esportes | Futebol | Socity | Socity 7|
+cuiabatenisclube.com.br  # Cuiabá Tênis Clube
+curitibapadel-br.matchpoint.com.es  # Curitiba Pádel
+davidstennis.com.br  # David's Tennis School
+dmtenis.com.br  # Academia DM Tenis
+dtenis.com.br  # DTenis
+enjoytennis.com.br  # Academia Enjoy Tennis
+escoladetenisbh.com.br  # Cláudio Rodrigues Escola de Tênis BH - Quadra de T
+escoladetenisleooliveira.com.br  # Escola de Tênis Leo Oliveira
+escolatenisdemesasorocaba.wordpress.com  # Escola de Tenis de Mesa em Sorocaba
+fasttennis.com.br  # AESEV - Academia de tênis na Pampulha
+feijaotenisclube.com.br  # Feijão Tênis Clube
+fisiotenis.com.br  # Fisiotenis
+eusebiobadmintonclube.blogspot.com.br  # Eusébio Badminton Ceará - Brasil
+ctw-tenis-de-mesa.webnode.com  # CTW Tênis de Mesa
+clubegaucho.com.br  # Clube Gaúcho
+brbola.com.br  # Bola Brasil
+artfitacademia.com.br  # Art Fit Academia de Tênis
+cetav.com.br  # Circuito Cetav
+energytreinamento.com.br  # Energy Treinamento
+# Brazil stage 1 review, batch 3 (2026-12-18): same test (kirmayr, fontesaopaulo and gotenis.site redirect to the same organisation's other host). Held: unreachable, bot challenge pages, redirects to unrelated sites (jaraguatenisclube.com.br leads to a health portal), shops that sell shoes, platforms.
+floridiana.com.br  # Floridiana Tênis Clube
+fumihirotenisdemesa.com  # Fumihiro TÊNis De Mesa
+gekkopadel.com.br  # Gekko Padel
+givaldobarbosatennis.blogspot.com  # Academia de Tenis Givaldo Barbosa
+glaucialangelatenis.com.br  # Suzete e Glaucia Langella Tênis
+helinhosquash.com.br  # Helinho Squash
+hwtsports.com.br  # HWT Sports
+ichizoku.lojavirtualnuvem.com.br  # Guild Table Tennis
+itaimkeiko.com.br  # Itaim Keiko Tênis de Mesa
+itaipavatenisclube.com.br  # Itaipava Tênis Clube
+itatiba.matchpointtabletennis.com.br  # Match Point Itatiba
+joinvilletenisclube.com.br  # Joinville Tênis Clube
+kadimatenis.com.br  # Kadima Tênis
+larripassos.com.br  # Larri Passos Tênis Pro
+lawntennisclub.com.br  # Lawn Tennis Club
+lealtenis.com.br  # Leal Tênis Butantã
+lematenis.com  # Lema Tênis
+leticiasobral.com.br  # Leticia Sobral
+ligabeachtennis.com.br  # Liga Beach Tennis
+lobby.webquadras.com.br  # Padel Lobby
+losstennis.com.br  # Loss Tennis
+marcioluis.tennis  # Marcio Luis Tennis
+marcosilvatennis.com.br  # Marco Silva Academia de Tênis
+matchball.com.br  # Matchball Squash and Fitness
+matchpadel-br.matchpoint.com.es  # Match Padel
+mcapickleball.com.br  # MCA Pickleball Club
+mdsquashsumare.blogspot.com  # MD Squash
+miamibeachtennis.com.br  # Miami Beach Tennis
+minasbrasilia.com.br  # Minas Brasilia Tennis Club
+miratus.org  # Miratus Centro de Treinamento de Badminton
+mvbtenis.com.br  # MVB Tênis e Pádel
+naufeltennis.com  # Naufel Tennis
+ng2btenis.blogspot.com.br  # NG2B Tenis
+novaeratenisdemesa.com.br  # Associação Nova Era de Tênis de Mesa de Bauru
+olimpiapickleball.com.br  # Olímpia Arena Pickleball
+onthebeach.com.br  # On The Beach
+openquadradetenis.com.br  # Open Quadra de Tênis
+opentennis.com.br  # Open Tennis
+parquetenisclube.com.br  # Parque Tênis Clube
+paulinense.com.br  # Associação Esportiva Paulinense
+paulistatennis.com.br  # Paulista Tennis Center
+pavaotennis.com.br  # Pavão Tennis
+penaareiabeachtennis.com.br  # Pé na Areia Beach Tennis
+penaquadra.com  # Pé na Quadra
+pepetenis.com.br  # Pepe Tênis
+kirmayr.com.br  # Clínica de Tênis Kirmayr
+fontesaopaulo.com.br  # Clube Fonte São Paulo
+fourplaysports.com.br  # Fourplay Sports Arena
+hyperpongeventos.web.app  # Hyper Pong Tênis de Mesa
+gotenis.site  # GO Tênis Montes Claros
+nikkeirj.com.br  # RioNikkei - Badminton
+# Brazil stage 1 review, batch 4 (2026-12-18): same test (portoalegre.rs.gov.br redirects to the city's own site). Held: unreachable, bot challenge pages, placeholder pages, redirects to other businesses, name mismatches (a recipe page, a shoe shop).
+pinheirinhotenis.com.br  # Academia Pinheirinho de Tênis
+pontaporatenisclube.com.br  # Ponta Porã Tênis Clube
+pqtenniscenter.com.br  # PQ Tennis Center
+projetotenisnalagoa.com.br  # Projeto Tênis na Lagoa
+prosportsbr.com.br  # Pro Sports Br
+raquetesclube.com.br  # Racquets Club Tennis and Squash
+redtennis.com.br  # RedTennis
+retatec.net  # RETATEC Tênis Club
+riocricket.com.br  # Rio Cricket Associação Atlética
+rioopen.com  # Rio Open
+riotennisacademy.com.br  # Rio Tennis Academy
+rstennis.com.br  # RS Tennis
+santopadel.com.br  # SANTO PADEL - Muito mais que um esporte
+saojoaotenisclube.com.br  # São João Tennis Clube
+slicetennis.com.br  # Slice Tennis Academy
+sltenisclube.com.br  # São Leopoldo Tênis Clube
+smashcourts.com.br  # Smash Courts
+smashtennis.com.br  # Smash Tennis
+sogipa.com.br  # Sogipa
+soubeachsports.com.br  # Sou Beach Curitiba
+spinumuarama.com.br  # Spin Tênis de Mesa
+sportvillect.com.br  # SportVille Centro de Treinamento
+squashcuritiba.com.br  # Curitiba Squash Center
+squashjardins.com.br  # Squashjardins
+squashtenniscenter.com.br  # Squash Tennis Center
+strangtenniscamp.com.br  # Strang Tennis Camp
+tabanet.com.br  # Tabajara Tênis Clube
+tbpadel.wixsite.com  # Tie Break Padel Caxias
+teamtennis.com.br  # Academy Team Tennis
+tellatennis.com.br  # Tella Tennis Tennis Academy
+tenisclubedopara.com.br  # Tênis Clube do Pará
+tenisclubepaulista.com  # Tênis Clube Paulista
+tenisclubepvh.com.br  # Tênis Clube Porto Velho
+tenisclubesaojose.com.br  # Tenis Clube Academia
+teniscuritiba.com.br  # Tênis Curitiba
+tenispaulista.com.br  # Paulista Federation of Tennis
+tenispro.net  # TenisPro Academia de Tênis e Beach Tennis
+tennisbypaulo.com.br  # Tennis by Paulo Venchiarutti
+tennislounge.com.br  # Tennis Lounge Moema
+tennisrevolutionbr.com.br  # Tennis Revolution
+terralbeach.com.br  # Terral Beach Tennis
+posto011.com.br  # Posto 011 - Esporte & Areia
+sgnh.com.br  # Sociedade Ginástica de Novo Hamburgo
+smashmacae.com.br  # Smash Macaé
+portoalegre.rs.gov.br  # Parque Tenístico Jose Montaury
