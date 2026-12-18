@@ -441,7 +441,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 <link rel="preload" href="https://tiles.openfreemap.org/fonts/Noto%20Sans%20Regular/0-255.pbf" as="fetch" crossorigin="anonymous">
 </head>
 <body>
-<div id="loading" role="status"><div class="spin" aria-hidden="true"></div><div id="loadmsg">Finding courts in parts of the US, Canada, Mexico, Brazil and Iceland...</div></div>
+<div id="loading" role="status"><div class="spin" aria-hidden="true"></div><div id="loadmsg" data-i18n="map.loading">Finding courts in parts of the US, Canada, Mexico, Brazil and Iceland...</div></div>
 
 <aside id="panel" aria-label="Filters and results">
   <button id="sheetHandle" type="button" aria-expanded="false" aria-controls="panel" aria-label="Show more results"><span aria-hidden="true"></span></button>
@@ -452,12 +452,13 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
     </header>
     <div class="searchrow">
       <div class="sugwrap">
-        <label class="sr" for="q">Search name, city or ZIP</label>
-        <input id="q" type="search" placeholder="City, state, ZIP or name" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qsug" aria-autocomplete="list">
+        <label class="sr" for="q" data-i18n="map.search.label">Search name, city or ZIP</label>
+        <input id="q" type="search" placeholder="City, state, ZIP or name" data-i18n-attr="placeholder:map.search.ph" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qsug" aria-autocomplete="list">
         <ul id="qsug" class="sug" role="listbox" aria-label="Suggestions" hidden></ul>
       </div>
-      <button class="chip" id="nearMe" type="button" aria-label="Near me" title="Near me"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle class="f" cx="12" cy="12" r="2.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
+      <button class="chip" id="nearMe" type="button" aria-label="Near me" title="Near me" data-i18n-attr="aria-label:map.nearme;title:map.nearme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle class="f" cx="12" cy="12" r="2.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     </div>
+    <p class="meta" id="langRow"></p>
   </div>
 
   <div class="controls">
@@ -469,23 +470,23 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
       <button class="link" id="wizMore" type="button">More options</button>
     </div>
     <div class="typerow playonly" id="tiers" role="group" aria-label="Sport type: show only the kinds you pick (none picked = all sports)">
-      <span id="tiersLbl">Show only (sport type, inferred):</span>
-      <button class="chip" type="button" data-t="0" aria-pressed="true" title="Every racket sport">All</button>
-      <button class="chip" type="button" data-t="1" aria-pressed="false" title="Established: sports with a world federation and organized competition (inferred)">Established</button>
-      <button class="chip" type="button" data-t="2" aria-pressed="false" title="Organized: competitive sports with a named governing body (inferred)">Organized</button>
-      <button class="chip" type="button" data-t="3" aria-pressed="false" title="Casual: recreational sports with no governing body listed (inferred)">Casual</button>
+      <span id="tiersLbl" data-i18n="map.tier.label">Show only (sport type, inferred):</span>
+      <button class="chip" type="button" data-t="0" aria-pressed="true" title="Every racket sport" data-i18n="map.tier.all" data-i18n-attr="title:map.tier.all.tip">All</button>
+      <button class="chip" type="button" data-t="1" aria-pressed="false" title="Established: sports with a world federation and organized competition (inferred)" data-i18n="map.tier.est" data-i18n-attr="title:map.tier.est.tip">Established</button>
+      <button class="chip" type="button" data-t="2" aria-pressed="false" title="Organized: competitive sports with a named governing body (inferred)" data-i18n="map.tier.org" data-i18n-attr="title:map.tier.org.tip">Organized</button>
+      <button class="chip" type="button" data-t="3" aria-pressed="false" title="Casual: recreational sports with no governing body listed (inferred)" data-i18n="map.tier.cas" data-i18n-attr="title:map.tier.cas.tip">Casual</button>
     </div>
     <p id="tiernote" class="note playonly" hidden></p>
     <p id="searchnote" class="note" hidden aria-live="polite"></p>
     <div class="tabs" role="group" aria-label="What are you looking for?">
-      <button class="tab" id="modePlay" type="button" aria-pressed="true">Play</button>
-      <button class="tab" id="modeWatch" type="button" aria-pressed="false">Events</button>
-      <button class="tab" id="modeExperiences" type="button" aria-pressed="false" title="Experiences: camps, academies, resorts and tours" hidden>Experiences</button>
+      <button class="tab" id="modePlay" type="button" aria-pressed="true" data-i18n="map.tab.play">Play</button>
+      <button class="tab" id="modeWatch" type="button" aria-pressed="false" data-i18n="map.tab.events">Events</button>
+      <button class="tab" id="modeExperiences" type="button" aria-pressed="false" title="Experiences: camps, academies, resorts and tours" hidden data-i18n="map.tab.exp" data-i18n-attr="title:map.tab.exp.tip">Experiences</button>
     </div>
     <div class="dayrow" id="dayRow" role="group" aria-label="Day">
-      <span class="k">Day</span>
+      <span class="k" data-i18n="map.day">Day</span>
       <div id="datePick">
-        <select id="dpMode" aria-label="Day"><option value="any" selected>Any day</option><option value="today">Today</option><option value="weekend">This weekend</option><option value="date">A date</option><option value="range">A date range</option></select>
+        <select id="dpMode" aria-label="Day"><option value="any" selected data-i18n="map.day.any">Any day</option><option value="today" data-i18n="map.day.today">Today</option><option value="weekend" data-i18n="map.day.weekend">This weekend</option><option value="date" data-i18n="map.day.date">A date</option><option value="range" data-i18n="map.day.range">A date range</option></select>
         <input type="date" id="dpFrom" aria-label="Date (today or later)">
         <input type="date" id="dpTo" aria-label="Last day of the range">
       </div>
@@ -494,22 +495,22 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
     <p class="meta" id="dayNote" hidden></p>
     <div class="meta" id="dayNone" hidden></div>
     <div class="sportrow">
-      <span class="sr" id="sportL">Sport (tick one or more)</span>
+      <span class="sr" id="sportL" data-i18n="map.sport.label">Sport (tick one or more)</span>
       <span id="sporticon" class="sico" aria-hidden="true"></span><select id="sport" hidden aria-hidden="true" tabindex="-1"></select>
       <details id="sportBox" class="msel"><summary><span class="sr">Sport: </span><span id="sportSum"></span></summary>
         <div class="drop">
           <div id="sportList" class="mlist" role="group" aria-labelledby="sportL"></div>
-          <div class="dropfoot"><button class="chip" id="sportDone" type="button">Done</button></div>
+          <div class="dropfoot"><button class="chip" id="sportDone" type="button" data-i18n="map.done">Done</button></div>
         </div>
       </details>
       <button class="chip" id="filtersBtn" type="button" aria-expanded="false" aria-controls="filtersBox"><span id="moreLabel">Filters</span></button>
-      <button class="link" id="clearFilters" type="button" hidden>Clear</button>
+      <button class="link" id="clearFilters" type="button" hidden data-i18n="map.clear">Clear</button>
     <div id="filtersBox" role="group" aria-label="Filters" hidden>
       <div class="frow"><span class="k">Size</span><button class="link" id="modeCourt" type="button" aria-haspopup="dialog">Find by court size</button></div>
       <div class="frow"><span class="k">Who</span>
         <div class="chips" id="chipsInfo" role="group" aria-label="Who can play, and open now">
-          <button class="chip" data-k="public" aria-pressed="false">Public</button>
-          <button class="chip" data-k="members" aria-pressed="false">Private / members</button>
+          <button class="chip" data-k="public" aria-pressed="false" data-i18n="map.who.public">Public</button>
+          <button class="chip" data-k="members" aria-pressed="false" data-i18n="map.who.members">Private / members</button>
           <button class="chip" data-k="opennow" aria-pressed="false" hidden title="Only places whose posted OpenStreetMap hours say open at this moment, in the place's own time zone. Places with only days listed (no hours) show apart as open today. Places with no posted hours, or hours we cannot read, are left out">Open now</button>
         </div>
         <p class="meta" id="openNote" hidden>Open now uses hours posted on OpenStreetMap, which RacketConnect has not checked, and ignores holidays. Places with listed days but no hours (shown apart as "Open today, hours not listed") are never counted as open now. Places with no posted hours (most courts) are left out, not closed.</p>
@@ -595,17 +596,17 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
     <button id="reset" type="button" hidden>Clear filters</button>   <!-- script hook only: the "Clear" link beside Filters is the visible way -->
   </div>
 
-  <div id="listbar"><div id="count" aria-live="polite"></div><button class="link playonly" id="keytoggle" type="button" aria-expanded="false" aria-controls="mapkey" aria-label="Map key" title="Map key">Key</button></div>
+  <div id="listbar"><div id="count" aria-live="polite"></div><button class="link playonly" id="keytoggle" type="button" aria-expanded="false" aria-controls="mapkey" aria-label="Map key" title="Map key" data-i18n="map.key" data-i18n-attr="aria-label:map.key.tip;title:map.key.tip">Key</button></div>
   <div id="mapkey" class="playonly" hidden>
-    <button class="link" id="keyClose" type="button">Hide key</button>
+    <button class="link" id="keyClose" type="button" data-i18n="map.key.hide">Hide key</button>
     <div class="legend" aria-label="Pin colours and rings">
-      <span><span class="dot" style="background:var(--pin-c)"></span>Name confirmed</span>
-      <span><span class="dot" style="background:var(--pin-p)"></span>Listed business</span>
-      <span><span class="dot" style="background:var(--pin-i)"></span>Name guessed from park/school</span>
-      <span><span class="dot" style="background:var(--pin-u)"></span>Unnamed courts</span>
-      <span><span class="dot soon"></span>Opening soon (not open yet)</span>
-      <span><span class="dot rep"></span>Reported opening soon (unconfirmed)</span>
-      <span>Zoomed in: &#10003; name confirmed, ? name guessed</span>
+      <span><span class="dot" style="background:var(--pin-c)"></span><span data-i18n="legend.c">Name confirmed</span></span>
+      <span><span class="dot" style="background:var(--pin-p)"></span><span data-i18n="legend.p">Listed business</span></span>
+      <span><span class="dot" style="background:var(--pin-i)"></span><span data-i18n="legend.i">Name guessed from park/school</span></span>
+      <span><span class="dot" style="background:var(--pin-u)"></span><span data-i18n="legend.u">Unnamed courts</span></span>
+      <span><span class="dot soon"></span><span data-i18n="legend.soon">Opening soon (not open yet)</span></span>
+      <span><span class="dot rep"></span><span data-i18n="legend.rep">Reported opening soon (unconfirmed)</span></span>
+      <span data-i18n="legend.zoom">Zoomed in: ✓ name confirmed, ? name guessed</span>
       <span id="countbasis"></span>
     </div>
     <div class="legend playlegend" id="wallLegend" aria-label="Hitting wall legend" hidden>
@@ -715,6 +716,8 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 <script type="importmap">{"imports":{"maplibre-gl":"https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs"},"integrity":{"https://unpkg.com/maplibre-gl@6.22.0/dist/maplibre-gl.mjs":"sha384-b/+WndgAfRx18rL8sxDgBQxaX8wwW5DoPPgbnWVjMsnTEEEIQYduyRhrDkAJRZmj"}}</script>
 <script type="module">
 import * as maplibregl from "maplibre-gl";
+await I18n.ready;   // pt-BR: wait for the catalog (two small files); English resolves at once (ADR 0072)
+const tr = (k, d, v) => I18n.t(k, v, d);
 // ---------- anonymous usage counts (ADR 0013) ----------
 // GoatCounter: no cookies, no personal data, honours Do Not Track. OFF until the owner sets the site code (the part before .goatcounter.com).
 // Display name and scope for text built in script. The static <title>, <meta> and About text below repeat them: change both (docs/decisions/0029).
@@ -840,11 +843,11 @@ document.addEventListener("click", ev => {
 });
 const SURF = {indoor: 1, outdoor: 2, sand: 4, clay: 8, grass: 16, hard: 32, turf: 64, setunk: 1024, covered: 2048};   // export: 256 = outdoor confirmed by a tag or a person, 512 = indoor inferred (4096: inside a mapped building); 1024 is the app-only "setting unknown" pick
 const QNAME = {c: "Name confirmed", p: "Listed business", i: "Name guessed from nearby park or school", u: "No name known"};
-const QTIP = {c: "The name comes from a source that names this place.", p: "Listed in a business places directory.", i: "Inferred: the name is a guess from the park or school the courts sit inside, not confirmed.", u: "Courts are mapped but no name is known."};
-const QSHORT = {c: "Name confirmed", p: "Listed business", i: "Name guessed", u: "No name"};
-const CONFIRM = {v: "Confirmed in person", o: "Stated by the operator", r: "Reported, not independently confirmed"};
+const QTIP = {c: tr("qtip.c", "The name comes from a source that names this place."), p: tr("qtip.p", "Listed in a business places directory."), i: tr("qtip.i", "Inferred: the name is a guess from the park or school the courts sit inside, not confirmed."), u: tr("qtip.u", "Courts are mapped but no name is known.")};
+const QSHORT = {c: tr("qshort.c", "Name confirmed"), p: tr("qshort.p", "Listed business"), i: tr("qshort.i", "Name guessed"), u: tr("qshort.u", "No name")};
+const CONFIRM = {v: tr("confirm.v", "Confirmed in person"), o: tr("confirm.o", "Stated by the operator"), r: tr("confirm.r", "Reported, not independently confirmed")};
 const SRC = {o: "OpenStreetMap", p: "Places directory", b: "OpenStreetMap + places directory", m: "Hand-curated"};
-const OFFER = {O: "Open play", C: "Clinics", L: "Private lessons", G: "Group classes", D: "Drop-in", T: "Tournaments", E: "Leagues", S: "Social events"};
+const OFFER = {O: tr("offer.O", "Open play"), C: tr("offer.C", "Clinics"), L: tr("offer.L", "Private lessons"), G: tr("offer.G", "Group classes"), D: tr("offer.D", "Drop-in"), T: tr("offer.T", "Tournaments"), E: tr("offer.E", "Leagues"), S: tr("offer.S", "Social events")};
 const ACTION = {league: "League", tournament: "Tournament", clinic: "Clinic", private_lesson: "Private lessons", group_class: "Group classes",
                 open_play: "Open play", drop_in: "Drop-in", social_event: "Social event", court_booking: "Court booking", club_page: "Club page", social: "Social media"};
 const PROVIDER = {la_rap: "LA Recreation & Parks", mbbc_site: "Manhattan Beach Badminton Club", lagunitas_site: "Lagunitas Country Club", padelup_site: "Padel Up", purapadel_site: "Pura Padel", thepadelcourts_site: "The Padel Courts", padelcalifornia_site: "Padel California", parkpadel_site: "Park Padel", baypadel_site: "Bay Padel", btsm_site: "Beach Tennis Santa Monica", btcc_site: "BT Cali Club", bracketsync: "BracketSync", playtomic: "Playtomic", playbypoint: "PlayByPoint", pickleballbrackets: "PickleballBrackets", instagram: "Instagram", whatsapp: "WhatsApp",
@@ -1083,7 +1086,7 @@ function eventNode(ev) {
   if (!cityPin && !pinIsArea(ev.pr)) row.append(dirBtn(ev.y, ev.x, ev.v, !tix && !info, pinIsApprox(ev.pr)));
   box.append(row);
   if (SCREENING.has(ev.f)) box.append(el("p", {class: "meta", text: "Shown on a screen here; not played at this venue."}));
-  else box.append(el("p", {class: "meta", text: "Likely lit (inferred: events are usually lit; check the event page)"}));
+  else box.append(el("p", {class: "meta", text: tr("lit.event", "Likely lit (inferred: events are usually lit; check the event page)")}));
   if (ev.t) box.append(el("p", {text: ev.t}));
   box.append(el("p", {class: "meta", text: "Checked " + fmtDate(ev.vo, {month: "short", day: "numeric"})}));
   return box;
@@ -1116,7 +1119,7 @@ function renderEventList(ul) {                                          // rows 
 
 // ---------- Experiences (ADR 0036, first named racket vacations: camps, academies, resorts and tours; verified rows only, link-out only, nothing is booked here) ----------
 const EXPERIENCE_KIND = {resort: "Resort", camp: "Camp", academy: "Academy", tour: "Tour"};
-const EXPERIENCE_WHO = {guests: "Hotel guests only", anyone: "Open to non-guests", booking: "Open by booking"};
+const EXPERIENCE_WHO = {guests: tr("exp.who.guests", "Hotel guests only"), anyone: tr("exp.who.anyone", "Open to non-guests"), booking: tr("exp.who.booking", "Open by booking")};
 const EXPERIENCE_COUNTRY = {US: "United States", MX: "Mexico"};
 function experiencesFiltered() {
   const names = pickedNames();
@@ -1169,7 +1172,7 @@ function renderExperienceList() {
     ul.append(el("li", {}, btn));
   }
   if (!viewExperiences.length) ul.append(emptyItem("No experiences (camps, academies, resorts, tours) match these filters yet. Try all sports.", "Show all sports"));
-  else if (!shown.length) ul.append(el("li", {class: "empty"}, el("p", {text: "Nothing in this view. Zoom out or pan the map to see more."})));
+  else if (!shown.length) ul.append(el("li", {class: "empty"}, el("p", {text: tr("empty.view", "Nothing in this view. Zoom out or pan the map to see more.")})));
   ul.append(el("li", {class: "meta"}, document.createTextNode("We list an experience only after reading its own page, and take no bookings. Know one we are missing? "),
     el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: "Tell us about it"}), document.createTextNode(".")));
   updateCount();
@@ -1217,7 +1220,7 @@ function socialBadges(s) {
 const phoneWidth = () => window.matchMedia("(max-width: 800px)").matches;
 const popupRoom = () => [0, Math.round(map.getContainer().clientHeight * (phoneWidth() ? 0 : 0.22))];   // desktop: leave room above the pin for the popup; phones: it is a bottom sheet, so the pin is centred
 function socialDetails(s) {                                              // everything below the name and schedule, shared by both layouts
-  const parts = [], bits = ["Likely lit (inferred)", s.sl, s.pi, s.ll ? "Listed through " + fmtDate(s.ll, {month: "short", day: "numeric"}) : ""].filter(Boolean);
+  const parts = [], bits = [tr("lit.inf", "Likely lit (inferred)"), s.sl, s.pi, s.ll ? "Listed through " + fmtDate(s.ll, {month: "short", day: "numeric"}) : ""].filter(Boolean);
   if (bits.length) parts.push(el("p", {class: "meta", text: bits.join(" · ")}));
   const row = el("div", {class: "btnrow"}), signup = s.g ? safeUrl(s.g) : "", info = s.u ? safeUrl(s.u) : "";
   if (signup) row.append(el("a", {class: "btn primary", href: signup, "data-kind": "signup", target: "_blank", rel: "noopener noreferrer", text: "Sign up"}));
@@ -1271,7 +1274,7 @@ function renderWatchList() {
   ul.append(buildComingUp());
   viewEv = renderEventList(ul); viewSoc = [];
   if (!viewEv.length) ul.append(emptyItem("No tournaments match these filters. Try all sports.", "Show all sports"));
-  else if (!viewEv.some(inMapView)) ul.append(el("li", {class: "empty"}, el("p", {text: "Nothing in this view. Zoom out or pan the map to see more."})));
+  else if (!viewEv.some(inMapView)) ul.append(el("li", {class: "empty"}, el("p", {text: tr("empty.view", "Nothing in this view. Zoom out or pan the map to see more.")})));
   ul.append(el("li", {class: "meta"}, document.createTextNode("Know a tournament we are missing? "),
     el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: "Tell us about it"}), document.createTextNode(".")));
   updateCount();
@@ -1281,9 +1284,9 @@ function renderWatchList() {
 // A hitting wall that stands at no listed court venue is a venue of kind kd "w" (details in v.hw); walls at a court venue are v.wl on that venue. The wall type decides the sports
 // (export: seed wall_type_sports.csv, flag 128 in p = inferred from the wall type, never confirmed play), so there is no wall-specific sport table here.
 const WALL_TYPE = {one_wall: "One-wall", three_wall: "Three-wall", backboard: "Backboard", fronton: "Frontón", other: "Wall"};
-const WALL_CONF = {reported: "Reported by a player, not independently verified", official: "Confirmed from an official source", tagged: "From OpenStreetMap tags", inferred: "Inferred"};
+const WALL_CONF = {reported: tr("wall.conf.reported", "Reported by a player, not independently verified"), official: tr("wall.conf.official", "Confirmed from an official source"), tagged: tr("wall.conf.tagged", "From OpenStreetMap tags"), inferred: tr("wall.conf.inferred", "Inferred")};
 // Who may use a wall: the same access vocabulary as venues (public / customers / private / members), blank = not known.
-const WALL_ACCESS_LABEL = {public: "Public", customers: "Customers only", private: "Private, not open to walk-up use", members: "Members only"};
+const WALL_ACCESS_LABEL = {public: tr("wall.access.public", "Public"), customers: tr("wall.access.customers", "Customers only"), private: tr("wall.access.private", "Private, not open to walk-up use"), members: tr("wall.access.members", "Members only")};
 function wallAccess(w) { return w.ac === "public" ? "public" : WALL_ACCESS_LABEL[w.ac] ? "restricted" : "unknown"; }
 const isWall = v => v.kd === "w";
 // Hitting alone: only walls of a known type one person can hit against (1-wall, backboard, 3-wall) count; "other" handball-type walls never do. People hitting alone do not care which type, so the types are not split.
@@ -1291,7 +1294,7 @@ const SOLO_TYPE = new Set(["one_wall", "backboard", "three_wall"]);
 const soloType = types => types.split(";").some(t => SOLO_TYPE.has(t));
 // Venue popup line: walls standing at this court venue (v.wl = [[types, walls, confirmation, access], ...], from int_wall_venue_link).
 const WALL_LINK_TYPE = {one_wall: "one-wall", three_wall: "three-wall", backboard: "backboard", fronton: "fronton", other: "handball-type"};
-const WALL_LINK_CONF = {tagged: "from OpenStreetMap tags, not checked", inferred: "inferred", reported: "reported, not verified", official: "official source"};
+const WALL_LINK_CONF = {tagged: tr("wall.link.tagged", "from OpenStreetMap tags, not checked"), inferred: tr("wall.link.inferred", "inferred"), reported: tr("wall.link.reported", "reported, not verified"), official: tr("wall.link.official", "official source")};
 function wallLinkText(wl) {
   return wl.map(([types, n, cf]) => n + " " + types.split(";").map(t => WALL_LINK_TYPE[t] || t).join(" / ") + " (" + (WALL_LINK_CONF[cf] || cf) + ")").join("; ");
 }
@@ -1306,7 +1309,7 @@ const wallsIn = v => state.solo ? soloWallCount(v, state.soloPub) : wallSportNow
 // Directions open the user's own maps app at the pin's coordinates (no address lookup, nothing stored; ADR 0005).
 function directionsNode(y, x, name, approx) {
   const ll = y + "," + x, a = (href, text) => el("a", {href, target: "_blank", rel: "noopener noreferrer", text});
-  return el("p", {class: "meta"}, el("b", {text: "Directions: "}),
+  return el("p", {class: "meta"}, el("b", {text: tr("pop.directions", "Directions: ")}),
     a("https://www.google.com/maps/dir/?api=1&destination=" + ll, "Google Maps"), document.createTextNode(" · "),
     a("https://maps.apple.com/?daddr=" + ll + "&q=" + encodeURIComponent(name || "Courts"), "Apple Maps"),
     approx ? document.createTextNode(" (pin is approximate)") : null);
@@ -1607,11 +1610,11 @@ function facts(v, entry) {
   const out = [], m = entry ? entry[2] : v.m, rep = reportedBy(m, v);
   if (m & 1) out.push("Indoor" + rep);
   else if (m & 512) out.push("Likely indoor (inferred: " + indoorWhy(v, entry) + ")");   // 512 = export guess where nothing states a setting
-  if (m & 2048) out.push("Covered (roofed, open sides)" + rep);   // 2048 = a court is tagged covered; also outdoor, so Outdoor still matches it
-  else if (m & 2) out.push(m & 256 ? "Outdoor" + rep : "Likely outdoor (inferred: court not tagged)");   // 256 = a tag or a person says outdoor; older exports lack it, so they all read as inferred
-  if (!(m & 515) && !(m & 128)) out.push("Indoor or outdoor: unknown");
+  if (m & 2048) out.push(tr("set.covered", "Covered (roofed, open sides)") + rep);   // 2048 = a court is tagged covered; also outdoor, so Outdoor still matches it
+  else if (m & 2) out.push(m & 256 ? tr("set.outdoor", "Outdoor") + rep : tr("set.outdoor.inf", "Likely outdoor (inferred: court not tagged)"));   // 256 = a tag or a person says outdoor; older exports lack it, so they all read as inferred
+  if (!(m & 515) && !(m & 128)) out.push(tr("set.unknown", "Indoor or outdoor: unknown"));
   out.push(...surfLabels(v, entry));
-  if (v.f & 1) out.push("Lights (tagged)"); else if (v.f & 16) out.push("No lights (tagged)"); else if (v.f & 64) out.push("Likely lit (inferred: indoor courts)"); if (v.f & 2) out.push("Public"); if (v.f & 8) out.push("Private / members");
+  if (v.f & 1) out.push(tr("lit.tagged", "Lights (tagged)")); else if (v.f & 16) out.push(tr("lit.none", "No lights (tagged)")); else if (v.f & 64) out.push(tr("lit.indoor", "Likely lit (inferred: indoor courts)")); if (v.f & 2) out.push(tr("who.public", "Public")); if (v.f & 8) out.push(tr("who.members", "Private / members"));
   if (v.f & 36) {   // cost: only what a fee tag or a quoted page says (fs = [page, date]); unknown shows nothing
     const what = (v.f & 4) && (v.f & 32) ? "Free and paid (some courts or times)" : (v.f & 4) ? "Free" : "Paid";
     out.push(what + (v.fs ? " (per " + v.fs[0] + ", " + v.fs[1] + ")" : " (tagged)"));
@@ -1667,15 +1670,15 @@ function settingReportBox(v) {
   return box;
 }
 function placeOf(v) {   // address line and its inferred-ness label, shared by the court and hitting-wall popups
-  const place = [v.a || (v.ns ? "Near " + v.ns : ""), v.c, v.r].filter(Boolean).join(", ");   // r = state (ADR 0014, 0028); ns = nearest road, no address known
-  const tag = v.ai ? "address inferred, " + (v.ad < 10 ? "at the pin" : "~" + v.ad + " m from pin") : v.ap ? "address of the surrounding site (inferred)" : !v.a && v.ns ? "nearest road (inferred)" : "";
+  const place = [v.a || (v.ns ? tr("addr.near", "Near {r}", {r: v.ns}) : ""), v.c, v.r].filter(Boolean).join(", ");   // r = state (ADR 0014, 0028); ns = nearest road, no address known
+  const tag = v.ai ? tr("addr.tag.ai", "address inferred, ") + (v.ad < 10 ? tr("addr.atpin", "at the pin") : tr("addr.frompin", "~{d} m from pin", {d: v.ad})) : v.ap ? tr("addr.tag.ap", "address of the surrounding site (inferred)") : !v.a && v.ns ? tr("addr.tag.ns", "nearest road (inferred)") : "";
   return {place, tag};
 }
 function addressNotes(v) {
   const out = [];
-  if (v.ai) out.push("Nearest address (inferred), " + (v.ad < 10 ? "at the pin" : "about " + v.ad + " m from the pin") + ": the street address above is the closest address point we know, not confirmed for " + (isWall(v) ? "this wall." : "these courts."));
-  if (v.ap) out.push("Address of the surrounding park, school or club (as mapped in OpenStreetMap, inferred): " + (isWall(v) ? "the wall is" : "these courts are") + " inside it, but the address is not confirmed for " + (isWall(v) ? "the wall itself." : "the courts themselves."));
-  if (!v.a && v.ns) out.push("No street address known (inferred): the road name is the nearest street to the pin, not an address.");
+  if (v.ai) out.push(tr("addr.n1", "Nearest address (inferred), ") + (v.ad < 10 ? tr("addr.atpin", "at the pin") : tr("addr.aboutpin", "about {d} m from the pin", {d: v.ad})) + tr("addr.n2", ": the street address above is the closest address point we know, not confirmed for ") + (isWall(v) ? tr("addr.thiswall", "this wall.") : tr("addr.thesecourts", "these courts.")));
+  if (v.ap) out.push(tr("addr.p1", "Address of the surrounding park, school or club (as mapped in OpenStreetMap, inferred): ") + (isWall(v) ? tr("addr.wallis", "the wall is") : tr("addr.coursare", "these courts are")) + tr("addr.p2", " inside it, but the address is not confirmed for ") + (isWall(v) ? tr("addr.wallself", "the wall itself.") : tr("addr.coursself", "the courts themselves.")));
+  if (!v.a && v.ns) out.push(tr("addr.none", "No street address known (inferred): the road name is the nearest street to the pin, not an address."));
   return out;
 }
 // One row of link-out buttons under the place name, in view on a phone without scrolling: the filled one is "Book on <site>" when a curated court-booking
@@ -1728,7 +1731,7 @@ function venueNode(v) {
   head.append(ctaRow(v));
   if (v.al) more.push("Also listed as: " + v.al);
   const sp = sportParts(v);
-  plays.append(el("p", {}, el("b", {text: "Plays: "}), venueIcons(v), document.createTextNode(sp.main)));
+  plays.append(el("p", {}, el("b", {text: tr("pop.plays", "Plays: ")}), venueIcons(v), document.createTextNode(sp.main)));
   more.push(...sp.extra);
   const f = facts(v, state.sport >= 0 ? v.p.find(p => p[0] === state.sport) : null);
   if (f.length) plays.append(el("p", {text: f.join(" · ")}));
@@ -1742,7 +1745,7 @@ function venueNode(v) {
   }
   if (v.oh) {
     const st = hoursNow(v);
-    plays.append(el("p", {}, el("b", {text: "Posted hours: "}), document.createTextNode(v.oh)));
+    plays.append(el("p", {}, el("b", {text: tr("pop.hours", "Posted hours: ")}), document.createTextNode(v.oh)));
     if (st) plays.append(el("p", {class: "meta"}, el("b", {text: (st.open ? "Open now" : "Closed now") + (v.hv ? " (per the venue's page)" : " (per posted hours)")}), document.createTextNode(st.text ? " \u00b7 " + st.text : "")));
     if (v.hv) {   // seeds/venue_hours.csv: read from the venue's own or an official page and dated; wins over OpenStreetMap
       const a = el("a", {href: v.hv[0], target: "_blank", rel: "noopener", text: "the venue's page"});
@@ -1765,12 +1768,12 @@ function venueNode(v) {
   }
   if (ops.length) more.push("Open play times come from a schedule on an official page, read by a person on the date shown; they are not checked live and holidays or closures are not applied. Open play is a posted session, not a court booking.");
   if (v.wl) {
-    plays.append(el("p", {}, el("b", {text: "Hitting walls on site: "}), document.createTextNode(wallLinkText(v.wl))));
+    plays.append(el("p", {}, el("b", {text: tr("pop.walls", "Hitting walls on site: ")}), document.createTextNode(wallLinkText(v.wl))));
     more.push("Hitting walls: " + (v.wl.some(w => w[2] === "tagged" || w[2] === "inferred") ? "the tagged or inferred ones are not checked (condition, count and public access unknown). " : "") + "They are solo-practice walls, not courts: the wall sports they suit are listed under Plays as inferred from the wall type. Turn on hitting alone (find by court size, under the sport menu) to see every hitting wall.");
   }
-  if (v.lk && !(v.o || "").includes("L") && !noPrograms()) plays.append(el("p", {}, el("b", {text: "Private lessons: "}), document.createTextNode("likely (inferred from the name; not confirmed). Ask the venue" + (v.w ? " or check its website." : "."))));
-  if (v.o && !noPrograms()) plays.append(el("p", {}, el("b", {text: "Offers: "}), document.createTextNode([...v.o].sort((a, b) => "OCLGDTES".indexOf(a) - "OCLGDTES".indexOf(b)).map(c => OFFER[c]).join(", "))));
-  if (v.ru) plays.append(el("p", {}, el("b", {text: "Notes: "}), document.createTextNode(v.ru)));
+  if (v.lk && !(v.o || "").includes("L") && !noPrograms()) plays.append(el("p", {}, el("b", {text: tr("pop.lessons", "Private lessons: ")}), document.createTextNode("likely (inferred from the name; not confirmed). Ask the venue" + (v.w ? " or check its website." : "."))));
+  if (v.o && !noPrograms()) plays.append(el("p", {}, el("b", {text: tr("pop.offers", "Offers: ")}), document.createTextNode([...v.o].sort((a, b) => "OCLGDTES".indexOf(a) - "OCLGDTES".indexOf(b)).map(c => OFFER[c]).join(", "))));
+  if (v.ru) plays.append(el("p", {}, el("b", {text: tr("pop.notes", "Notes: ")}), document.createTextNode(v.ru)));
   go.append(directionsNode(v.y, v.x, v.n, false));
   go.append(shareNode(v));
   const ps = [state.sport, ...v.p.map(p => p[0])].find(i => i >= 0 && v.p.some(p => p[0] === i) && peopleCount(i));   // the picked sport if played here, else the first sport here that has groups or apps
@@ -1794,7 +1797,7 @@ function venueNode(v) {
   src.append(el("p", {class: "meta", text: "Source: " + SRC[v.s]+ (v.q === "i" ? ". Name is a guess from the park or school the courts sit inside." : "")}));
   const q = new URLSearchParams({template: "suggest-a-change.yml", title: "Change: " + (v.n || "Unnamed courts") + (v.c ? " (" + v.c + ")" : ""), venue: v.n || "", city: v.c || "", map_id: v.i});
   const rq = new URLSearchParams({usp: "pp_url", "entry.643805557": v.n || "", "entry.251841484": v.c || "", "entry.401515442": v.i});   // Venue name, City, Map ID of the report form
-  src.append(el("p", {class: "meta"}, el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: "Report a problem or add info"}), document.createTextNode(" (short form, no account)")));
+  src.append(el("p", {class: "meta"}, el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("pop.report", "Report a problem or add info")}), document.createTextNode(tr("pop.report.note", " (short form, no account)"))));
   src.append(el("p", {class: "meta"}, el("a", {href: "https://github.com/abov/racketconnect/issues/new?" + q, target: "_blank", rel: "noopener noreferrer", text: "Or suggest it on GitHub"}), document.createTextNode(" (needs a GitHub account)")));
   src.append(el("p", {class: "meta", text: "A reviewer checks every suggested change. RacketConnect takes no registrations or payments; the provider does."}));
   box.append(el("p", {class: "meta"}, document.createTextNode("Closed or wrong? "), el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: "Tell us"}), document.createTextNode(" (no account needed).")), src);   // always in view, not inside Details: a closure report is the cheapest staleness signal
@@ -2138,8 +2141,8 @@ function renderList() {
     ul.append(el("li", {class: "empty"}, more));   // reuses the centred pill-button row of the empty state
   }
   if (!top.length) ul.append(current.length
-    ? el("li", {class: "empty"}, el("p", {text: "Nothing in this view. Zoom out or pan the map to see more."}))
-    : emptyItem(state.text ? "No venues match “" + state.text + "” yet. Try a nearby city, or clear the filters." : "No venues match these filters yet. Try zooming out or clearing a filter.", "Clear filters"));
+    ? el("li", {class: "empty"}, el("p", {text: tr("empty.view", "Nothing in this view. Zoom out or pan the map to see more.")}))
+    : emptyItem(state.text ? tr("empty.text", "No venues match “{q}” yet. Try a nearby city, or clear the filters.", {q: state.text}) : tr("empty.filters", "No venues match these filters yet. Try zooming out or clearing a filter."), tr("empty.clear", "Clear filters")));
   if (key !== renderList.key) { renderList.key = key; ul.scrollTop = 0; }   // a new view starts at its top rows
   updateCount();
 }
@@ -2326,7 +2329,7 @@ function renderActive() {
   const any = state.mode === "play" && (state.sport >= 0 || multiOn() || state.solo || state.tier.size || state.text || state.on.size || state.offers.size || state.mi);
   $("clearFilters").hidden = !any;
   const nOn = state.mode === "play" ? filtersOn() : 0;   // filters are play-only; Events and Experiences have no Filters button
-  $("moreLabel").textContent = nOn ? "Filters (" + nOn + " on)" : "Filters";
+  $("moreLabel").textContent = nOn ? tr("map.filters.on", "Filters ({n} on)", {n: nOn}) : tr("map.filters", "Filters");
   $("filtersBtn").classList.toggle("on", nOn > 0);
 }
 function setFilters(open) { $("filtersBox").hidden = !open; $("filtersBtn").setAttribute("aria-expanded", String(open)); }
@@ -2334,7 +2337,7 @@ const closeFilters = refocus => { if ($("filtersBox").hidden) return; setFilters
 const filtersOn = () => state.on.size + state.offers.size + (state.mi ? 1 : 0) + (dayInFilters() && dayOn() ? 1 : 0) + (phoneMq.matches && state.tier.size ? 1 : 0);   // phones: the folded day and sport-type picks count too
 // Segmented controls (Lights, Cost): one pick per group, "Any" clears it. They still write the same state.on keys, so links, presets and counts are unchanged.
 const SEGS = {lights: ["lit", "litinf", "unlit", "litunk"], fee: ["free", "paid", "feeunk"]};
-const FLABEL = {indoor: "Indoor", outdoor: "Outdoor", public: "Public", members: "Private / members", opennow: "Open now", atwhen: "Open at a time", sand: "Sand / beach", clay: "Clay", grass: "Grass", hard: "Hard", lit: "Lit (tagged)", litinf: "Lit (inferred, indoor)", unlit: "Unlit (tagged)", litunk: "Lights not stated", free: "Free", paid: "Paid", feeunk: "Cost not stated", web: "Has website", named: "Named only", likelyL: "Likely lessons (inferred)", setunk: "Indoor/outdoor not stated"};
+const FLABEL = {indoor: tr("flabel.indoor", "Indoor"), outdoor: tr("flabel.outdoor", "Outdoor"), public: tr("flabel.public", "Public"), members: tr("flabel.members", "Private / members"), opennow: tr("flabel.opennow", "Open now"), atwhen: tr("flabel.atwhen", "Open at a time"), sand: tr("flabel.sand", "Sand / beach"), clay: tr("flabel.clay", "Clay"), grass: tr("flabel.grass", "Grass"), hard: tr("flabel.hard", "Hard"), lit: tr("flabel.lit", "Lit (tagged)"), litinf: tr("flabel.litinf", "Lit (inferred, indoor)"), unlit: tr("flabel.unlit", "Unlit (tagged)"), litunk: tr("flabel.litunk", "Lights not stated"), free: tr("flabel.free", "Free"), paid: tr("flabel.paid", "Paid"), feeunk: tr("flabel.feeunk", "Cost not stated"), web: tr("flabel.web", "Has website"), named: tr("flabel.named", "Named only"), likelyL: tr("flabel.likelyL", "Likely lessons (inferred)"), setunk: tr("flabel.setunk", "Indoor/outdoor not stated")};
 // The filters that are on, as one removable chip each, shown even while the Filters box is folded. Sport and search text already show in their own boxes.
 function renderActiveRow() {
   const row = $("activeRow"); if (!row) return;
