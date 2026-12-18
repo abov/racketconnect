@@ -18,7 +18,6 @@ from shapely import wkt
 from shapely.geometry import MultiPolygon, mapping
 
 from extract_overture_places import BUCKET, latest_release, overture_connection
-from overpass import REGIONS
 
 OUT = Path(__file__).resolve().parent.parent / "app" / "data" / "br_state_outline.json"
 SIMPLIFY_DEG = 0.05    # about 5 km
