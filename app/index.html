@@ -595,17 +595,17 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
     <button id="reset" type="button" hidden>Clear filters</button>   <!-- script hook only: the "Clear" link beside Filters is the visible way -->
   </div>
 
-  <div id="listbar"><div id="count" aria-live="polite"></div><button class="link playonly" id="keytoggle" type="button" aria-expanded="false" aria-controls="mapkey" aria-label="Map key" title="Map key">Key</button></div>
+  <div id="listbar"><div id="count" aria-live="polite"></div><button class="link playonly" id="keytoggle" type="button" aria-expanded="false" aria-controls="mapkey" aria-label="Map key" title="Map key" data-i18n="key.show" data-i18n-attr="aria-label:key.aria;title:key.aria">Key</button></div>
   <div id="mapkey" class="playonly" hidden>
-    <button class="link" id="keyClose" type="button">Hide key</button>
-    <div class="legend" aria-label="Pin colours and rings">
-      <span><span class="dot" style="background:var(--pin-c)"></span>Name confirmed</span>
-      <span><span class="dot" style="background:var(--pin-p)"></span>Listed business</span>
-      <span><span class="dot" style="background:var(--pin-i)"></span>Name guessed from park/school</span>
-      <span><span class="dot" style="background:var(--pin-u)"></span>Unnamed courts</span>
-      <span><span class="dot soon"></span>Opening soon (not open yet)</span>
-      <span><span class="dot rep"></span>Reported opening soon (unconfirmed)</span>
-      <span>Zoomed in: &#10003; name confirmed, ? name guessed</span>
+    <button class="link" id="keyClose" type="button" data-i18n="key.hide">Hide key</button>
+    <div class="legend" aria-label="Pin colours and rings" data-i18n-attr="aria-label:legend.aria">
+      <span><span class="dot" style="background:var(--pin-c)"></span><span data-i18n="legend.c">Name confirmed</span></span>
+      <span><span class="dot" style="background:var(--pin-p)"></span><span data-i18n="legend.p">Listed business</span></span>
+      <span><span class="dot" style="background:var(--pin-i)"></span><span data-i18n="legend.i">Name guessed from park/school</span></span>
+      <span><span class="dot" style="background:var(--pin-u)"></span><span data-i18n="legend.u">Unnamed courts</span></span>
+      <span><span class="dot soon"></span><span data-i18n="legend.soon">Opening soon (not open yet)</span></span>
+      <span><span class="dot rep"></span><span data-i18n="legend.rep">Reported opening soon (unconfirmed)</span></span>
+      <span data-i18n="legend.zoom">Zoomed in: ✓ name confirmed, ? name guessed</span>
       <span id="countbasis"></span>
     </div>
     <div class="legend playlegend" id="wallLegend" aria-label="Hitting wall legend" hidden>
@@ -839,10 +839,10 @@ document.addEventListener("click", ev => {
   }
 });
 const SURF = {indoor: 1, outdoor: 2, sand: 4, clay: 8, grass: 16, hard: 32, turf: 64, setunk: 1024, covered: 2048};   // export: 256 = outdoor confirmed by a tag or a person, 512 = indoor inferred (4096: inside a mapped building); 1024 is the app-only "setting unknown" pick
-const QNAME = {c: "Name confirmed", p: "Listed business", i: "Name guessed from nearby park or school", u: "No name known"};
-const QTIP = {c: "The name comes from a source that names this place.", p: "Listed in a business places directory.", i: "Inferred: the name is a guess from the park or school the courts sit inside, not confirmed.", u: "Courts are mapped but no name is known."};
-const QSHORT = {c: "Name confirmed", p: "Listed business", i: "Name guessed", u: "No name"};
-const CONFIRM = {v: "Confirmed in person", o: "Stated by the operator", r: "Reported, not independently confirmed"};
+const QNAME = {get c() { return I18n.t("qname.c"); }, get p() { return I18n.t("qname.p"); }, get i() { return I18n.t("qname.i"); }, get u() { return I18n.t("qname.u"); }};
+const QTIP = {get c() { return I18n.t("qtip.c"); }, get p() { return I18n.t("qtip.p"); }, get i() { return I18n.t("qtip.i"); }, get u() { return I18n.t("qtip.u"); }};
+const QSHORT = {get c() { return I18n.t("qshort.c"); }, get p() { return I18n.t("qshort.p"); }, get i() { return I18n.t("qshort.i"); }, get u() { return I18n.t("qshort.u"); }};
+const CONFIRM = {get v() { return I18n.t("confirm.person"); }, get o() { return I18n.t("confirm.operator"); }, get r() { return I18n.t("confirm.reported"); }};
 const SRC = {o: "OpenStreetMap", p: "Places directory", b: "OpenStreetMap + places directory", m: "Hand-curated"};
 const OFFER = {O: "Open play", C: "Clinics", L: "Private lessons", G: "Group classes", D: "Drop-in", T: "Tournaments", E: "Leagues", S: "Social events"};
 const ACTION = {league: "League", tournament: "Tournament", clinic: "Clinic", private_lesson: "Private lessons", group_class: "Group classes",
@@ -1083,7 +1083,7 @@ function eventNode(ev) {
   if (!cityPin && !pinIsArea(ev.pr)) row.append(dirBtn(ev.y, ev.x, ev.v, !tix && !info, pinIsApprox(ev.pr)));
   box.append(row);
   if (SCREENING.has(ev.f)) box.append(el("p", {class: "meta", text: "Shown on a screen here; not played at this venue."}));
-  else box.append(el("p", {class: "meta", text: "Likely lit (inferred: events are usually lit; check the event page)"}));
+  else box.append(el("p", {class: "meta", text: I18n.t("event.litinf")}));
   if (ev.t) box.append(el("p", {text: ev.t}));
   box.append(el("p", {class: "meta", text: "Checked " + fmtDate(ev.vo, {month: "short", day: "numeric"})}));
   return box;
@@ -1116,7 +1116,7 @@ function renderEventList(ul) {                                          // rows 
 
 // ---------- Experiences (ADR 0036, first named racket vacations: camps, academies, resorts and tours; verified rows only, link-out only, nothing is booked here) ----------
 const EXPERIENCE_KIND = {resort: "Resort", camp: "Camp", academy: "Academy", tour: "Tour"};
-const EXPERIENCE_WHO = {guests: "Hotel guests only", anyone: "Open to non-guests", booking: "Open by booking"};
+const EXPERIENCE_WHO = {get guests() { return I18n.t("who.guests"); }, get anyone() { return I18n.t("who.anyone"); }, get booking() { return I18n.t("who.booking"); }};
 const EXPERIENCE_COUNTRY = {US: "United States", MX: "Mexico"};
 function experiencesFiltered() {
   const names = pickedNames();
@@ -1217,7 +1217,7 @@ function socialBadges(s) {
 const phoneWidth = () => window.matchMedia("(max-width: 800px)").matches;
 const popupRoom = () => [0, Math.round(map.getContainer().clientHeight * (phoneWidth() ? 0 : 0.22))];   // desktop: leave room above the pin for the popup; phones: it is a bottom sheet, so the pin is centred
 function socialDetails(s) {                                              // everything below the name and schedule, shared by both layouts
-  const parts = [], bits = ["Likely lit (inferred)", s.sl, s.pi, s.ll ? "Listed through " + fmtDate(s.ll, {month: "short", day: "numeric"}) : ""].filter(Boolean);
+  const parts = [], bits = [I18n.t("litinf.short"), s.sl, s.pi, s.ll ? "Listed through " + fmtDate(s.ll, {month: "short", day: "numeric"}) : ""].filter(Boolean);
   if (bits.length) parts.push(el("p", {class: "meta", text: bits.join(" · ")}));
   const row = el("div", {class: "btnrow"}), signup = s.g ? safeUrl(s.g) : "", info = s.u ? safeUrl(s.u) : "";
   if (signup) row.append(el("a", {class: "btn primary", href: signup, "data-kind": "signup", target: "_blank", rel: "noopener noreferrer", text: "Sign up"}));
@@ -1281,9 +1281,9 @@ function renderWatchList() {
 // A hitting wall that stands at no listed court venue is a venue of kind kd "w" (details in v.hw); walls at a court venue are v.wl on that venue. The wall type decides the sports
 // (export: seed wall_type_sports.csv, flag 128 in p = inferred from the wall type, never confirmed play), so there is no wall-specific sport table here.
 const WALL_TYPE = {one_wall: "One-wall", three_wall: "Three-wall", backboard: "Backboard", fronton: "Frontón", other: "Wall"};
-const WALL_CONF = {reported: "Reported by a player, not independently verified", official: "Confirmed from an official source", tagged: "From OpenStreetMap tags", inferred: "Inferred"};
+const WALL_CONF = {get reported() { return I18n.t("wallconf.reported"); }, get official() { return I18n.t("wallconf.official"); }, get tagged() { return I18n.t("wallconf.tagged"); }, get inferred() { return I18n.t("wallconf.inferred"); }};
 // Who may use a wall: the same access vocabulary as venues (public / customers / private / members), blank = not known.
-const WALL_ACCESS_LABEL = {public: "Public", customers: "Customers only", private: "Private, not open to walk-up use", members: "Members only"};
+const WALL_ACCESS_LABEL = {get public() { return I18n.t("wallaccess.public"); }, get customers() { return I18n.t("wallaccess.customers"); }, get private() { return I18n.t("wallaccess.private"); }, get members() { return I18n.t("wallaccess.members"); }};
 function wallAccess(w) { return w.ac === "public" ? "public" : WALL_ACCESS_LABEL[w.ac] ? "restricted" : "unknown"; }
 const isWall = v => v.kd === "w";
 // Hitting alone: only walls of a known type one person can hit against (1-wall, backboard, 3-wall) count; "other" handball-type walls never do. People hitting alone do not care which type, so the types are not split.
@@ -1291,7 +1291,7 @@ const SOLO_TYPE = new Set(["one_wall", "backboard", "three_wall"]);
 const soloType = types => types.split(";").some(t => SOLO_TYPE.has(t));
 // Venue popup line: walls standing at this court venue (v.wl = [[types, walls, confirmation, access], ...], from int_wall_venue_link).
 const WALL_LINK_TYPE = {one_wall: "one-wall", three_wall: "three-wall", backboard: "backboard", fronton: "fronton", other: "handball-type"};
-const WALL_LINK_CONF = {tagged: "from OpenStreetMap tags, not checked", inferred: "inferred", reported: "reported, not verified", official: "official source"};
+const WALL_LINK_CONF = {get tagged() { return I18n.t("walllink.tagged"); }, get inferred() { return I18n.t("walllink.inferred"); }, get reported() { return I18n.t("walllink.reported"); }, get official() { return I18n.t("walllink.official"); }};
 function wallLinkText(wl) {
   return wl.map(([types, n, cf]) => n + " " + types.split(";").map(t => WALL_LINK_TYPE[t] || t).join(" / ") + " (" + (WALL_LINK_CONF[cf] || cf) + ")").join("; ");
 }
@@ -1714,13 +1714,13 @@ function venueNode(v) {
   }
   if (v.up) badges.push(el("span", {class: "badge warn", text: v.up}));
   if (popularTip(v)) badges.push(el("span", {class: "badge c", text: "Popular on RacketConnect", title: popularTip(v)}));
-  if (v.xu) badges.push(el("span", {class: "badge warn", text: "Public access not confirmed"}));
+  if (v.xu) badges.push(el("span", {class: "badge warn", text: I18n.t("badge.noaccess")}));
   head.append(el("div", {}, ...badges));
   if (v.up) {
-    head.append(el("p", {class: "meta", text: (v.ul ? "Not open yet; not confirmed by the club" : "Not open yet, per the club") + " (checked " + (v.ud || "recently") + ")"}));
+    head.append(el("p", {class: "meta", text: (v.ul ? I18n.t("soon.line.lead") : I18n.t("soon.line.club")) + " " + I18n.t("soon.checked", {when: v.ud || I18n.t("soon.recently")})}));
     more.push(v.ul
-      ? "Not open yet, and not confirmed by the club's own page: a directory or press listing (checked " + (v.ud || "recently") + ") says it is coming. The location is approximate and the court count, address and date may change or never happen."
-      : "Not open yet. The club's own page (checked " + (v.ud || "recently") + ") says it is coming; court counts, address and opening date can change, and the pin may be approximate. Check the club before you go.");
+      ? I18n.t("soon.more.lead", {when: v.ud || I18n.t("soon.recently")})
+      : I18n.t("soon.more.club", {when: v.ud || I18n.t("soon.recently")}));
   }
   const {place, tag} = placeOf(v);
   if (place) head.append(el("p", {class: "meta", text: place + (tag ? " · " + tag : "")}));
@@ -2334,7 +2334,7 @@ const closeFilters = refocus => { if ($("filtersBox").hidden) return; setFilters
 const filtersOn = () => state.on.size + state.offers.size + (state.mi ? 1 : 0) + (dayInFilters() && dayOn() ? 1 : 0) + (phoneMq.matches && state.tier.size ? 1 : 0);   // phones: the folded day and sport-type picks count too
 // Segmented controls (Lights, Cost): one pick per group, "Any" clears it. They still write the same state.on keys, so links, presets and counts are unchanged.
 const SEGS = {lights: ["lit", "litinf", "unlit", "litunk"], fee: ["free", "paid", "feeunk"]};
-const FLABEL = {indoor: "Indoor", outdoor: "Outdoor", public: "Public", members: "Private / members", opennow: "Open now", atwhen: "Open at a time", sand: "Sand / beach", clay: "Clay", grass: "Grass", hard: "Hard", lit: "Lit (tagged)", litinf: "Lit (inferred, indoor)", unlit: "Unlit (tagged)", litunk: "Lights not stated", free: "Free", paid: "Paid", feeunk: "Cost not stated", web: "Has website", named: "Named only", likelyL: "Likely lessons (inferred)", setunk: "Indoor/outdoor not stated"};
+const FLABEL = {get indoor() { return I18n.t("flabel.indoor"); }, get outdoor() { return I18n.t("flabel.outdoor"); }, get public() { return I18n.t("flabel.public"); }, get members() { return I18n.t("flabel.members"); }, get opennow() { return I18n.t("flabel.opennow"); }, get atwhen() { return I18n.t("flabel.atwhen"); }, get sand() { return I18n.t("flabel.sand"); }, get clay() { return I18n.t("flabel.clay"); }, get grass() { return I18n.t("flabel.grass"); }, get hard() { return I18n.t("flabel.hard"); }, get lit() { return I18n.t("flabel.lit"); }, get litinf() { return I18n.t("flabel.litinf"); }, get unlit() { return I18n.t("flabel.unlit"); }, get litunk() { return I18n.t("flabel.litunk"); }, get free() { return I18n.t("flabel.free"); }, get paid() { return I18n.t("flabel.paid"); }, get feeunk() { return I18n.t("flabel.feeunk"); }, get web() { return I18n.t("flabel.web"); }, get named() { return I18n.t("flabel.named"); }, get likelyL() { return I18n.t("flabel.likelyL"); }, get setunk() { return I18n.t("flabel.setunk"); }};
 // The filters that are on, as one removable chip each, shown even while the Filters box is folded. Sport and search text already show in their own boxes.
 function renderActiveRow() {
   const row = $("activeRow"); if (!row) return;
