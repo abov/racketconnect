@@ -24,9 +24,13 @@ def ring(coords) -> list:
 
 
 def main() -> None:
+    import sys
+    only = sys.argv[sys.argv.index("--region") + 1].upper() if "--region" in sys.argv else None   # e.g. --region NL: add just one region
     fc = json.loads(OUT.read_text(encoding="utf-8"))
     have = {f["properties"]["name"] for f in fc["features"]}
     for code, cfg in REGIONS.items():
+        if only and code != only:
+            continue
         name = {c: n for n, c in STATE_AREAS.items()}[code].replace("_", " ").title()
         if name in have:
             continue
