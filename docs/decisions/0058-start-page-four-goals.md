@@ -61,3 +61,6 @@ Owner 2026-12-18 ("should we remove the filters section from the start page? We 
 - The "Pick a country or state" drop-down is gone; typing a country, state or province in the place box offers the same pick (`area` link key unchanged).
 - Saved answers for the removed filters (`st`, `sf`, `lit`, `fr` in `cc.start`) are ignored and no longer stored. `app/index.html` is unchanged.
 
+
+## Note 2026-12-18 (later): screen 1 is the four goals
+Owner 2026-12-18 ("simplify screen 1 goal cards to reduce drop-off"; GoatCounter Dec 16-18, directional: about half of start-page opens left screen 1 without a pick, none left screen 2). Screen 1 now shows the four cards, "Just show me the map", the "More" fold and the ask box. "Most places to play" and "On the rise" (with their note) moved into the "More" fold, unchanged; the card lines are shorter ("Apps that match you with players", "Tournaments and games", "Open play, clinics, leagues, socials"; Find a court keeps the owner's wording). No event names change. Recheck the drop-off 2027-01-04.
