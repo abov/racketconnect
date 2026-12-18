@@ -91,6 +91,9 @@ seeds:
   - name: manual_venues_wa
     description: *manual_venues_region_doc
 
+  - name: manual_venues_ak
+    description: *manual_venues_region_doc
+
   - name: manual_venues_ok
     description: *manual_venues_region_doc
 
