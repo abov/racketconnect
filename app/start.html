@@ -82,7 +82,6 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
   .chip[aria-pressed=true] { border: 2px solid var(--accent); padding: 0 13px; background: var(--tint); color: var(--accent); font-weight: 600; }
   .chip.more { border: 1px dashed var(--accent); background: transparent; color: var(--accent); }
   .chips .brk { flex-basis: 100%; height: 0; }
-  .chips .lbl { font-size: 13px; font-weight: 700; color: var(--muted); }
   .note { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
   .locbtn { width: 100%; min-height: 42px; border-radius: 10px; border: none; background: var(--accent); color: var(--on-accent); font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; }
   .locbtn[aria-pressed=true] { background: var(--ok); }
@@ -532,17 +531,9 @@ function renderPanels() {
   $("riseList").replaceChildren(...rise.map(n => panelRow("↑", "up", n, "", () => openView({k: "sports", only: n}))));
 }
 
-// ---------- sport chips: the same seven first, then two lesser-known ones that change per visit, then "Any sport" and "More sports" ----------
+// ---------- sport chips: the same seven, then "Any sport" and "More sports" (the rotating "New to you?" pair is gone, owner 2026-12-18; "On the rise" under More is the way to a new sport) ----------
 const FIXED = ["Tennis", "Padel", "Pickleball", "Table Tennis", "Badminton", "Squash", "Racquetball"];   // fixed order (owner 2026-12-16)
-let fresh = [];   // the two "New to you?" chips: sports with places of their own, one per family
 const byName = n => sports.find(s => s.n === n);
-function draw() {
-  const pool = sports.filter(s => !(s.b || []).length && s.v > 0 && !FIXED.includes(s.n));
-  for (let i = pool.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [pool[i], pool[j]] = [pool[j], pool[i]]; }
-  const fam = s => s.n.split(":")[0];
-  fresh = pool.filter((s, i) => pool.findIndex(x => fam(x) === fam(s)) === i).slice(0, 2);
-  renderSports();
-}
 function mk(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; }
 function sportChip(name) {
   const b = mk("button", "chip", name); b.type = "button"; b.dataset.n = name;
@@ -552,15 +543,15 @@ function sportChip(name) {
   return b;
 }
 function renderSports() {
-  const extra = A.s.filter(n => !FIXED.includes(n) && !fresh.some(s => s.n === n) && byName(n));   // a typed or saved pick gets its own chip
+  const extra = A.s.filter(n => !FIXED.includes(n) && byName(n));   // a typed or saved pick gets its own chip
   const any = mk("button", "chip", "Any sport"), more = mk("button", "chip more", "More sports");
   any.type = more.type = "button"; any.id = "anySport"; more.id = "moreSports"; more.setAttribute("aria-expanded", String(!$("sportMore").hidden)); more.setAttribute("aria-controls", "sportMore");
   any.addEventListener("click", () => { A.s = []; update(); if (ppl()) peopleGo(); });
   more.addEventListener("click", () => { const open = $("sportMore").hidden; $("sportMore").hidden = !open; more.setAttribute("aria-expanded", String(open)); if (open) $("sq").focus(); else hideSportSugg(); });
   const sc = scopeNow(), live = sc === "spectate" && D ? new Set((D.events || []).filter(e => !e.e || e.e >= today()).map(e => e.sp)) : null;   // watch: sports with an upcoming event
-  const ok = n => A.s.includes(n) || (ppl() ? peopleOk(n) : !live || live.has(n)), fr = sc === "join" || sc === "spectate" ? [] : fresh.filter(s => ok(s.n));   // find people: sports with an app or a group; watch: with an event (a picked one stays visible); join in and watch: no "New to you?" row (owner 2026-12-18)   // find people: only sports with an app or a group behind them (a picked one stays visible)
+  const ok = n => A.s.includes(n) || (ppl() ? peopleOk(n) : !live || live.has(n));   // find people: sports with an app or a group; watch: with an upcoming event (a picked one stays visible)
   $("sports").replaceChildren(...[...FIXED.filter(n => byName(n) && ok(n)), ...extra].map(sportChip),
-    ...(fr.length ? [mk("span", "brk"), mk("span", "lbl", "New to you?"), ...fr.map(s => sportChip(s.n))] : []), mk("span", "brk"), any, more);
+    mk("span", "brk"), any, more);
 }
 // Typed sport: any sport in the data by part of its name, or one of the other names below (from seeds/sport_aliases.csv).
 const ALIASES = {"ping pong": "Table Tennis", "tenis de mesa": "Table Tennis", "tenis": "Tennis", "paddle tennis": "Pop Tennis", "speedminton": "Crossminton", "frescobol": "Frescoball", "matkot": "Smashball", "kadima": "Smashball", "raketa": "Smashball"};
@@ -803,7 +794,7 @@ function update() {
   for (const b of document.querySelectorAll("[data-mi]")) b.setAttribute("aria-pressed", +b.dataset.mi === miNow());
   for (const b of document.querySelectorAll("[data-kd]")) b.setAttribute("aria-pressed", A.kd.has(b.dataset.kd));
   $("useLoc").setAttribute("aria-pressed", A.loc); $("locTxt").textContent = A.loc ? "Using your location" : "Use my location";
-  $("sportQ").hidden = ppl();   // find people: the heading already asks for the sport
+  $("sportQ").hidden = ppl() || scopeNow() === "set.book";   // find people and find a court: the heading already asks for the sport
   $("whereQ").textContent = mode() === "experiences" ? "Where from, or where to?" : "Where?";
   $("distRow").hidden = !(two && !view && f.includes("where") && (distOpen || (A.mi && !radius()))); $("miChange").setAttribute("aria-expanded", distOpen);
   $("distNote").hidden = !(A.mi && !radius());
@@ -930,7 +921,7 @@ function renderSports2() {   // every sport of the map data (or the one tapped u
 
 // Data: map.json + pins.json on the live site (or locally after make app-data), else the full venues.json, as on the map.
 Promise.all([window.CC_CORE, window.CC_PINS]).then(([core, pins]) => core && core.vc && (core.vc.dy || pins) ? VenueData.decodeCore(core, pins) : fetch("data/venues.json", {cache: "no-cache"}).then(r => r.json()))
-  .then(d => { D = d; sports = d.sports || []; venues = d.venues || []; buildArea(); linkLeagues(); renderPanels(); draw(); update(); })
+  .then(d => { D = d; sports = d.sports || []; venues = d.venues || []; buildArea(); linkLeagues(); renderPanels(); renderSports(); update(); })
   .catch(() => {});
 $("wq").value = A.q; if (A.q) matchTyped();
 renderPanels(); renderSports(); update();

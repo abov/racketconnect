@@ -73,3 +73,6 @@ Owner 2026-12-18 ("simplify screen 2 for join in"). Join in (`join`) drops the "
 
 ## Note 2026-12-18 (later): watch shows only sports with something to watch
 Owner 2026-12-18 ("simplify screen 2 for watch a match"). Watch (`spectate`) drops the rotating "New to you?" sports and shows a sport chip only when that sport has an upcoming event (a picked one stays visible; "More sports" still finds any sport). Sport, place and day stay: the day is the one filter the Watch count applies.
+
+## Note 2026-12-18 (later): find a court is the seven sports and a place
+Owner 2026-12-18 ("simplify screen 2 for find a court"). Find a court (`set.book`) hides the "Which sport?" line (the heading "Which sport, and where?" asks it) and, like the other goals, no longer shows the two rotating "New to you?" sports; that row is removed from the page (decision 5's "two rotating 'New to you?' sports" no longer holds). New sports are reached through "On the rise" under More, "More sports" and the ask box.
