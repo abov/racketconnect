@@ -192,6 +192,8 @@ jobs:
               sleep 20
             done
             if [ -z "$merged" ]; then echo "::error::$branch is still not mergeable after retries; PR left open"; exit 1; fi
+            # A merge made with GITHUB_TOKEN does not start the push-triggered pages.yml (2026-12-17, #1897 and #1901 never deployed), so start it by hand.
+            gh workflow run pages.yml --repo "$GITHUB_REPOSITORY" --ref main
           else
             echo "::error::ci failed on $branch (run $run_id); PR left open, the map keeps the last good export"; exit 1
           fi
