@@ -31,8 +31,31 @@ DISTINCTIVE = {
 # Extra spellings people use in business names; (term, sport on the sheet)
 EXTRA = [("pickle ball", "Pickleball"), ("racquet club", "Tennis"), ("racket club", "Tennis"),
          ("ping pong", "Table Tennis"), ("paddleball", "4-wall Paddleball")]
+# Words in the other languages of covered regions (French: QC/NB/ON; Icelandic: IS; Danish: GL; Spanish: MX and the US), written
+# the way normalize_name leaves them: accents folded (o for ö), and letters strip_accents cannot fold (ð, þ, æ, ø) turned into a
+# space, so "borðtennis" is "bor tennis". All distinctive. Most matter because a compound or phrase would otherwise read as plain
+# tennis ("tennis de table", "borðtennis" -> Tennis) or miss ("Tennishöllin" has no standalone "tennis").
+LOCAL_TERMS = [
+    # French
+    ("tennis de table", "Table Tennis"),
+    # Icelandic
+    ("bor tennis", "Table Tennis"), ("bor tennisdeild", "Table Tennis"), ("bor tennisfelag", "Table Tennis"),
+    ("veggtennis", "Squash"), ("skvass", "Squash"), ("skvassfelag", "Squash"),
+    ("tennisvollur", "Tennis"), ("tennisvellir", "Tennis"), ("tennishollin", "Tennis"), ("tennishollinni", "Tennis"),
+    ("tennisfelag", "Tennis"), ("tennisdeild", "Tennis"), ("tennisklubbur", "Tennis"),
+    ("badmintonfelag", "Badminton"), ("badmintondeild", "Badminton"),
+    ("padelhollin", "Padel"),
+    # Danish / Norwegian / Swedish (Greenland)
+    ("bordtennis", "Table Tennis"), ("bordtennisklub", "Table Tennis"),
+    ("tennisklub", "Tennis"), ("tennisbane", "Tennis"), ("tennisbaner", "Tennis"), ("tennishal", "Tennis"),
+    ("badmintonklub", "Badminton"), ("badmintonhal", "Badminton"), ("squashklub", "Squash"), ("padelklub", "Padel"),
+    # Spanish
+    ("club de padel", "Padel"), ("canchas de padel", "Padel"), ("club de squash", "Squash"),
+]
+DISTINCTIVE |= {t for t, _ in LOCAL_TERMS}
+
 # Generic pelota words do not say which variant a place offers: every Basque Pelota variant on the sheet gets the term (ambiguous, weak evidence only)
-PELOTA_TERMS = ["basque pelota", "pelota", "pelota vasca"]
+PELOTA_TERMS = ["basque pelota", "pelota", "pelota vasca", "pelote basque", "fronton"]
 
 
 def main() -> None:
@@ -51,7 +74,7 @@ def main() -> None:
             t = re.sub(r"\s+", " ", re.sub(r"[^a-z0-9 ]+", " ", r["alias"].lower())).strip()
             if len(t) >= 4 and r["sport"] in sheet:
                 terms.setdefault(t, r["sport"])
-    for t, s in EXTRA:
+    for t, s in EXTRA + LOCAL_TERMS:
         if s in sheet:
             terms.setdefault(t, s)
 
