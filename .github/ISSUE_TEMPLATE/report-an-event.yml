@@ -1,5 +1,5 @@
 name: Report a tournament or event
-description: Tell us about a racket-sport tournament or event we are missing (the western, central and northeastern US, British Columbia or parts of Mexico).
+description: Tell us about a racket-sport tournament or event we are missing (parts of the US, Canada, Mexico and Iceland).
 title: "Event: "
 labels: ["event-report"]
 body:

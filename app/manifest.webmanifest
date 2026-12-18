@@ -1,7 +1,7 @@
 {
   "name": "RacketConnect",
   "short_name": "RacketConnect",
-  "description": "Find where to play racket sports in the western, central and northeastern US, British Columbia and parts of Mexico. Links out; no bookings or payments.",
+  "description": "Find where to play racket sports in parts of the US, Canada, Mexico and Iceland. Links out; no bookings or payments.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

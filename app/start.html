@@ -657,7 +657,7 @@ async function suggest() {
   const ul = $("sugg");
   if (!out.length) {   // nothing found: say so and what is covered, instead of an empty box
     const li = document.createElement("li"); li.className = "none";
-    li.textContent = "No city, ZIP, venue, state or country called \u201c" + raw + "\u201d is on the map yet. Search by city, ZIP, venue, state or country name. Covered: the western US, Texas, Louisiana, New York, Massachusetts, British Columbia, Quebec, Ontario (Toronto, just started), Iceland, Greenland and Mexico's border cities.";
+    li.textContent = "No city, ZIP, venue, state or country called \u201c" + raw + "\u201d is on the map yet. Search by city, ZIP, venue, state or country name. Covered: parts of the US, Canada, Mexico and Iceland.";
     ul.replaceChildren(li); ul.hidden = false; return;
   }
   ul.replaceChildren(...out.map(s => {
