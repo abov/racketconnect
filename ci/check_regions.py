@@ -348,6 +348,14 @@ POINTS = [
     (36.3134, -82.3535, "TN"),    # Johnson City, Tennessee: across the line, in TN
     (60.7212, -135.0568, None),   # Whitehorse, Yukon: inside Alaska's box, outside its polygon
     (64.7300, 177.5100, None),    # Anadyr, Chukotka: east of 180, north of the Aleutian box
+    (28.6139, 77.2090, "IU"),     # New Delhi (ADR 0071)
+    (19.0760, 72.8777, "IU"),     # Mumbai
+    (13.0827, 80.2707, "IU"),     # Chennai
+    (22.5726, 88.3639, "IU"),     # Kolkata
+    (11.6234, 92.7265, "IU"),     # Port Blair, Andaman Islands, far offshore
+    (27.7172, 85.3240, None),     # Kathmandu, Nepal, inside India's box
+    (23.8103, 90.4125, None),     # Dhaka, Bangladesh, inside the box
+    (6.9271, 79.8612, None),      # Colombo, Sri Lanka, inside the box to the south
     (-23.5505, -46.6333, "BR"),   # Sao Paulo (ADR 0071)
     (-22.9068, -43.1729, "BR"),   # Rio de Janeiro
     (-15.7939, -47.8828, "BR"),   # Brasilia

@@ -549,6 +549,7 @@ vars:
     NT: {south: 59.98, west: -136.6, north: 79.14, east: -101.99}
     NU: {south: 51.15, west: -120.7, north: 83.35, east: -59.6}
     BR: {south: -33.88, west: -73.99, north: 5.28, east: -28.62}
+    IU: {south: 6.54, west: 67.91, north: 35.68, east: 97.41}
   hide_unverified_regions: []   # off by default (owner 2026-11-12: one rule for every region, automatic pins show labelled inferred; QC was listed for a few hours on 2026-12-16 until the owner approved the Quebec extract, ADR 0057). List a region code here to show only seed-backed pins there (mart_venue_finder; docs/mexico_metro_trial.md)
   expected_racket_sports: 84  # the sheet should list 84 racket sports (no sport is excluded by the sync script now); a warn-level test flags any gap
   manual_match_radius_m: 150   # a hand-added venue within this distance of a known court/place is merged into it
