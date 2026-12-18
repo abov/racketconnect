@@ -2,7 +2,7 @@
 
 Status: draft (2026-10-29). The region config was moved out of code and checked to give the same values as before. Steps 1 and 2 now have a script (`ingestion/init_fork.py`, below). On a scratch copy I ran it for a made-up Texas region and built the CI fixture data with dbt: 333 nodes passed, 1 test failed and 7 nodes were skipped; the failure is `assert_padel_has_supporting_signal`, which needs the California research seeds the script empties (swap `ci/fixtures` for your own area to get a meaningful result). A real extract for another area has not been tried, so treat the rest as a checklist and fix what you hit.
 
-The code is MIT (`LICENSE`). The data keeps its own licenses: keep the notices in `NOTICE.md` (OpenStreetMap is ODbL, Overture is mostly CDLA-Permissive-2.0). Do not store Google Places content (ADR 0005).
+The code is PolyForm Noncommercial 1.0.0 (`LICENSE`): free to fork and run for noncommercial use; commercial use needs the owner's permission. Work up to 2026-12-18 is also MIT (`LICENSE-MIT`). The data keeps its own licenses: keep the notices in `NOTICE.md` (OpenStreetMap is ODbL, Overture is mostly CDLA-Permissive-2.0). Do not store Google Places content (ADR 0005).
 
 ## What you get
 
