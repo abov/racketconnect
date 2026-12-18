@@ -443,8 +443,8 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 <body>
 <div id="loading" role="status"><div class="spin" aria-hidden="true"></div><div id="loadmsg" data-i18n="map.loading">Finding courts in parts of the US, Canada, Mexico, Brazil and Iceland...</div></div>
 
-<aside id="panel" aria-label="Filters and results">
-  <button id="sheetHandle" type="button" aria-expanded="false" aria-controls="panel" aria-label="Show more results"><span aria-hidden="true"></span></button>
+<aside id="panel" aria-label="Filters and results" data-i18n-attr="aria-label:ui.filters_and_results">
+  <button id="sheetHandle" type="button" aria-expanded="false" aria-controls="panel" aria-label="Show more results" data-i18n-attr="aria-label:ui.show_more_results"><span aria-hidden="true"></span></button>
   <div class="top">
     <header>
       <h1 translate="no"><img src="favicon.svg" alt="" width="24" height="24">RacketConnect</h1>
@@ -454,7 +454,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
       <div class="sugwrap">
         <label class="sr" for="q" data-i18n="map.search.label">Search name, city or ZIP</label>
         <input id="q" type="search" placeholder="City, state, ZIP or name" data-i18n-attr="placeholder:map.search.ph" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="qsug" aria-autocomplete="list">
-        <ul id="qsug" class="sug" role="listbox" aria-label="Suggestions" hidden></ul>
+        <ul id="qsug" class="sug" role="listbox" aria-label="Suggestions" hidden data-i18n-attr="aria-label:ui.suggestions"></ul>
       </div>
       <button class="chip" id="nearMe" type="button" aria-label="Near me" title="Near me" data-i18n-attr="aria-label:map.nearme;title:map.nearme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle class="f" cx="12" cy="12" r="2.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     </div>
@@ -462,14 +462,14 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
   </div>
 
   <div class="controls">
-    <div id="wiz" role="region" aria-label="Your picks" hidden>
-      <div class="wizhead"><b id="wizHead">Your picks</b><a id="wizChange" href="start.html#change">Change my answers</a></div>
-      <div id="wizChips" role="list" aria-label="Your answers"></div>
+    <div id="wiz" role="region" aria-label="Your picks" hidden data-i18n-attr="aria-label:ui.your_picks">
+      <div class="wizhead"><b id="wizHead" data-i18n="ui.your_picks">Your picks</b><a id="wizChange" href="start.html#change" data-i18n="ui.change_my_answers">Change my answers</a></div>
+      <div id="wizChips" role="list" aria-label="Your answers" data-i18n-attr="aria-label:ui.your_answers"></div>
       <p class="meta" id="wizNote" hidden></p>
-      <div class="wizfoot"><span id="wizCount" aria-live="polite"></span><button type="button" id="wizAll" role="switch" aria-checked="false">Show everything</button></div>
-      <button class="link" id="wizMore" type="button">More options</button>
+      <div class="wizfoot"><span id="wizCount" aria-live="polite"></span><button type="button" id="wizAll" role="switch" aria-checked="false" data-i18n="ui.show_everything">Show everything</button></div>
+      <button class="link" id="wizMore" type="button" data-i18n="ui.more_options">More options</button>
     </div>
-    <div class="typerow playonly" id="tiers" role="group" aria-label="Sport type: show only the kinds you pick (none picked = all sports)">
+    <div class="typerow playonly" id="tiers" role="group" aria-label="Sport type: show only the kinds you pick (none picked = all sports)" data-i18n-attr="aria-label:ui.sport_type_show_only_the_kinds_you">
       <span id="tiersLbl" data-i18n="map.tier.label">Show only (sport type, inferred):</span>
       <button class="chip" type="button" data-t="0" aria-pressed="true" title="Every racket sport" data-i18n="map.tier.all" data-i18n-attr="title:map.tier.all.tip">All</button>
       <button class="chip" type="button" data-t="1" aria-pressed="false" title="Established: sports with a world federation and organized competition (inferred)" data-i18n="map.tier.est" data-i18n-attr="title:map.tier.est.tip">Established</button>
@@ -478,17 +478,17 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
     </div>
     <p id="tiernote" class="note playonly" hidden></p>
     <p id="searchnote" class="note" hidden aria-live="polite"></p>
-    <div class="tabs" role="group" aria-label="What are you looking for?">
+    <div class="tabs" role="group" aria-label="What are you looking for?" data-i18n-attr="aria-label:ui.what_are_you_looking_for">
       <button class="tab" id="modePlay" type="button" aria-pressed="true" data-i18n="map.tab.play">Play</button>
       <button class="tab" id="modeWatch" type="button" aria-pressed="false" data-i18n="map.tab.events">Events</button>
       <button class="tab" id="modeExperiences" type="button" aria-pressed="false" title="Experiences: camps, academies, resorts and tours" hidden data-i18n="map.tab.exp" data-i18n-attr="title:map.tab.exp.tip">Experiences</button>
     </div>
-    <div class="dayrow" id="dayRow" role="group" aria-label="Day">
+    <div class="dayrow" id="dayRow" role="group" aria-label="Day" data-i18n-attr="aria-label:map.day">
       <span class="k" data-i18n="map.day">Day</span>
       <div id="datePick">
-        <select id="dpMode" aria-label="Day"><option value="any" selected data-i18n="map.day.any">Any day</option><option value="today" data-i18n="map.day.today">Today</option><option value="weekend" data-i18n="map.day.weekend">This weekend</option><option value="date" data-i18n="map.day.date">A date</option><option value="range" data-i18n="map.day.range">A date range</option></select>
-        <input type="date" id="dpFrom" aria-label="Date (today or later)">
-        <input type="date" id="dpTo" aria-label="Last day of the range">
+        <select id="dpMode" aria-label="Day" data-i18n-attr="aria-label:map.day"><option value="any" selected data-i18n="map.day.any">Any day</option><option value="today" data-i18n="map.day.today">Today</option><option value="weekend" data-i18n="map.day.weekend">This weekend</option><option value="date" data-i18n="map.day.date">A date</option><option value="range" data-i18n="map.day.range">A date range</option></select>
+        <input type="date" id="dpFrom" aria-label="Date (today or later)" data-i18n-attr="aria-label:ui.date_today_or_later">
+        <input type="date" id="dpTo" aria-label="Last day of the range" data-i18n-attr="aria-label:ui.last_day_of_the_range">
       </div>
       <label class="meta playonly" id="dayKnownBox" hidden><input type="checkbox" id="dayKnown"> Hide places with no days listed</label>
     </div>
@@ -503,97 +503,97 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
           <div class="dropfoot"><button class="chip" id="sportDone" type="button" data-i18n="map.done">Done</button></div>
         </div>
       </details>
-      <button class="chip" id="filtersBtn" type="button" aria-expanded="false" aria-controls="filtersBox"><span id="moreLabel">Filters</span></button>
+      <button class="chip" id="filtersBtn" type="button" aria-expanded="false" aria-controls="filtersBox"><span id="moreLabel" data-i18n="map.filters">Filters</span></button>
       <button class="link" id="clearFilters" type="button" hidden data-i18n="map.clear">Clear</button>
-    <div id="filtersBox" role="group" aria-label="Filters" hidden>
-      <div class="frow"><span class="k">Size</span><button class="link" id="modeCourt" type="button" aria-haspopup="dialog">Find by court size</button></div>
-      <div class="frow"><span class="k">Who</span>
-        <div class="chips" id="chipsInfo" role="group" aria-label="Who can play, and open now">
+    <div id="filtersBox" role="group" aria-label="Filters" hidden data-i18n-attr="aria-label:map.filters">
+      <div class="frow"><span class="k" data-i18n="ui.size">Size</span><button class="link" id="modeCourt" type="button" aria-haspopup="dialog" data-i18n="ui.find_by_court_size">Find by court size</button></div>
+      <div class="frow"><span class="k" data-i18n="ui.who">Who</span>
+        <div class="chips" id="chipsInfo" role="group" aria-label="Who can play, and open now" data-i18n-attr="aria-label:ui.who_can_play_and_open_now">
           <button class="chip" data-k="public" aria-pressed="false" data-i18n="map.who.public">Public</button>
           <button class="chip" data-k="members" aria-pressed="false" data-i18n="map.who.members">Private / members</button>
-          <button class="chip" data-k="opennow" aria-pressed="false" hidden title="Only places whose posted OpenStreetMap hours say open at this moment, in the place's own time zone. Places with only days listed (no hours) show apart as open today. Places with no posted hours, or hours we cannot read, are left out">Open now</button>
+          <button class="chip" data-k="opennow" aria-pressed="false" hidden title="Only places whose posted OpenStreetMap hours say open at this moment, in the place's own time zone. Places with only days listed (no hours) show apart as open today. Places with no posted hours, or hours we cannot read, are left out" data-i18n="flabel.opennow" data-i18n-attr="title:ui.only_places_whose_posted_openstree">Open now</button>
         </div>
-        <p class="meta" id="openNote" hidden>Open now uses hours posted on OpenStreetMap, which RacketConnect has not checked, and ignores holidays. Places with listed days but no hours (shown apart as "Open today, hours not listed") are never counted as open now. Places with no posted hours (most courts) are left out, not closed.</p>
+        <p class="meta" id="openNote" hidden data-i18n="ui.open_now_uses_hours_posted_on_open">Open now uses hours posted on OpenStreetMap, which RacketConnect has not checked, and ignores holidays. Places with listed days but no hours (shown apart as "Open today, hours not listed") are never counted as open now. Places with no posted hours (most courts) are left out, not closed.</p>
       </div>
-      <div class="frow"><span class="k">Court</span>
-        <div class="chips" id="chipsSetting" role="group" aria-label="Indoor or outdoor (most outdoor courts are inferred: the map does not tag them)">
-          <button class="chip" data-k="indoor" aria-pressed="false">Indoor</button>
-          <button class="chip" data-k="outdoor" aria-pressed="false" title="Includes courts mapped without a tag, which are most likely outdoor (inferred)">Outdoor</button>
-          <button class="chip" data-k="setunk" aria-pressed="false" title="Places with no indoor or outdoor information yet, not even an inferred one (often gyms and clubs)">Not stated</button>
-        </div>
-      </div>
-      <div class="frow" id="surfBox"><span class="k">Surface</span>
-        <div class="chips" id="chipsPlay" role="group" aria-label="Surface">
-          <button class="chip" data-k="hard" aria-pressed="false" title="Includes untagged outdoor pickleball, park tennis and basketball-shared courts, most likely hard (inferred)">Hard</button>
-          <button class="chip" data-k="clay" aria-pressed="false">Clay</button>
-          <button class="chip" data-k="grass" aria-pressed="false">Grass</button>
-          <button class="chip" data-k="sand" aria-pressed="false" title="Includes courts of sand-only sports with no surface tag (inferred)">Sand / beach</button>
+      <div class="frow"><span class="k" data-i18n="ui.court">Court</span>
+        <div class="chips" id="chipsSetting" role="group" aria-label="Indoor or outdoor (most outdoor courts are inferred: the map does not tag them)" data-i18n-attr="aria-label:ui.indoor_or_outdoor_most_outdoor_cou">
+          <button class="chip" data-k="indoor" aria-pressed="false" data-i18n="flabel.indoor">Indoor</button>
+          <button class="chip" data-k="outdoor" aria-pressed="false" title="Includes courts mapped without a tag, which are most likely outdoor (inferred)" data-i18n="set.outdoor" data-i18n-attr="title:ui.includes_courts_mapped_without_a_t">Outdoor</button>
+          <button class="chip" data-k="setunk" aria-pressed="false" title="Places with no indoor or outdoor information yet, not even an inferred one (often gyms and clubs)" data-i18n="ui.not_stated" data-i18n-attr="title:ui.places_with_no_indoor_or_outdoor_i">Not stated</button>
         </div>
       </div>
-      <div class="frow"><span class="k">Lights</span>
+      <div class="frow" id="surfBox"><span class="k" data-i18n="ui.surface">Surface</span>
+        <div class="chips" id="chipsPlay" role="group" aria-label="Surface" data-i18n-attr="aria-label:ui.surface">
+          <button class="chip" data-k="hard" aria-pressed="false" title="Includes untagged outdoor pickleball, park tennis and basketball-shared courts, most likely hard (inferred)" data-i18n="flabel.hard" data-i18n-attr="title:ui.includes_untagged_outdoor_pickleba">Hard</button>
+          <button class="chip" data-k="clay" aria-pressed="false" data-i18n="flabel.clay">Clay</button>
+          <button class="chip" data-k="grass" aria-pressed="false" data-i18n="flabel.grass">Grass</button>
+          <button class="chip" data-k="sand" aria-pressed="false" title="Includes courts of sand-only sports with no surface tag (inferred)" data-i18n="flabel.sand" data-i18n-attr="title:ui.includes_courts_of_sand_only_sport">Sand / beach</button>
+        </div>
+      </div>
+      <div class="frow"><span class="k" data-i18n="ui.lights">Lights</span>
         <div>
-          <div class="seg" id="chipsLights" role="group" aria-label="Lights (only what the map tags: most courts are not tagged either way)">
-            <button class="chip" data-seg="lights" data-any aria-pressed="true">Any</button>
-            <button class="chip" data-seg="lights" data-k="lit" aria-pressed="false" title="Courts tagged as lit in OpenStreetMap. Hand-added places are not checked for lights, so many lit courts are not listed here">Lit</button>
-            <button class="chip" id="chipUnlit" data-seg="lights" data-k="unlit" aria-pressed="false" hidden title="Courts tagged as having no lights in OpenStreetMap">Unlit</button>
-            <button class="chip" data-seg="lights" data-k="litunk" aria-pressed="false" title="No lights information yet: the map does not say either way, so these may or may not be lit">Not stated</button>
+          <div class="seg" id="chipsLights" role="group" aria-label="Lights (only what the map tags: most courts are not tagged either way)" data-i18n-attr="aria-label:ui.lights_only_what_the_map_tags_most">
+            <button class="chip" data-seg="lights" data-any aria-pressed="true" data-i18n="ui.any">Any</button>
+            <button class="chip" data-seg="lights" data-k="lit" aria-pressed="false" title="Courts tagged as lit in OpenStreetMap. Hand-added places are not checked for lights, so many lit courts are not listed here" data-i18n="ui.lit" data-i18n-attr="title:ui.courts_tagged_as_lit_in_openstreet">Lit</button>
+            <button class="chip" id="chipUnlit" data-seg="lights" data-k="unlit" aria-pressed="false" hidden title="Courts tagged as having no lights in OpenStreetMap" data-i18n="ui.unlit" data-i18n-attr="title:ui.courts_tagged_as_having_no_lights">Unlit</button>
+            <button class="chip" data-seg="lights" data-k="litunk" aria-pressed="false" title="No lights information yet: the map does not say either way, so these may or may not be lit" data-i18n="ui.not_stated" data-i18n-attr="title:ui.no_lights_information_yet_the_map">Not stated</button>
           </div>
           <div class="chips" id="litInfRow" hidden style="margin-top:6px">
-            <button class="chip" data-k="litinf" aria-pressed="false" title="Inferred, not tagged: indoor courts are almost always lit, so venues with indoor courts are listed here. Check the venue before you go">Also indoor courts (inferred lit)</button>
+            <button class="chip" data-k="litinf" aria-pressed="false" title="Inferred, not tagged: indoor courts are almost always lit, so venues with indoor courts are listed here. Check the venue before you go" data-i18n="ui.also_indoor_courts_inferred_lit" data-i18n-attr="title:ui.inferred_not_tagged_indoor_courts">Also indoor courts (inferred lit)</button>
           </div>
         </div>
       </div>
-      <div class="frow"><span class="k">Cost</span>
-        <div class="seg" id="chipsFee" role="group" aria-label="Cost to play (only what a tag or a public page states: most courts say neither)">
-          <button class="chip" data-seg="fee" data-any aria-pressed="true">Any</button>
-          <button class="chip" data-seg="fee" data-k="free" aria-pressed="false" title="Free to play, as an OpenStreetMap fee=no tag or a public page we quote says. An untagged public park court is not counted: many free courts are not listed here">Free</button>
-          <button class="chip" id="chipPaid" data-seg="fee" data-k="paid" aria-pressed="false" hidden title="A fee to play, as an OpenStreetMap fee=yes tag or a public page we quote says (some places are free at some times and paid at others)">Paid</button>
-          <button class="chip" data-seg="fee" data-k="feeunk" aria-pressed="false" title="No cost information yet: neither a tag nor a page we read says, so these may be free or paid">Not stated</button>
+      <div class="frow"><span class="k" data-i18n="ui.cost">Cost</span>
+        <div class="seg" id="chipsFee" role="group" aria-label="Cost to play (only what a tag or a public page states: most courts say neither)" data-i18n-attr="aria-label:ui.cost_to_play_only_what_a_tag_or_a">
+          <button class="chip" data-seg="fee" data-any aria-pressed="true" data-i18n="ui.any">Any</button>
+          <button class="chip" data-seg="fee" data-k="free" aria-pressed="false" title="Free to play, as an OpenStreetMap fee=no tag or a public page we quote says. An untagged public park court is not counted: many free courts are not listed here" data-i18n="flabel.free" data-i18n-attr="title:ui.free_to_play_as_an_openstreetmap_f">Free</button>
+          <button class="chip" id="chipPaid" data-seg="fee" data-k="paid" aria-pressed="false" hidden title="A fee to play, as an OpenStreetMap fee=yes tag or a public page we quote says (some places are free at some times and paid at others)" data-i18n="flabel.paid" data-i18n-attr="title:ui.a_fee_to_play_as_an_openstreetmap">Paid</button>
+          <button class="chip" data-seg="fee" data-k="feeunk" aria-pressed="false" title="No cost information yet: neither a tag nor a page we read says, so these may be free or paid" data-i18n="ui.not_stated" data-i18n-attr="title:ui.no_cost_information_yet_neither_a">Not stated</button>
         </div>
       </div>
-      <div class="frow" id="offerBox" hidden><span class="k">Offers</span>
-        <div class="chips" id="chipsOffer" role="group" aria-label="What they offer">
-          <button class="chip" data-o="O" aria-pressed="false">Open play</button>
-          <button class="chip" data-o="C" aria-pressed="false">Clinics</button>
-          <button class="chip" data-o="L" aria-pressed="false">Private lessons</button>
-          <button class="chip" data-o="G" aria-pressed="false">Group classes</button>
-          <button class="chip" data-o="T" aria-pressed="false">Tournaments</button>
-          <button class="chip" data-o="E" aria-pressed="false">Leagues</button>
-          <button class="chip" data-k="likelyL" aria-pressed="false" title="Also show venues where private lessons are likely but not confirmed: inferred from a club, academy or centre name with a website, never read from the venue's page. Works with Private lessons.">+ likely lessons (inferred)</button>
+      <div class="frow" id="offerBox" hidden><span class="k" data-i18n="ui.offers">Offers</span>
+        <div class="chips" id="chipsOffer" role="group" aria-label="What they offer" data-i18n-attr="aria-label:ui.what_they_offer">
+          <button class="chip" data-o="O" aria-pressed="false" data-i18n="offer.O">Open play</button>
+          <button class="chip" data-o="C" aria-pressed="false" data-i18n="offer.C">Clinics</button>
+          <button class="chip" data-o="L" aria-pressed="false" data-i18n="offer.L">Private lessons</button>
+          <button class="chip" data-o="G" aria-pressed="false" data-i18n="offer.G">Group classes</button>
+          <button class="chip" data-o="T" aria-pressed="false" data-i18n="offer.T">Tournaments</button>
+          <button class="chip" data-o="E" aria-pressed="false" data-i18n="offer.E">Leagues</button>
+          <button class="chip" data-k="likelyL" aria-pressed="false" title="Also show venues where private lessons are likely but not confirmed: inferred from a club, academy or centre name with a website, never read from the venue's page. Works with Private lessons." data-i18n="ui.likely_lessons_inferred" data-i18n-attr="title:ui.also_show_venues_where_private_les">+ likely lessons (inferred)</button>
         </div>
         <p class="meta" id="noprog" hidden></p>
       </div>
-      <div class="frow"><span class="k">Listing</span>
-        <div class="chips" id="chipsGaps" role="group" aria-label="Listing details">
-          <button class="chip" data-k="web" aria-pressed="false">Has website</button>
-          <button class="chip" data-k="named" aria-pressed="false">Named only</button>
+      <div class="frow"><span class="k" data-i18n="ui.listing">Listing</span>
+        <div class="chips" id="chipsGaps" role="group" aria-label="Listing details" data-i18n-attr="aria-label:ui.listing_details">
+          <button class="chip" data-k="web" aria-pressed="false" data-i18n="flabel.web">Has website</button>
+          <button class="chip" data-k="named" aria-pressed="false" data-i18n="flabel.named">Named only</button>
         </div>
       </div>
-      <div class="frow" id="keyRow" hidden><span class="k">Key</span><button class="link" id="keyOpen" type="button" aria-controls="mapkey">Map key: what the pin colours mean</button></div>
-      <div class="filtfoot"><button class="chip" id="filtersDone" type="button">Done</button></div>
+      <div class="frow" id="keyRow" hidden><span class="k" data-i18n="key.show">Key</span><button class="link" id="keyOpen" type="button" aria-controls="mapkey" data-i18n="ui.map_key_what_the_pin_colours_mean">Map key: what the pin colours mean</button></div>
+      <div class="filtfoot"><button class="chip" id="filtersDone" type="button" data-i18n="map.done">Done</button></div>
     </div>
     </div>
-    <div class="chips" id="activeRow" role="group" aria-label="Filters on: tap one to turn it off" hidden></div>
+    <div class="chips" id="activeRow" role="group" aria-label="Filters on: tap one to turn it off" hidden data-i18n-attr="aria-label:ui.filters_on_tap_one_to_turn_it_off"></div>
     <button class="link" id="peopleBtn" type="button" aria-haspopup="dialog" hidden></button>
     <div class="watchrow watchonly">
-      <span class="chips" id="chipsWhen" role="group" aria-label="When">
-        <button class="chip" id="todayChip" type="button" aria-pressed="false" hidden title="Only events on today, by the clock where each one is. Anything with no readable date stays in the list, marked, never hidden">Today</button>
-        <button class="chip" id="atChip" type="button" aria-pressed="false" hidden title="Pick a day and time: events on that date. Listings with no clear time stay in the list, marked, never hidden">At a time</button>
-        <button class="chip" id="nowChip" type="button" aria-pressed="false" hidden title="Get-togethers whose listing gives a day and a start-end time that covers this moment, by the clock where each one is. Listings with no clear time stay in the list, marked, never hidden">On now</button>
+      <span class="chips" id="chipsWhen" role="group" aria-label="When" data-i18n-attr="aria-label:ui.when">
+        <button class="chip" id="todayChip" type="button" aria-pressed="false" hidden title="Only events on today, by the clock where each one is. Anything with no readable date stays in the list, marked, never hidden" data-i18n="start.day.today" data-i18n-attr="title:ui.only_events_on_today_by_the_clock">Today</button>
+        <button class="chip" id="atChip" type="button" aria-pressed="false" hidden title="Pick a day and time: events on that date. Listings with no clear time stay in the list, marked, never hidden" data-i18n="ui.at_a_time" data-i18n-attr="title:ui.pick_a_day_and_time_events_on_that">At a time</button>
+        <button class="chip" id="nowChip" type="button" aria-pressed="false" hidden title="Get-togethers whose listing gives a day and a start-end time that covers this moment, by the clock where each one is. Listings with no clear time stay in the list, marked, never hidden" data-i18n="ui.on_now" data-i18n-attr="title:ui.get_togethers_whose_listing_gives">On now</button>
       </span>
     </div>
-    <p class="meta watchonly" id="todayNote" hidden>Today uses the dates and weekdays organizers list, which RacketConnect has not checked: it says when something is listed for today, not that courts are free. Items with no readable day stay in the list, marked "Day not listed".</p>
-    <p class="meta watchonly" id="nowNote" hidden>On now reads the day and start-end time in the organizer's own listing, on the clock where the pin is. RacketConnect has not checked it: it says when something is listed as on, not that courts are free, and holidays or changes are not known. Listings with no clear time stay in the list, marked "Time not listed". Watch events are matched by date only.</p>
+    <p class="meta watchonly" id="todayNote" hidden data-i18n="ui.today_uses_the_dates_and_weekdays">Today uses the dates and weekdays organizers list, which RacketConnect has not checked: it says when something is listed for today, not that courts are free. Items with no readable day stay in the list, marked "Day not listed".</p>
+    <p class="meta watchonly" id="nowNote" hidden data-i18n="ui.on_now_reads_the_day_and_start_end">On now reads the day and start-end time in the organizer's own listing, on the clock where the pin is. RacketConnect has not checked it: it says when something is listed as on, not that courts are free, and holidays or changes are not known. Listings with no clear time stay in the list, marked "Time not listed". Watch events are matched by date only.</p>
     <p class="meta watchonly" id="atNote" hidden></p>
     <p id="resume" class="note" role="status" hidden></p>
     <div id="suggest" class="note suggest" hidden></div>
     <p id="anywhere" class="note" hidden></p>
-    <details id="sportmore" class="note sportinfo" hidden><summary id="sportmore-t">About this sport</summary>
+    <details id="sportmore" class="note sportinfo" hidden><summary id="sportmore-t" data-i18n="ui.about_this_sport">About this sport</summary>
       <div id="sportinfo" hidden><h4 id="sportinfo-t"></h4><div id="sportinfo-b"></div></div>
-      <div id="wallnote" hidden><h4>About the orange pins</h4><div id="wallnote-b"></div></div>
+      <div id="wallnote" hidden><h4 data-i18n="ui.about_the_orange_pins">About the orange pins</h4><div id="wallnote-b"></div></div>
     </details>
     <div id="soloBar" class="note" hidden><p id="soloText" style="margin:0 0 6px"></p><div class="chips" id="soloChips"></div></div>
-    <button id="reset" type="button" hidden>Clear filters</button>   <!-- script hook only: the "Clear" link beside Filters is the visible way -->
+    <button id="reset" type="button" hidden data-i18n="empty.clear">Clear filters</button>   <!-- script hook only: the "Clear" link beside Filters is the visible way -->
   </div>
 
   <div id="listbar"><div id="count" aria-live="polite"></div><button class="link playonly" id="keytoggle" type="button" aria-expanded="false" aria-controls="mapkey" aria-label="Map key" title="Map key" data-i18n="key.show" data-i18n-attr="aria-label:key.aria;title:key.aria">Key</button></div>
@@ -609,7 +609,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
       <span data-i18n="legend.zoom">Zoomed in: ✓ name confirmed, ? name guessed</span>
       <span id="countbasis"></span>
     </div>
-    <div class="legend playlegend" id="wallLegend" aria-label="Hitting wall legend" hidden>
+    <div class="legend playlegend" id="wallLegend" aria-label="Hitting wall legend" hidden data-i18n-attr="aria-label:ui.hitting_wall_legend">
       <span><span class="dot" style="background:var(--pin-w)"></span>Hitting wall (a wall to hit against; details in the popup)</span>
       <span><span class="dot" style="background:var(--pin-wr)"></span>Hitting wall, restricted access</span>
     </div>
@@ -617,7 +617,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
   <ul id="list"></ul>
 </aside>
 
-<main id="map" aria-label="Map of racket-sport venues in parts of the US, Canada, Mexico, Brazil and Iceland"></main>
+<main id="map" aria-label="Map of racket-sport venues in parts of the US, Canada, Mexico, Brazil and Iceland" data-i18n-attr="aria-label:ui.map_of_racket_sport_venues_in_part"></main>
 
 <div id="toast" role="status" aria-live="polite" hidden></div>
 
@@ -665,41 +665,41 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 </dialog>
 
 <dialog id="players" aria-labelledby="playersTitle">
-  <div class="dlg-h"><h2 id="playersTitle">Find people to play with</h2><button class="link" id="closePlayers" type="button">Close</button></div>
+  <div class="dlg-h"><h2 id="playersTitle" data-i18n="start.people">Find people to play with</h2><button class="link" id="closePlayers" type="button" data-i18n="about.close">Close</button></div>
   <div class="dlg-b">
-    <span class="l" id="playersSportL">Sports (tick one or more; none = all)</span>
+    <span class="l" id="playersSportL" data-i18n="ui.sports_tick_one_or_more_none_all">Sports (tick one or more; none = all)</span>
     <div id="playersSport" class="mlist" role="group" aria-labelledby="playersSportL"></div>
-    <h3>Apps that match you with players</h3>
+    <h3 data-i18n="start.people.sub">Apps that match you with players</h3>
     <div id="playersApps" class="apps"></div>
-    <h3>Or meet people at a group or open play</h3>
+    <h3 data-i18n="ui.or_meet_people_at_a_group_or_open">Or meet people at a group or open play</h3>
     <div id="playersGroups"></div>
-    <p class="meta" style="margin-top:12px">Groups come from the organizer's own public page, with the date we last checked. RacketConnect stores no members, takes no sign-ups and has not checked how many players each app has in the covered regions. <a id="playersTell" href="#" target="_blank" rel="noopener noreferrer">Know a group we are missing?</a> (no sign-in)</p>
+    <p class="meta" style="margin-top:12px">Groups come from the organizer's own public page, with the date we last checked. RacketConnect stores no members, takes no sign-ups and has not checked how many players each app has in the covered regions. <a id="playersTell" href="#" target="_blank" rel="noopener noreferrer" data-i18n="ui.know_a_group_we_are_missing">Know a group we are missing?</a> (no sign-in)</p>
   </div>
 </dialog>
 
 <dialog id="guide" aria-labelledby="guideTitle">
-  <div class="dlg-h"><h2 id="guideTitle">Get started</h2><button class="link" id="closeGuide" type="button">Close</button></div>
+  <div class="dlg-h"><h2 id="guideTitle" data-i18n="ui.get_started">Get started</h2><button class="link" id="closeGuide" type="button" data-i18n="about.close">Close</button></div>
   <div class="dlg-b" id="guideBody"></div>
 </dialog>
 
 <dialog id="court" aria-labelledby="courtTitle">
-  <div class="dlg-h"><h2 id="courtTitle">Find by court</h2><button class="link" id="closeCourt" type="button">Close</button></div>
+  <div class="dlg-h"><h2 id="courtTitle" data-i18n="ui.find_by_court">Find by court</h2><button class="link" id="closeCourt" type="button" data-i18n="about.close">Close</button></div>
   <div class="dlg-b">
-    <p class="meta">Tick one or more court sizes and the map shows the venues with those courts. Reopen this to see which other sports have a court the same size or bigger, with a similar net (or no net, if yours needs none), so you know where it can fit. If nothing matches closely, you get the nearest seconds and what you would change. Sizes and nets are each sport's standard from our sport sheet (inferred); no venue's court has been measured.</p>
-    <span class="l" id="courtLikeL">Court sizes (net height; sports with that court). Tick as many as you like.</span>
+    <p class="meta" data-i18n="ui.tick_one_or_more_court_sizes_and_t">Tick one or more court sizes and the map shows the venues with those courts. Reopen this to see which other sports have a court the same size or bigger, with a similar net (or no net, if yours needs none), so you know where it can fit. If nothing matches closely, you get the nearest seconds and what you would change. Sizes and nets are each sport's standard from our sport sheet (inferred); no venue's court has been measured.</p>
+    <span class="l" id="courtLikeL" data-i18n="ui.court_sizes_net_height_sports_with">Court sizes (net height; sports with that court). Tick as many as you like.</span>
     <div id="courtLike" class="mlist" role="group" aria-labelledby="courtLikeL"></div>
-    <div class="seg quick" style="margin-top:10px"><button class="chip" id="courtShow" type="button" disabled>Show on map</button><button class="chip" id="courtClear" type="button" disabled>Clear sizes</button></div>
-    <div class="seg quick" style="margin-top:10px"><button class="chip" id="courtWall" type="button">Just hitting alone? Show all hitting walls</button></div>
+    <div class="seg quick" style="margin-top:10px"><button class="chip" id="courtShow" type="button" disabled data-i18n="ui.show_on_map">Show on map</button><button class="chip" id="courtClear" type="button" disabled data-i18n="ui.clear_sizes">Clear sizes</button></div>
+    <div class="seg quick" style="margin-top:10px"><button class="chip" id="courtWall" type="button" data-i18n="ui.just_hitting_alone_show_all_hittin">Just hitting alone? Show all hitting walls</button></div>
     <div id="courtOut" role="status" aria-live="polite"></div>
-    <p class="meta" style="margin-top:12px">"Fits inside" means the court size you picked is no bigger than that sport's standard court; it does not mean a venue has your lines or net, or allows it. Playing your own game? Any court of that size works; bring your own net and lines.</p>
+    <p class="meta" style="margin-top:12px" data-i18n="ui.fits_inside_means_the_court_size_y">"Fits inside" means the court size you picked is no bigger than that sport's standard court; it does not mean a venue has your lines or net, or allows it. Playing your own game? Any court of that size works; bring your own net and lines.</p>
   </div>
 </dialog>
 
 <dialog id="coverage" aria-labelledby="covTitle">
-  <div class="dlg-h"><h2 id="covTitle">How complete is this data?</h2><button class="link" id="closeCoverage" type="button">Close</button></div>
+  <div class="dlg-h"><h2 id="covTitle" data-i18n="about.trust.coverage">How complete is this data?</h2><button class="link" id="closeCoverage" type="button" data-i18n="about.close">Close</button></div>
   <div class="dlg-b" tabindex="0">
     <p id="covIntro"></p>
-    <table><thead><tr><th>Sport</th><th>Status</th><th class="n">Venues</th></tr></thead><tbody id="covBody"></tbody></table>
+    <table><thead><tr><th data-i18n="ui.sport">Sport</th><th data-i18n="ui.status">Status</th><th class="n" data-i18n="ui.venues">Venues</th></tr></thead><tbody id="covBody"></tbody></table>
     <p class="meta" style="margin-top:12px">Statuses: <b>covered</b> 5+ venues; <b>sparse</b> 1&ndash;4; <b>tagged_none_found</b> the map community has a tag for it but nothing is mapped here;
     <b>not_found</b> nothing in either source. Missing is not the same as nonexistent: many of these are informal games with no clubs.</p>
   </div>
@@ -918,7 +918,7 @@ let listShown = LIST_STEP, lastOut = null, leftAt = 0;
 // After a link-out opens in another tab, the way back should be obvious: a small card names the place and lets them carry on.
 function hideToast() { clearTimeout(showToast.t); $("toast").hidden = true; }
 function showToast(v) {
-  const t = $("toast"), keep = el("button", {class: "chip", type: "button", text: "Keep looking"});
+  const t = $("toast"), keep = el("button", {class: "chip", type: "button", text: tr("js.keep_looking", "Keep looking")});
   keep.addEventListener("click", hideToast);
   t.replaceChildren(el("div", {class: "nm", text: "Welcome back. You were looking at " + (v.n || "these courts") + "."}),
     el("div", {class: "meta", text: "Pick up where you left off."}),
@@ -934,7 +934,7 @@ function showResume() {
   const n = state.on.size + state.offers.size;
   const bits = [state.mode === "watch" ? "Events" : state.mode === "experiences" ? "Experiences" : "", pickedSports().filter(i => sports[i]).map(i => sports[i].n).join(" + "), state.text ? "“" + state.text + "”" : "", n ? n + (n === 1 ? " filter" : " filters") : ""].filter(Boolean);
   if (!bits.length) return;
-  const b = el("button", {class: "link", type: "button", text: "Start over"});
+  const b = el("button", {class: "link", type: "button", text: tr("js.start_over", "Start over")});
   b.addEventListener("click", () => {
     hideResume(); store.set("hash", ""); $("reset").click();
     if (state.mode !== "play") setMode("play"); else if (mapReady) map.fitBounds(HOME_BOUNDS, {padding: 20, duration: 600});
@@ -1052,9 +1052,9 @@ const socialStatus = s => state.at ? socialAt(s) : state.now ? socialNow(s) : so
 const eventStatus = ev => state.at ? eventAt(ev) : eventToday(ev);
 const todayOk = st => !(state.today || state.now || state.at) || st !== "no";
 function todayBadge(st, dateOnly) {   // dateOnly: watch events carry dates, no times, so On now / At a time show them by date
-  if (state.now && !dateOnly) return st === "yes" ? el("span", {class: "badge", text: "On now (organizer's listing)"}) : el("span", {class: "badge warn", text: st === "unk" ? "Time not listed" : "Not on now"});
+  if (state.now && !dateOnly) return st === "yes" ? el("span", {class: "badge", text: tr("js.on_now_organizer_s_listing", "On now (organizer's listing)")}) : el("span", {class: "badge warn", text: st === "unk" ? "Time not listed" : "Not on now"});
   if (state.at) return el("span", {class: "badge" + (st === "yes" ? "" : " warn"), text: st === "yes" ? (pick.mode === "today" ? "Listed for today" : "Listed for that day") : dateOnly ? "Dates not listed" : "Day not listed"});
-  return !(state.today || state.now || state.at) ? null : st === "yes" ? el("span", {class: "badge", text: "Listed for today"}) : el("span", {class: "badge warn", text: "Day not listed"});
+  return !(state.today || state.now || state.at) ? null : st === "yes" ? el("span", {class: "badge", text: tr("js.listed_for_today", "Listed for today")}) : el("span", {class: "badge warn", text: tr("js.day_not_listed", "Day not listed")});
 }
 function eventsFiltered() {
   const names = pickedNames();
@@ -1085,10 +1085,10 @@ function eventNode(ev) {
   if (info) row.append(ctaBtn(info, "Event page", "event-page", !tix));
   if (!cityPin && !pinIsArea(ev.pr)) row.append(dirBtn(ev.y, ev.x, ev.v, !tix && !info, pinIsApprox(ev.pr)));
   box.append(row);
-  if (SCREENING.has(ev.f)) box.append(el("p", {class: "meta", text: "Shown on a screen here; not played at this venue."}));
+  if (SCREENING.has(ev.f)) box.append(el("p", {class: "meta", text: tr("js.shown_on_a_screen_here_not_playe", "Shown on a screen here; not played at this venue.")}));
   else box.append(el("p", {class: "meta", text: I18n.t("event.litinf")}));
   if (ev.t) box.append(el("p", {text: ev.t}));
-  box.append(el("p", {class: "meta", text: "Checked " + fmtDate(ev.vo, {month: "short", day: "numeric"})}));
+  box.append(el("p", {class: "meta", text: tr("js.checked", "Checked ") + fmtDate(ev.vo, {month: "short", day: "numeric"})}));
   return box;
 }
 function showEvent(ev, fly) {
@@ -1105,7 +1105,7 @@ function emptyItem(msg, label) {
 const inMapView = x => map.getBounds().contains([x.x, x.y]);
 function renderEventList(ul) {                                          // rows for the watch half of the combined Watch & Social list: only what is inside the map view; returns every match (the map pins)
   const list = eventsFiltered(), shown = list.filter(inMapView);
-  if (shown.length) ul.append(el("li", {class: "lh", text: "To watch"}));
+  if (shown.length) ul.append(el("li", {class: "lh", text: tr("js.to_watch", "To watch")}));
   for (const ev of shown) {
     const btn = el("button", {type: "button"},
       el("div", {class: "nm", text: ev.n, translate: "no"}),
@@ -1148,7 +1148,7 @@ function experienceNode(t) {
   const sess = experienceSessions(t);
   box.append(el("p", {class: "meta", text: sess.length ? "Session dates from the camp's own page: " + sess.join("; ") + ". Places and availability are not known: check with the organiser." : (t.ss ? "No upcoming session dates are listed. " : "") + "For dates and availability, contact this experience's organiser through its page."}));
   const row = el("div", {class: "btnrow"}), info = t.u ? safeUrl(t.u) : "";
-  if (info) row.append(el("a", {class: "btn primary", href: info, "data-kind": "experience-page", target: "_blank", rel: "noopener noreferrer", text: "Official page"}));
+  if (info) row.append(el("a", {class: "btn primary", href: info, "data-kind": "experience-page", target: "_blank", rel: "noopener noreferrer", text: tr("js.official_page", "Official page")}));
   box.append(row);
   box.append(el("p", {class: "meta", text: (t.k === "camp" ? "Day camp (no lodging unless the page says so); the pin is approximate. Checked " : "The pin shows the resort, not the courts. Checked ") + fmtDate(t.vo, {month: "short", day: "numeric", year: "numeric"})}));
   return box;
@@ -1162,7 +1162,7 @@ function renderExperienceList() {
   const ul = $("list"); ul.replaceChildren();
   viewExperiences = experiencesFiltered();
   const shown = viewExperiences.filter(inMapView);
-  if (shown.length) ul.append(el("li", {class: "lh", text: "Experiences: camps, academies, resorts and tours"}));
+  if (shown.length) ul.append(el("li", {class: "lh", text: tr("map.tab.exp.tip", "Experiences: camps, academies, resorts and tours")}));
   for (const t of shown) {
     const btn = el("button", {type: "button"},
       el("div", {class: "nm", text: t.n, translate: "no"}),
@@ -1174,7 +1174,7 @@ function renderExperienceList() {
   if (!viewExperiences.length) ul.append(emptyItem("No experiences (camps, academies, resorts, tours) match these filters yet. Try all sports.", "Show all sports"));
   else if (!shown.length) ul.append(el("li", {class: "empty"}, el("p", {text: tr("empty.view", "Nothing in this view. Zoom out or pan the map to see more.")})));
   ul.append(el("li", {class: "meta"}, document.createTextNode("We list an experience only after reading its own page, and take no bookings. Know one we are missing? "),
-    el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: "Tell us about it"}), document.createTextNode(".")));
+    el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us_about_it", "Tell us about it")}), document.createTextNode(".")));
   updateCount();
 }
 
@@ -1223,9 +1223,9 @@ function socialDetails(s) {                                              // ever
   const parts = [], bits = [I18n.t("litinf.short"), s.sl, s.pi, s.ll ? "Listed through " + fmtDate(s.ll, {month: "short", day: "numeric"}) : ""].filter(Boolean);
   if (bits.length) parts.push(el("p", {class: "meta", text: bits.join(" · ")}));
   const row = el("div", {class: "btnrow"}), signup = s.g ? safeUrl(s.g) : "", info = s.u ? safeUrl(s.u) : "";
-  if (signup) row.append(el("a", {class: "btn primary", href: signup, "data-kind": "signup", target: "_blank", rel: "noopener noreferrer", text: "Sign up"}));
-  if (info) row.append(el("a", {class: "btn", href: info, "data-kind": "details", target: "_blank", rel: "noopener noreferrer", text: "Details"}));
-  parts.push(row, el("p", {class: "meta", text: "Checked " + fmtDate(s.vo, {month: "short", day: "numeric"}), title: "Found on " + (SOCIAL_SRC[s.sk] || s.sk)}));
+  if (signup) row.append(el("a", {class: "btn primary", href: signup, "data-kind": "signup", target: "_blank", rel: "noopener noreferrer", text: tr("js.sign_up", "Sign up")}));
+  if (info) row.append(el("a", {class: "btn", href: info, "data-kind": "details", target: "_blank", rel: "noopener noreferrer", text: tr("js.details", "Details")}));
+  parts.push(row, el("p", {class: "meta", text: tr("js.checked", "Checked ") + fmtDate(s.vo, {month: "short", day: "numeric"}), title: "Found on " + (SOCIAL_SRC[s.sk] || s.sk)}));
   return parts;
 }
 function socialNode(g) {
@@ -1259,8 +1259,8 @@ function showSocial(g, fly) {
 function buildComingUp() {
   const view = map.getBounds(), name = [...(pickedNames() || [])].join(" + ");
   const next = eventsFiltered().filter(ev => ev.s && view.contains([ev.x, ev.y])).sort((a, b) => a.s.localeCompare(b.s) || a.n.localeCompare(b.n)).slice(0, 3);
-  const li = el("li", {class: "thisweek"}, el("p", {class: "lh2", text: "Coming up next" + (name ? " · " + name : "")}));
-  if (!next.length) li.append(el("p", {class: "meta none", text: "None in this map view. Zoom out to see more."}));
+  const li = el("li", {class: "thisweek"}, el("p", {class: "lh2", text: tr("js.coming_up_next", "Coming up next") + (name ? " · " + name : "")}));
+  if (!next.length) li.append(el("p", {class: "meta none", text: tr("js.none_in_this_map_view_zoom_out_t", "None in this map view. Zoom out to see more.")}));
   for (const ev of next) {
     const live = ev.s <= todayIso(), when = ev.s.slice(0, 4) === todayIso().slice(0, 4) && (ev.e || ev.s).slice(0, 4) === ev.s.slice(0, 4) ? fmtRange(ev).replace(/, \d{4}/g, "") : fmtRange(ev);   // year only when it is not this year
     const btn = el("button", {type: "button"}, el("span", {class: "meta when", text: (live ? "On now · " : "") + when}), el("span", {class: "nm", text: ev.n, translate: "no"}), el("span", {class: "meta", text: ev.c}));   // date first: it is what you scan for, and the long name is what gets cut
@@ -1276,7 +1276,7 @@ function renderWatchList() {
   if (!viewEv.length) ul.append(emptyItem("No tournaments match these filters. Try all sports.", "Show all sports"));
   else if (!viewEv.some(inMapView)) ul.append(el("li", {class: "empty"}, el("p", {text: tr("empty.view", "Nothing in this view. Zoom out or pan the map to see more.")})));
   ul.append(el("li", {class: "meta"}, document.createTextNode("Know a tournament we are missing? "),
-    el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: "Tell us about it"}), document.createTextNode(".")));
+    el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us_about_it", "Tell us about it")}), document.createTextNode(".")));
   updateCount();
 }
 
@@ -1325,7 +1325,7 @@ function shareNode(v) {
     try {
       if (navigator.share && matchMedia("(pointer: coarse)").matches) { await navigator.share({title: title + " on " + BRAND, url}); return; }
       await navigator.clipboard.writeText(url);
-      msg.textContent = "Link copied"; setTimeout(() => { msg.textContent = ""; }, 2500);
+      msg.textContent = tr("js.link_copied", "Link copied"); setTimeout(() => { msg.textContent = ""; }, 2500);
     } catch (e) { if (e.name !== "AbortError") window.prompt("Copy this link", url); }
   });
   return el("p", {class: "sharerow"}, b, msg);
@@ -1339,22 +1339,22 @@ function wallNode(v) {
   box.append(el("div", {}, ...w.t.map(t => el("span", {class: "badge ev", text: wallTypeLabel(w, t)})), ...w.sp.map(s => el("span", {class: "badge", text: s}))));
   box.append(el("p", {class: "meta", text: [w.wn ? w.wn + " walls (one pin)" : "", w.nv ? "Near " + w.nv : "", place + (tag ? " · " + tag : "")].filter(Boolean).join(" · ")}));
   box.append(ctaRow(v));
-  box.append(el("p", {}, el("b", {text: "Suits (inferred from the wall type): "}), document.createTextNode(v.p.map(p => sports[p[0]].n).join(", "))));
+  box.append(el("p", {}, el("b", {text: tr("js.suits_inferred_from_the_wall_typ", "Suits (inferred from the wall type): ")}), document.createTextNode(v.p.map(p => sports[p[0]].n).join(", "))));
   box.append(el("p", {class: "meta", text: ["Access: " + (WALL_ACCESS_LABEL[w.ac] || "Not known") + (w.cf === "tagged" && acc !== "unknown" ? " (OSM tag, not checked)" : ""),
     "Lights: " + triState(w.l), "Free: " + triState(w.f), w.su ? "Surface: " + w.su : ""].filter(Boolean).join(" · ")}));
   box.append(el("p", {class: "meta", text: (WALL_CONF[w.cf] || w.cf) + (w.cf === "tagged" ? ", not checked" : "") + " (" + w.d + ")"}));
   box.append(directionsNode(v.y, v.x, v.n, approx));
   box.append(shareNode(v));
-  const src = el("details", {class: "srcs"}, el("summary", {text: "Details and corrections"}));   // long explanations, one tap away
+  const src = el("details", {class: "srcs"}, el("summary", {text: tr("js.details_and_corrections", "Details and corrections")}));   // long explanations, one tap away
   if (approx) src.append(el("p", {class: "meta", text: "Pin is approximate: " + w.pr.replace(/^approximate:\s*/, "")}));
   if (w.wn) src.append(el("p", {class: "meta", text: w.wn + " walls side by side here (one pin for all of them)."}));
   for (const t of addressNotes(v)) src.append(el("p", {class: "meta", text: t}));
   src.append(el("p", {class: "meta", text: w.cf === "tagged" ? "Sport is as tagged in OpenStreetMap. OpenStreetMap does not say how many walls a handball court has, so we assume one wall until a source or visit report says otherwise; condition and public access were not checked." : "Sports listed are what the wall is thought to suit."}));
   if (w.ev) src.append(el("p", {class: "meta", text: w.ev}));
   const q = new URLSearchParams({template: "suggest-a-change.yml", title: "Change: " + (v.n || "Hitting wall") + (v.c ? " (" + v.c + ")" : ""), venue: v.n || "", city: v.c || "", map_id: v.i});
-  src.append(el("p", {class: "meta"}, el("a", {href: "https://github.com/abov/racketconnect/issues/new?" + q, target: "_blank", rel: "noopener noreferrer", text: "Or suggest it on GitHub"}), document.createTextNode(" (needs a GitHub account)")));
+  src.append(el("p", {class: "meta"}, el("a", {href: "https://github.com/abov/racketconnect/issues/new?" + q, target: "_blank", rel: "noopener noreferrer", text: tr("js.or_suggest_it_on_github", "Or suggest it on GitHub")}), document.createTextNode(" (needs a GitHub account)")));
   const rq = new URLSearchParams({usp: "pp_url", "entry.643805557": v.n || "", "entry.251841484": v.c || "", "entry.401515442": v.i});   // same prefill as the court popup
-  box.append(el("p", {class: "meta"}, document.createTextNode("Gone or wrong? "), el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: "Tell us"}), document.createTextNode(" (no account needed).")), src);
+  box.append(el("p", {class: "meta"}, document.createTextNode("Gone or wrong? "), el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us", "Tell us")}), document.createTextNode(" (no account needed).")), src);
   return box;
 }
 
@@ -1634,24 +1634,24 @@ const SETTING_FORM_TYPE = "The setting of the courts (indoor, outdoor, covered o
 function settingReportBox(v) {
   if (v.kd === "w" || !v.p.some(p => p[0] != null && !(p[2] & (1 | 128 | 256 | 2048 | 8192)))) return null;
   const sent = store.get("setrep", {}), day = new Date().toISOString().slice(0, 10), todayN = (sent._day === day ? sent._n : 0) || 0;
-  const box = el("details", {class: "srcs setrep"}, el("summary", {text: "Indoor or outdoor? Tell us"}));
-  if (sent[v.i]) { box.append(el("p", {class: "meta", text: "Thanks, you already told us about this place."})); return box; }
-  if (todayN >= 5) { box.append(el("p", {class: "meta", text: "That is enough reports for today. Thank you."})); return box; }
-  const chips = el("div", {class: "chips"}), note = el("input", {type: "text", maxlength: "200", placeholder: "Optional note (no names or contact details)", "aria-label": "Optional note"});
+  const box = el("details", {class: "srcs setrep"}, el("summary", {text: tr("js.indoor_or_outdoor_tell_us", "Indoor or outdoor? Tell us")}));
+  if (sent[v.i]) { box.append(el("p", {class: "meta", text: tr("js.thanks_you_already_told_us_about", "Thanks, you already told us about this place.")})); return box; }
+  if (todayN >= 5) { box.append(el("p", {class: "meta", text: tr("js.that_is_enough_reports_for_today", "That is enough reports for today. Thank you.")})); return box; }
+  const chips = el("div", {class: "chips"}), note = el("input", {type: "text", maxlength: "200", placeholder: tr("js.optional_note_no_names_or_contac", "Optional note (no names or contact details)"), "aria-label": "Optional note"});
   let pick = "";
   for (const c of SETTING_CHOICES) {
     const b = el("button", {class: "chip", type: "button", "aria-pressed": "false", text: c});
     b.addEventListener("click", () => { pick = c; chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b))); go.disabled = false; if (goForm) goForm.disabled = false; });
     chips.append(b);
   }
-  const go = el("button", {class: "chip", type: "button", text: "Send on GitHub", disabled: "disabled"});
+  const go = el("button", {class: "chip", type: "button", text: tr("js.send_on_github", "Send on GitHub"), disabled: "disabled"});
   const spOf = () => state.sport >= 0 && v.p.some(p => p[0] === state.sport) && sports[state.sport] ? sports[state.sport].n : "";
   const done = () => {
     sent[v.i] = day; sent._day = day; sent._n = todayN + 1; store.set("setrep", sent);
-    box.replaceChildren(el("summary", {text: "Indoor or outdoor? Tell us"}), el("p", {class: "meta", text: "Thanks. A reviewer counts reports; a setting is shown only when at least 2 people agree. Nothing changes on the map until then."}));
+    box.replaceChildren(el("summary", {text: tr("js.indoor_or_outdoor_tell_us", "Indoor or outdoor? Tell us")}), el("p", {class: "meta", text: tr("js.thanks_a_reviewer_counts_reports", "Thanks. A reviewer counts reports; a setting is shown only when at least 2 people agree. Nothing changes on the map until then.")}));
   };
   const formOn = !!(SETTING_FORM_ENTRY.type && SETTING_FORM_ENTRY.setting);
-  const goForm = formOn ? el("button", {class: "chip", type: "button", text: "Send without a GitHub account", disabled: "disabled"}) : null;
+  const goForm = formOn ? el("button", {class: "chip", type: "button", text: tr("js.send_without_a_github_account", "Send without a GitHub account"), disabled: "disabled"}) : null;
   if (goForm) goForm.addEventListener("click", () => {
     if (!pick) return;
     const f = new URLSearchParams({usp: "pp_url", "entry.643805557": v.n || "", "entry.251841484": v.c || "", "entry.401515442": v.i});   // Venue name, City, Map ID (as in the court popup)
@@ -1669,7 +1669,7 @@ function settingReportBox(v) {
     trackD("setting-report", pick);
     done();
   });
-  box.append(el("p", {class: "meta", text: "Pick what you saw. " + (sports[state.sport] ? "This applies to " + sports[state.sport].n + ". " : "This applies to every sport here. ") + "Opens a GitHub form with this place filled in; a reviewer counts reports and a setting shows only when at least 2 people agree."}), chips, note, el("p", {class: "meta"}, go, ...(goForm ? [document.createTextNode(" "), goForm] : [])));
+  box.append(el("p", {class: "meta", text: tr("js.pick_what_you_saw", "Pick what you saw. ") + (sports[state.sport] ? "This applies to " + sports[state.sport].n + ". " : "This applies to every sport here. ") + "Opens a GitHub form with this place filled in; a reviewer counts reports and a setting shows only when at least 2 people agree."}), chips, note, el("p", {class: "meta"}, go, ...(goForm ? [document.createTextNode(" "), goForm] : [])));
   return box;
 }
 function placeOf(v) {   // address line and its inferred-ness label, shared by the court and hitting-wall popups
@@ -1715,11 +1715,11 @@ function venueNode(v) {
   if (v.cf) {
     badges.push(el("span", {class: v.cf === "r" ? "badge warn" : "badge c", text: CONFIRM[v.cf]}));   // short chip; the date and head-counts move to the details line below
     const age = monthsSince(v.cd);
-    if (age !== null && age >= STALE_MONTHS) badges.push(el("span", {class: "badge warn", text: "Last confirmed " + (age >= 24 ? Math.floor(age / 12) + " years" : age + " months") + " ago, may have changed"}));
+    if (age !== null && age >= STALE_MONTHS) badges.push(el("span", {class: "badge warn", text: tr("js.last_confirmed", "Last confirmed ") + (age >= 24 ? Math.floor(age / 12) + " years" : age + " months") + " ago, may have changed"}));
     more.push(CONFIRM[v.cf] + (v.cd ? " (" + v.cd + ")" : "") + (v.cn ? " · " + (v.cf === "r" ? v.cn + (v.cn === 1 ? " confirmation" : " confirmations") + " waiting for review" : "confirmed by " + v.cn + (v.cn === 1 ? " person" : " people")) : "") + (v.rn ? " · reported by " + v.rn + (v.rn === 1 ? " person" : " people") : "") + ".");
   }
   if (v.up) badges.push(el("span", {class: "badge warn", text: v.up}));
-  if (popularTip(v)) badges.push(el("span", {class: "badge c", text: "Popular on RacketConnect", title: popularTip(v)}));
+  if (popularTip(v)) badges.push(el("span", {class: "badge c", text: tr("js.popular_on_racketconnect", "Popular on RacketConnect"), title: popularTip(v)}));
   if (v.xu) badges.push(el("span", {class: "badge warn", text: I18n.t("badge.noaccess")}));
   head.append(el("div", {}, ...badges));
   if (v.up) {
@@ -1744,7 +1744,7 @@ function venueNode(v) {
     const t = openTodayNoHours(v) ? "Open today" : (OpeningHours.dayStatus(v.dw, venueZone(v), new Date()) ? "Closed today" : "");
     plays.append(el("p", {class: "meta"}, el("b", {text: "Open " + DatePick.fmtMask(v.dw) + ", hours not listed"}), document.createTextNode((t ? " \u00b7 " + t : "") + " (per listed days, not a check that courts are free). ")));
     if (v.hv) { const a = el("a", {href: v.hv[0], target: "_blank", rel: "noopener", text: "the venue's page"}); plays.append(el("p", {class: "meta"}, document.createTextNode("Days from "), a, document.createTextNode(", verified " + v.hv[1] + "."))); }
-    else plays.append(el("p", {class: "meta", text: "Days from OpenStreetMap, may be out of date."}));
+    else plays.append(el("p", {class: "meta", text: tr("js.days_from_openstreetmap_may_be_o", "Days from OpenStreetMap, may be out of date.")}));
   }
   if (v.oh) {
     const st = hoursNow(v);
@@ -1763,7 +1763,7 @@ function venueNode(v) {
   for (const e of ops) {
     const tbl = DATA.hours[e[1]], now = new Date(), old = OpenPlay.isStale(e[6], now), nm = (sports[e[0]] || {}).n || "", acc = {p: "open to the public", m: "members only", n: "who can play is not stated"}[e[2]];
     const t = OpenPlay.today(tbl, now), live = OpenPlay.at(tbl, now), zl = OpenPlay.zoneLabel(tbl[0], now), mon = (e[6] || "").slice(0, 7);
-    const line = el("p", {}, el("b", {text: "Open play" + (nm && (v.p.length > 1 || state.sport < 0) ? " (" + nm + ")" : "") + " (per " + e[4] + ", checked " + (mon ? new Date(mon + "-15T12:00:00Z").toLocaleString("en-US", {month: "short", year: "numeric", timeZone: "UTC"}) : "date unknown") + "): "}), document.createTextNode(OpenPlay.describe(tbl) + (zl ? " (" + zl + ")" : "")));
+    const line = el("p", {}, el("b", {text: tr("offer.O", "Open play") + (nm && (v.p.length > 1 || state.sport < 0) ? " (" + nm + ")" : "") + " (per " + e[4] + ", checked " + (mon ? new Date(mon + "-15T12:00:00Z").toLocaleString("en-US", {month: "short", year: "numeric", timeZone: "UTC"}) : "date unknown") + "): "}), document.createTextNode(OpenPlay.describe(tbl) + (zl ? " (" + zl + ")" : "")));
     plays.append(line);
     plays.append(el("p", {class: "meta"}, document.createTextNode([acc, e[3], live && live.open ? "open play on now, " + live.text : t && t.ranges.length ? "next today: " + OpenPlay.describe([tbl[0], tbl[1].map((r, i) => i === t.day ? t.ranges : [])]).replace(/^\w{3} /, "") : ""].filter(Boolean).join(" \u00b7 ") + " \u00b7 "), el("a", {href: e[5], target: "_blank", rel: "noopener noreferrer", text: "schedule page"})));
     if (old) plays.append(el("p", {class: "meta", text: "Schedule last read " + OpenPlay.ageDays(e[6]) + " days ago: it may have changed. Check the page."}));
@@ -1786,7 +1786,7 @@ function venueNode(v) {
     go.append(el("p", {}, find));
   }
   if (v.ac && v.ac.length && !noPrograms()) {
-    const join = el("div", {class: "join"}, el("h3", {text: "Join & follow"}));
+    const join = el("div", {class: "join"}, el("h3", {text: tr("js.join_follow", "Join & follow")}));
     for (const [type, title, aurl, provider, st, en, price] of v.ac) {
       const href = safeUrl(aurl); if (!href) continue;
       const when = st ? fmtRange({s: st, e: en}) : "";
@@ -1795,15 +1795,15 @@ function venueNode(v) {
     }
     box.append(join);
   }
-  const src = el("details", {class: "srcs"}, el("summary", {text: "Details, sources and corrections"}));
+  const src = el("details", {class: "srcs"}, el("summary", {text: tr("js.details_sources_and_corrections", "Details, sources and corrections")}));
   for (const t of more) src.append(el("p", {class: "meta", text: t}));
-  src.append(el("p", {class: "meta", text: "Source: " + SRC[v.s]+ (v.q === "i" ? ". Name is a guess from the park or school the courts sit inside." : "")}));
+  src.append(el("p", {class: "meta", text: tr("js.source", "Source: ") + SRC[v.s]+ (v.q === "i" ? ". Name is a guess from the park or school the courts sit inside." : "")}));
   const q = new URLSearchParams({template: "suggest-a-change.yml", title: "Change: " + (v.n || "Unnamed courts") + (v.c ? " (" + v.c + ")" : ""), venue: v.n || "", city: v.c || "", map_id: v.i});
   const rq = new URLSearchParams({usp: "pp_url", "entry.643805557": v.n || "", "entry.251841484": v.c || "", "entry.401515442": v.i});   // Venue name, City, Map ID of the report form
   src.append(el("p", {class: "meta"}, el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("pop.report", "Report a problem or add info")}), document.createTextNode(tr("pop.report.note", " (short form, no account)"))));
-  src.append(el("p", {class: "meta"}, el("a", {href: "https://github.com/abov/racketconnect/issues/new?" + q, target: "_blank", rel: "noopener noreferrer", text: "Or suggest it on GitHub"}), document.createTextNode(" (needs a GitHub account)")));
-  src.append(el("p", {class: "meta", text: "A reviewer checks every suggested change. RacketConnect takes no registrations or payments; the provider does."}));
-  box.append(el("p", {class: "meta"}, document.createTextNode("Closed or wrong? "), el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: "Tell us"}), document.createTextNode(" (no account needed).")), src);   // always in view, not inside Details: a closure report is the cheapest staleness signal
+  src.append(el("p", {class: "meta"}, el("a", {href: "https://github.com/abov/racketconnect/issues/new?" + q, target: "_blank", rel: "noopener noreferrer", text: tr("js.or_suggest_it_on_github", "Or suggest it on GitHub")}), document.createTextNode(" (needs a GitHub account)")));
+  src.append(el("p", {class: "meta", text: tr("js.a_reviewer_checks_every_suggeste", "A reviewer checks every suggested change. RacketConnect takes no registrations or payments; the provider does.")}));
+  box.append(el("p", {class: "meta"}, document.createTextNode("Closed or wrong? "), el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us", "Tell us")}), document.createTextNode(" (no account needed).")), src);   // always in view, not inside Details: a closure report is the cheapest staleness signal
   return box;
 }
 function showVenue(v, fly) {
@@ -2123,9 +2123,9 @@ function renderList() {
         socialBadges(s), el("p", {class: "meta", text: [s.v, s.c, s.sc].filter(Boolean).join(" · ")}),
         link ? el("a", {class: "btn", href: link, target: "_blank", rel: "noopener noreferrer", "data-kind": s.g ? "signup" : "details", text: s.g ? "Sign up (organiser's site)" : "Details (organiser's site)"}) : null)));
     }
-    if (!games.length) ul.append(el("li", {class: "empty"}, el("p", {text: "No games or leagues listed in this view yet" + (dayOn() ? " for this day" : "") + ". Venues are below; zoom out or clear a filter to look wider."})));
+    if (!games.length) ul.append(el("li", {class: "empty"}, el("p", {text: tr("js.no_games_or_leagues_listed_in_th", "No games or leagues listed in this view yet") + (dayOn() ? " for this day" : "") + ". Venues are below; zoom out or clear a filter to look wider."})));
     if (games.length > 3) { const more = el("button", {type: "button", text: "All " + games.length + " games and leagues in view"}); more.addEventListener("click", () => setMode("watch")); ul.append(el("li", {class: "empty"}, more)); }
-    if (!games.length) ul.append(el("li", {class: "empty"}, el("p", {class: "meta", text: "No games or leagues listed here yet; venues below."})));   // honest empty state: say so, still list venues
+    if (!games.length) ul.append(el("li", {class: "empty"}, el("p", {class: "meta", text: tr("js.no_games_or_leagues_listed_here", "No games or leagues listed here yet; venues below.")})));   // honest empty state: say so, still list venues
   }
   for (const v of top) {
     const wall = isWall(v);
@@ -2246,7 +2246,7 @@ function renderWiz() {
   $("wizChips").replaceChildren(...picks.map(t => el("span", {role: "listitem", text: t})));
   $("wizChips").hidden = !picks.length;
   $("wizNote").hidden = !thin;
-  $("wizNote").textContent = "Hours, lights, cost and what places offer: only what is listed. Most places don't say, so some that fit are not shown.";
+  $("wizNote").textContent = tr("js.hours_lights_cost_and_what_place", "Hours, lights, cost and what places offer: only what is listed. Most places don't say, so some that fit are not shown.");
   const n = state.mode === "experiences" ? viewExperiences.length : state.mode === "watch" ? viewEv.length : current.length;
   const noun = state.mode === "experiences" ? (n === 1 ? " experience" : " experiences") : state.mode === "watch" ? (n === 1 ? " tournament" : " tournaments") : (n === 1 ? " place" : " places");
   const only = picks.length > (state.mode === "play" ? 0 : 1);   // Events/Experiences alone is a tab, not a filter
@@ -2352,7 +2352,7 @@ function renderActiveRow() {
   if (play && phoneMq.matches && state.tier.size) items.push(["Type: " + [...state.tier].sort().map(t => ["", "Established", "Organized", "Casual"][t]).join(", ") + " (inferred)", () => document.querySelector('#tiers [data-t="0"]').click(), true]);   // phones: folded in the sport picker
   if (state.mi) items.push(["Within " + state.mi + " mi" + (radiusCentre() ? "" : " (search a place or use Near me)"), () => { state.mi = 0; }]);
   row.replaceChildren(...items.map(([label, off, done]) => {
-    const b = el("button", {class: "chip", type: "button", text: label, title: "Turn off", "aria-label": "Turn off filter: " + label});
+    const b = el("button", {class: "chip", type: "button", text: label, title: tr("js.turn_off", "Turn off"), "aria-label": "Turn off filter: " + label});
     b.addEventListener("click", () => { off(); if (!done) { syncControls(); reSearch(false); } });
     return b;
   }));
@@ -2432,18 +2432,18 @@ function populateSports() {
   if (state.mode === "experiences") {
     const counts = {};
     experiences.forEach(t => t.sp.forEach(s => counts[s] = (counts[s] || 0) + 1));
-    sel.append(el("option", {value: "-1", text: "All sports"}));
+    sel.append(el("option", {value: "-1", text: tr("js.all_sports", "All sports")}));
     sports.map((s, i) => [s, i]).sort((x, y) => x[0].n.localeCompare(y[0].n, undefined, {sensitivity: "base"})).forEach(([s, i]) => { if (counts[s.n] && tierOk(s)) sel.append(el("option", {value: String(i), text: s.n})); });
     if (state.sport >= 0 && !(counts[sports[state.sport].n] && tierOk(sports[state.sport]))) state.sport = -1;
   } else if (state.mode === "watch") {
     const up = upcomingEvents(), counts = {};
     up.forEach(ev => counts[ev.sp] = (counts[ev.sp] || 0) + 1);
-    sel.append(el("option", {value: "-1", text: "All sports"}));
+    sel.append(el("option", {value: "-1", text: tr("js.all_sports", "All sports")}));
     sports.map((s, i) => [s, i]).sort((x, y) => x[0].n.localeCompare(y[0].n, undefined, {sensitivity: "base"})).forEach(([s, i]) => { if (counts[s.n] && tierOk(s)) sel.append(el("option", {value: String(i), text: s.n})); });
     if (state.sport >= 0 && !(counts[sports[state.sport].n] && tierOk(sports[state.sport]))) state.sport = -1;
   } else {
     const narrowed = !!(state.text || state.on.size || state.offers.size);
-    sel.append(el("option", {value: "-1", text: "All racket sports"}));
+    sel.append(el("option", {value: "-1", text: tr("js.all_racket_sports", "All racket sports")}));
     sports.map((s, i) => [s, i]).sort((x, y) => x[0].n.localeCompare(y[0].n, undefined, {sensitivity: "base"})).forEach(([s, i]) => {
       const mapped = s.v > 0 || s.w;
       if (!tierOk(s)) return;
@@ -2478,8 +2478,8 @@ function renderMulti() {
 // A type-to-find box above a long tick list: narrows the rows as you type (letters and digits only, any case); Enter ticks the first match.
 function typeFilter(list, label) {
   const norm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "");
-  const inp = el("input", {type: "search", class: "mfilter", placeholder: "Type to find a sport", "aria-label": label, autocomplete: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "go"});
-  const none = el("p", {class: "mnone", text: "No sport matches that.", role: "status"}); none.hidden = true;
+  const inp = el("input", {type: "search", class: "mfilter", placeholder: tr("js.type_to_find_a_sport", "Type to find a sport"), "aria-label": label, autocomplete: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "go"});
+  const none = el("p", {class: "mnone", text: tr("js.no_sport_matches_that", "No sport matches that."), role: "status"}); none.hidden = true;
   list.before(inp); list.after(none);
   const run = () => {
     const q = norm(inp.value); let n = 0;
@@ -2580,7 +2580,7 @@ function showPeople() {
 function playerCard(s) {
   const card = el("div", {class: "pcard"}), where = [s.v, s.c].filter(Boolean).join(", "), dist = distLabel(s);
   card.append(el("h4", {text: s.n, translate: "no"}), el("p", {class: "meta", text: where + (dist ? " · " + dist : "")}), socialBadges(s), el("p", {}, el("b", {text: s.sc})), ...socialDetails(s));
-  const show = el("button", {class: "link", type: "button", text: "Show on the map"});
+  const show = el("button", {class: "link", type: "button", text: tr("js.show_on_the_map", "Show on the map")});
   show.addEventListener("click", () => {
     $("players").close();
     if (state.mode !== "watch") setMode("watch");
@@ -2596,10 +2596,10 @@ function renderPlayers() {
   $("playersTitle").textContent = "Find people to play " + (name || "with");
   const gb = $("playersGroups"), ab = $("playersApps"); gb.replaceChildren(); ab.replaceChildren();
   const scoped = !!scopeBounds();
-  if (scoped) gb.append(el("p", {class: "meta", text: "Showing groups inside the map view you zoomed to. Zoom out to see them all."}));
-  if (!groups.length) gb.append(el("p", {class: "meta", text: "No recurring group or open play is listed" + (name ? " for " + name : "") + (scoped ? " in this map view" : "") + " yet."}));
+  if (scoped) gb.append(el("p", {class: "meta", text: tr("js.showing_groups_inside_the_map_vi", "Showing groups inside the map view you zoomed to. Zoom out to see them all.")}));
+  if (!groups.length) gb.append(el("p", {class: "meta", text: tr("js.no_recurring_group_or_open_play", "No recurring group or open play is listed") + (name ? " for " + name : "") + (scoped ? " in this map view" : "") + " yet."}));
   for (const s of groups) gb.append(playerCard(s));
-  if (!apps.length) ab.append(el("p", {class: "meta", text: "No matching app is listed" + (name ? " for " + name : "") + " yet."}));
+  if (!apps.length) ab.append(el("p", {class: "meta", text: tr("js.no_matching_app_is_listed", "No matching app is listed") + (name ? " for " + name : "") + " yet."}));
   for (const p of apps) {
     const sp = p.sp.map(i => sports[i].n).join(", ");
     ab.append(el("p", {}, el("a", {href: p.u, "data-kind": "player-app", target: "_blank", rel: "noopener noreferrer", text: p.n}), document.createTextNode(": " + p.d + ". "),
@@ -2676,11 +2676,11 @@ function courtRow(g, o, label) {
   const use = o.room > 1.15 ? " · " + (g.sz ? "your court size" : g.n) + " uses about " + Math.round(100 / o.room) + "% of it" : "";
   const row = el("div", {class: "crow"},
     el("div", {}, el("b", {text: s.n + " "}), el("span", {class: o.tier === 3 ? "badge warn" : "badge", text: label}),
-      ...(o.members.some(m => (g.b || []).includes(m.i)) ? [el("span", {class: "badge c", text: "Our sheet: played on these courts"})] : [])),
+      ...(o.members.some(m => (g.b || []).includes(m.i)) ? [el("span", {class: "badge c", text: tr("js.our_sheet_played_on_these_courts", "Our sheet: played on these courts")})] : [])),
     el("div", {class: "meta", text: s.cd[0] + " x " + s.cd[1] + " ft" + net + " · " + where + use}));
-  if (rest.length) row.append(el("div", {class: "meta", text: "Same court: " + rest.map(m => m.s.n).join(", ")}));
-  if (o.notes.length) row.append(el("div", {class: "meta", text: "To make it work: " + o.notes.join("; ") + "."}));
-  if (o.info.length) row.append(el("div", {class: "meta", text: "Good to know: " + o.info.join("; ") + "."}));
+  if (rest.length) row.append(el("div", {class: "meta", text: tr("js.same_court", "Same court: ") + rest.map(m => m.s.n).join(", ")}));
+  if (o.notes.length) row.append(el("div", {class: "meta", text: tr("js.to_make_it_work", "To make it work: ") + o.notes.join("; ") + "."}));
+  if (o.info.length) row.append(el("div", {class: "meta", text: tr("js.good_to_know", "Good to know: ") + o.info.join("; ") + "."}));
   const btn = el("button", {class: "chip", type: "button", text: "Show " + s.n + " on map"});
   btn.addEventListener("click", () => pickSport(head.i));
   row.append(btn);
@@ -2704,7 +2704,7 @@ function showCourtPicks() {
 function renderCourt() {
   const box = $("courtOut"), keys = courtKeys();
   box.replaceChildren();
-  if (!keys.length) { box.append(el("p", {class: "meta", text: "Tick a court size to see where it fits."})); return; }
+  if (!keys.length) { box.append(el("p", {class: "meta", text: tr("js.tick_a_court_size_to_see_where_i", "Tick a court size to see where it fits.")})); return; }
   keys.forEach((pick, n) => renderCourtOne(box, pick, n));
 }
 function renderCourtOne(box, pick, n) {
@@ -2715,7 +2715,7 @@ function renderCourtOne(box, pick, n) {
   const good = out.filter(o => o.tier < 3), second = out.filter(o => o.tier === 3), shownGood = good.slice(0, 8), shownSecond = second.slice(0, 5);
   const gnet = g.nh ? "net " + g.nh.map(fmtNet).join(" / ") : g.nn ? "no net" : "net height not listed";
   box.append(el("h3", {text: g.cd[0] + " x " + g.cd[1] + " ft, " + gnet}),
-    el("p", {class: "meta", text: "Standard court for: " + g.members.map(m => m.s.n).join(", ") + "."}));
+    el("p", {class: "meta", text: tr("js.standard_court_for", "Standard court for: ") + g.members.map(m => m.s.n).join(", ") + "."}));
   for (const m of courtOwn(g).slice(0, 4)) {   // courts of exactly this size, mapped
     const b = el("button", {class: "chip", type: "button", text: "Show " + m.s.n + " on map (" + fmt(m.s.v) + (m.s.v === 1 ? " venue" : " venues") + ")"});
     b.addEventListener("click", () => pickSport(m.i));
@@ -2730,7 +2730,7 @@ function renderCourtOne(box, pick, n) {
   } else {
     box.append(el("p", {class: "meta", text: (courtOwn(g).length ? "No other mapped sport" : "No mapped sport on our sheet") + " has a court " + gWho(g) + " fits inside or comes close to."}));
   }
-  if (second.length && good.length) box.append(el("h3", {text: "Close seconds"}), el("p", {class: "meta", text: "Nearly there: one thing would have to change (net, a few feet of size, or surface)."}));
+  if (second.length && good.length) box.append(el("h3", {text: tr("js.close_seconds", "Close seconds")}), el("p", {class: "meta", text: tr("js.nearly_there_one_thing_would_hav", "Nearly there: one thing would have to change (net, a few feet of size, or surface).")}));
   for (const o of shownSecond) box.append(courtRow(g, o, roomy ? "Much bigger" : "Close second"));
   if (second.length > shownSecond.length) box.append(el("p", {class: "meta", text: (second.length - shownSecond.length) + " more close seconds."}));
   if (unmapped) box.append(el("p", {class: "meta", text: unmapped + (unmapped === 1 ? " more sport has" : " more sports have") + " a court that would work but no venue is mapped for " + (unmapped === 1 ? "it" : "them") + " yet."}));
@@ -2802,10 +2802,10 @@ function openGuide(idx, src) {
   const links = [["g", "Gear guide"], ["l", "Learn more"], ["r", "Rules"]].filter(([k]) => u[k]);
   if (f.ou) links.push(["ou", "Official site"]);
   guideSection(box, "Gear",
-    f.g ? el("p", {text: "You will need: " + f.g + ". Ask the venue whether it lends gear to beginners."}) : null,
+    f.g ? el("p", {text: tr("js.you_will_need", "You will need: ") + f.g + ". Ask the venue whether it lends gear to beginners."}) : null,
     ...shops.map(g => el("p", {}, el("a", {href: g.u, target: "_blank", rel: "noopener noreferrer", text: g.n}), document.createTextNode(" (" + g.c + ", " + miLabel(g) + "): " + GUIDE_KIND[g.k] + ". " + g.d + ". Read " + g.vo + "."))),
     !shops.length && gear.some(g => g.sp.includes(idx)) ? el("p", {class: "fine", text: "No confirmed " + s.n + " shop within " + GUIDE_MI + " miles of " + from + ". We list only shops we have confirmed from their own page."}) : null,
-    shops.length ? el("p", {class: "fine", text: "A short, hand-checked list, not every shop. Call before you go: stock changes."}) : null);
+    shops.length ? el("p", {class: "fine", text: tr("js.a_short_hand_checked_list_not_ev", "A short, hand-checked list, not every shop. Call before you go: stock changes.")}) : null);
   const row = links.map(([k, label]) => { const url = k === "ou" ? f.ou : u[k]; let host = ""; try { host = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return null; } return el("a", {href: url, target: "_blank", rel: "noopener noreferrer"}, document.createTextNode(label + " "), el("small", {text: "(" + host + ")"})); }).filter(Boolean);
   guideSection(box, "Learn more", row.length ? el("p", {class: "links"}, ...row) : null);
   $("guide").showModal(); trackD("guide-open", src + "-" + s.n);
@@ -2848,12 +2848,12 @@ function renderSuggest() {
   if (!o) { box.hidden = true; box.dataset.key = ""; return; }
   const a = sports[from].n, t = sports[o.to].n, key = a + "-" + t;
   if (box.dataset.key === key && !box.hidden) return;   // already showing this one: a map move must not rebuild it
-  const go = el("button", {class: "chip", type: "button", text: "Show me " + t}), no = el("button", {class: "chip", type: "button", text: "Not now"});
+  const go = el("button", {class: "chip", type: "button", text: "Show me " + t}), no = el("button", {class: "chip", type: "button", text: tr("js.not_now", "Not now")});
   const how = el("button", {class: "chip", type: "button", text: "How to start " + t}); how.addEventListener("click", () => openGuide(o.to, "suggest"));
   go.addEventListener("click", () => { trackD("suggest-accept", key); const sel = $("sport"); sel.value = String(o.to); sel.dispatchEvent(new Event("change")); });
   no.addEventListener("click", () => { trackD("suggest-dismiss", key); const q = store.get("suggested", {}); q[a] = new Date().toISOString(); store.set("suggested", q); box.hidden = true; box.dataset.key = ""; });
   box.replaceChildren(el("p", {}, el("b", {text: o.nothing ? "Nothing for " + a + " in view. Try " + t + "?" : "Like " + a + "? Try " + t + "."}), document.createTextNode(" " + o.why + ".")),
-    el("p", {class: "fine", text: "Our own suggestion from a hand-made list, not measured. " + countWord(o.n, "place", "places") + " for " + t + " in view."}), el("div", {class: "chips"}, go, how, no));
+    el("p", {class: "fine", text: tr("js.our_own_suggestion_from_a_hand_m", "Our own suggestion from a hand-made list, not measured. ") + countWord(o.n, "place", "places") + " for " + t + " in view."}), el("div", {class: "chips"}, go, how, no));
   box.dataset.key = key; box.hidden = false; trackD("suggest-shown", key);
 }
 function showAnywhere() {
@@ -2867,7 +2867,7 @@ function showAnywhere() {
   if (s && s.w) n.textContent = s.wn;
   else if (none) {
     n.append(document.createTextNode("No place for " + s.n + " is listed in the covered regions yet. Know one? "),
-      el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: "Tell us about it"}), document.createTextNode("."));
+      el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us_about_it", "Tell us about it")}), document.createTextNode("."));
   }
   syncSportMore();
 }
@@ -2889,7 +2889,7 @@ function showWallNote() {
 function syncSolo() {
   const bar = $("soloBar"), on = state.mode === "play" && !!state.solo;
   bar.hidden = !on; if (!on) return;
-  $("soloText").textContent = "Hitting walls to use on your own: orange pins, plus court venues that have walls on site. Every wall type is shown together (1-wall, backboard, 3-wall), only where the wall type is known. Access is mostly not known (only walls marked Public are confirmed open), so check before you go. Wall sizes are not measured. Walls come from OpenStreetMap, city pages and visit reports; ones nobody has mapped are missing.";
+  $("soloText").textContent = tr("js.hitting_walls_to_use_on_your_own", "Hitting walls to use on your own: orange pins, plus court venues that have walls on site. Every wall type is shown together (1-wall, backboard, 3-wall), only where the wall type is known. Access is mostly not known (only walls marked Public are confirmed open), so check before you go. Wall sizes are not measured. Walls come from OpenStreetMap, city pages and visit reports; ones nobody has mapped are missing.");
   const b = el("button", {class: "chip", type: "button", text: "Public only (" + venues.filter(v => soloWallCount(v, true) > 0).length + ")", "aria-pressed": String(state.soloPub)});
   b.addEventListener("click", () => { state.soloPub = !state.soloPub; trackD("solo-public", String(state.soloPub)); applyMode(true); });
   $("soloChips").replaceChildren(b);
@@ -3118,7 +3118,7 @@ function initCoverage() {
   $("closeAbout").addEventListener("click", () => $("about").close());
   $("aboutUse").addEventListener("click", () => $("about").close());
   $("attr").replaceChildren(document.createTextNode(m.attribution + " Map: OpenFreeMap, © OpenMapTiles. "),
-    el("a", {href: "https://github.com/abov/racketconnect", target: "_blank", rel: "noopener noreferrer", text: "Source code"}),
+    el("a", {href: "https://github.com/abov/racketconnect", target: "_blank", rel: "noopener noreferrer", text: tr("js.source_code", "Source code")}),
     document.createTextNode(ANALYTICS_ON ? " Anonymous visit counts via GoatCounter (no cookies, no personal data)." : ""));
 }
 
@@ -3165,7 +3165,7 @@ try { createMap(); } catch (e) { /* the map library did not load; initMap() trie
       const e = VenueData.decodePins(p);
       addPinLayers(earlyGeojson(e), preOn); earlyPins = e.list.length;
       if (preOn) { vAdded(); pinsDrawn().then(swapPre); } else { window.CC_CORE_GO(); pinsDrawn().then(drawn); }   // map.json's parse waits for the precomputed frame (or the early pins)
-      $("loading").classList.add("early"); $("loadmsg").textContent = "Loading the list and filters..."; $("panel").inert = true;   // the map is usable; the panel waits for map.json
+      $("loading").classList.add("early"); $("loadmsg").textContent = tr("js.loading_the_list_and_filters", "Loading the list and filters..."); $("panel").inert = true;   // the map is usable; the panel waits for map.json
     }).catch(() => { window.CC_CORE_GO(); drawn(); vAdded(); });
   } else window.CC_CORE_GO();
 }
@@ -3197,7 +3197,7 @@ loadVenueData().then(async d => {
   if (askBox && askParam !== null) { if (askParam.trim()) askBox.ask(askParam.slice(0, 200)); else askBox.open(); }
   if (state.mode === "watch") renderWatchList();
   if (mapReady) { $("loading").remove(); $("panel").inert = false; }
-  else { $("loading").dataset.wait = "1"; $("loading").classList.add("early"); $("loadmsg").textContent = "Loading the list and filters..."; $("panel").inert = true; }   // initMap removes it once the pins are drawn
+  else { $("loading").dataset.wait = "1"; $("loading").classList.add("early"); $("loadmsg").textContent = tr("js.loading_the_list_and_filters", "Loading the list and filters..."); $("panel").inert = true; }   // initMap removes it once the pins are drawn
 }).catch(err => { $("loading").classList.remove("early"); document.querySelector("#loading .spin")?.remove(); $("loadmsg").textContent = "Could not load the venue data (" + err.message + "). If you opened this file directly, serve the folder with a web server."; });
 </script>
 </body>
