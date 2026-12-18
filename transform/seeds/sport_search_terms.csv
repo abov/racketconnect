@@ -6,6 +6,10 @@ term,sport,reliability
 academia de tenis,Tennis,distinctive
 australian racquetball,Australian Racquetball,ambiguous
 badminton,Badminton,distinctive
+badmintondeild,Badminton,distinctive
+badmintonfelag,Badminton,distinctive
+badmintonhal,Badminton,distinctive
+badmintonklub,Badminton,distinctive
 ball badminton,Ball Badminton,ambiguous
 basque pelota,Basque Pelota: Frontenis,ambiguous
 basque pelota,Basque Pelota: Grand Chistera,ambiguous
@@ -30,8 +34,16 @@ beach pickle,Beach Pickle,ambiguous
 beach pickleball,Beach Pickle,ambiguous
 beach tennis,Beach Tennis,ambiguous
 biraq,Biraq,ambiguous
+bor tennis,Table Tennis,distinctive
+bor tennisdeild,Table Tennis,distinctive
+bor tennisfelag,Table Tennis,distinctive
+bordtennis,Table Tennis,distinctive
+bordtennisklub,Table Tennis,distinctive
 cancha de tenis,Tennis,distinctive
+canchas de padel,Padel,distinctive
 canchas de tenis,Tennis,distinctive
+club de padel,Padel,distinctive
+club de squash,Squash,distinctive
 club de tenis,Tennis,distinctive
 clubes de tenis,Tennis,distinctive
 crossminton,Crossminton,distinctive
@@ -43,6 +55,15 @@ frescoball,Frescoball,ambiguous
 frescobol,Frescoball,distinctive
 frescotennis,Frescotennis,ambiguous
 frontenis,Basque Pelota: Frontenis,distinctive
+fronton,Basque Pelota: Frontenis,ambiguous
+fronton,Basque Pelota: Grand Chistera,ambiguous
+fronton,Basque Pelota: Jai Alai,ambiguous
+fronton,Basque Pelota: Joko Garbi,ambiguous
+fronton,Basque Pelota: Pala Corta,ambiguous
+fronton,Basque Pelota: Paleta Cuero,ambiguous
+fronton,Basque Pelota: Paleta Frontón,ambiguous
+fronton,Basque Pelota: Paleta Goma,ambiguous
+fronton,Basque Pelota: Xare,ambiguous
 goodminton,Goodminton,ambiguous
 hand tennis,Hand Tennis,ambiguous
 indiaca tennis,Indiaca Tennis,ambiguous
@@ -62,6 +83,8 @@ outdoor racquetball,Outdoor Racquetball,ambiguous
 paddleball,4-wall Paddleball,distinctive
 padel,Padel,distinctive
 padel pingpong,Padel Pingpong,ambiguous
+padelhollin,Padel,distinctive
+padelklub,Padel,distinctive
 paleta fronton,Basque Pelota: Paleta Frontón,ambiguous
 pang pong,Pang Pong,ambiguous
 pelota,Basque Pelota: Frontenis,ambiguous
@@ -82,6 +105,15 @@ pelota vasca,Basque Pelota: Paleta Cuero,ambiguous
 pelota vasca,Basque Pelota: Paleta Frontón,ambiguous
 pelota vasca,Basque Pelota: Paleta Goma,ambiguous
 pelota vasca,Basque Pelota: Xare,ambiguous
+pelote basque,Basque Pelota: Frontenis,ambiguous
+pelote basque,Basque Pelota: Grand Chistera,ambiguous
+pelote basque,Basque Pelota: Jai Alai,ambiguous
+pelote basque,Basque Pelota: Joko Garbi,ambiguous
+pelote basque,Basque Pelota: Pala Corta,ambiguous
+pelote basque,Basque Pelota: Paleta Cuero,ambiguous
+pelote basque,Basque Pelota: Paleta Frontón,ambiguous
+pelote basque,Basque Pelota: Paleta Goma,ambiguous
+pelote basque,Basque Pelota: Xare,ambiguous
 pickle ball,Pickleball,distinctive
 pickleball,Pickleball,distinctive
 picklebol,Pickleball,distinctive
@@ -107,6 +139,8 @@ riftball,Riftball,ambiguous
 road tennis,Road Tennis,ambiguous
 sandball,Sandball,ambiguous
 shuttleball,Shuttleball,ambiguous
+skvass,Squash,distinctive
+skvassfelag,Squash,distinctive
 skyball,Skyball,ambiguous
 smashball,Smashball,ambiguous
 smolball,Smolball,distinctive
@@ -115,6 +149,7 @@ spec tennis,Spec Tennis,ambiguous
 speedball,Speedball,ambiguous
 speedminton,Crossminton,distinctive
 squash,Squash,distinctive
+squashklub,Squash,distinctive
 street racket,Street Racket,ambiguous
 street tennis,Street Tennis,ambiguous
 string paddleball,String Paddleball,ambiguous
@@ -129,13 +164,26 @@ tenis de mesa,Table Tennis,distinctive
 tenis de playa,Beach Tennis,distinctive
 tennis,Tennis,distinctive
 tennis baseball,Tennis Baseball,ambiguous
+tennis de table,Table Tennis,distinctive
 tennis triples,Tennis Triples,ambiguous
+tennisbane,Tennis,distinctive
+tennisbaner,Tennis,distinctive
+tennisdeild,Tennis,distinctive
+tennisfelag,Tennis,distinctive
+tennishal,Tennis,distinctive
+tennishollin,Tennis,distinctive
+tennishollinni,Tennis,distinctive
+tennisklub,Tennis,distinctive
+tennisklubbur,Tennis,distinctive
+tennisvellir,Tennis,distinctive
+tennisvollur,Tennis,distinctive
 teqis,Teqis,ambiguous
 teqpong,Teqpong,ambiguous
 toccer,Toccer,ambiguous
 totem tennis,Totem Tennis,ambiguous
 touchtennis,Touchtennis,distinctive
 typti,Typti,ambiguous
+veggtennis,Squash,distinctive
 wackitball,Wackitball,ambiguous
 wacquetball,Wacquetball,ambiguous
 wall pong,Wall Pong,ambiguous

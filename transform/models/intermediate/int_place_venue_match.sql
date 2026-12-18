@@ -37,7 +37,7 @@
 {% set indoor_name_sports = ['Table Tennis','Badminton','Squash','Racquetball','Pickleball'] %}
 {% set pickleball_guard_min_m = 50 %}
 {% set non_racket_words = ['skate','bmx','baseball','softball','soccer','football','hockey','lacrosse','rugby'] %}
-{% set racket_words = ['tennis','tenis','pickle','padel','pádel','paddle','racquet','racket','badminton','squash','ping pong','court','cancha'] %}
+{% set racket_words = ['tennis','tenis','pickle','padel','pádel','paddle','racquet','racket','badminton','squash','ping pong','court','cancha','raquet','fronton','frontón','frontenis','pelota','skvass','bádminton','tennis de table','terrain de'] %}
 {% set cell = name_radius / 80000.0 %}
 
 with places as (
