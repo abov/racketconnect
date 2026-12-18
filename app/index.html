@@ -196,6 +196,10 @@ try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("c
   #wizAll { flex: none; font: inherit; font-size: 13px; font-weight: 600; min-height: 36px; padding: 0 12px; border-radius: var(--r-pill); border: 1px solid var(--accent); background: var(--panel); color: var(--accent); cursor: pointer; }
   #wizAll[aria-checked=true] { background: var(--accent); color: var(--on-accent); }
   #wizMore { align-self: flex-start; font-size: 13px; font-weight: 600; }
+  /* ADR 0073 step 1, phones only (placeControls): the sport-type chips sit in the sport picker, the day picker on top of Filters (Play), the map key behind a Filters row */
+  #tiersLbl, #keyRow[hidden], #keyClose { display: none; }
+  @media (max-width: 800px) { .drop #tiers { margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid var(--line); } .drop #tiersLbl { display: inline-flex; align-items: center; font-size: 12px; color: var(--muted); }
+    #filtersBox > #dayRow { padding: 4px 0 6px; } #keytoggle { display: none !important; } #keyClose { display: inline; float: right; font-size: 13px; } }
   body.wiz-simple #tiers, body.wiz-simple #tiernote, body.wiz-simple .tabs, body.wiz-simple .sportrow, body.wiz-simple #activeRow, body.wiz-simple .watchrow { display: none !important; }
   @media (pointer: coarse) { #wiz .wizhead a { padding: 12px 0; } #wizAll { min-height: 44px; } }
   #activeRow .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 30px; padding: 3px 6px 3px 10px; font-size: 13px; background: var(--chip-on); border-color: var(--accent); }
@@ -460,6 +464,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
       <button class="link" id="wizMore" type="button">More options</button>
     </div>
     <div class="typerow playonly" id="tiers" role="group" aria-label="Sport type: show only the kinds you pick (none picked = all sports)">
+      <span id="tiersLbl">Show only (sport type, inferred):</span>
       <button class="chip" type="button" data-t="0" aria-pressed="true" title="Every racket sport">All</button>
       <button class="chip" type="button" data-t="1" aria-pressed="false" title="Established: sports with a world federation and organized competition (inferred)">Established</button>
       <button class="chip" type="button" data-t="2" aria-pressed="false" title="Organized: competitive sports with a named governing body (inferred)">Organized</button>
@@ -558,6 +563,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
           <button class="chip" data-k="named" aria-pressed="false">Named only</button>
         </div>
       </div>
+      <div class="frow" id="keyRow" hidden><span class="k">Key</span><button class="link" id="keyOpen" type="button" aria-controls="mapkey">Map key: what the pin colours mean</button></div>
       <div class="filtfoot"><button class="chip" id="filtersDone" type="button">Done</button></div>
     </div>
     </div>
@@ -586,6 +592,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 
   <div id="listbar"><div id="count" aria-live="polite"></div><button class="link playonly" id="keytoggle" type="button" aria-expanded="false" aria-controls="mapkey" aria-label="Map key" title="Map key">Key</button></div>
   <div id="mapkey" class="playonly" hidden>
+    <button class="link" id="keyClose" type="button">Hide key</button>
     <div class="legend" aria-label="Pin colours and rings">
       <span><span class="dot" style="background:var(--pin-c)"></span>Name confirmed</span>
       <span><span class="dot" style="background:var(--pin-p)"></span>Listed business</span>
@@ -847,6 +854,22 @@ const $ = id => document.getElementById(id);
 { const top = document.querySelector("#panel > .top"), panel = $("panel"), mq = matchMedia("(max-width: 800px)");
   const place = () => { if (mq.matches) { if (top.parentNode !== document.body) document.body.insertBefore(top, panel); } else if (top.parentNode !== panel) panel.insertBefore(top, panel.querySelector(".controls")); };
   place(); mq.addEventListener("change", place); }
+// ADR 0073 step 1, phones only (owner 2026-12-18): fewer controls on top. The sport-type chips move into the sport picker, the day picker to the top of Filters
+// while Play is on (Events and Experiences, and the simple view from the start page, keep it on top), and the map key opens from a Filters row. Desktop: everything back as before.
+// Nodes move, their listeners stay. Runs on load, on the media change, in syncControls (every mode change) and when the simple view turns on or off.
+const phoneMq = matchMedia("(max-width: 800px)");
+const dayInFilters = () => phoneMq.matches && state.mode === "play" && !document.body.classList.contains("wiz-simple");
+function placeControls() {
+  const phone = phoneMq.matches, tiers = $("tiers"), note = $("tiernote"), list = $("sportList");
+  if (phone) { if (tiers.parentNode !== list.parentNode) list.before(tiers, note); }
+  else if (tiers.parentNode === list.parentNode) $("searchnote").before(tiers, note);
+  const day = [$("dayRow"), $("dayNote"), $("dayNone")], fb = $("filtersBox"), was = day[0].parentNode === fb;
+  if (dayInFilters()) { if (!was) fb.prepend(...day); }
+  else if (was) document.querySelector(".sportrow").before(...day);
+  $("keyRow").hidden = !phone;
+  return was !== (day[0].parentNode === fb);   // true when the day row moved: the "Filters (N on)" count and chips follow it
+}
+placeControls(); phoneMq.addEventListener("change", () => { placeControls(); if (DATA) { renderActive(); updateCount(); } });
 let sharedVenue = "";   // map id from a #venue= link, opened once the map is ready
 let areaPick = "";   // #area=<US|CA|MX|BR|GL|IS> (a country) or <US|CA|MX>-<code> (a state or province, e.g. US-TX, CA-BC, MX-BCN), from the start page's drop-down: zooms like the search box's place picks
 let userPos = null, askNear = false;   // {lat, lng} after a successful "Near me"
@@ -2110,9 +2133,9 @@ function updateCount() {
     const part = inView.length !== current.length;   // "12 of 40 venues": the noun follows the total
     const kids = [el("b", {text: fmt(inView.length)}), document.createTextNode((part ? " of " + fmt(current.length) : "") + noun(part ? current.length : inView.length, " venue", " venues"))];
     if (state.on.has("opennow")) { const nd = inView.filter(daysOnly).length; if (nd) kids.push(document.createTextNode(" (" + fmt(inView.length - nd) + " open now, " + fmt(nd) + " more open today with no hours listed)")); }   // never mixed: days-only venues are not "open now"
-    if (cv.length) kids.push(document.createTextNode(" · at least "), el("b", {text: fmt(courts)}), document.createTextNode(noun(courts, " court", " courts")));
+    if (cv.length && !phoneMq.matches) kids.push(document.createTextNode(" · at least "), el("b", {text: fmt(courts)}), document.createTextNode(noun(courts, " court", " courts")));
     const wn = inView.reduce((s, v) => s + wallsIn(v), 0), wall = current.reduce((s, v) => s + wallsIn(v), 0);
-    if (wall) kids.push(document.createTextNode(" · "), el("b", {text: fmt(wn)}), document.createTextNode(noun(wn, " hitting wall", " hitting walls")));
+    if (wall && !phoneMq.matches) kids.push(document.createTextNode(" · "), el("b", {text: fmt(wn)}), document.createTextNode(noun(wn, " hitting wall", " hitting walls")));
     const basis = !cv.length ? "" : "Court count: " + (known === cv.length ? "all venues in view list one." : fmt(known) + " of " + fmt(cv.length) + " court venues in view list one; the rest count as 1.");   // how "at least" is worked out: in the map key and on hover
     $("countbasis").textContent = basis; box.title = basis;
     box.replaceChildren(...kids);
@@ -2173,7 +2196,7 @@ function wizPicks() {
 function renderWiz() {
   if (!wiz) return;
   $("wiz").hidden = false;
-  document.body.classList.toggle("wiz-simple", wiz.simple);
+  document.body.classList.toggle("wiz-simple", wiz.simple); if (placeControls() && DATA) renderActive();
   $("wizMore").hidden = !wiz.simple;
   $("wizAll").setAttribute("aria-checked", String(wiz.all));
   const picks = wizPicks(), thin = [...state.on].some(k => ["opennow", "lit", "litinf", "free", "paid"].includes(k)) || state.offers.size;
@@ -2270,7 +2293,7 @@ function renderActive() {
 }
 function setFilters(open) { $("filtersBox").hidden = !open; $("filtersBtn").setAttribute("aria-expanded", String(open)); }
 const closeFilters = refocus => { if ($("filtersBox").hidden) return; setFilters(false); if (refocus) $("filtersBtn").focus(); };
-const filtersOn = () => state.on.size + state.offers.size + (state.mi ? 1 : 0);
+const filtersOn = () => state.on.size + state.offers.size + (state.mi ? 1 : 0) + (dayInFilters() && dayOn() ? 1 : 0) + (phoneMq.matches && state.tier.size ? 1 : 0);   // phones: the folded day and sport-type picks count too
 // Segmented controls (Lights, Cost): one pick per group, "Any" clears it. They still write the same state.on keys, so links, presets and counts are unchanged.
 const SEGS = {lights: ["lit", "litinf", "unlit", "litunk"], fee: ["free", "paid", "feeunk"]};
 const FLABEL = {indoor: "Indoor", outdoor: "Outdoor", public: "Public", members: "Private / members", opennow: "Open now", atwhen: "Open at a time", sand: "Sand / beach", clay: "Clay", grass: "Grass", hard: "Hard", lit: "Lit (tagged)", litinf: "Lit (inferred, indoor)", unlit: "Unlit (tagged)", litunk: "Lights not stated", free: "Free", paid: "Paid", feeunk: "Cost not stated", web: "Has website", named: "Named only", likelyL: "Likely lessons (inferred)", setunk: "Indoor/outdoor not stated"};
@@ -2281,6 +2304,8 @@ function renderActiveRow() {
   const play = state.mode === "play";   // outside Play only the distance chip shows: the other filters are Play's (ADR 0046)
   if (play) for (const k of state.on) items.push([FLABEL[k] || k, () => state.on.delete(k)]);
   if (play) for (const c of state.offers) { const b = document.querySelector('[data-o="' + c + '"]'); items.push([b ? b.textContent : c, () => state.offers.delete(c)]); }
+  if (play && dayInFilters() && dayOn()) { const d = DatePick.label(pick); items.push([d[0].toUpperCase() + d.slice(1), () => { $("dpMode").value = "any"; $("dpMode").dispatchEvent(new Event("change")); }, true]); }   // phones: the day picker is folded in Filters
+  if (play && phoneMq.matches && state.tier.size) items.push(["Type: " + [...state.tier].sort().map(t => ["", "Established", "Organized", "Casual"][t]).join(", ") + " (inferred)", () => document.querySelector('#tiers [data-t="0"]').click(), true]);   // phones: folded in the sport picker
   if (state.mi) items.push(["Within " + state.mi + " mi" + (radiusCentre() ? "" : " (search a place or use Near me)"), () => { state.mi = 0; }]);
   row.replaceChildren(...items.map(([label, off, done]) => {
     const b = el("button", {class: "chip", type: "button", text: label, title: "Turn off", "aria-label": "Turn off filter: " + label});
@@ -2333,7 +2358,7 @@ function syncDayNone() {
   }
 }
 function syncControls() {
-  renderActive();
+  placeControls(); renderActive();   // every mode change (tabs, links, presets) passes here
   $("sport").value = String(state.sport); $("q").value = state.text;
   if (!state.text) { textOff = false; searchCentre = null; setSearchNote(""); }
   document.body.classList.toggle("watch", state.mode === "watch"); document.body.classList.toggle("social", state.mode === "watch");   // Watch & Social is one combined view
@@ -3001,6 +3026,8 @@ function initControls() {
       else if (e.key === "ArrowDown") { e.preventDefault(); go(cur() + 1); }
     });
   })();
+  $("keyOpen").addEventListener("click", () => { closeFilters(false); setKey(true); track("map-key"); $("mapkey").scrollIntoView({block: "nearest"}); });   // phones: the key opens from Filters
+  $("keyClose").addEventListener("click", () => setKey(false));
   $("keytoggle").addEventListener("click", () => { const open = $("mapkey").hidden; setKey(open); if (open) track("map-key"); });
   $("clearFilters").addEventListener("click", () => $("reset").click());
   $("reset").addEventListener("click", () => { state.solo = false; state.soloPub = false; state.sport = -1; state.multi.clear(); state.tier.clear(); populateSports(); state.text = ""; state.on.clear(); state.today = false; state.now = false; state.at = false; pick = DatePick.dayOnly({mode: "any"}, new Date(), USER_ZONE); state.dayKnown = false; state.offers.clear(); state.mi = 0; syncControls(); refresh(); });
