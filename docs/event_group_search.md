@@ -619,6 +619,12 @@ Sources read as search summaries 2026-12-18; official pages read only where they
 - **Leads, not recorded:** Nome Rec Center pickleball 7:00-7:55 pm on some weeknights (summer 2026 calendars; winter schedule not found); Kodiak Ice Rink public pickleball times (Sun 2-4 pm, Wed 7-9 pm, Fri 10 am-noon, from one directory that conflicts with another on fee).
 - **Not searched:** Adak, Kodiak outlying villages, padel and beach tennis, squash, table tennis, Yukon-Kuskokwim villages, Northwest Arctic villages.
 - **Recheck next cycle:** Nome Nugget community calendar for winter 2026-27 (Rec Center open gym and pickleball); Kodiak City parks page for the ice rink courts; Unalaska amenities page when it loads again (racquetball fee and pass rules).
+## Alaska Southeast panhandle (2026-12-18, stage 2 region 2: events, groups)
+Sources read as text 2026-12-18: kgbak.us (Gateway Recreation Center, pickleball, prices), uas.alaska.edu/juneau/rec/courts.html, juneau.org/parks-recreation/gyms, cityofsitka.com Parks and Recreation (its Sunday open-gym and events-directory URLs returned 404 from here). Petersburg, Wrangell and Skagway official pages were unreachable.
+- **Searched, empty:** table tennis and badminton drop-in in Ketchikan, Sitka and Juneau (only the Juneau gyms carry pickleball and ping-pong; no badminton or table tennis listing found outside Anchorage); Haines pickleball, tennis and open gym (no page found); Gustavus and Thorne Bay tennis or pickleball; padel (only The Alaska Club in Juneau, a private club, excluded as above).
+- **Leads, not recorded as series:** Sitka Sunday open gym at Blatchley (sport not named); Juneau Marie Drake Gym open gym (Mon/Wed/Fri 9 AM-12 PM; it is the Juneau city drop-in, so add it as a social series only once a street address is confirmed).
+- **Not added as a group:** no Ketchikan or Sitka pickleball group or club found on its own site (the Gateway drop-in is a borough program, recorded as a venue).
+- **Recheck next cycle:** Petersburg borough gym schedule, Wrangell Community Gym hours, Skagway Recreation Center and Sitka Blatchley open gym once a browser can read them.
 ## Alaska Fairbanks pass (2026-12-18, stage 2 region 1)
 - **Events:** no dated Fairbanks event with a public https page was found in the search results; the one table-tennis event listing (UAF Wood Center, 2025) is too old to watch.
 - **Groups:** Fairbanks Racquetball group and Fairbanks Tennis Association were named in directories; neither has a public group page read here. No social series added.
