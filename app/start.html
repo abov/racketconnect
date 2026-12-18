@@ -557,7 +557,8 @@ function renderSports() {
   any.type = more.type = "button"; any.id = "anySport"; more.id = "moreSports"; more.setAttribute("aria-expanded", String(!$("sportMore").hidden)); more.setAttribute("aria-controls", "sportMore");
   any.addEventListener("click", () => { A.s = []; update(); if (ppl()) peopleGo(); });
   more.addEventListener("click", () => { const open = $("sportMore").hidden; $("sportMore").hidden = !open; more.setAttribute("aria-expanded", String(open)); if (open) $("sq").focus(); else hideSportSugg(); });
-  const ok = n => !ppl() || A.s.includes(n) || peopleOk(n), fr = scopeNow() === "join" ? [] : fresh.filter(s => ok(s.n));   // join in: no "New to you?" row (owner 2026-12-18)   // find people: only sports with an app or a group behind them (a picked one stays visible)
+  const sc = scopeNow(), live = sc === "spectate" && D ? new Set((D.events || []).filter(e => !e.e || e.e >= today()).map(e => e.sp)) : null;   // watch: sports with an upcoming event
+  const ok = n => A.s.includes(n) || (ppl() ? peopleOk(n) : !live || live.has(n)), fr = sc === "join" || sc === "spectate" ? [] : fresh.filter(s => ok(s.n));   // find people: sports with an app or a group; watch: with an event (a picked one stays visible); join in and watch: no "New to you?" row (owner 2026-12-18)   // find people: only sports with an app or a group behind them (a picked one stays visible)
   $("sports").replaceChildren(...[...FIXED.filter(n => byName(n) && ok(n)), ...extra].map(sportChip),
     ...(fr.length ? [mk("span", "brk"), mk("span", "lbl", "New to you?"), ...fr.map(s => sportChip(s.n))] : []), mk("span", "brk"), any, more);
 }

@@ -70,3 +70,6 @@ Owner 2026-12-18 ("simplify screen 2 for find people"). On Find people (`set.pla
 
 ## Note 2026-12-18 (later): join in asks what, which sport and where
 Owner 2026-12-18 ("simplify screen 2 for join in"). Join in (`join`) drops the "Which day?" question (`filters: ["kind", "sport", "where"]`): the map's own date picker does it, and without a day the button keeps its number. The rotating "New to you?" sports are not shown there either; "More sports" still finds any sport.
+
+## Note 2026-12-18 (later): watch shows only sports with something to watch
+Owner 2026-12-18 ("simplify screen 2 for watch a match"). Watch (`spectate`) drops the rotating "New to you?" sports and shows a sport chip only when that sport has an upcoming event (a picked one stays visible; "More sports" still finds any sport). Sport, place and day stay: the day is the one filter the Watch count applies.
