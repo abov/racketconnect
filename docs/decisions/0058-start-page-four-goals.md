@@ -53,3 +53,11 @@ Owner 2026-12-17 ("when someone selects find player, remove this from the next p
 
 ## Note 2026-12-17: find people lists the apps on the start page
 Owner 2026-12-17 ("when they select show apps, no need to show the map page"). With at least one player app behind the pick, "Show N apps that match ... players" opens an in-page list (`view.k === "apps"` in `app/start.html`): app name (link out, https only), what it does, sports, price note, when we read it. Back returns to the sport screen. A line under the list ("Also see groups and open play on the map") keeps the old map link, shown only when groups exist for the pick. No app for the sport: the button still opens the map's groups. Events: `start-finish-via/show-apps` and `app-link` (the app tapped, no app name).
+
+## Note 2026-12-18: no filters on the start page
+Owner 2026-12-18 ("should we remove the filters section from the start page? We only want to get the user to start where they want to begin"; then "yes, build it and ship"). Screen 2 asks only the sport, the place and, for Watch and Join in, the day:
+- "More options" is gone: indoor/outdoor, surface, lights and free leave the start page (`filters` in `app/scope.js` now hold only sport, where, date, kind), so its links carry no `on`. The map has all of them. Hitting walls and court sizes ask only the place.
+- The distance stays as before (25 mi by default once a place is set, the zero rules above); "change" under the place opens the distance chips in place of the fold.
+- The "Pick a country or state" drop-down is gone; typing a country, state or province in the place box offers the same pick (`area` link key unchanged).
+- Saved answers for the removed filters (`st`, `sf`, `lit`, `fr` in `cc.start`) are ignored and no longer stored. `app/index.html` is unchanged.
+
