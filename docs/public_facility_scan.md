@@ -383,3 +383,10 @@ Web searches (handball court, hitting wall, practice wall, tennis backboard) for
 - **Added (`manual_venues_ok.csv`, 3 rows):** Hicks Park Community Center, Tulsa (outdoor pickleball courts; non-resident fee 25%); Westwood Tennis Center, Norman (12 outdoor + 2 indoor tennis courts; weekend pickleball $5).
 - **Leads:** Tulsa Whiteside/Reed community centers and Case Tennis Center (Tulsa Parks reports 32 new pickleball courts 2024-2026 without naming parks); Oklahoma racquetball list (dailyracquetball.com, updated 2025-12-04).
 - **Logged empty:** one-wall, three-wall, handball, backboard and social series (city pages give no wall or fixed schedule). Open: Tulsa tennis and park pages, Norman per-park pages, table tennis and badminton clubs.
+
+## Alaska venues and walls pass (2026-12-18, stage 2)
+- **Added (`manual_venues_ak.csv`, 1 row):** Floyd Dryden Gym open pickleball, Juneau (indoor, $6 drop-in; juneau.org notice dated 2026-09-03). Its drop-in link is in `venue_actions.csv`.
+- **Already pinned automatically, not re-added:** Cope Park (Juneau), Taku Lake Park, Delaney Park, Pop Carr, Girdwood, Fish Creek, Chester Creek, Ketchikan High, Crescent Harbor, Dan Ramras.
+- **Leads (`venue_leads.csv`, 14 rows):** Anchorage muni.org pages were blocked (Cloudflare 403) so every Anchorage count is unverified; Adair-Kennedy Park courts (Juneau, official news, no address); Big Dipper and UAF (Fairbanks), Gateway (Ketchikan), Hames (Sitka), Kenai, Soldotna (counts conflict across directories).
+- **Logged empty (walls, indoor and outdoor):** one-wall, three-wall, backboard, handball and hitting walls, in both the OSM extract and hand-added. Searches for Anchorage, Fairbanks, Juneau, Mat-Su, Kenai, Ketchikan and Sitka found only basketball backboards, climbing walls and private clubs (The Alaska Club, excluded as private).
+- **Not searched:** squash and padel in Fairbanks, Ketchikan, Sitka and Kenai; table tennis outside Anchorage.
