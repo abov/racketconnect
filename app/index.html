@@ -470,7 +470,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
     <div class="tabs" role="group" aria-label="What are you looking for?">
       <button class="tab" id="modePlay" type="button" aria-pressed="true">Play</button>
       <button class="tab" id="modeWatch" type="button" aria-pressed="false">Events</button>
-      <button class="tab" id="modeTrips" type="button" aria-pressed="false" title="Racket vacations" hidden>Vacations</button>
+      <button class="tab" id="modeTrips" type="button" aria-pressed="false" title="Experiences: camps, academies, resorts and tours" hidden>Experiences</button>
     </div>
     <div class="dayrow" id="dayRow" role="group" aria-label="Day">
       <span class="k">Day</span>
@@ -887,7 +887,7 @@ document.addEventListener("visibilitychange", () => {
 function hideResume() { $("resume").hidden = true; }
 function showResume() {
   const n = state.on.size + state.offers.size;
-  const bits = [state.mode === "watch" ? "Events" : state.mode === "trips" ? "Racket vacations" : "", pickedSports().filter(i => sports[i]).map(i => sports[i].n).join(" + "), state.text ? "“" + state.text + "”" : "", n ? n + (n === 1 ? " filter" : " filters") : ""].filter(Boolean);
+  const bits = [state.mode === "watch" ? "Events" : state.mode === "trips" ? "Experiences" : "", pickedSports().filter(i => sports[i]).map(i => sports[i].n).join(" + "), state.text ? "“" + state.text + "”" : "", n ? n + (n === 1 ? " filter" : " filters") : ""].filter(Boolean);
   if (!bits.length) return;
   const b = el("button", {class: "link", type: "button", text: "Start over"});
   b.addEventListener("click", () => {
@@ -1116,7 +1116,7 @@ function renderTripList() {
   const ul = $("list"); ul.replaceChildren();
   viewTrips = tripsFiltered();
   const shown = viewTrips.filter(inMapView);
-  if (shown.length) ul.append(el("li", {class: "lh", text: "Racket vacations"}));
+  if (shown.length) ul.append(el("li", {class: "lh", text: "Experiences: camps, academies, resorts and tours"}));
   for (const t of shown) {
     const btn = el("button", {type: "button"},
       el("div", {class: "nm", text: t.n, translate: "no"}),
@@ -1125,7 +1125,7 @@ function renderTripList() {
     btn.addEventListener("click", () => showTrip(t, true));
     ul.append(el("li", {}, btn));
   }
-  if (!viewTrips.length) ul.append(emptyItem("No racket vacations match these filters yet. Try all sports.", "Show all sports"));
+  if (!viewTrips.length) ul.append(emptyItem("No experiences (camps, academies, resorts, tours) match these filters yet. Try all sports.", "Show all sports"));
   else if (!shown.length) ul.append(el("li", {class: "empty"}, el("p", {text: "Nothing in this view. Zoom out or pan the map to see more."})));
   ul.append(el("li", {class: "meta"}, document.createTextNode("We list a trip only after reading its own page, and take no bookings. Know one we are missing? "),
     el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: "Tell us about it"}), document.createTextNode(".")));
@@ -1871,7 +1871,7 @@ async function placePoint(q) {
 }
 function noVenueNote(q, pl, pool, c, play) {
   const near = pool.length ? Math.round(Math.min(...pool.map(p => distKm(p, c)))) : null;
-  return (pl.typo ? "No match for “" + q + "”. Showing " : "") + pl.p[0] + ", " + pl.p[1] + (play ? ": no venues are mapped there yet." : state.mode === "trips" ? ": no racket vacations are listed there yet." : ": no tournaments are listed there yet.") + (near !== null ? " The nearest one is about " + near + " km away." : "");
+  return (pl.typo ? "No match for “" + q + "”. Showing " : "") + pl.p[0] + ", " + pl.p[1] + (play ? ": no venues are mapped there yet." : state.mode === "trips" ? ": no camps, academies, resorts or tours are listed there yet." : ": no tournaments are listed there yet.") + (near !== null ? " The nearest one is about " + near + " km away." : "");
 }
 let searchRun = 0;
 async function runSearch(zoom, open) {
@@ -1913,7 +1913,7 @@ async function runSearch(zoom, open) {
       const c = {lat: pc[2], lng: pc[3]}; searchCentre = c; textOff = true; maxZoom = 13;
       const inR = pins();
       pts = [{x: c.lng, y: c.lat}, ...inR];
-      note = inR.length + (play ? (inR.length === 1 ? " place" : " places") : tr ? (inR.length === 1 ? " vacation" : " vacations") : (inR.length === 1 ? " event or group" : " events and groups")) + " within " + state.mi + " mi of " + pc[0] + ", " + pc[1] + ".";
+      note = inR.length + (play ? (inR.length === 1 ? " place" : " places") : tr ? (inR.length === 1 ? " experience" : " experiences") : (inR.length === 1 ? " event or group" : " events and groups")) + " within " + state.mi + " mi of " + pc[0] + ", " + pc[1] + ".";
     } else if (hits.length) {
       pts = focusOn(hits, q);
       textOff = true;   // the typed text only steers the zoom; the map keeps every pin the other filters allow, so zooming out or panning never loses places
@@ -2099,7 +2099,7 @@ function updateCount() {
   if (state.mode === "trips") {
     const nt = viewTrips.filter(pin).length;
     const part = nt !== viewTrips.length;
-    box.replaceChildren(el("b", {text: fmt(nt)}), document.createTextNode((part ? " of " + fmt(viewTrips.length) : "") + noun(part ? viewTrips.length : nt, " racket vacation", " racket vacations")));
+    box.replaceChildren(el("b", {text: fmt(nt)}), document.createTextNode((part ? " of " + fmt(viewTrips.length) : "") + noun(part ? viewTrips.length : nt, " experience", " experiences")));
     return;
   }
   const ne = viewEv.filter(pin).length, pe = ne !== viewEv.length;   // "N of M" like Play and Trips when some matches are outside the view
@@ -2134,7 +2134,7 @@ let wiz = null;   // {simple: controls folded, all: "Show everything" on, saved:
 const titleCase = t => t.replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 function wizPicks() {
   const out = [];
-  if (state.mode === "watch") out.push("Events"); else if (state.mode === "trips") out.push("Racket vacations");
+  if (state.mode === "watch") out.push("Events"); else if (state.mode === "trips") out.push("Experiences");
   for (const i of pickedSports()) if (sports[i]) out.push(sports[i].n);
   if (state.solo) out.push("Hitting alone");
   if (!pickedSports().length && tierOn()) out.push([...state.tier].sort().map(t => ["", "Established", "Organized", "Casual"][t]).join(" + ") + " sports");
@@ -2158,8 +2158,8 @@ function renderWiz() {
   $("wizNote").hidden = !thin;
   $("wizNote").textContent = "Hours, lights, cost and what places offer: only what is listed. Most places don't say, so some that fit are not shown.";
   const n = state.mode === "trips" ? viewTrips.length : state.mode === "watch" ? viewEv.length : current.length;
-  const noun = state.mode === "trips" ? (n === 1 ? " racket vacation" : " racket vacations") : state.mode === "watch" ? (n === 1 ? " tournament" : " tournaments") : (n === 1 ? " place" : " places");
-  const only = picks.length > (state.mode === "play" ? 0 : 1);   // Events/Vacations alone is a tab, not a filter
+  const noun = state.mode === "trips" ? (n === 1 ? " experience" : " experiences") : state.mode === "watch" ? (n === 1 ? " tournament" : " tournaments") : (n === 1 ? " place" : " places");
+  const only = picks.length > (state.mode === "play" ? 0 : 1);   // Events/Experiences alone is a tab, not a filter
   $("wizCount").replaceChildren(...(only ? [el("b", {text: fmt(n) + noun}), document.createTextNode(n === 1 ? " matches your picks" : " match your picks")]
     : [document.createTextNode("Showing everything: "), el("b", {text: fmt(n) + noun})]));
 }

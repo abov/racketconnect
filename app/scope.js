@@ -26,7 +26,7 @@
         meetup: {label: "Meetup activities", short: "meetups", map: {lead: "games", offer: "S"}, filters: ["sport", "where", "date"], note: "Meetups, social nights and mixers."},
         events: {label: "Events to participate in", short: "events to join", map: {mode: "watch"}, filters: ["sport", "where", "date"], note: "Only events with a date we have verified."},
         circuit: {label: "Open play, leagues, tournaments", short: "open play and leagues", map: {lead: "games", offer: "ODET"}, filters: ["sport", "where", "kind", "date"], note: "Leagues show season dates only where the organiser states them."}}},
-    trips: {label: "Racket vacations", short: "racket vacations", map: {mode: "trips"}, filters: ["sport", "where"]},
+    trips: {label: "Experiences: camps, academies, resorts and tours", short: "camps, academies, resorts and tours", map: {mode: "trips"}, filters: ["sport", "where"]},
   };
   TREE.watch = TREE.spectate;
   const OPT_OFFERS = {O: "Open play", D: "Drop-in", E: "Leagues", T: "Tournaments"};   // the "kind" letters of ADR 0051 (old saved answers)

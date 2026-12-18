@@ -217,12 +217,12 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
       <p class="pnote">Counts are places with courts for that sport on our map. "On the rise" is how our sports list labels them, not measured growth.</p>
       <a class="quiet" id="skip1" href="./#all">Just show me the map</a>
       <details class="fold" id="moreWays">
-        <summary>More <span>walls, lessons, court sizes, vacations, all sports</span></summary>
+        <summary>More <span>walls, lessons, court sizes, experiences, all sports</span></summary>
         <div class="chips" style="margin:0 0 10px">
           <button type="button" class="chip" data-sc="practice.wall">Hitting walls</button>
           <button type="button" class="chip" data-sc="practice">Lessons</button>
           <button type="button" class="chip" data-sc="set.size">Court sizes</button>
-          <button type="button" class="chip" data-sc="trips">Racket vacations</button>
+          <button type="button" class="chip" data-sc="trips" title="Camps, academies, resorts and tours">Experiences</button>
           <button type="button" class="chip" id="allSports">All sports</button>
         </div>
       </details>
@@ -531,7 +531,7 @@ function soloWallCount(v) {
 function zeroLines(z, sp) {
   const m = mode(), sc = scopeNow(), ppl = sc === "set.players", s = sp.trim(), gap = s ? " " : "", num = x => x.toLocaleString("en-US");
   const within = ppl ? ["No ", s, gap + "groups within " + miNow() + " miles"] : ["None within " + miNow() + " miles", "", ""], A1 = !exact() ? "" : z.n === 1 ? "the 1 " : "all " + num(z.n || 0) + " ";
-  const noun = m === "watch" ? ["tournament", "tournaments"] : m === "trips" ? ["racket vacation", "racket vacations"] : sc === "join" ? ["place to join in", "places to join in"] : ["place", "places"];
+  const noun = m === "watch" ? ["tournament", "tournaments"] : m === "trips" ? ["experience", "experiences"] : sc === "join" ? ["place to join in", "places to join in"] : ["place", "places"];
   if (z.k === "venue") return [within, ["Closest: ", z.v.n, ", about " + num(z.mi) + " mi"]];
   if (z.k === "wide") {   // wider, said plainly: the distance now used, or that it is everything further away
     if (ppl) return [within, [z.mi ? "Show groups within " + z.mi + " mi" : "Show the nearest groups", "", ""]];   // only reached when no app lists the sport
@@ -557,7 +557,7 @@ function showText(c, z) {
     return pc.apps ? "Show " + pc.apps + (pc.apps === 1 ? " app that matches " : " apps that match ") + who : "Show " + sp + "groups and open play";
   }
   if (mode() === "watch") return "Show " + N + sp + (one ? "tournament" : "tournaments");
-  if (mode() === "trips") return "Show " + N + sp + (one ? "racket vacation" : "racket vacations");
+  if (mode() === "trips") return "Show " + N + sp + (one ? "experience" : "experiences");
   if (sc === "join") return N ? "Show " + N + sp + (one ? "place" : "places") + " to join in" : "Show " + sp + "things to join";
   return "Show " + (node.short || node.label.toLowerCase()) + (N ? " (" + N + (one ? "place" : "places") + ")" : "");
 }
@@ -750,7 +750,7 @@ const ROUTES = [   // first match wins: [scope id, pattern]
   ["set.players", /\b(partners?|opponents?|my level|same level|someone to (play|hit)|people to (play|hit)|play(ing)? with (someone|somebody|people|others)|players? (wanted|needed))\b|\b(need|find|finding|looking for|short|short of|missing)\b.*\b(players?|fourth|4th|subs?|people)\b/],
   ["practice.wall", /\b(wall|walls|backboard|rebound\w*|hit(ting)? alone|by myself|on my own|solo)\b/],
   ["practice", /\b(practi[cs]e|drills?|lessons?|coach\w*|learn\w*|teach\w*|instruct\w*)\b/],
-  ["trips", /\b(vacation\w*|resorts?|holiday\w*|getaway|retreat|camps?)\b/],
+  ["trips", /\b(vacation\w*|experiences?|academ\w*|resorts?|holiday\w*|getaway|retreat|camps?)\b/],
   ["spectate", /\b(watch\w*|spectat\w*|tickets?|pros?|professional|see a (match|game|tournament)|family|families|kids?|children|day out)\b/],   // a family day out is watching, never court booking
   ["join", /\b(join\w*|open play|drop.?ins?|pick.?up|leagues?|ladders?|tournaments?|meetups?|socials?|clinics?|find a game|get a game|something to do|things? to do|what'?s on|this weekend|weekend|tonight|today)\b/],
   ["set.book", /\b(friends|my group|our group|team|book\w*|reserv\w*|rent\w*|private court|find a court|courts?)\b/],
