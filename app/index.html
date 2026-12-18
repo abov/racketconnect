@@ -1868,7 +1868,7 @@ function fitTo(pts, maxZoom) {
   if (!mapReady || !pts.length) return;
   const b = new maplibregl.LngLatBounds(); pts.forEach(p => b.extend([p.x, p.y]));
   const c = map.getContainer(), pad = Math.min(90, Math.floor(Math.min(c.clientWidth, c.clientHeight) / 4));
-  popup.remove(); map.fitBounds(b, {padding: fitPad(pad), maxZoom, duration: 600});
+  popup.remove(); map.fitBounds(b, {padding: fitPad(phoneWidth() ? 24 : pad), maxZoom, duration: 600});   // phones: the map is short, so 90px all round would eat most of it
 }
 // Zoom helpers: place picks only move the map (the pins are never filtered), and the page starts on HOME_BOUNDS (every venue, Mexico included).
 function zoomTo(b) { if (!mapReady) return; popup.remove(); map.fitBounds(b, {padding: fitPad(20), duration: 600}); }
