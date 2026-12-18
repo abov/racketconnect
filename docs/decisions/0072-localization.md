@@ -1,9 +1,14 @@
 # 0072. Localization: when and how the map speaks other languages
 
-Date: 2026-12-18. Status: proposed (owner asked 2026-12-18: "consider when and how we update for the countries' language so this can be used by people from their own country outside of US"). Follows ADR 0071 (Brazil first, English UI for v1) and ADR 0034 (Mexico: Spanish UI is a later ADR). Nothing built.
+Date: 2026-12-18. Status: accepted for groundwork (owner 2026-12-18); pt-BR UI next. Proposed after the owner asked 2026-12-18: "consider when and how we update for the countries' language so this can be used by people from their own country outside of US"). Follows ADR 0071 (Brazil first, English UI for v1) and ADR 0034 (Mexico: Spanish UI is a later ADR). Groundwork step 1 started 2026-12-18 (see Built so far).
 
 ## Context
 The UI is English only: `app/index.html` (289 KB, strings inline), `app/start.html`, `app/ask.js` (an English question parser, 70 KB), About, privacy and how-it-works pages, `llms.txt`, the issue forms and the sports sheet (names and 63 blurbs). There is no string catalog, `<html lang>` is fixed to `en`, and the page loads a Latin-only font. Venue `rules` text and event titles are kept in the source language (English or local) by rule. GoatCounter has a country split (API `stats/locations`): 2026-09-01 to 2026-12-18 it shows 695 of 707 visits from the US and none from Brazil, India or Mexico, so there is no usage signal yet.
+
+## Built so far
+- 2026-12-18: `app/i18n.js` (`I18n.t(key, vars)`, English fallback, `{name}` fill, `?lang=` > saved `cc.lang` in localStorage > browser language, `<html lang>` set once a catalog loads, `Intl` helpers `I18n.n`/`I18n.d`), `app/i18n/en.json` (49 keys), `ci/check_i18n.py` and `ci/test_i18n.js` in CI. Converted: the About card in `index.html` (English text unchanged, proven by the test); elements carry `data-i18n`, English stays in the HTML so there is no fetch for English. Not converted: the rest of the map chrome, `start.html`, privacy and how-it-works pages, `llms.txt`. `ask.js` untouched.
+- Distances are still formatted in miles at `index.html` (`distLabel`, the guide's `miLabel`); metric for non-US regions is a later step.
+- No other-language catalog yet, so `AVAILABLE` is empty and nothing changes for visitors.
 
 ## Decision (proposed)
 **Order: catalog first, then Portuguese, then the rest. Do not translate before there are pins to use.**

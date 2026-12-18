@@ -1,0 +1,64 @@
+"""UI string catalog check (ADR 0072).
+
+FAIL: an English key used in app/ code (data-i18n="...", data-i18n-attr="attr:key", t("key")) but missing from
+app/i18n/en.json; an en.json key used nowhere; I18n AVAILABLE in app/i18n.js not equal to the catalog files.
+WARN (exit 0): a key missing from another language's catalog, or a key only in that catalog.
+Run: python ci/check_i18n.py
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+APP = Path(__file__).resolve().parent.parent / "app"
+SKIP = {"i18n.js"}  # the helper's own doc comments mention data-i18n
+
+
+def used_keys():
+    keys = {}
+    for f in sorted(list(APP.glob("*.html")) + list(APP.glob("*.js"))):
+        if f.name in SKIP:
+            continue
+        s = f.read_text(encoding="utf-8")
+        found = re.findall(r'data-i18n="([^"]+)"', s)
+        for spec in re.findall(r'data-i18n-attr="([^"]+)"', s):
+            found += [p.split(":", 1)[1] for p in spec.split(";") if ":" in p]
+        found += re.findall(r'\bI18n\.t\(\s*["\']([\w.\-]+)["\']', s)
+        for k in found:
+            keys.setdefault(k, f.name)
+    return keys
+
+
+def main():
+    errors, warns = [], []
+    en = json.loads((APP / "i18n" / "en.json").read_text(encoding="utf-8"))
+    used = used_keys()
+    for k, f in sorted(used.items()):
+        if k not in en:
+            errors.append(f"key used in {f} but missing from en.json: {k}")
+    for k in sorted(en):
+        if k not in used:
+            errors.append(f"en.json key used nowhere: {k}")
+    langs = sorted(p.stem for p in (APP / "i18n").glob("*.json") if p.stem != "en")
+    m = re.search(r"var AVAILABLE = \[([^\]]*)\]", (APP / "i18n.js").read_text(encoding="utf-8"))
+    avail = sorted(re.findall(r'"([^"]+)"', m.group(1))) if m else None
+    if avail != langs:
+        errors.append(f"AVAILABLE in app/i18n.js {avail} differs from catalog files {langs}")
+    for lang in langs:
+        c = json.loads((APP / "i18n" / f"{lang}.json").read_text(encoding="utf-8"))
+        miss = sorted(set(en) - set(c))
+        extra = sorted(set(c) - set(en))
+        if miss:
+            warns.append(f"{lang}: {len(miss)} keys missing (English shown): {', '.join(miss[:5])}{' ...' if len(miss) > 5 else ''}")
+        if extra:
+            warns.append(f"{lang}: {len(extra)} keys not in en.json: {', '.join(extra[:5])}")
+    for w in warns:
+        print("WARN", w)
+    for e in errors:
+        print("FAIL", e)
+    print(f"check_i18n: {len(en)} English keys, {len(langs)} other languages, {len(errors)} errors, {len(warns)} warnings")
+    return 1 if errors else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
