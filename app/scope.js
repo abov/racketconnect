@@ -56,7 +56,7 @@
   const filtersFor = id => { const n = find(id); return n && n.filters ? n.filters.slice() : []; };
   // Nothing within the distance limit (ADR 0058 note 2026-12-16, widen). What the start page's button falls back to, per scope:
   // "widen" (lead=games: find people, join in): never one far venue; try the map's next wider distances, then no limit, keeping every other key;
-  // "all" (watch, vacations): the map has no "open this event" key, so the same link without `mi`; "venue" (courts, lessons, walls): the closest place that fits.
+  // "all" (watch, experiences): the map has no "open this event" key, so the same link without `mi`; "venue" (courts, lessons, walls): the closest place that fits.
   const MI_STEPS = [5, 10, 25, 50];   // the `mi` values the map reads
   const zeroRule = id => { const m = params(id) || {}; return m.lead === "games" ? "widen" : m.mode ? "all" : "venue"; };
   // The first wider distance with anything in it: {mi, n}; mi 0 = no limit; null = nothing matches anywhere. countAt(mi) is the caller's count at that distance.

@@ -164,7 +164,7 @@ try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("c
   /* "Open at a time" pickers: one tidy row under the tick boxes, in the value column (not the label column), all three controls the same height, font and shape. */
   .dayrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
   .dayrow .k { font-size: 13px; color: var(--muted); }
-  #datePick { display: contents; }   /* one day picker, always on the day row, for Play, Events and Vacations (ADR 0047) */
+  #datePick { display: contents; }   /* one day picker, always on the day row, for Play, Events and Experiences (ADR 0047) */
   #datePick select, #datePick input[type=date] { width: auto; min-height: 30px; padding: 3px 8px; font: inherit; font-size: 13px; color: var(--text); background-color: var(--panel); color-scheme: light dark; border: 1px solid var(--line); border-radius: var(--r-sm); cursor: pointer; }
   #datePick select { appearance: none; padding-right: 28px; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 15px) 55%, calc(100% - 10px) 55%; background-size: 5px 5px; background-repeat: no-repeat; }
   #datePick select:hover, #datePick input:hover { border-color: var(--accent); }
@@ -930,7 +930,7 @@ const hoursAt = (v, inst) => v.hs === undefined || !DATA.hours ? null : OpeningH
 // Open play (official-page schedule, venue-local): v.op entries; `sport` -1 = any sport. "My time" turns the picked day and time into one instant on the viewer's clock;
 // "Each place's time" reads it on every place's own clock. Either way the schedule is looked up on the place's own clock.
 const opEntries = (v, sport) => (v.op || []).filter(e => (sport < 0 || e[0] === sport) && DATA.hours && DATA.hours[e[1]]);
-// The one day picker (date-pick.js, ADR 0047): `pick` is the calendar-date model, days only (no time) for now (owner 2026-12-10); Play, Events and Vacations all show it.
+// The one day picker (date-pick.js, ADR 0047): `pick` is the calendar-date model, days only (no time) for now (owner 2026-12-10); Play, Events and Experiences all show it.
 // whenDays remembers which picked days a place lists. "any" = no day picked.
 let pick = DatePick.clean({mode: "any"}, new Date(), USER_ZONE);
 const dayOn = () => pick.mode !== "any";
@@ -1071,7 +1071,7 @@ function renderEventList(ul) {                                          // rows 
   return list;
 }
 
-// ---------- racket vacations (ADR 0036: stay-and-play trips; verified rows only, link-out only, nothing is booked here) ----------
+// ---------- Experiences, formerly racket vacations (ADR 0036: camps, academies, resorts and tours; verified rows only, link-out only, nothing is booked here) ----------
 const TRIP_KIND = {resort: "Resort", camp: "Camp", academy: "Academy", tour: "Tour"};
 const TRIP_WHO = {guests: "Hotel guests only", anyone: "Open to non-guests", booking: "Open by booking"};
 const TRIP_COUNTRY = {US: "United States", MX: "Mexico"};
@@ -1943,7 +1943,7 @@ let sugItems = [], sugActive = -1, cityCounts = null;
 function suggest(raw) {
   const q = raw.trim().toLowerCase();
   if (q.length < 2 || isZip(q) || zipToken(q)) return [];
-  const places = placeList.filter(p => p.name.toLowerCase().split(" ").some((w, i, a) => a.slice(i).join(" ").startsWith(q))).slice(0, 2).map(p => ({kind: "place", ...p}));   // "tex", "new m" and "mexico" all find their place; it only moves the map, so it also works in Events and Vacations
+  const places = placeList.filter(p => p.name.toLowerCase().split(" ").some((w, i, a) => a.slice(i).join(" ").startsWith(q))).slice(0, 2).map(p => ({kind: "place", ...p}));   // "tex", "new m" and "mexico" all find their place; it only moves the map, so it also works in Events and Experiences
   if (state.mode !== "play") return places;
   if (!cityCounts) { cityCounts = new Map(); for (const v of venues) if (v.c) cityCounts.set(v.c, (cityCounts.get(v.c) || 0) + 1); }
   const words = q.split(/\s+/), out = [...places];
@@ -2236,7 +2236,7 @@ function renderActive() {
   syncSurface(); renderActiveRow();
   const any = state.mode === "play" && (state.sport >= 0 || multiOn() || state.solo || state.tier.size || state.text || state.on.size || state.offers.size || state.mi);
   $("clearFilters").hidden = !any;
-  const nOn = state.mode === "play" ? filtersOn() : 0;   // filters are play-only; Events and Vacations have no Filters button
+  const nOn = state.mode === "play" ? filtersOn() : 0;   // filters are play-only; Events and Experiences have no Filters button
   $("moreLabel").textContent = nOn ? "Filters (" + nOn + " on)" : "Filters";
   $("filtersBtn").classList.toggle("on", nOn > 0);
 }
@@ -2412,7 +2412,7 @@ function greySportsOutOfView() {
 }
 // How organized the sport is (not a player's ability level): INFERRED from the sport sheet (world federation / named governing body / neither), never a claim about a venue or a player. Ability levels (beginner to advanced) are a separate, later feature.
 const TIER_NOTE = {1: "Established: sports with a world federation and organized competition.", 2: "Organized: competitive sports with a named governing body.", 3: "Casual: recreational sports with no governing body listed. Most are played on another sport's courts, so they have few pins of their own; pick one from the list to see where."};
-const tierOn = () => state.mode === "play" && state.tier.size > 0;   // the chips show on Play only: Events and Vacations have their own sport picker, so a tier picked earlier is ignored there (kept for when Play is back)
+const tierOn = () => state.mode === "play" && state.tier.size > 0;   // the chips show on Play only: Events and Experiences have their own sport picker, so a tier picked earlier is ignored there (kept for when Play is back)
 const tierOk = s => !tierOn() || state.tier.has(s.t);
 const evTierOk = ev => { if (!tierOn()) return true; const s = sports.find(x => x.n === ev.sp); return !!s && state.tier.has(s.t); };
 const ageBadge = ev => ev.ag ? el("span", {class: "badge", text: SOCIAL_AGE[ev.ag] || ev.ag}) : null;   // `ag` is only what the organizer states; none = no badge
