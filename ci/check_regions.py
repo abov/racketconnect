@@ -386,6 +386,33 @@ def check_dbt_var() -> int:
     return (not ok) + (not ok2)
 
 
+def check_ids() -> int:
+    """ADR 0075: every region has a unique canonical `id` and a `kind`; the id format matches the kind and `country` matches the id prefix."""
+    import re
+    cfg = json.loads((Path(__file__).resolve().parent.parent / "ingestion" / "regions.json").read_text(encoding="utf-8"))["regions"]
+    bad, seen = [], {}
+    for key, c in cfg.items():
+        rid, kind = c.get("id", ""), c.get("kind", "")
+        country = c.get("country", "US")
+        if kind == "country":
+            ok = re.fullmatch(r"[A-Z]{2}", rid) is not None and country == rid and "subdivision" not in c
+        elif kind == "subdivision":
+            ok = re.fullmatch(r"[A-Z]{2}-[A-Z0-9]{1,3}", rid) is not None and rid.split("-")[0] == country and c.get("subdivision", rid) == rid
+        else:
+            ok = False
+        if not ok:
+            bad.append(f"{key}: id {rid!r} kind {kind!r} country {country!r}")
+        if rid in seen:
+            bad.append(f"{key}: duplicate id {rid} (also {seen[rid]})")
+        seen[rid] = key
+    if len(set(cfg)) != len(cfg):
+        bad.append("duplicate stored keys")
+    print(f"{'ok  ' if not bad else 'FAIL'} every region has a unique id and kind, format matches kind, country matches id prefix (ADR 0075)")
+    for b in bad:
+        print("  " + b)
+    return len(bad)
+
+
 def check_outlines() -> int:
     """Every state in regions.json needs its state line in app/data/state_outline.json (drawn under the pins). A new state fails CI
     until `python ingestion/add_state_outline.py` has added it."""
@@ -442,7 +469,7 @@ def check_br_state_outline() -> int:
 
 
 def main() -> int:
-    bad = check_dbt_var() + check_outlines() + check_us_ca_outline() + check_is_gl_outline() + check_br_state_outline()
+    bad = check_dbt_var() + check_ids() + check_outlines() + check_us_ca_outline() + check_is_gl_outline() + check_br_state_outline()
     if "--config-only" in sys.argv:
         return 1 if bad else 0
     # region_at skips a region with no OSM relation and no cached border (stage 1, ADR 0050), so a point that expects such a region
