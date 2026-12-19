@@ -716,3 +716,10 @@ Searched (public pages and search snippets only): 2027 pickleball tournaments in
 - **Walls:** no public hitting, backboard, three-wall or handball wall found (`ci/parity_logged_empty.csv`, IS rows). The Iceland raw extract ran 2026-12-19 (add-region-raw run 50524747810): zero OSM walls, so the OSM wall item is logged empty too. Zip codes are logged by design (US Census ZCTA table only).
 - **Social series:** no recurring public open play found for Tennishöllin, TBR, Sporthúsið or the clubs (`ci/parity_logged_empty.csv`). Re-check when a club posts drop-in nights.
 - **Result:** `region_parity.py --region IS --strict` passes (2026-12-19), no required item at zero.
+
+## Quebec (2026-12-19, stage 2 pass 1: events)
+
+- **Squash (Squash Canada 2027 national calendar, `squash.ca/?p=55314`, read 2026-12-19):** three Montreal championships added to `watch_events.csv`: University & College (Jan 22-24, college), Junior Closed (May 8-11, junior, a Platinum NJC event) and Senior (May 13-16, amateur). Venue is Club Atwater per the calendar; the pin is the OSM Parc Atwater point, marked approximate, because the club's own address was not read.
+- **Tennis (Tennis Canada 2027):** searched Tennis Québec and Tennis Canada calendars. The 2027 calendar was not yet posted (Tennis Canada publishes in parts, Feb and June). The Omnium Banque Nationale is listed for Montreal, 31 July to 12 August 2027 (official tournament site), not yet added: needs its own tournament page read first. Recheck when Tennis Canada posts.
+- **Badminton (Badminton Québec):** searched; no 2027 provincial calendar published. OCAA 2027 championships are in Ontario, not Quebec. Recheck when `badmintonquebec.com/evenements` posts.
+- **Still open for Quebec:** walls (three-wall, backboard, hand-added), social series, link-outs, zip codes (by design: US Census table only, log later), doc sections.
