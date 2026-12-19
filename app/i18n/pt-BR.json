@@ -666,5 +666,7 @@
  "dn.u.l": "listagens",
  "dn.u.p": "lugares",
  "dn.prev": "Anterior listado",
- "dn.next": "Próximo listado"
+ "dn.next": "Próximo listado",
+ "pop.closed": "Fechado ou errado?",
+ "pop.noacct": "(não precisa de conta)"
 }

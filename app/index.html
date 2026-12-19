@@ -1355,7 +1355,7 @@ function wallNode(v) {
   const q = new URLSearchParams({template: "suggest-a-change.yml", title: "Change: " + (v.n || "Hitting wall") + (v.c ? " (" + v.c + ")" : ""), venue: v.n || "", city: v.c || "", map_id: v.i});
   src.append(el("p", {class: "meta"}, el("a", {href: "https://github.com/abov/racketconnect/issues/new?" + q, target: "_blank", rel: "noopener noreferrer", text: tr("js.or_suggest_it_on_github", "Or suggest it on GitHub")}), document.createTextNode(" " + tr("pop.needsgh", "(needs a GitHub account)"))));
   const rq = new URLSearchParams({usp: "pp_url", "entry.643805557": v.n || "", "entry.251841484": v.c || "", "entry.401515442": v.i});   // same prefill as the court popup
-  box.append(el("p", {class: "meta"}, document.createTextNode(tr("wall.gone", "Gone or wrong?") + " "), el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us", "Tell us")}), document.createTextNode(" (no account needed).")), src);
+  box.append(el("p", {class: "meta"}, document.createTextNode(tr("wall.gone", "Gone or wrong?") + " "), el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us", "Tell us")}), document.createTextNode(" " + tr("pop.noacct", "(no account needed)") + ".")), src);
   return box;
 }
 
@@ -1802,9 +1802,9 @@ function venueNode(v) {
   const q = new URLSearchParams({template: "suggest-a-change.yml", title: "Change: " + (v.n || "Unnamed courts") + (v.c ? " (" + v.c + ")" : ""), venue: v.n || "", city: v.c || "", map_id: v.i});
   const rq = new URLSearchParams({usp: "pp_url", "entry.643805557": v.n || "", "entry.251841484": v.c || "", "entry.401515442": v.i});   // Venue name, City, Map ID of the report form
   src.append(el("p", {class: "meta"}, el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("pop.report", "Report a problem or add info")}), document.createTextNode(tr("pop.report.note", " (short form, no account)"))));
-  src.append(el("p", {class: "meta"}, el("a", {href: "https://github.com/abov/racketconnect/issues/new?" + q, target: "_blank", rel: "noopener noreferrer", text: tr("js.or_suggest_it_on_github", "Or suggest it on GitHub")}), document.createTextNode(" (needs a GitHub account)")));
+  src.append(el("p", {class: "meta"}, el("a", {href: "https://github.com/abov/racketconnect/issues/new?" + q, target: "_blank", rel: "noopener noreferrer", text: tr("js.or_suggest_it_on_github", "Or suggest it on GitHub")}), document.createTextNode(" " + tr("pop.needsgh", "(needs a GitHub account)"))));
   src.append(el("p", {class: "meta", text: tr("js.a_reviewer_checks_every_suggeste", "A reviewer checks every suggested change. RacketConnect takes no registrations or payments; the provider does.")}));
-  box.append(el("p", {class: "meta"}, document.createTextNode("Closed or wrong? "), el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us", "Tell us")}), document.createTextNode(" (no account needed).")), src);   // always in view, not inside Details: a closure report is the cheapest staleness signal
+  box.append(el("p", {class: "meta"}, document.createTextNode(tr("pop.closed", "Closed or wrong?") + " "), el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us", "Tell us")}), document.createTextNode(" " + tr("pop.noacct", "(no account needed)") + ".")), src);   // always in view, not inside Details: a closure report is the cheapest staleness signal
   return box;
 }
 function showVenue(v, fly) {

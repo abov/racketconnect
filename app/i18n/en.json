@@ -666,5 +666,7 @@
  "dn.u.l": "listings",
  "dn.u.p": "places",
  "dn.prev": "Previous listed",
- "dn.next": "Next listed"
+ "dn.next": "Next listed",
+ "pop.noacct": "(no account needed)",
+ "pop.closed": "Closed or wrong?"
 }
