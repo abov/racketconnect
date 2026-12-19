@@ -13,8 +13,16 @@ BLUE, GOLD, BG, TEXT, MUTED = "#1F5FA8", "#F2B134", "#fbfaf7", "#1f2328", "#5963
 FONTS = Path("C:/Windows/Fonts")
 
 
+# Segoe is the Windows UI font; on other machines fall back to Liberation Sans (metric-compatible with Arial, close to Segoe)
+FALLBACK = {"segoeuib.ttf": "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
+            "segoeui.ttf": "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf"}
+
+
 def font(name, size):
-    return ImageFont.truetype(str(FONTS / name), size * S)
+    path = FONTS / name
+    if not path.exists():
+        path = Path(FALLBACK[name])
+    return ImageFont.truetype(str(path), size * S)
 
 
 img = Image.new("RGB", (W * S, H * S), BG)
