@@ -700,3 +700,11 @@ Searched (public pages and search snippets only): 2027 pickleball tournaments in
 - Found, not added (no future dated event with a link): Veolia Pickleball National Championships, Cary, 31 Aug-6 Sep 2026 (past by this date); Lake Lynn Pickleball Tournament, raleighnc.gov, "Friday, Oct. 9" with no year printed (Raleigh city page; 7921 Ray Road); NC Winter Pickleball, Pin Point Raleigh, 12-15 Mar 2026 (past); NC State Championship on pickleballtournaments.com, 26-27 Oct 2024 (completed).
 - Seen as future but not events: The Pickle Pad (Charlotte, opening early 2027, a venue); USA Padel 2027 Nox circuit (applications open, no NC club named); 2027 PPA Challenger schedule (no NC stop).
 - Not yet searched: USA Pickleball and USA Table Tennis tournament calendars, USTA Southern section tournament pages, Mecklenburg and Wake park-district tournaments for 2027. So the watch-events item stays open in `ci/region_parity.py`; it is not logged empty.
+
+## Brazil social series, second pass (2026-12-19, no row added)
+- **Arena Ibirapuera (São Paulo):** only aggregator hours (Wellhub: weekdays 06:00-22:00, Sat 08:00-19:00, Sun 08:00-17:00); the two sources give different addresses, and no open-play schedule or own site was found. Lead: read the arena's own app or site before any row.
+- **Arena BTG Pactual, Morumbi (São Paulo):** free beach tennis programme from a Portal Tela article (Nov 2025, eight months: Thu 17-21h, Sat 07-13h and 13-17h, Sun 13-17h). The eight months have run out and no 2026 update was found. Not a series; recheck the arena's own WhatsApp or page.
+- **Parque Villa-Lobos, Arena Central (São Paulo):** weekday beach tennis classes and Saturday group clinics (Orla TotalPass). Classes and events, not open play.
+- **Curitiba:** public pickleball courts run classes (Tue and Thu, 9h30 and 13h30, 12-59 years, a 2024-era notice); beach tennis at CEL Bacacheri is free classes registered through the Curitiba em Movimento portal. Both are enrolment classes, so no row.
+- **Rio de Janeiro:** social projects only (Flamengo beach, Maré); no open weekly roda.
+- **Result:** nothing that meets the verified recurring open-play bar. Brazil stage 2's social-series item stays open for the next pass (Ibirapuera's own app, the Morumbi programme's status, Villa-Lobos's open-play timetable).
