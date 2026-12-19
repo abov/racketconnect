@@ -6,12 +6,19 @@ WARN (exit 0, pt-BR gaps included): a key missing from another language's catalo
 Run: python ci/check_i18n.py
 """
 import json
+import subprocess
 import re
 import sys
 from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent / "app"
 SKIP = {"i18n.js"}  # the helper's own doc comments mention data-i18n; its own t("lang.*") calls are read below
+
+
+def en_scope_keys():
+    """scope.<id>.<field> and kind.<group> keys come from app/scope.js (labels, short names, notes, kind chips); ci/test_i18n.js checks their English text."""
+    out = subprocess.check_output(["node", "-e", 'const S=require(process.argv[1]);const o=[];for(const [a,t] of Object.entries(S.TREE)){if(a==="watch")continue;const add=(id,n)=>{for(const f of ["label","short","note"])if(n[f])o.push("scope."+id+"."+f)};add(a,t);for(const [b,n] of Object.entries(t.opts||{}))add(a+"."+b,n)}for(const k of Object.keys(S.JOIN_KINDS))o.push("kind."+k);console.log(JSON.stringify(o))', str(APP / "scope.js")])
+    return json.loads(out)
 
 
 def used_keys():
@@ -26,6 +33,8 @@ def used_keys():
         found += re.findall(r'\b(?:I18n\.t|tr|tsent)\(\s*["\']([\w.\-]+)["\']', s)
         for k in found:
             keys.setdefault(k, f.name)
+    for k in en_scope_keys():
+        keys.setdefault(k, "scope.js")
     for k in re.findall(r'\bt\(\s*"(lang\.[\w.\-]+)"', (APP / "i18n.js").read_text(encoding="utf-8")):
         keys.setdefault(k, "i18n.js")
     return keys

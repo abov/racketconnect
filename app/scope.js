@@ -37,13 +37,18 @@
   // Generated from the seed, not typed by hand: ci/test_scope.py fails when this list and the seed differ (after make sync-sports, copy the list the test prints).
   const RISING = ["Crossminton", "Platform Tennis", "Teqis", "Teqpong", "Typti"];
 
+  // UI text (ADR 0072): a page that translates sets Scope.translate = (key, english) => text. Keys are "scope.<id>.label|short|note" and "kind.<group>"; ci/test_i18n.js keeps en.json equal to this file.
+  const api = {};
+  api.translate = (key, english) => english;
+  const loc = (id, n) => { const o = Object.assign({}, n); for (const f of ["label", "short", "note"]) if (o[f]) o[f] = api.translate("scope." + id + "." + f, o[f]); return o; };
+  const kindLabel = k => api.translate("kind." + k, JOIN_KINDS[k].label);
   function find(id) {   // "practice" | "practice.wall" | "spectate" ... -> {id, label, map, filters, note, opts?, parent?} or null
     const [a, b] = String(id || "").split(".");
     const top = Object.prototype.hasOwnProperty.call(TREE, a) ? TREE[a] : null;
     if (!top) return null;
-    if (!b) return Object.assign({id: a === "watch" ? "spectate" : a}, top);
+    if (!b) { const cid = a === "watch" ? "spectate" : a; return Object.assign({id: cid}, loc(cid, top)); }
     const o = top.opts && Object.prototype.hasOwnProperty.call(top.opts, b) ? top.opts[b] : null;
-    return o ? Object.assign({id: a + "." + b, parent: a}, o) : null;
+    return o ? Object.assign({id: a + "." + b, parent: a}, loc(a + "." + b, o)) : null;
   }
   function params(id) { const n = find(id); return n ? Object.assign({}, n.map) : null; }   // the link keys for one scope, or null for an unknown scope
   // The hash the map reads, with `scope=` expanded: keys already in the link win. An unknown scope is ignored.
@@ -72,6 +77,6 @@
     else if (o && o.mi) q.set("mi", o.mi);
     return q;
   }
-  const api = {MI_STEPS, zeroRule, widen, zeroParams, TREE, OPT_OFFERS, JOIN_KINDS, GOALS, RISING, find, params, expand, filtersFor};
+  Object.assign(api, {MI_STEPS, zeroRule, widen, zeroParams, TREE, OPT_OFFERS, JOIN_KINDS, GOALS, RISING, find, params, expand, filtersFor, kindLabel});
   if (typeof module !== "undefined" && module.exports) module.exports = api; else root.Scope = api;
 })(typeof window !== "undefined" ? window : globalThis);
