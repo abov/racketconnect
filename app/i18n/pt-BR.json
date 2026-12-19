@@ -722,5 +722,6 @@
  "start.kind.country": "país",
  "start.kind.usstate": "estado dos EUA",
  "start.kind.province": "província",
- "start.kind.mxstate": "estado do México"
+ "start.kind.mxstate": "estado do México",
+ "start.area.us": "Estados Unidos"
 }
