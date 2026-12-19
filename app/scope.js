@@ -9,7 +9,7 @@
   const TREE = {
     play: {label: "Play", map: {}},
     spectate: {label: "Watch a match", short: "events", map: {mode: "watch"}, filters: ["sport", "where", "date"], note: "Only events with a date we checked on the organiser's page."},
-    join: {label: "Join in", short: "things to join", map: {lead: "games", offer: "ODCLGETS"}, filters: ["kind", "sport", "where"], note: "Only what venues and organisers list. We link out; there is no sign-up here."},
+    join: {label: "Find games", short: "games", map: {lead: "games", offer: "ODCLGETS"}, filters: ["kind", "sport", "where"], note: "Only what venues and organisers list. We link out; there is no sign-up here."},
     practice: {label: "Practice", map: {offer: "CLG"}, filters: ["sport", "where"], note: "Lessons and clinics are only what venues list. Hitting walls are under Solo.",
       opts: {
         private: {label: "Private lessons", short: "private lessons", map: {offer: "L"}, filters: ["sport", "where"], note: "Only venues whose own page lists private lessons (ADR 0044). Coverage is thin."},
@@ -19,7 +19,7 @@
       opts: {
         players: {label: "Find players for my set game", short: "players for set games", map: {lead: "games", offer: "OD", open: "players"}, filters: ["sport"], note: "Tap a sport to see the apps that match players. We list the apps, not the players."},   // owner 2026-12-17: players want one person to play, so apps first and no leagues (E) on the map behind
         games: {label: "Find set games that need players", short: "set games needing players", map: {lead: "games", offer: "ODE"}, filters: ["sport", "where", "date"], note: "Series, leagues and venues with a link to the organiser. We do not list individual games."},
-        book: {label: "Book my own court", short: "courts to book", map: {}, filters: ["sport", "where"], note: "Courts, with booking links out. No live availability."},
+        book: {label: "Book my own court", short: "courts to book", map: {}, filters: ["sport", "size", "where"], note: "Courts, with booking links out. No live availability."},
         size: {label: "Find court sizes for personal games", short: "court sizes", map: {open: "court"}, filters: ["where"], note: "Opens the map's Find by court size: what fits inside the court."}}},
     new: {label: "Find new games & events", map: {lead: "games", offer: "ODETS"}, filters: ["sport", "where", "date"],
       opts: {

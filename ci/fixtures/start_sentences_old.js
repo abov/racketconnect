@@ -2,7 +2,7 @@
 function zeroLines(z, sp) {
   const m = mode(), sc = scopeNow(), ppl = sc === "set.players", s = sp.trim(), gap = s ? " " : "", num = x => x.toLocaleString("en-US");
   const within = ppl ? ["No ", s, gap + "groups within " + miNow() + " miles"] : ["None within " + miNow() + " miles", "", ""], A1 = !exact() ? "" : z.n === 1 ? "the 1 " : "all " + num(z.n || 0) + " ";
-  const noun = m === "watch" ? ["tournament", "tournaments"] : m === "experiences" ? ["experience", "experiences"] : sc === "join" ? ["place to join in", "places to join in"] : ["place", "places"];
+  const noun = m === "watch" ? ["tournament", "tournaments"] : m === "experiences" ? ["experience", "experiences"] : sc === "join" ? ["place with games", "places with games"] : ["place", "places"];
   if (z.k === "venue") return [within, ["Closest: ", z.v.n, ", about " + num(z.mi) + " mi"]];
   if (z.k === "wide") {   // wider, said plainly: the distance now used, or that it is everything further away
     if (ppl) return [within, [z.mi ? "Show groups within " + z.mi + " mi" : "Show the nearest groups", "", ""]];   // only reached when no app lists the sport
@@ -28,6 +28,6 @@ function showText(c, z) {
   }
   if (mode() === "watch") return "Show " + N + sp + (one ? "tournament" : "tournaments");
   if (mode() === "experiences") return "Show " + N + sp + (one ? "experience" : "experiences");
-  if (sc === "join") return N ? "Show " + N + sp + (one ? "place" : "places") + " to join in" : "Show " + sp + "things to join";
+  if (sc === "join") return N ? "Show " + N + sp + (one ? "place with games" : "places with games") : "Show " + sp + "games";
   return "Show " + (node.short || node.label.toLowerCase()) + (N ? " (" + N + (one ? "place" : "places") + ")" : "");
 }

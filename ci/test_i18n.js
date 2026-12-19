@@ -92,7 +92,7 @@ for (const f of ["index.html", "start.html"]) {
   const grab = (src, re) => { const m = src.match(re); assert.ok(m, "not found: " + re); return m[0]; };
   const startHtml = fs.readFileSync(path.join(app, "start.html"), "utf8"), oldSrc = fs.readFileSync(path.join(__dirname, "fixtures", "start_sentences_old.js"), "utf8");
   const newSrc = grab(startHtml, /^const NAMEMARK[^\n]*\n/m) + grab(startHtml, /^function tsent\([\s\S]*?\n\}\n/m) + grab(startHtml, /^function zeroLines\(z, sp\) \{[\s\S]*?\n\}\n/m) + grab(startHtml, /^function showText\(c, z\) \{[\s\S]*?\n\}\n/m);
-  const SC = {"set.book": {label: "Find a court", short: "courts"}, "set.players": {label: "Find people"}, spectate: {label: "Watch a match", short: "events"}, join: {label: "Join in", short: "things to join"}, "practice.wall": {label: "Solo: find hitting walls", short: "hitting walls"}, experiences: {label: "Experiences"}, "practice.group": {label: "Group lessons", short: "group lessons"}};
+  const SC = {"set.book": {label: "Find a court", short: "courts"}, "set.players": {label: "Find people"}, spectate: {label: "Watch a match", short: "events"}, join: {label: "Find games", short: "games"}, "practice.wall": {label: "Solo: find hitting walls", short: "hitting walls"}, experiences: {label: "Experiences"}, "practice.group": {label: "Group lessons", short: "group lessons"}};
   const MODE = {spectate: "watch", experiences: "experiences"}, norm = ls => ls.map(l => l[1] === "" ? [l[0] + l[2]] : l);
   I0._set(en, {}, "en");
   let cases = 0;
