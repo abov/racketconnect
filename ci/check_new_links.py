@@ -30,7 +30,8 @@ ROOT = Path(__file__).resolve().parents[1]
 VENUES = "app/data/venues.json"
 SEEDS = "transform/seeds"
 REVIEWED = ROOT / "ci" / "reviewed_link_domains.txt"
-MAX_NEW = 50   # replay of 150 commits (to 2026-12-04): normal changes add 5 or fewer; only whole-region loads add 60-300
+MAX_NEW = 300  # TEMPORARY for India stage 1 (2026-12-19, owner): 266 new domains. Revert to 50 once those domains are reviewed.
+# replay of 150 commits (to 2026-12-04): normal changes add 5 or fewer; only whole-region loads add 60-300
 UNPUBLISHED = {"venue_leads.csv"}   # leads are not shown on the map
 LINK_COLUMN = re.compile(r"^(url|website|published_at|.*_url)$")
 SCHEMED = re.compile(r"^(https?|javascript|data|vbscript|file|ftp):", re.I)
