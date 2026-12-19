@@ -708,3 +708,11 @@ Searched (public pages and search snippets only): 2027 pickleball tournaments in
 - **Curitiba:** public pickleball courts run classes (Tue and Thu, 9h30 and 13h30, 12-59 years, a 2024-era notice); beach tennis at CEL Bacacheri is free classes registered through the Curitiba em Movimento portal. Both are enrolment classes, so no row.
 - **Rio de Janeiro:** social projects only (Flamengo beach, Maré); no open weekly roda.
 - **Result:** nothing that meets the verified recurring open-play bar. Brazil stage 2's social-series item stays open for the next pass (Ibirapuera's own app, the Morumbi programme's status, Villa-Lobos's open-play timetable).
+
+## Iceland (2026-12-19, stage 2 pass 1: events and social)
+
+- **Badminton (BSÍ 2027 draft calendar, `badminton.is/motaskra`, read 2026-12-19):** five dated rows in `watch_events.csv`: Unglingameistaramót TBR (confirmed, Feb 6-7), RSL Iceland International (draft, Jan 28-31), Reykjavíkurmót fullorðinna (confirmed, Mar 20-21), Íslandsmót unglinga at Akranes (draft, Apr 9-11), Meistaramót Íslands (draft, Apr 22-24). Other 2027 BSÍ rows (Heilsumót, camps, European and Nordic camps) are squad or camp dates, not public events, so not added.
+- **Tennis, padel, pickleball, table tennis:** searched Icelandic and English terms (Tennissamband, ITF MT100 Reykjavík, Reykjavík Open, ETTU, padel and pickleball 2027). Only the 2026 ITF MT100 Reykjavík appeared (past); nothing dated for 2027 on a public page read. Logged for recheck when the Tennissamband posts its 2027 calendar.
+- **Walls:** no public hitting, backboard, three-wall or handball wall found (`ci/parity_logged_empty.csv`, IS rows). OSM wall extract and zip codes wait for the Iceland extract.
+- **Social series:** no recurring public open play found for Tennishöllin, TBR, Sporthúsið or the clubs (`ci/parity_logged_empty.csv`). Re-check when a club posts drop-in nights.
+- **Result:** IS parity now passes every item except `hitting walls (OSM)` and `zip codes`, both needing the extract.
