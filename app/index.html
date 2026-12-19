@@ -763,7 +763,8 @@ function popularTip(v) {
   const nc = p.cities && p.cities[(v.c + " " + (v.r || "")).toLowerCase()];
   const n = ns || nc;
   if (!n) return "";
-  return "Popular on RacketConnect: " + n + "+ venue views" + (ns ? " for " + sp.n : "") + " in " + v.c + " in the last " + p.days + " days (views, not players or how busy it is; some visits are hidden by ad blockers).";
+  return ns ? tr("pop.tip.sport", "Popular on RacketConnect: {n}+ venue views for {sport} in {c} in the last {d} days (views, not players or how busy it is; some visits are hidden by ad blockers).", {n: n, sport: sp.n, c: v.c, d: p.days})
+    : tr("pop.tip.city", "Popular on RacketConnect: {n}+ venue views in {c} in the last {d} days (views, not players or how busy it is; some visits are hidden by ad blockers).", {n: n, c: v.c, d: p.days});
 }
 function trackDemand(v) {
   try {
@@ -904,7 +905,7 @@ function el(tag, props, ...kids) {
   return e;
 }
 function safeUrl(u) { try { const x = new URL(u.includes("//") ? u : "http://" + u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } }
-const fmt = n => n.toLocaleString("en-US");
+const fmt = n => n.toLocaleString(I18n.lang() === "en" ? "en-US" : I18n.lang());
 
 // ---------- focus helpers: for visitors who get distracted easily (docs/product_brief.md, PR 3) ----------
 // A nudge back after a link-out and "pick up where you left off". The list shows 5 places at a time (it was an opt-in Focus mode until 2026-11-01; the shortlist was removed the same day, to come back as Favorites).
@@ -1130,7 +1131,7 @@ function experienceGeojson(list) {
 }
 // Camp sessions (owner 2026-12-10, ADR 0047): `ss` = the camp's own dates; a picked day keeps a camp when a session overlaps it. No dates = stays, labelled.
 const experienceStatus = t => DatePick.experienceStatus(t, pick, USER_ZONE, new Date());
-const EXPERIENCE_NO_DATES = "Dates not listed: contact the organiser";
+const EXPERIENCE_NO_DATES = tr("dn.nodates", "Dates not listed: contact the organiser");
 function experienceDayBadge(t) {
   if (!dayOn()) return null;
   return experienceStatus(t) === "yes" ? el("span", {class: "badge", text: "Session listed for " + (pick.mode === "today" ? "today" : pick.mode === "date" ? "that day" : "those days")}) : el("span", {class: "badge warn", text: EXPERIENCE_NO_DATES});
@@ -1330,31 +1331,31 @@ function shareNode(v) {
   });
   return el("p", {class: "sharerow"}, b, msg);
 }
-function triState(v) { return v === 1 ? "Yes" : v === 0 ? "No" : "Not known"; }
+function triState(v) { return v === 1 ? tr("tri.yes", "Yes") : v === 0 ? tr("tri.no", "No") : tr("tri.unk", "Not known"); }
 // Wall counts read from OSM tags alone are an assumption (one-wall unless a source says otherwise), so say so.
 function wallTypeLabel(w, t) { return (WALL_TYPE[t] || t) + (w.cf === "tagged" && t === "one_wall" ? " (assumed)" : ""); }
 function wallNode(v) {
   const w = v.hw, box = el("div"), approx = /approx/.test(w.pr), acc = wallAccess(w), {place, tag} = placeOf(v);
-  box.append(el("h2", {text: v.n || "Handball / wall court", translate: "no"}));
+  box.append(el("h2", {text: v.n || tr("wall.default", "Handball / wall court"), translate: "no"}));
   box.append(el("div", {}, ...w.t.map(t => el("span", {class: "badge ev", text: wallTypeLabel(w, t)})), ...w.sp.map(s => el("span", {class: "badge", text: s}))));
-  box.append(el("p", {class: "meta", text: [w.wn ? w.wn + " walls (one pin)" : "", w.nv ? "Near " + w.nv : "", place + (tag ? " · " + tag : "")].filter(Boolean).join(" · ")}));
+  box.append(el("p", {class: "meta", text: [w.wn ? tr("wall.wn", "{n} walls (one pin)", {n: w.wn}) : "", w.nv ? tr("addr.near", "Near {r}", {r: w.nv}) : "", place + (tag ? " · " + tag : "")].filter(Boolean).join(" · ")}));
   box.append(ctaRow(v));
   box.append(el("p", {}, el("b", {text: tr("js.suits_inferred_from_the_wall_typ", "Suits (inferred from the wall type): ")}), document.createTextNode(v.p.map(p => sports[p[0]].n).join(", "))));
-  box.append(el("p", {class: "meta", text: ["Access: " + (WALL_ACCESS_LABEL[w.ac] || "Not known") + (w.cf === "tagged" && acc !== "unknown" ? " (OSM tag, not checked)" : ""),
-    "Lights: " + triState(w.l), "Free: " + triState(w.f), w.su ? "Surface: " + w.su : ""].filter(Boolean).join(" · ")}));
-  box.append(el("p", {class: "meta", text: (WALL_CONF[w.cf] || w.cf) + (w.cf === "tagged" ? ", not checked" : "") + " (" + w.d + ")"}));
+  box.append(el("p", {class: "meta", text: [tr("wall.access", "Access: {a}", {a: WALL_ACCESS_LABEL[w.ac] || tr("tri.unk", "Not known")}) + (w.cf === "tagged" && acc !== "unknown" ? " " + tr("wall.osmtag", "(OSM tag, not checked)") : ""),
+    tr("wall.lights", "Lights: {v}", {v: triState(w.l)}), tr("wall.free", "Free: {v}", {v: triState(w.f)}), w.su ? tr("wall.surface", "Surface: {v}", {v: w.su}) : ""].filter(Boolean).join(" · ")}));
+  box.append(el("p", {class: "meta", text: (WALL_CONF[w.cf] || w.cf) + (w.cf === "tagged" ? ", " + tr("wall.notchecked", "not checked") : "") + " (" + w.d + ")"}));
   box.append(directionsNode(v.y, v.x, v.n, approx));
   box.append(shareNode(v));
   const src = el("details", {class: "srcs"}, el("summary", {text: tr("js.details_and_corrections", "Details and corrections")}));   // long explanations, one tap away
-  if (approx) src.append(el("p", {class: "meta", text: "Pin is approximate: " + w.pr.replace(/^approximate:\s*/, "")}));
-  if (w.wn) src.append(el("p", {class: "meta", text: w.wn + " walls side by side here (one pin for all of them)."}));
+  if (approx) src.append(el("p", {class: "meta", text: tr("wall.approx", "Pin is approximate: {why}", {why: w.pr.replace(/^approximate:\s*/, "")})}));
+  if (w.wn) src.append(el("p", {class: "meta", text: tr("wall.side", "{n} walls side by side here (one pin for all of them).", {n: w.wn})}));
   for (const t of addressNotes(v)) src.append(el("p", {class: "meta", text: t}));
-  src.append(el("p", {class: "meta", text: w.cf === "tagged" ? "Sport is as tagged in OpenStreetMap. OpenStreetMap does not say how many walls a handball court has, so we assume one wall until a source or visit report says otherwise; condition and public access were not checked." : "Sports listed are what the wall is thought to suit."}));
+  src.append(el("p", {class: "meta", text: w.cf === "tagged" ? tr("wall.tagged", "Sport is as tagged in OpenStreetMap. OpenStreetMap does not say how many walls a handball court has, so we assume one wall until a source or visit report says otherwise; condition and public access were not checked.") : tr("wall.thought", "Sports listed are what the wall is thought to suit.")}));
   if (w.ev) src.append(el("p", {class: "meta", text: w.ev}));
   const q = new URLSearchParams({template: "suggest-a-change.yml", title: "Change: " + (v.n || "Hitting wall") + (v.c ? " (" + v.c + ")" : ""), venue: v.n || "", city: v.c || "", map_id: v.i});
-  src.append(el("p", {class: "meta"}, el("a", {href: "https://github.com/abov/racketconnect/issues/new?" + q, target: "_blank", rel: "noopener noreferrer", text: tr("js.or_suggest_it_on_github", "Or suggest it on GitHub")}), document.createTextNode(" (needs a GitHub account)")));
+  src.append(el("p", {class: "meta"}, el("a", {href: "https://github.com/abov/racketconnect/issues/new?" + q, target: "_blank", rel: "noopener noreferrer", text: tr("js.or_suggest_it_on_github", "Or suggest it on GitHub")}), document.createTextNode(" " + tr("pop.needsgh", "(needs a GitHub account)"))));
   const rq = new URLSearchParams({usp: "pp_url", "entry.643805557": v.n || "", "entry.251841484": v.c || "", "entry.401515442": v.i});   // same prefill as the court popup
-  box.append(el("p", {class: "meta"}, document.createTextNode("Gone or wrong? "), el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us", "Tell us")}), document.createTextNode(" (no account needed).")), src);
+  box.append(el("p", {class: "meta"}, document.createTextNode(tr("wall.gone", "Gone or wrong?") + " "), el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us", "Tell us")}), document.createTextNode(" " + tr("pop.noacct", "(no account needed)") + ".")), src);
   return box;
 }
 
@@ -1699,8 +1700,8 @@ function ctaRow(v) {
   const bk = !noPrograms() && (v.ac || []).find(a => a[0] === "court_booking" && safeUrl(a[2]));
   const web = v.w ? safeUrl(v.w) : "";
   const row = el("div", {class: "btnrow cta"});
-  if (bk) row.append(ctaBtn(safeUrl(bk[2]), "Book on " + (PROVIDER[bk[3]] || "the booking site"), "book", true));
-  if (web) row.append(ctaBtn(web, "Website", "website", !bk));
+  if (bk) row.append(ctaBtn(safeUrl(bk[2]), tr("cta.book", "Book on {site}", {site: PROVIDER[bk[3]] || tr("cta.booksite", "the booking site")}), "book", true));
+  if (web) row.append(ctaBtn(web, tr("cta.website", "Website"), "website", !bk));
   row.append(dirBtn(v.y, v.x, v.n, !bk && !web));
   return row;
 }
@@ -1710,13 +1711,13 @@ function venueNode(v) {
   box.addEventListener("click", leaving); box.addEventListener("auxclick", leaving);
   const head = el("div", {class: "vhead st-" + v.q}), plays = el("div", {class: "vsec"}), go = el("div", {class: "vsec"});   // status band (same colour meaning as the pin), what is played, then where to go; Join & follow and the details follow
   box.append(head, plays, go);
-  head.append(el("h2", {text: v.n || "Unnamed courts", translate: v.n ? "no" : "yes"}));
+  head.append(el("h2", {text: v.n || tr("legend.u", "Unnamed courts"), translate: v.n ? "no" : "yes"}));
   const badges = [el("span", {class: "badge " + v.q, text: QNAME[v.q], title: QTIP[v.q]})];
   if (v.cf) {
     badges.push(el("span", {class: v.cf === "r" ? "badge warn" : "badge c", text: CONFIRM[v.cf]}));   // short chip; the date and head-counts move to the details line below
     const age = monthsSince(v.cd);
-    if (age !== null && age >= STALE_MONTHS) badges.push(el("span", {class: "badge warn", text: tr("js.last_confirmed", "Last confirmed ") + (age >= 24 ? Math.floor(age / 12) + " years" : age + " months") + " ago, may have changed"}));
-    more.push(CONFIRM[v.cf] + (v.cd ? " (" + v.cd + ")" : "") + (v.cn ? " · " + (v.cf === "r" ? v.cn + (v.cn === 1 ? " confirmation" : " confirmations") + " waiting for review" : "confirmed by " + v.cn + (v.cn === 1 ? " person" : " people")) : "") + (v.rn ? " · reported by " + v.rn + (v.rn === 1 ? " person" : " people") : "") + ".");
+    if (age !== null && age >= STALE_MONTHS) badges.push(el("span", {class: "badge warn", text: age >= 24 ? tr("conf.stale.years", "Last confirmed {n} years ago, may have changed", {n: Math.floor(age / 12)}) : tr("conf.stale.months", "Last confirmed {n} months ago, may have changed", {n: age})}));
+    more.push(CONFIRM[v.cf] + (v.cd ? " (" + v.cd + ")" : "") + (v.cn ? " · " + (v.cf === "r" ? (v.cn === 1 ? tr("conf.wait.one", "{n} confirmation waiting for review", {n: v.cn}) : tr("conf.wait.many", "{n} confirmations waiting for review", {n: v.cn})) : (v.cn === 1 ? tr("conf.by.one", "confirmed by {n} person", {n: v.cn}) : tr("conf.by.many", "confirmed by {n} people", {n: v.cn}))) : "") + (v.rn ? " · " + (v.rn === 1 ? tr("conf.rep.one", "reported by {n} person", {n: v.rn}) : tr("conf.rep.many", "reported by {n} people", {n: v.rn})) : "") + ".");
   }
   if (v.up) badges.push(el("span", {class: "badge warn", text: v.up}));
   if (popularTip(v)) badges.push(el("span", {class: "badge c", text: tr("js.popular_on_racketconnect", "Popular on RacketConnect"), title: popularTip(v)}));
@@ -1732,56 +1733,56 @@ function venueNode(v) {
   if (place) head.append(el("p", {class: "meta", text: place + (tag ? " · " + tag : "")}));
   more.push(...addressNotes(v));
   head.append(ctaRow(v));
-  if (v.al) more.push("Also listed as: " + v.al);
+  if (v.al) more.push(tr("pop.also", "Also listed as: {names}", {names: v.al}));
   const sp = sportParts(v);
   plays.append(el("p", {}, el("b", {text: tr("pop.plays", "Plays: ")}), venueIcons(v), document.createTextNode(sp.main)));
   more.push(...sp.extra);
   const f = facts(v, state.sport >= 0 ? v.p.find(p => p[0] === state.sport) : null);
   if (f.length) plays.append(el("p", {text: f.join(" · ")}));
   const setBox = settingReportBox(v); if (setBox) plays.append(setBox);
-  if (dayOn()) plays.append(el("p", {class: "meta", text: listsDays(v, state.sport) ? (whenDays.has(v) ? (daysOnly(v) ? "Open " + DatePick.fmtMask(v.dw) + ", hours not listed, on: " : "Listed as open on: ") + DatePick.fmtDays(whenDays.get(v)) : daysOnly(v) ? "Closed on " + DatePick.label(pick) + " (per listed days)" : "Not listed as open on " + DatePick.label(pick)) + " (posted days, unchecked)." + (daysOnly(v) && pick.time ? " The picked time is ignored: no hours are listed." : "") + " " + accessWord(v) : "Days not listed: check the place's page. " + accessWord(v)}));   // days only; access is a label, never a filter here
+  if (dayOn()) plays.append(el("p", {class: "meta", text: listsDays(v, state.sport) ? (whenDays.has(v) ? (daysOnly(v) ? tr("day.openon", "Open {days}, hours not listed, on: {on}", {days: DatePick.fmtMask(v.dw), on: DatePick.fmtDays(whenDays.get(v))}) : tr("day.listedon", "Listed as open on: {on}", {on: DatePick.fmtDays(whenDays.get(v))})) : daysOnly(v) ? tr("day.closedon", "Closed on {d} (per listed days)", {d: DatePick.label(pick)}) : tr("day.notlistedon", "Not listed as open on {d}", {d: DatePick.label(pick)})) + " " + tr("day.unchecked", "(posted days, unchecked).") + (daysOnly(v) && pick.time ? " " + tr("day.timeignored", "The picked time is ignored: no hours are listed.") : "") + " " + accessWord(v) : tr("day.notlisted", "Days not listed: check the place's page.") + " " + accessWord(v)}));   // days only; access is a label, never a filter here
   if (daysOnly(v)) {   // ADR 0053 item 8: the source label is never mixed: venue page (hv, linked) / OpenStreetMap / none
-    const t = openTodayNoHours(v) ? "Open today" : (OpeningHours.dayStatus(v.dw, venueZone(v), new Date()) ? "Closed today" : "");
-    plays.append(el("p", {class: "meta"}, el("b", {text: "Open " + DatePick.fmtMask(v.dw) + ", hours not listed"}), document.createTextNode((t ? " \u00b7 " + t : "") + " (per listed days, not a check that courts are free). ")));
-    if (v.hv) { const a = el("a", {href: v.hv[0], target: "_blank", rel: "noopener", text: "the venue's page"}); plays.append(el("p", {class: "meta"}, document.createTextNode("Days from "), a, document.createTextNode(", verified " + v.hv[1] + "."))); }
+    const t = openTodayNoHours(v) ? tr("day.opentoday", "Open today") : (OpeningHours.dayStatus(v.dw, venueZone(v), new Date()) ? tr("day.closedtoday", "Closed today") : "");
+    plays.append(el("p", {class: "meta"}, el("b", {text: tr("day.openhn", "Open {days}, hours not listed", {days: DatePick.fmtMask(v.dw)})}), document.createTextNode((t ? " \u00b7 " + t : "") + " " + tr("day.perlisted", "(per listed days, not a check that courts are free).") + " ")));
+    if (v.hv) { const a = el("a", {href: v.hv[0], target: "_blank", rel: "noopener", text: tr("js.the_venue_s_page", "the venue's page")}); plays.append(el("p", {class: "meta"}, document.createTextNode(tr("day.from", "Days from") + " "), a, document.createTextNode(", " + tr("day.verified", "verified {d}", {d: v.hv[1]}) + "."))); }
     else plays.append(el("p", {class: "meta", text: tr("js.days_from_openstreetmap_may_be_o", "Days from OpenStreetMap, may be out of date.")}));
   }
   if (v.oh) {
     const st = hoursNow(v);
     plays.append(el("p", {}, el("b", {text: tr("pop.hours", "Posted hours: ")}), document.createTextNode(v.oh)));
-    if (st) plays.append(el("p", {class: "meta"}, el("b", {text: (st.open ? "Open now" : "Closed now") + (v.hv ? " (per the venue's page)" : " (per posted hours)")}), document.createTextNode(st.text ? " \u00b7 " + st.text : "")));
+    if (st) plays.append(el("p", {class: "meta"}, el("b", {text: (st.open ? tr("hrs.opennow", "Open now") : tr("hrs.closednow", "Closed now")) + " " + (v.hv ? tr("hrs.pervenue", "(per the venue's page)") : tr("hrs.perposted", "(per posted hours)"))}), document.createTextNode(st.text ? " \u00b7 " + st.text : "")));
     if (v.hv) {   // seeds/venue_hours.csv: read from the venue's own or an official page and dated; wins over OpenStreetMap
-      const a = el("a", {href: v.hv[0], target: "_blank", rel: "noopener", text: "the venue's page"});
-      plays.append(el("p", {class: "meta"}, document.createTextNode("Hours from "), a, document.createTextNode(", verified " + v.hv[1] + ".")));
-      more.push("Hours were read from the venue's own page by RacketConnect and may have changed since." + (st ? " Open or closed is worked out in the place's own time zone (inferred from its location); public holidays and seasonal changes are not applied." : " They are shown as written: we can't read them, so we don't say whether it is open now."));
+      const a = el("a", {href: v.hv[0], target: "_blank", rel: "noopener", text: tr("js.the_venue_s_page", "the venue's page")});
+      plays.append(el("p", {class: "meta"}, document.createTextNode(tr("hrs.from", "Hours from") + " "), a, document.createTextNode(", " + tr("day.verified", "verified {d}", {d: v.hv[1]}) + ".")));
+      more.push(tr("hrs.disc.venue", "Hours were read from the venue's own page by RacketConnect and may have changed since.") + " " + (st ? tr("hrs.disc.tz", "Open or closed is worked out in the place's own time zone (inferred from its location); public holidays and seasonal changes are not applied.") : tr("hrs.disc.raw", "They are shown as written: we can't read them, so we don't say whether it is open now.")));
     } else {
-      more.push("Posted hours come from OpenStreetMap, may be out of date and are not checked by RacketConnect." + (st ? " Open or closed is worked out in the place's own time zone (inferred from its location); public holidays and seasonal changes are not applied." : " They are shown as written: we can't read them, so we don't say whether it is open now."));
+      more.push(tr("hrs.disc.osm", "Posted hours come from OpenStreetMap, may be out of date and are not checked by RacketConnect.") + " " + (st ? tr("hrs.disc.tz", "Open or closed is worked out in the place's own time zone (inferred from its location); public holidays and seasonal changes are not applied.") : tr("hrs.disc.raw", "They are shown as written: we can't read them, so we don't say whether it is open now.")));
     }
   }
 
   const ops = opEntries(v, state.sport);
   for (const e of ops) {
-    const tbl = DATA.hours[e[1]], now = new Date(), old = OpenPlay.isStale(e[6], now), nm = (sports[e[0]] || {}).n || "", acc = {p: "open to the public", m: "members only", n: "who can play is not stated"}[e[2]];
+    const tbl = DATA.hours[e[1]], now = new Date(), old = OpenPlay.isStale(e[6], now), nm = (sports[e[0]] || {}).n || "", acc = {p: tr("op.public", "open to the public"), m: tr("op.members", "members only"), n: tr("op.notstated", "who can play is not stated")}[e[2]];
     const t = OpenPlay.today(tbl, now), live = OpenPlay.at(tbl, now), zl = OpenPlay.zoneLabel(tbl[0], now), mon = (e[6] || "").slice(0, 7);
-    const line = el("p", {}, el("b", {text: tr("offer.O", "Open play") + (nm && (v.p.length > 1 || state.sport < 0) ? " (" + nm + ")" : "") + " (per " + e[4] + ", checked " + (mon ? new Date(mon + "-15T12:00:00Z").toLocaleString("en-US", {month: "short", year: "numeric", timeZone: "UTC"}) : "date unknown") + "): "}), document.createTextNode(OpenPlay.describe(tbl) + (zl ? " (" + zl + ")" : "")));
+    const line = el("p", {}, el("b", {text: tr("op.head", "Open play{sport} (per {src}, checked {when}): ", {sport: nm && (v.p.length > 1 || state.sport < 0) ? " (" + nm + ")" : "", src: e[4], when: mon ? new Date(mon + "-15T12:00:00Z").toLocaleString(I18n.lang() === "en" ? "en-US" : I18n.lang(), {month: "short", year: "numeric", timeZone: "UTC"}) : tr("op.nodate", "date unknown")})}), document.createTextNode(OpenPlay.describe(tbl) + (zl ? " (" + zl + ")" : "")));
     plays.append(line);
-    plays.append(el("p", {class: "meta"}, document.createTextNode([acc, e[3], live && live.open ? "open play on now, " + live.text : t && t.ranges.length ? "next today: " + OpenPlay.describe([tbl[0], tbl[1].map((r, i) => i === t.day ? t.ranges : [])]).replace(/^\w{3} /, "") : ""].filter(Boolean).join(" \u00b7 ") + " \u00b7 "), el("a", {href: e[5], target: "_blank", rel: "noopener noreferrer", text: "schedule page"})));
-    if (old) plays.append(el("p", {class: "meta", text: "Schedule last read " + OpenPlay.ageDays(e[6]) + " days ago: it may have changed. Check the page."}));
-    if (USER_ZONE && tbl[0] !== USER_ZONE && OpenPlay.zoneLabel(USER_ZONE, now) !== zl) plays.append(el("p", {class: "meta", text: "Times are on this place's clock (" + tbl[0].replace(/_/g, " ") + "); your clock is " + USER_ZONE.replace(/_/g, " ") + "."}));
+    plays.append(el("p", {class: "meta"}, document.createTextNode([acc, e[3], live && live.open ? tr("op.onnow", "open play on now, {t}", {t: live.text}) : t && t.ranges.length ? tr("op.next", "next today: {t}", {t: OpenPlay.describe([tbl[0], tbl[1].map((r, i) => i === t.day ? t.ranges : [])]).replace(/^\w{3} /, "")}) : ""].filter(Boolean).join(" \u00b7 ") + " \u00b7 "), el("a", {href: e[5], target: "_blank", rel: "noopener noreferrer", text: tr("op.page", "schedule page")})));
+    if (old) plays.append(el("p", {class: "meta", text: tr("op.stale", "Schedule last read {n} days ago: it may have changed. Check the page.", {n: OpenPlay.ageDays(e[6])})}));
+    if (USER_ZONE && tbl[0] !== USER_ZONE && OpenPlay.zoneLabel(USER_ZONE, now) !== zl) plays.append(el("p", {class: "meta", text: tr("op.clock", "Times are on this place's clock ({a}); your clock is {b}.", {a: tbl[0].replace(/_/g, " "), b: USER_ZONE.replace(/_/g, " ")})}));
   }
-  if (ops.length) more.push("Open play times come from a schedule on an official page, read by a person on the date shown; they are not checked live and holidays or closures are not applied. Open play is a posted session, not a court booking.");
+  if (ops.length) more.push(tr("op.disc", "Open play times come from a schedule on an official page, read by a person on the date shown; they are not checked live and holidays or closures are not applied. Open play is a posted session, not a court booking."));
   if (v.wl) {
     plays.append(el("p", {}, el("b", {text: tr("pop.walls", "Hitting walls on site: ")}), document.createTextNode(wallLinkText(v.wl))));
-    more.push("Hitting walls: " + (v.wl.some(w => w[2] === "tagged" || w[2] === "inferred") ? "the tagged or inferred ones are not checked (condition, count and public access unknown). " : "") + "They are solo-practice walls, not courts: the wall sports they suit are listed under Plays as inferred from the wall type. Turn on hitting alone (find by court size, under the sport menu) to see every hitting wall.");
+    more.push(tr("hw.lead", "Hitting walls:") + " " + (v.wl.some(w => w[2] === "tagged" || w[2] === "inferred") ? tr("hw.unchecked", "the tagged or inferred ones are not checked (condition, count and public access unknown).") + " " : "") + tr("hw.disc", "They are solo-practice walls, not courts: the wall sports they suit are listed under Plays as inferred from the wall type. Turn on hitting alone (find by court size, under the sport menu) to see every hitting wall."));
   }
-  if (v.lk && !(v.o || "").includes("L") && !noPrograms()) plays.append(el("p", {}, el("b", {text: tr("pop.lessons", "Private lessons: ")}), document.createTextNode("likely (inferred from the name; not confirmed). Ask the venue" + (v.w ? " or check its website." : "."))));
+  if (v.lk && !(v.o || "").includes("L") && !noPrograms()) plays.append(el("p", {}, el("b", {text: tr("pop.lessons", "Private lessons: ")}), document.createTextNode(v.w ? tr("lessons.likely.web", "likely (inferred from the name; not confirmed). Ask the venue or check its website.") : tr("lessons.likely", "likely (inferred from the name; not confirmed). Ask the venue."))));
   if (v.o && !noPrograms()) plays.append(el("p", {}, el("b", {text: tr("pop.offers", "Offers: ")}), document.createTextNode([...v.o].sort((a, b) => "OCLGDTES".indexOf(a) - "OCLGDTES".indexOf(b)).map(c => OFFER[c]).join(", "))));
   if (v.ru) plays.append(el("p", {}, el("b", {text: tr("pop.notes", "Notes: ")}), document.createTextNode(v.ru)));
   go.append(directionsNode(v.y, v.x, v.n, false));
   go.append(shareNode(v));
   const ps = [state.sport, ...v.p.map(p => p[0])].find(i => i >= 0 && v.p.some(p => p[0] === i) && peopleCount(i));   // the picked sport if played here, else the first sport here that has groups or apps
   if (ps !== undefined) {
-    const find = el("button", {class: "peoplelink", type: "button", text: "Find people to play " + sports[ps].n});
+    const find = el("button", {class: "peoplelink", type: "button", text: tr("people.find", "Find people to play {sport}", {sport: sports[ps].n})});
     find.addEventListener("click", () => openPlayers(ps, "popup"));
     go.append(el("p", {}, find));
   }
@@ -1801,9 +1802,9 @@ function venueNode(v) {
   const q = new URLSearchParams({template: "suggest-a-change.yml", title: "Change: " + (v.n || "Unnamed courts") + (v.c ? " (" + v.c + ")" : ""), venue: v.n || "", city: v.c || "", map_id: v.i});
   const rq = new URLSearchParams({usp: "pp_url", "entry.643805557": v.n || "", "entry.251841484": v.c || "", "entry.401515442": v.i});   // Venue name, City, Map ID of the report form
   src.append(el("p", {class: "meta"}, el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("pop.report", "Report a problem or add info")}), document.createTextNode(tr("pop.report.note", " (short form, no account)"))));
-  src.append(el("p", {class: "meta"}, el("a", {href: "https://github.com/abov/racketconnect/issues/new?" + q, target: "_blank", rel: "noopener noreferrer", text: tr("js.or_suggest_it_on_github", "Or suggest it on GitHub")}), document.createTextNode(" (needs a GitHub account)")));
+  src.append(el("p", {class: "meta"}, el("a", {href: "https://github.com/abov/racketconnect/issues/new?" + q, target: "_blank", rel: "noopener noreferrer", text: tr("js.or_suggest_it_on_github", "Or suggest it on GitHub")}), document.createTextNode(" " + tr("pop.needsgh", "(needs a GitHub account)"))));
   src.append(el("p", {class: "meta", text: tr("js.a_reviewer_checks_every_suggeste", "A reviewer checks every suggested change. RacketConnect takes no registrations or payments; the provider does.")}));
-  box.append(el("p", {class: "meta"}, document.createTextNode("Closed or wrong? "), el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us", "Tell us")}), document.createTextNode(" (no account needed).")), src);   // always in view, not inside Details: a closure report is the cheapest staleness signal
+  box.append(el("p", {class: "meta"}, document.createTextNode(tr("pop.closed", "Closed or wrong?") + " "), el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us", "Tell us")}), document.createTextNode(" " + tr("pop.noacct", "(no account needed)") + ".")), src);   // always in view, not inside Details: a closure report is the cheapest staleness signal
   return box;
 }
 function showVenue(v, fly) {
@@ -1909,7 +1910,7 @@ function fitTo(pts, maxZoom) {
 }
 // Zoom helpers: place picks only move the map (the pins are never filtered), and the page starts on HOME_BOUNDS (every venue, Mexico included).
 function zoomTo(b) { if (!mapReady) return; popup.remove(); map.fitBounds(b, {padding: fitPad(20), duration: 600}); }
-function zipNote() { const o = [hasCa && "Canada", hasMx && "Mexico", hasBr && "Brazil", hasGl && "Greenland", hasIs && "Iceland"].filter(Boolean); return o.length ? " Only US ZIP codes are searchable; for " + o.join(" or ") + ", search the city." : ""; }   // Canadian postal codes and Mexican codes are not searched
+function zipNote() { const o = [hasCa && "Canada", hasMx && "Mexico", hasBr && "Brazil", hasGl && "Greenland", hasIs && "Iceland"].filter(Boolean); return o.length ? " " + tr("zip.only", "Only US ZIP codes are searchable; for {list}, search the city.", {list: o.join(" " + tr("zip.or", "or") + " ")}) : ""; }   // Canadian postal codes and Mexican codes are not searched
 function zoomHome() { zoomTo(HOME_BOUNDS); }
 // Search suggestions also list the countries and states below (placeList); picking one runs placeGo, which zooms the map directly.
 let placeList = [], placeGo = null;
@@ -1961,15 +1962,18 @@ async function placePoint(q) {
 }
 function noVenueNote(q, pl, pool, c, play) {
   const near = pool.length ? Math.round(Math.min(...pool.map(p => distKm(p, c)))) : null;
-  return (pl.typo ? "No match for “" + q + "”. Showing " : "") + pl.p[0] + ", " + pl.p[1] + (play ? ": no venues are mapped there yet." : state.mode === "experiences" ? ": no camps, academies, resorts or tours are listed there yet." : ": no tournaments are listed there yet.") + (near !== null ? " The nearest one is about " + near + " km away." : "");
+  const a = {p: pl.p[0], s: pl.p[1], q: q};
+  const head = pl.typo ? (play ? tr("nv.t.play", "No match for “{q}”. Showing {p}, {s}: no venues are mapped there yet.", a) : state.mode === "experiences" ? tr("nv.t.exp", "No match for “{q}”. Showing {p}, {s}: no camps, academies, resorts or tours are listed there yet.", a) : tr("nv.t.ev", "No match for “{q}”. Showing {p}, {s}: no tournaments are listed there yet.", a))
+    : (play ? tr("nv.play", "{p}, {s}: no venues are mapped there yet.", a) : state.mode === "experiences" ? tr("nv.exp", "{p}, {s}: no camps, academies, resorts or tours are listed there yet.", a) : tr("nv.ev", "{p}, {s}: no tournaments are listed there yet.", a));
+  return head + (near !== null ? " " + tr("nv.near", "The nearest one is about {km} km away.", {km: near}) : "");
 }
 let searchRun = 0;
 async function runSearch(zoom, open) {
   const my = ++searchRun, q = state.text, play = state.mode === "play";
   textOff = false; searchCentre = null; setSearchNote("");
-  const tr = state.mode === "experiences";
-  const pins = () => play ? filtered() : tr ? experiencesFiltered() : eventsFiltered();
-  const all = play ? venues : tr ? experiences : upcomingEvents(), textOf = play ? (v => v.t) : evText;
+  const isExp = state.mode === "experiences";
+  const pins = () => play ? filtered() : isExp ? experiencesFiltered() : eventsFiltered();
+  const all = play ? venues : isExp ? experiences : upcomingEvents(), textOf = play ? (v => v.t) : evText;
   let pts = null, maxZoom = 15, note = "";
   const zq = isZip(q) ? q : zipToken(q), rest = zq ? q.replace(zq, "").replace(/\s+/g, " ").trim() : "";   // "94105 padel": the ZIP sets the centre, "padel" still filters
   if (zq) {
@@ -1977,13 +1981,13 @@ async function runSearch(zoom, open) {
     try {
       const z = await zipPoint(zq);
       if (my !== searchRun) return;
-      if (!z) { textOff = true; note = "ZIP " + zq + " is outside " + REGION + "." + zipNote(); trackD("search-miss", "zip-outside"); }
+      if (!z) { textOff = true; note = tr("zip.outside", "ZIP {zip} is outside parts of the US, Canada, Mexico, Brazil and Iceland.", {zip: zq}) + zipNote(); trackD("search-miss", "zip-outside"); }
       else {
         const c = {lat: z.at[0], lng: z.at[1]}; searchCentre = c; maxZoom = play ? 13 : 11;
         let pool = pins(), lead = "";
-        if (state.mi && !pool.length) { pts = [{x: c.lng, y: c.lat}]; note = "Nothing within " + state.mi + " mi of " + z.zip + " with the current filters. Turn off “Within " + state.mi + " mi” to see the nearest places."; refresh(); setSearchNote(note); if (zoom) fitTo(pts, play ? 12.5 : 10.5); return; }
-        if (rest && !pool.length) { textOff = true; pool = pins(); lead = "Nothing matches “" + rest + "” with the current filters. "; }
-        const what = rest && !lead ? " matching “" + rest + "”" : "";
+        if (state.mi && !pool.length) { pts = [{x: c.lng, y: c.lat}]; note = tr("zip.nomi", "Nothing within {mi} mi of {zip} with the current filters. Turn off “Within {mi} mi” to see the nearest places.", {mi: state.mi, zip: z.zip}); refresh(); setSearchNote(note); if (zoom) fitTo(pts, play ? 12.5 : 10.5); return; }
+        if (rest && !pool.length) { textOff = true; pool = pins(); lead = tr("zip.nomatch", "Nothing matches “{rest}” with the current filters.", {rest: rest}) + " "; }
+        const what = rest && !lead;
         let near = pool.filter(p => distKm(p, c) <= 6), within = near.length > 0, far = null;
         if (!within) {   // the map always lands on the ZIP; the nearest pins join the view only when they are close enough to still read as "around here"
           far = pool.length ? Math.round(Math.min(...pool.map(p => distKm(p, c)))) : null;
@@ -1991,10 +1995,11 @@ async function runSearch(zoom, open) {
           if (!near.length) maxZoom = play ? 12.5 : 10.5;
         }
         pts = [{x: c.lng, y: c.lat}, ...near];
-        note = lead + (z.exact ? "" : "ZIP " + zq + " is not in the list; centred on the nearest ZIP (" + z.zip + "). " + zipNote().trimStart() + (zipNote() ? " " : ""))
-          + (within ? near.length + (near.length === 1 ? " spot" : " spots") + what + " within 6 km of " + z.zip + "." : far !== null ? "Nothing" + what + " within 6 km of " + z.zip + "; the nearest is about " + far + " km away." : "Nothing matches the current filters.");
+        const sa = {n: near.length, rest: rest, zip: z.zip, km: far};
+        note = lead + (z.exact ? "" : tr("zip.notlisted", "ZIP {zip} is not in the list; centred on the nearest ZIP ({near}).", {zip: zq, near: z.zip}) + " " + zipNote().trimStart() + (zipNote() ? " " : ""))
+          + (within ? (near.length === 1 ? (what ? tr("zip.spot1.m", "{n} spot matching “{rest}” within 6 km of {zip}.", sa) : tr("zip.spot1", "{n} spot within 6 km of {zip}.", sa)) : (what ? tr("zip.spots.m", "{n} spots matching “{rest}” within 6 km of {zip}.", sa) : tr("zip.spots", "{n} spots within 6 km of {zip}.", sa))) : far !== null ? (what ? tr("zip.far.m", "Nothing matching “{rest}” within 6 km of {zip}; the nearest is about {km} km away.", sa) : tr("zip.far", "Nothing within 6 km of {zip}; the nearest is about {km} km away.", sa)) : tr("zip.none", "Nothing matches the current filters."));
       }
-    } catch (err) { if (my !== searchRun) return; textOff = true; note = "ZIP lookup is not available right now. Try a city or venue name."; }
+    } catch (err) { if (my !== searchRun) return; textOff = true; note = tr("zip.fail", "ZIP lookup is not available right now. Try a city or venue name."); }
   } else if (q.length >= 2) {
     const mi = state.mi; state.mi = 0; const hits = pins(); state.mi = mi;   // a typed name is found anywhere; the distance limit applies once its centre is known
     let pc = null;   // with a distance limit a city name needs a centre: the Census place point (data/places.json)
@@ -2003,25 +2008,26 @@ async function runSearch(zoom, open) {
       const c = {lat: pc[2], lng: pc[3]}; searchCentre = c; textOff = true; maxZoom = 13;
       const inR = pins();
       pts = [{x: c.lng, y: c.lat}, ...inR];
-      note = inR.length + (play ? (inR.length === 1 ? " place" : " places") : tr ? (inR.length === 1 ? " experience" : " experiences") : (inR.length === 1 ? " event or group" : " events and groups")) + " within " + state.mi + " mi of " + pc[0] + ", " + pc[1] + ".";
+      const ca = {n: inR.length, mi: state.mi, c: pc[0], s: pc[1]}, one = inR.length === 1;
+      note = play ? (one ? tr("city.p1", "{n} place within {mi} mi of {c}, {s}.", ca) : tr("city.p", "{n} places within {mi} mi of {c}, {s}.", ca)) : isExp ? (one ? tr("city.x1", "{n} experience within {mi} mi of {c}, {s}.", ca) : tr("city.x", "{n} experiences within {mi} mi of {c}, {s}.", ca)) : (one ? tr("city.e1", "{n} event or group within {mi} mi of {c}, {s}.", ca) : tr("city.e", "{n} events and groups within {mi} mi of {c}, {s}.", ca));
     } else if (hits.length) {
       pts = focusOn(hits, q);
       textOff = true;   // the typed text only steers the zoom; the map keeps every pin the other filters allow, so zooming out or panning never loses places
-      if (hits.length < pins().length) note = hits.length + (hits.length === 1 ? " match" : " matches") + " for “" + q + "”, zoomed to. Other spots stay on the map.";
+      if (hits.length < pins().length) note = hits.length === 1 ? tr("hit.one", "{n} match for “{q}”, zoomed to. Other spots stay on the map.", {n: hits.length, q: q}) : tr("hit.many", "{n} matches for “{q}”, zoomed to. Other spots stay on the map.", {n: hits.length, q: q});
       if (open && play && hits.length === 1) { refresh(); showVenue(hits[0], true); return; }
     } else {
       textOff = true;
       const cand = all.filter(x => textMatch(textOf(x))), city = cand.length ? "" : closestCity(q, all);
       let pl = null;
       if (!cand.length) { try { pl = await placePoint(q); } catch (err) { pl = null; } if (my !== searchRun) return; }   // a city with no venue pins is still a place on the map
-      if (cand.length) { pts = cand; note = "“" + q + "” matches " + cand.length + (cand.length === 1 ? " place" : " places") + ", but not with the current filters. Clear the filters to see " + (cand.length === 1 ? "it." : "them."); }
+      if (cand.length) { pts = cand; note = cand.length === 1 ? tr("cand.one", "“{q}” matches {n} place, but not with the current filters. Clear the filters to see it.", {q: q, n: cand.length}) : tr("cand.many", "“{q}” matches {n} places, but not with the current filters. Clear the filters to see them.", {q: q, n: cand.length}); }
       else if (pl && !pl.typo || pl && !city) {
         const c = {lat: pl.p[2], lng: pl.p[3]}; searchCentre = c; maxZoom = play ? 12.5 : 10.5; pts = [{x: c.lng, y: c.lat}];
         note = noVenueNote(q, pl, pins(), c, play);
-        trackD("search-miss", "place-no-" + (play ? "venues" : tr ? "experiences" : "events"));   // a real place with nothing listed: the coverage gap
+        trackD("search-miss", "place-no-" + (play ? "venues" : isExp ? "experiences" : "events"));   // a real place with nothing listed: the coverage gap
       }
-      else if (city) { pts = all.filter(x => x.c === city); note = "No match for “" + q + "”. Showing " + city + ", the closest name."; }
-      else { note = "No match for “" + q + "”. Try a city, a venue name or a ZIP code."; trackD("search-miss", "no-match"); }
+      else if (city) { pts = all.filter(x => x.c === city); note = tr("nomatch.city", "No match for “{q}”. Showing {city}, the closest name.", {q: q, city: city}); }
+      else { note = tr("nomatch", "No match for “{q}”. Try a city, a venue name or a ZIP code.", {q: q}); trackD("search-miss", "no-match"); }
     }
   }
   refresh();
@@ -2057,7 +2063,7 @@ function renderSug() {
   const ul = $("qsug"); sugItems = suggest($("q").value); sugActive = -1; ul.replaceChildren();
   if (!sugItems.length) { closeSug(); return; }
   sugItems.forEach((it, i) => {
-    const sub = it.kind === "place" ? it.what + " · zoom the map" : it.kind === "city" ? "City · " + fmt(it.n) + (it.n === 1 ? " venue" : " venues")
+    const sub = it.kind === "place" ? it.what + " · " + tr("sug.zoom", "zoom the map") : it.kind === "city" ? (it.n === 1 ? tr("sug.city1", "City · {n} venue", {n: fmt(it.n)}) : tr("sug.city", "City · {n} venues", {n: fmt(it.n)}))
       : it.v.c + (it.v.p.some(p => !(sports[p[0]].b || []).length) ? " · " + it.v.p.filter(p => !(sports[p[0]].b || []).length).slice(0, 2).map(p => sports[p[0]].n).join(", ") : "");
     const li = el("li", {role: "option", id: "qsug-" + i, "aria-selected": "false"}, el("b", {text: sugName(it), translate: "no"}), el("span", {class: "meta", text: sub}));
     li.addEventListener("pointerdown", e => e.preventDefault());   // keep focus in the box so the list does not close before the click lands
@@ -2121,25 +2127,25 @@ function renderList() {
       ul.append(el("li", {}, el("div", {class: "qgame"},
         el("div", {class: "nm", translate: "no"}, document.createTextNode(s.n)),
         socialBadges(s), el("p", {class: "meta", text: [s.v, s.c, s.sc].filter(Boolean).join(" · ")}),
-        link ? el("a", {class: "btn", href: link, target: "_blank", rel: "noopener noreferrer", "data-kind": s.g ? "signup" : "details", text: s.g ? "Sign up (organiser's site)" : "Details (organiser's site)"}) : null)));
+        link ? el("a", {class: "btn", href: link, target: "_blank", rel: "noopener noreferrer", "data-kind": s.g ? "signup" : "details", text: s.g ? tr("game.signup", "Sign up (organiser's site)") : tr("game.details", "Details (organiser's site)")}) : null)));
     }
-    if (!games.length) ul.append(el("li", {class: "empty"}, el("p", {text: tr("js.no_games_or_leagues_listed_in_th", "No games or leagues listed in this view yet") + (dayOn() ? " for this day" : "") + ". Venues are below; zoom out or clear a filter to look wider."})));
-    if (games.length > 3) { const more = el("button", {type: "button", text: "All " + games.length + " games and leagues in view"}); more.addEventListener("click", () => setMode("watch")); ul.append(el("li", {class: "empty"}, more)); }
+    if (!games.length) ul.append(el("li", {class: "empty"}, el("p", {text: (dayOn() ? tr("game.none.day", "No games or leagues listed in this view yet for this day.") : tr("game.none", "No games or leagues listed in this view yet.")) + " " + tr("game.none.tail", "Venues are below; zoom out or clear a filter to look wider.")})));
+    if (games.length > 3) { const more = el("button", {type: "button", text: tr("game.all", "All {n} games and leagues in view", {n: games.length})}); more.addEventListener("click", () => setMode("watch")); ul.append(el("li", {class: "empty"}, more)); }
     if (!games.length) ul.append(el("li", {class: "empty"}, el("p", {class: "meta", text: tr("js.no_games_or_leagues_listed_here", "No games or leagues listed here yet; venues below.")})));   // honest empty state: say so, still list venues
   }
   for (const v of top) {
     const wall = isWall(v);
     const btn = wall ? el("button", {type: "button", class: wallAccess(v.hw) === "restricted" ? "qwr" : "qw"},
-        el("div", {class: "nm", translate: "no"}, venueIcons(v), document.createTextNode((v.n || "Handball / wall court") + (v.hw.wn ? " (" + v.hw.wn + " walls)" : ""))),
-        metaLine([tag("ev", v.hw.t.map(t => wallTypeLabel(v.hw, t)).join(", ")), wallAccess(v.hw) === "restricted" ? tag("warn", "Restricted access") : tag("", wallAccess(v.hw) === "public" ? "Public" : "Access not known")], [distLabel(v), v.c, v.hw.sp.join(", ")]))
+        el("div", {class: "nm", translate: "no"}, venueIcons(v), document.createTextNode((v.n || tr("wall.default", "Handball / wall court")) + (v.hw.wn ? " (" + tr("wall.walls", "{n} walls", {n: v.hw.wn}) + ")" : ""))),
+        metaLine([tag("ev", v.hw.t.map(t => wallTypeLabel(v.hw, t)).join(", ")), wallAccess(v.hw) === "restricted" ? tag("warn", tr("wall.restricted", "Restricted access")) : tag("", wallAccess(v.hw) === "public" ? tr("wall.public", "Public") : tr("wall.accessunk", "Access not known"))], [distLabel(v), v.c, v.hw.sp.join(", ")]))
       : el("button", {type: "button", class: "q" + v.q},
-        el("div", {class: "nm", translate: v.n ? "no" : "yes"}, venueIcons(v), document.createTextNode(v.n || "Unnamed courts" + (v.c ? " in " + v.c : ""))),
-        metaLine([tag(v.q, QSHORT[v.q], QTIP[v.q]), v.up ? tag("warn", v.up) : null, popularTip(v) ? tag("p", "Popular on RacketConnect", popularTip(v)) : null, dayOn() ? tag("", accessWord(v)) : null, dayOn() && !listsDays(v, state.sport) ? tag("warn", "Days not listed") : null, daysOnly(v) && (dayOn() || state.on.has("opennow")) ? tag("", state.on.has("opennow") && !dayOn() ? "Open today, hours not listed" : "Open " + DatePick.fmtMask(v.dw) + ", hours not listed") : null], [distLabel(v), v.c, noPrograms() ? "" : v.ac && v.ac.some(a => a[0] !== "social") ? "Join online" : v.o ? "Offers lessons/play" : "", sportLine(v)]));
+        el("div", {class: "nm", translate: v.n ? "no" : "yes"}, venueIcons(v), document.createTextNode(v.n || (v.c ? tr("row.unnamed.in", "Unnamed courts in {c}", {c: v.c}) : tr("legend.u", "Unnamed courts")))),
+        metaLine([tag(v.q, QSHORT[v.q], QTIP[v.q]), v.up ? tag("warn", v.up) : null, popularTip(v) ? tag("p", tr("js.popular_on_racketconnect", "Popular on RacketConnect"), popularTip(v)) : null, dayOn() ? tag("", accessWord(v)) : null, dayOn() && !listsDays(v, state.sport) ? tag("warn", tr("row.daysnl", "Days not listed")) : null, daysOnly(v) && (dayOn() || state.on.has("opennow")) ? tag("", state.on.has("opennow") && !dayOn() ? tr("row.opentoday", "Open today, hours not listed") : tr("day.openhn", "Open {days}, hours not listed", {days: DatePick.fmtMask(v.dw)})) : null], [distLabel(v), v.c, noPrograms() ? "" : v.ac && v.ac.some(a => a[0] !== "social") ? tr("row.joinonline", "Join online") : v.o ? tr("row.offers", "Offers lessons/play") : "", sportLine(v)]));
     btn.addEventListener("click", () => showVenue(v, true));
     ul.append(el("li", {}, btn));
   }
   if (all.length > listShown) {
-    const more = el("button", {type: "button", text: "Show " + LIST_STEP + " more"});
+    const more = el("button", {type: "button", text: tr("list.more", "Show {n} more", {n: LIST_STEP})});
     more.addEventListener("click", () => { listShown += LIST_STEP; renderList(); });
     ul.append(el("li", {class: "empty"}, more));   // reuses the centred pill-button row of the empty state
   }
@@ -2174,12 +2180,12 @@ function updateCount() {
     let courts = 0, known = 0;
     for (const v of cv) { const c = venueCourts(v); courts += c || 1; if (c) known++; }   // a venue with no listed count has at least 1 court
     const part = inView.length !== current.length;   // "12 of 40 venues": the noun follows the total
-    const kids = [el("b", {text: fmt(inView.length)}), document.createTextNode((part ? " of " + fmt(current.length) : "") + noun(part ? current.length : inView.length, " venue", " venues"))];
-    if (state.on.has("opennow")) { const nd = inView.filter(daysOnly).length; if (nd) kids.push(document.createTextNode(" (" + fmt(inView.length - nd) + " open now, " + fmt(nd) + " more open today with no hours listed)")); }   // never mixed: days-only venues are not "open now"
-    if (cv.length && !phoneMq.matches) kids.push(document.createTextNode(" · at least "), el("b", {text: fmt(courts)}), document.createTextNode(noun(courts, " court", " courts")));
+    const kids = [el("b", {text: fmt(inView.length)}), document.createTextNode((part ? " " + tr("cnt.of", "of") + " " + fmt(current.length) : "") + noun(part ? current.length : inView.length, " " + tr("cnt.venue", "venue"), " " + tr("cnt.venues", "venues")))];
+    if (state.on.has("opennow")) { const nd = inView.filter(daysOnly).length; if (nd) kids.push(document.createTextNode(" (" + tr("cnt.opennow", "{a} open now, {b} more open today with no hours listed", {a: fmt(inView.length - nd), b: fmt(nd)}) + ")")); }   // never mixed: days-only venues are not "open now"
+    if (cv.length && !phoneMq.matches) kids.push(document.createTextNode(" · " + tr("cnt.atleast", "at least") + " "), el("b", {text: fmt(courts)}), document.createTextNode(noun(courts, " " + tr("cnt.court", "court"), " " + tr("cnt.courts", "courts"))));
     const wn = inView.reduce((s, v) => s + wallsIn(v), 0), wall = current.reduce((s, v) => s + wallsIn(v), 0);
-    if (wall && !phoneMq.matches) kids.push(document.createTextNode(" · "), el("b", {text: fmt(wn)}), document.createTextNode(noun(wn, " hitting wall", " hitting walls")));
-    const basis = !cv.length ? "" : "Court count: " + (known === cv.length ? "all venues in view list one." : fmt(known) + " of " + fmt(cv.length) + " court venues in view list one; the rest count as 1.");   // how "at least" is worked out: in the map key and on hover
+    if (wall && !phoneMq.matches) kids.push(document.createTextNode(" · "), el("b", {text: fmt(wn)}), document.createTextNode(noun(wn, " " + tr("cnt.wall", "hitting wall"), " " + tr("cnt.walls", "hitting walls"))));
+    const basis = !cv.length ? "" : (known === cv.length ? tr("cnt.basis.all", "Court count: all venues in view list one.") : tr("cnt.basis.some", "Court count: {a} of {b} court venues in view list one; the rest count as 1.", {a: fmt(known), b: fmt(cv.length)}));   // how "at least" is worked out: in the map key and on hover
     $("countbasis").textContent = basis; box.title = basis;
     box.replaceChildren(...kids);
     renderSuggest();
@@ -2189,11 +2195,11 @@ function updateCount() {
   if (state.mode === "experiences") {
     const nt = viewExperiences.filter(pin).length;
     const part = nt !== viewExperiences.length;
-    box.replaceChildren(el("b", {text: fmt(nt)}), document.createTextNode((part ? " of " + fmt(viewExperiences.length) : "") + noun(part ? viewExperiences.length : nt, " experience", " experiences")));
+    box.replaceChildren(el("b", {text: fmt(nt)}), document.createTextNode((part ? " " + tr("cnt.of", "of") + " " + fmt(viewExperiences.length) : "") + noun(part ? viewExperiences.length : nt, " " + tr("cnt.experience", "experience"), " " + tr("cnt.experiences", "experiences"))));
     return;
   }
   const ne = viewEv.filter(pin).length, pe = ne !== viewEv.length;   // "N of M" like Play and Experiences when some matches are outside the view
-  box.replaceChildren(el("b", {text: fmt(ne)}), document.createTextNode((pe ? " of " + fmt(viewEv.length) : "") + noun(pe ? viewEv.length : ne, " tournament", " tournaments")));
+  box.replaceChildren(el("b", {text: fmt(ne)}), document.createTextNode((pe ? " " + tr("cnt.of", "of") + " " + fmt(viewEv.length) : "") + noun(pe ? viewEv.length : ne, " " + tr("cnt.tournament", "tournament"), " " + tr("cnt.tournaments", "tournaments"))));
 }
 function refresh() {
   renderActive();
@@ -2248,14 +2254,14 @@ function renderWiz() {
   $("wizNote").hidden = !thin;
   $("wizNote").textContent = tr("js.hours_lights_cost_and_what_place", "Hours, lights, cost and what places offer: only what is listed. Most places don't say, so some that fit are not shown.");
   const n = state.mode === "experiences" ? viewExperiences.length : state.mode === "watch" ? viewEv.length : current.length;
-  const noun = state.mode === "experiences" ? (n === 1 ? " experience" : " experiences") : state.mode === "watch" ? (n === 1 ? " tournament" : " tournaments") : (n === 1 ? " place" : " places");
+  const na = {n: fmt(n)}, noun = state.mode === "experiences" ? (n === 1 ? tr("wiz.x1", "{n} experience", na) : tr("wiz.x", "{n} experiences", na)) : state.mode === "watch" ? (n === 1 ? tr("wiz.t1", "{n} tournament", na) : tr("wiz.t", "{n} tournaments", na)) : (n === 1 ? tr("wiz.p1", "{n} place", na) : tr("wiz.p", "{n} places", na));
   const only = picks.length > (state.mode === "play" ? 0 : 1);   // Events/Experiences alone is a tab, not a filter
   const bare = !only && !wiz.all;   // "Just show me the map" from the questions: nothing picked, so no picks box and no "Show everything" (owner 2026-12-18)
-  $("wizHead").textContent = bare ? "The whole map" : "Your picks";
-  $("wizChange").textContent = bare ? "Narrow it down" : "Change my answers";
+  $("wizHead").textContent = bare ? tr("wiz.whole", "The whole map") : tr("wiz.picks", "Your picks");
+  $("wizChange").textContent = bare ? tr("wiz.narrow", "Narrow it down") : tr("wiz.change", "Change my answers");
   $("wizAll").hidden = bare;
-  $("wizCount").replaceChildren(...(only ? [el("b", {text: fmt(n) + noun}), document.createTextNode(n === 1 ? " matches your picks" : " match your picks")]
-    : [document.createTextNode("Showing everything: "), el("b", {text: fmt(n) + noun})]));
+  $("wizCount").replaceChildren(...(only ? [el("b", {text: noun}), document.createTextNode(" " + (n === 1 ? tr("wiz.match1", "matches your picks") : tr("wiz.match", "match your picks")))]
+    : [document.createTextNode(tr("wiz.all", "Showing everything:") + " "), el("b", {text: noun})]));
   renderActiveRow();   // phones: the chip row carries the "Change my answers" wording
 }
 function initWiz() {
@@ -2350,7 +2356,7 @@ function renderActiveRow() {
   if (play) for (const c of state.offers) { const b = document.querySelector('[data-o="' + c + '"]'); items.push([b ? b.textContent : c, () => state.offers.delete(c)]); }
   if (play && dayInFilters() && dayOn()) { const d = DatePick.label(pick); items.push([d[0].toUpperCase() + d.slice(1), () => { $("dpMode").value = "any"; $("dpMode").dispatchEvent(new Event("change")); }, true]); }   // phones: the day picker is folded in Filters
   if (play && phoneMq.matches && state.tier.size) items.push(["Type: " + [...state.tier].sort().map(t => ["", "Established", "Organized", "Casual"][t]).join(", ") + " (inferred)", () => document.querySelector('#tiers [data-t="0"]').click(), true]);   // phones: folded in the sport picker
-  if (state.mi) items.push(["Within " + state.mi + " mi" + (radiusCentre() ? "" : " (search a place or use Near me)"), () => { state.mi = 0; }]);
+  if (state.mi) items.push([tr("chip.within", "Within {mi} mi", {mi: state.mi}) + (radiusCentre() ? "" : " " + tr("chip.nocentre", "(search a place or use Near me)")), () => { state.mi = 0; }]);
   row.replaceChildren(...items.map(([label, off, done]) => {
     const b = el("button", {class: "chip", type: "button", text: label, title: tr("js.turn_off", "Turn off"), "aria-label": "Turn off filter: " + label});
     b.addEventListener("click", () => { off(); if (!done) { syncControls(); reSearch(false); } });
@@ -2359,7 +2365,7 @@ function renderActiveRow() {
   if (wiz && phoneMq.matches) row.append(el("a", {class: "wizlink", href: "start.html#change", text: $("wizChange").textContent}));   // step 2, phones: the start page's "Change my answers" beside the chips
   row.hidden = !items.length && !(wiz && phoneMq.matches);
 }
-function accessWord(v) { return v.f & 2 && v.f & 8 ? "Public and members" : v.f & 2 ? "Public" : v.f & 8 ? "Private / members" : "Access not stated"; }
+function accessWord(v) { return v.f & 2 && v.f & 8 ? tr("acc.both", "Public and members") : v.f & 2 ? tr("wall.public", "Public") : v.f & 8 ? tr("acc.members", "Private / members") : tr("acc.none", "Access not stated"); }
 function syncPicker() {   // one day picker on the day row, for every tab
   const t = DatePick.todayIn(USER_ZONE, new Date()).iso, m = pick.mode;
   $("dpMode").value = m; $("dpFrom").value = pick.from; $("dpTo").value = pick.to;
@@ -2369,10 +2375,10 @@ function syncPicker() {   // one day picker on the day row, for every tab
   const dn = $("dayNote"), what = DatePick.label(pick);
   dn.hidden = !dayOn();
   dn.textContent = !dayOn() ? "" : state.mode === "experiences"
-    ? "Showing camps with a session listed for " + what + ", by the dates on the camp's own page. Experiences with no dates listed (resorts and most camps) stay, marked \"" + EXPERIENCE_NO_DATES + "\". Availability is not known: check with the organiser."
+    ? tr("dn.exp", "Showing camps with a session listed for {what}, by the dates on the camp's own page. Experiences with no dates listed (resorts and most camps) stay, marked \"{nd}\". Availability is not known: check with the organiser.", {what: what, nd: EXPERIENCE_NO_DATES})
     : state.mode === "watch"
-    ? "Showing what is listed for " + what + ": tournaments by the dates the organiser lists. Listings with no readable day stay, marked \"Day not listed\". Unchecked; changes and holidays are not known."
-    : "Showing places that list " + what + " among their open days (posted hours, listed days or an official open-play schedule, unchecked), whether public, members or private." + (state.dayKnown ? " Places with no days listed are hidden." : " Places with no days listed (most courts) stay, marked \"Days not listed\".") + " Open is not bookable: check the place's page.";
+    ? tr("dn.watch", "Showing what is listed for {what}: tournaments by the dates the organiser lists. Listings with no readable day stay, marked \"{nd}\". Unchecked; changes and holidays are not known.", {what: what, nd: tr("js.day_not_listed", "Day not listed")})
+    : tr("dn.play", "Showing places that list {what} among their open days (posted hours, listed days or an official open-play schedule, unchecked), whether public, members or private.", {what: what}) + " " + (state.dayKnown ? tr("dn.play.hide", "Places with no days listed are hidden.") : tr("dn.play.stay", "Places with no days listed (most courts) stay, marked \"{nd}\".", {nd: tr("row.daysnl", "Days not listed")})) + " " + tr("dn.play.tail", "Open is not bookable: check the place's page.");
 }
 // "Nothing listed for this date" (ADR 0047 item 2): said plainly, never padded with other dates' results; the nearest listed days are separate buttons that change the date.
 let dayVenuesKey = "", dayVenues = [];
@@ -2393,9 +2399,9 @@ function syncDayNone() {
   const box = $("dayNone"); box.replaceChildren(); box.hidden = true;
   if (!dayOn() || !DATA || listedCount(pick) > 0) return;
   box.hidden = false;
-  box.append(el("p", {text: "Nothing listed for " + DatePick.label(pick) + (state.mode === "play" ? " (places with no days listed are not counted)" : "") + ". Other dates are not shown here as results."}));
-  const near = DatePick.nearestListed(listedCount, pick, USER_ZONE, new Date(), 60), unit = state.mode === "experiences" ? "experiences" : state.mode === "watch" ? "listings" : "places";
-  for (const [lead, x] of [["Previous listed", near.prev], ["Next listed", near.next]]) {
+  box.append(el("p", {text: state.mode === "play" ? tr("dn.none.play", "Nothing listed for {what} (places with no days listed are not counted). Other dates are not shown here as results.", {what: DatePick.label(pick)}) : tr("dn.none", "Nothing listed for {what}. Other dates are not shown here as results.", {what: DatePick.label(pick)})}));
+  const near = DatePick.nearestListed(listedCount, pick, USER_ZONE, new Date(), 60), unit = state.mode === "experiences" ? tr("dn.u.x", "experiences") : state.mode === "watch" ? tr("dn.u.l", "listings") : tr("dn.u.p", "places");
+  for (const [lead, x] of [[tr("dn.prev", "Previous listed"), near.prev], [tr("dn.next", "Next listed"), near.next]]) {
     if (!x) continue;
     const b = el("button", {type: "button", text: lead + ": " + DatePick.fmt(x.iso) + ", " + x.n + " " + unit});
     b.addEventListener("click", () => { pick = DatePick.dayOnly({mode: "date", from: x.iso}, new Date(), USER_ZONE); state.at = true; syncControls(); reSearch(false); trackD("filter", "date-nearest"); });
@@ -2524,20 +2530,20 @@ const SPORT_LINKS = [["r", "Rules"], ["c", "Court size"], ["g", "Gear"], ["l", "
 function showSportInfo() {
   const box = $("sportinfo"), s = state.sport >= 0 ? sports[state.sport] : null, f = (s && s.f) || {}, u = (s && s.u) || {};
   const facts = [];
-  if (f.p) facts.push(f.p + " players");
-  if (f.c) facts.push("Typical court " + f.c + (/^[\d.]+[x×][\d.]+$/.test(f.c) ? " ft" : ""));
-  if (f.g) facts.push("Typical gear: " + f.g);
-  if (f.o) facts.push("Governing body: " + f.o);
-  if (s && s.t) facts.push("How organized (inferred): " + ["", "Established", "Organized", "Casual"][s.t]);
+  if (f.p) facts.push(tr("sf.players", "{n} players", {n: f.p}));
+  if (f.c) facts.push(/^[\d.]+[x×][\d.]+$/.test(f.c) ? tr("sf.courtft", "Typical court {c} ft", {c: f.c}) : tr("sf.court", "Typical court {c}", {c: f.c}));
+  if (f.g) facts.push(tr("sf.gear", "Typical gear: {g}", {g: f.g}));
+  if (f.o) facts.push(tr("sf.body", "Governing body: {o}", {o: f.o}));
+  if (s && s.t) facts.push(tr("sf.org", "How organized (inferred): {t}", {t: ["", tr("sf.org1", "Established"), tr("sf.org2", "Organized"), tr("sf.org3", "Casual")][s.t]}));
   const links = SPORT_LINKS.filter(([k]) => u[k]);
-  if (f.ou) links.push(["ou", "Official site"]);
+  if (f.ou) links.push(["ou", tr("sf.official", "Official site")]);
   box.hidden = !(s && (s.d || facts.length || links.length));
   if (box.hidden) return;
   const body = $("sportinfo-b"); body.replaceChildren();
-  $("sportinfo-t").textContent = "About " + s.n;
+  $("sportinfo-t").textContent = tr("sf.about", "About {sport}", {sport: s.n});
   if (s.d) body.append(el("p", {text: s.d}));
   if (facts.length) body.append(el("p", {class: "facts", text: facts.join(" · ")}));
-  const gb = el("button", {class: "link", type: "button", text: "Get started with " + s.n}); gb.addEventListener("click", () => openGuide(state.sport, "about")); body.append(el("p", {}, gb));
+  const gb = el("button", {class: "link", type: "button", text: tr("sf.start", "Get started with {sport}", {sport: s.n})}); gb.addEventListener("click", () => openGuide(state.sport, "about")); body.append(el("p", {}, gb));
   if (links.length) {
     const row = el("p", {class: "links"});
     for (const [k, label] of links) {
@@ -2574,8 +2580,7 @@ function showPeople() {
   const g = picks.length ? playerGroups(-1).filter(s => names.has(s.sp)).length : 0, a = picks.length ? platforms.filter(p => picks.some(i => p.sp.includes(i))).length : 0;
   b.hidden = !(g + a);
   if (b.hidden) return;
-  b.textContent = "Find people to play (" +
-    [a ? countWord(a, "app", "apps") : "", g ? countWord(g, "group", "groups") : ""].filter(Boolean).join(", ") + ") ›";   // apps first, as in the box (owner 2026-12-17)
+  b.textContent = tr("people.btn", "Find people to play ({c}) ›", {c: [a ? (a === 1 ? tr("people.app1", "{n} app", {n: a}) : tr("people.apps", "{n} apps", {n: a})) : "", g ? (g === 1 ? tr("people.group1", "{n} group", {n: g}) : tr("people.groups", "{n} groups", {n: g})) : ""].filter(Boolean).join(", ")});   // apps first, as in the box (owner 2026-12-17)
 }
 function playerCard(s) {
   const card = el("div", {class: "pcard"}), where = [s.v, s.c].filter(Boolean).join(", "), dist = distLabel(s);
@@ -2592,18 +2597,18 @@ function playerCard(s) {
 function renderPlayers() {
   const ids = [...document.querySelectorAll("#playersSport input:checked")].map(c => +c.value), all = ids.length ? ids : [-1];
   const groups = [...new Set(all.flatMap(playerGroups))].sort((a, b) => nearCmp(a, b) || a.c.localeCompare(b.c) || a.n.localeCompare(b.n)), apps = [...new Set(all.flatMap(playerApps))];
-  const name = ids.length > 2 ? ids.length + " sports" : ids.map(i => sports[i].n).join(" or ");
-  $("playersTitle").textContent = "Find people to play " + (name || "with");
+  const name = ids.length > 2 ? tr("people.nsports", "{n} sports", {n: ids.length}) : ids.map(i => sports[i].n).join(" " + tr("zip.or", "or") + " ");
+  $("playersTitle").textContent = name ? tr("people.find", "Find people to play {sport}", {sport: name}) : tr("start.people", "Find people to play with");
   const gb = $("playersGroups"), ab = $("playersApps"); gb.replaceChildren(); ab.replaceChildren();
   const scoped = !!scopeBounds();
   if (scoped) gb.append(el("p", {class: "meta", text: tr("js.showing_groups_inside_the_map_vi", "Showing groups inside the map view you zoomed to. Zoom out to see them all.")}));
-  if (!groups.length) gb.append(el("p", {class: "meta", text: tr("js.no_recurring_group_or_open_play", "No recurring group or open play is listed") + (name ? " for " + name : "") + (scoped ? " in this map view" : "") + " yet."}));
+  if (!groups.length) gb.append(el("p", {class: "meta", text: name ? (scoped ? tr("pg.none.for.view", "No recurring group or open play is listed for {name} in this map view yet.", {name: name}) : tr("pg.none.for", "No recurring group or open play is listed for {name} yet.", {name: name})) : (scoped ? tr("pg.none.view", "No recurring group or open play is listed in this map view yet.") : tr("pg.none", "No recurring group or open play is listed yet."))}));
   for (const s of groups) gb.append(playerCard(s));
-  if (!apps.length) ab.append(el("p", {class: "meta", text: tr("js.no_matching_app_is_listed", "No matching app is listed") + (name ? " for " + name : "") + " yet."}));
+  if (!apps.length) ab.append(el("p", {class: "meta", text: name ? tr("pa.none.for", "No matching app is listed for {name} yet.", {name: name}) : tr("pa.none", "No matching app is listed yet.")}));
   for (const p of apps) {
     const sp = p.sp.map(i => sports[i].n).join(", ");
     ab.append(el("p", {}, el("a", {href: p.u, "data-kind": "player-app", target: "_blank", rel: "noopener noreferrer", text: p.n}), document.createTextNode(": " + p.d + ". "),
-      el("span", {class: "facts", text: sp + " · " + p.p + " · read " + p.vo})));
+      el("span", {class: "facts", text: sp + " · " + p.p + " · " + tr("people.read", "read {d}", {d: p.vo})})));
   }
 }
 // ---------- Find by court: the court size you pick -> sports whose court it fits inside (INFERRED from each sport's standard court in the sheet, never measured at a venue) ----------
@@ -2778,14 +2783,14 @@ function openPlayers(idx, src) {   // idx: one sport index, a list of them, or -
 }
 // "Get started with <sport>": what it is, where to try it near you, gear, shops and where to learn more. Every row is sourced or hidden, link-outs only, no affiliate links.
 // "Near you" is the searched place, else the "Near me" spot, else the map centre; nothing is stored or sent anywhere.
-const GUIDE_WAYS = ["group_class", "clinic", "private_lesson", "drop_in", "open_play"], GUIDE_MI = 25, GUIDE_KIND = {buy: "Sells gear", rent: "Demo or rental", both: "Sells and lends gear"};
-function guideCentre() { if (searchCentre) return {c: searchCentre, from: "your search"}; if (userPos) return {c: userPos, from: "your location"}; const m = map.getCenter(); return {c: {lat: m.lat, lng: m.lng}, from: "the map centre"}; }
+const GUIDE_WAYS = ["group_class", "clinic", "private_lesson", "drop_in", "open_play"], GUIDE_MI = 25, GUIDE_KIND = {buy: tr("g.kind.buy", "Sells gear"), rent: tr("g.kind.rent", "Demo or rental"), both: tr("g.kind.both", "Sells and lends gear")};
+function guideCentre() { if (searchCentre) return {c: searchCentre, from: tr("g.from.search", "from your search"), of: tr("g.of.search", "of your search")}; if (userPos) return {c: userPos, from: tr("g.from.loc", "from your location"), of: tr("g.of.loc", "of your location")}; const m = map.getCenter(); return {c: {lat: m.lat, lng: m.lng}, from: tr("g.from.map", "from the map centre"), of: tr("g.of.map", "of the map centre")}; }
 function guideSection(box, title, ...kids) { const k = kids.filter(Boolean); if (k.length) box.append(el("h3", {text: title}), ...k); }
 function openGuide(idx, src) {
   const s = sports[idx]; if (!s) return;
-  const box = $("guideBody"), {c, from} = guideCentre(), f = s.f || {}, u = s.u || {}, mi = p => distKm(p, c) * 0.621371, miLabel = p => { const m = mi(p); return m < 10 ? m.toFixed(1) + " mi" : Math.round(m) + " mi"; };
-  $("guideTitle").textContent = "Get started with " + s.n; box.replaceChildren();
-  guideSection(box, "What it is", s.d ? el("p", {text: s.d}) : null, f.p || f.g ? el("p", {class: "facts", text: [f.p ? f.p + " players" : "", f.g ? "Typical gear: " + f.g : ""].filter(Boolean).join(" · ")}) : null);
+  const box = $("guideBody"), {c, from, of} = guideCentre(), f = s.f || {}, u = s.u || {}, mi = p => distKm(p, c) * 0.621371, miLabel = p => { const m = mi(p); return m < 10 ? m.toFixed(1) + " mi" : Math.round(m) + " mi"; };
+  $("guideTitle").textContent = tr("sf.start", "Get started with {sport}", {sport: s.n}); box.replaceChildren();
+  guideSection(box, tr("g.what", "What it is"), s.d ? el("p", {text: s.d}) : null, f.p || f.g ? el("p", {class: "facts", text: [f.p ? tr("sf.players", "{n} players", {n: f.p}) : "", f.g ? tr("sf.gear", "Typical gear: {g}", {g: f.g}) : ""].filter(Boolean).join(" · ")}) : null);
   const near = venues.filter(v => !v.kd && !(v.f & 8) && v.p.some(x => x[0] === idx)).sort((a, b) => distKm(a, c) - distKm(b, c));
   const lc = s.n.toLowerCase(), longer = sports.map(x => x.n.toLowerCase()).filter(n => n !== lc && n.includes(lc)), named = t => { t = t.toLowerCase(); return t.includes(lc) && !longer.some(n => t.includes(n)); };   // "Beach Tennis class" is not a Tennis link
   const ways = [];
@@ -2794,27 +2799,27 @@ function openGuide(idx, src) {
     if (acts.length) ways.push({v, acts});
     if (ways.length === 3) break;
   }
-  const way = ({v, acts}) => el("div", {class: "pcard"}, el("h4", {text: v.n || "Unnamed courts", translate: "no"}), el("p", {class: "meta", text: [v.c, miLabel(v) + " from " + from].filter(Boolean).join(" · ")}),
+  const way = ({v, acts}) => el("div", {class: "pcard"}, el("h4", {text: v.n || tr("legend.u", "Unnamed courts"), translate: "no"}), el("p", {class: "meta", text: [v.c, miLabel(v) + " " + from].filter(Boolean).join(" · ")}),
     ...acts.slice(0, 3).map(a => el("a", {class: "act", href: safeUrl(a[2]), target: "_blank", rel: "noopener noreferrer"}, document.createTextNode(a[1]), el("span", {class: "sub", text: (ACTION[a[0]] || a[0]) + " · " + (PROVIDER[a[3]] || a[3])}))));
-  if (ways.length) guideSection(box, "Try it near you", ...ways.map(way), el("p", {class: "fine", text: "Links whose title names " + s.n + ", from each venue's own page, nearest first. RacketConnect takes no bookings."}));
-  else if (near.length) guideSection(box, "Try it near you", el("p", {text: "No lesson, clinic or drop-in link is listed yet. The closest place with " + s.n + " is " + (near[0].n || "unnamed courts") + (near[0].c ? " in " + near[0].c : "") + " (" + miLabel(near[0]) + " from " + from + "): ask them about beginners."}));
+  if (ways.length) guideSection(box, tr("g.try", "Try it near you"), ...ways.map(way), el("p", {class: "fine", text: tr("g.ways.note", "Links whose title names {sport}, from each venue's own page, nearest first. RacketConnect takes no bookings.", {sport: s.n})}));
+  else if (near.length) guideSection(box, tr("g.try", "Try it near you"), el("p", {text: tr("g.noways", "No lesson, clinic or drop-in link is listed yet. The closest place with {sport} is {place} ({d}): ask them about beginners.", {sport: s.n, place: (near[0].n || tr("g.unnamed", "unnamed courts")) + (near[0].c ? " " + tr("g.in", "in") + " " + near[0].c : ""), d: miLabel(near[0]) + " " + from})}));
   const shops = gear.filter(g => g.sp.includes(idx) && mi(g) <= GUIDE_MI).sort((a, b) => distKm(a, c) - distKm(b, c)).slice(0, 3);
-  const links = [["g", "Gear guide"], ["l", "Learn more"], ["r", "Rules"]].filter(([k]) => u[k]);
-  if (f.ou) links.push(["ou", "Official site"]);
-  guideSection(box, "Gear",
-    f.g ? el("p", {text: tr("js.you_will_need", "You will need: ") + f.g + ". Ask the venue whether it lends gear to beginners."}) : null,
-    ...shops.map(g => el("p", {}, el("a", {href: g.u, target: "_blank", rel: "noopener noreferrer", text: g.n}), document.createTextNode(" (" + g.c + ", " + miLabel(g) + "): " + GUIDE_KIND[g.k] + ". " + g.d + ". Read " + g.vo + "."))),
-    !shops.length && gear.some(g => g.sp.includes(idx)) ? el("p", {class: "fine", text: "No confirmed " + s.n + " shop within " + GUIDE_MI + " miles of " + from + ". We list only shops we have confirmed from their own page."}) : null,
+  const links = [["g", tr("g.gearguide", "Gear guide")], ["l", tr("g.learn", "Learn more")], ["r", tr("g.rules", "Rules")]].filter(([k]) => u[k]);
+  if (f.ou) links.push(["ou", tr("sf.official", "Official site")]);
+  guideSection(box, tr("g.gear", "Gear"),
+    f.g ? el("p", {text: tr("g.need", "You will need: {g}. Ask the venue whether it lends gear to beginners.", {g: f.g})}) : null,
+    ...shops.map(g => el("p", {}, el("a", {href: g.u, target: "_blank", rel: "noopener noreferrer", text: g.n}), document.createTextNode(" (" + g.c + ", " + miLabel(g) + "): " + GUIDE_KIND[g.k] + ". " + g.d + ". " + tr("g.read", "Read {d}.", {d: g.vo})))),
+    !shops.length && gear.some(g => g.sp.includes(idx)) ? el("p", {class: "fine", text: tr("g.noshop", "No confirmed {sport} shop within {mi} miles {of}. We list only shops we have confirmed from their own page.", {sport: s.n, mi: GUIDE_MI, of: of})}) : null,
     shops.length ? el("p", {class: "fine", text: tr("js.a_short_hand_checked_list_not_ev", "A short, hand-checked list, not every shop. Call before you go: stock changes.")}) : null);
   const row = links.map(([k, label]) => { const url = k === "ou" ? f.ou : u[k]; let host = ""; try { host = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return null; } return el("a", {href: url, target: "_blank", rel: "noopener noreferrer"}, document.createTextNode(label + " "), el("small", {text: "(" + host + ")"})); }).filter(Boolean);
-  guideSection(box, "Learn more", row.length ? el("p", {class: "links"}, ...row) : null);
+  guideSection(box, tr("g.learn", "Learn more"), row.length ? el("p", {class: "links"}, ...row) : null);
   $("guide").showModal(); trackD("guide-open", src + "-" + s.n);
 }
 // The sport blurb and the wall note share one disclosure under the picker, shown only while one of them has something to say.
 function syncSportMore() {
   const box = $("sportmore"), s = state.sport >= 0 ? sports[state.sport] : null;
   box.hidden = [...box.querySelectorAll(":scope > div")].every(d => d.hidden || getComputedStyle(d).display === "none");
-  $("sportmore-t").textContent = s ? "About " + s.n : "About this sport";
+  $("sportmore-t").textContent = s ? tr("sf.about", "About {sport}", {sport: s.n}) : tr("sf.aboutthis", "About this sport");
 }
 // "If you like X, try Y" (docs/sport_recommendation_plan.md, step 3): one optional card from a hand-made list (seed sport_related.csv, export key rl). Not learned and not a ranker.
 // Shown when the same sport was picked on 3 different days (counted only in this browser: cc.sportSeen) or when the picked sport has nothing in view.
@@ -3079,16 +3084,16 @@ function initControls() {
   $("offerBox").hidden = !venues.some(v => v.o);
   for (const ev of ["input", "change"]) $("panel").addEventListener(ev, hideResume);   // the "picked up where you left off" note goes once they change something
   $("nearMe").addEventListener("click", () => {
-    if (!navigator.geolocation) return setSearchNote("Your browser does not support location. Search by city or ZIP instead.");
+    if (!navigator.geolocation) return setSearchNote(tr("loc.unsupported", "Your browser does not support location. Search by city or ZIP instead."));
     setSearchNote("");
     navigator.geolocation.getCurrentPosition(
       pos => {   // used only in your browser, never sent anywhere
         userPos = {lat: pos.coords.latitude, lng: pos.coords.longitude};
         if (state.mi) refresh();   // a distance limit now has its centre: redraw the pins, the "Within N mi" chip and the link
-        setSearchNote("Distances are straight-line from your location, which stays in your browser.");
+        setSearchNote(tr("loc.dist", "Distances are straight-line from your location, which stays in your browser."));
         map.flyTo({center: [userPos.lng, userPos.lat], zoom: 12});   // the flight ends in a refresh, so the list re-sorts and the distances appear
       },
-      () => setSearchNote("Could not get your location (check that location is allowed for this site). You can still search by city or ZIP."), {timeout: 8000});
+      () => setSearchNote(tr("loc.fail", "Could not get your location (check that location is allowed for this site). You can still search by city or ZIP.")), {timeout: 8000});
   });
 }
 function initCoverage() {
