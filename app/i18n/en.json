@@ -7,6 +7,8 @@
  "about.region.canada": "Canada: partial coverage, search by city.",
  "about.region.br": "Brazil: partial coverage, OpenStreetMap and Overture pins labelled inferred; first research pass done.",
  "about.region.is": "Iceland: partial coverage, OpenStreetMap and Overture pins labelled inferred; research not done.",
+ "about.region.gl": "Greenland: partial coverage, four clubs added by hand from public pages; research not done.",
+ "about.region.in": "India: no pins yet; research not started.",
  "about.region.other": "Texas, Florida, North Carolina, Arizona, New Mexico, Hawaii, Utah, Idaho, Oregon, Washington and Nevada: OpenStreetMap and Overture pins labelled inferred; research in progress.",
  "about.region.colorado": "Colorado: partial coverage, OpenStreetMap and Overture pins labelled inferred; research not done.",
  "about.region.mn": "Minnesota: automatic pins only (OpenStreetMap and Overture, labelled inferred), research not done.",
