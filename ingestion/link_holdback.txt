@@ -272,3 +272,13 @@ ymcanwnc.org
 ymcatriangle.org
 yonahlosseeclub.com
 yourgreystoneclub.com
+# India stage 1 (2026-12-19, owner: publish India): 8 shortener links (bit.ly, goo.gl, shorturl.at) are held back until each
+# is replaced by the page it leads to. One exact link each; the pins and all other India website links stay.
+http://bit.ly/3Ovz5Zi
+http://bit.ly/BramhaTennisAcademy
+http://bit.ly/RSTA-JoinNow
+https://bit.ly/525Badminton
+https://goo.gl/maps/79Wi49s5WvdZcJFM8
+https://goo.gl/maps/BRuZV6radMKUXbfL7
+https://goo.gl/maps/WGoL7gaXxHaTCxfh6
+https://shorturl.at/J0QZN
