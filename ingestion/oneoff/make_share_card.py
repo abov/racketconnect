@@ -35,7 +35,7 @@ x = 500 * S
 d.rectangle([x, 150 * S, x + 90 * S, 158 * S], fill=GOLD)
 d.text((x, 185 * S), "RacketConnect", font=font("segoeuib.ttf", 92), fill=TEXT)
 d.text((x, 415 * S), "Where to play racket sports", font=font("segoeui.ttf", 40), fill=TEXT)
-d.text((x, 465 * S), "in California + Nevada", font=font("segoeui.ttf", 40), fill=TEXT)
+d.text((x, 465 * S), "in the US, Canada, Mexico & more", font=font("segoeui.ttf", 40), fill=TEXT)
 d.text((x, 535 * S), "Tennis · pickleball · padel · squash · badminton · more", font=font("segoeui.ttf", 26), fill=MUTED)
 
 img.resize((W, H), Image.LANCZOS).save(OUT, optimize=True)

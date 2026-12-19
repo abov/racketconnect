@@ -3124,8 +3124,7 @@ function initControls() {
 function initCoverage() {
   const m = DATA.meta;
   // the numbers are proof, not the opener: they sit in the About dialog with the credits (product brief)
-  $("stats").textContent = fmt(m.venues) + " places mapped" + (m.hitting_walls ? " (" + fmt(m.hitting_walls) + " of them hitting walls)" : "") + " · " + m.sports_with_venues + " of " + m.sports_total + " racket sports found"
-    + (DATA.venues.some(v => v.r === "NV") ? "" : " · California only so far; Nevada coming next");   // honest until Nevada data loads (ADR 0014)
+  $("stats").textContent = fmt(m.venues) + " places mapped" + (m.hitting_walls ? " (" + fmt(m.hitting_walls) + " of them hitting walls)" : "") + " · " + m.sports_with_venues + " of " + m.sports_total + " racket sports found";
   $("covIntro").textContent = tr("cov.intro", "This map combines OpenStreetMap courts and hitting walls with the Overture Maps places dataset. {named} of {venues} venues have a name, and only {confirmed} of those names are confirmed; the rest are guessed from the park or school the courts sit in. Only {sw} of {st} racket sports have any venue here. Data as of {date}.",
     {named: fmt(m.named), venues: fmt(m.venues), confirmed: fmt(m.confirmed), sw: m.sports_with_venues, st: m.sports_total, date: m.generated});
   const body = $("covBody");
