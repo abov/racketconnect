@@ -463,11 +463,9 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
       </div>
       <button class="chip" id="nearMe" type="button" aria-label="Near me" title="Near me" data-i18n-attr="aria-label:map.nearme;title:map.nearme"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle class="f" cx="12" cy="12" r="2.6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
     </div>
-    <p class="meta" id="langRow"></p>
   </div>
 
   <div class="controls">
-    <p class="meta" id="langNote" hidden></p>
     <div id="wiz" role="region" aria-label="Your picks" hidden data-i18n-attr="aria-label:ui.your_picks">
       <div class="wizhead"><b id="wizHead" data-i18n="ui.your_picks">Your picks</b><a id="wizChange" href="start.html#change" data-i18n="ui.change_my_answers">Change my answers</a></div>
       <div id="wizChips" role="list" aria-label="Your answers" data-i18n-attr="aria-label:ui.your_answers"></div>
