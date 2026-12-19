@@ -9,7 +9,7 @@
 (function () {
   "use strict";
   var AVAILABLE = ["pt-BR"];
-  var cat = {}, en = {}, lang = "en";
+  var cat = {}, en = {}, lang = "en", sportCat = {};
   /* t(key, vars, dflt): dflt is the English text written at the call site, used when no catalog has the key, so English
      needs no fetch; ci/test_i18n.js proves every dflt equals en.json. {name} placeholders are filled from vars. */
   function t(key, vars, dflt) {
@@ -44,6 +44,14 @@
   function load(l) {
     return fetch("i18n/" + l + ".json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
   }
+  /* Sport display name and blurb (ADR 0072 item 3): i18n/sports/<lang>.json, keyed by the English sport name of the sheet.
+     A sport (or a field) without a translation returns the English text it was given, so English never changes. Data keys
+     (filters, URLs, matching) always stay the English name; only what is shown goes through here. */
+  function sportName(name) { var e = Object.prototype.hasOwnProperty.call(sportCat, name) ? sportCat[name] : null; return e && e.n ? e.n : name; }
+  function sportBlurb(name, dflt) { var e = Object.prototype.hasOwnProperty.call(sportCat, name) ? sportCat[name] : null; return e && e.d ? e.d : dflt; }
+  function loadSports(l) {
+    return fetch("i18n/sports/" + l + ".json").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
   /* Visible switcher + machine-translation note (ADR 0072). Plain links with ?lang=; chosen() saves the choice in localStorage. */
   function mount(el) {
     if (!el || typeof document === "undefined") return;
@@ -55,9 +63,9 @@
   }
   function nf(x, opts) { try { return new Intl.NumberFormat(lang, opts).format(x); } catch (e) { return String(x); } }
   function df(d, opts) { try { return new Intl.DateTimeFormat(lang, opts).format(d); } catch (e) { return String(d); } }
-  var api = { t: t, mount: mount, apply: apply, n: nf, d: df, lang: function () { return lang; }, available: AVAILABLE, pick: pick, ready: Promise.resolve() };
+  var api = { t: t, mount: mount, apply: apply, n: nf, d: df, sportName: sportName, sportBlurb: sportBlurb, lang: function () { return lang; }, available: AVAILABLE, pick: pick, ready: Promise.resolve() };
   if (typeof window !== "undefined") window.I18n = api;
-  if (typeof module !== "undefined") module.exports = Object.assign(api, { _set: function (e, c, l) { en = e; cat = c; lang = l || "en"; } });
+  if (typeof module !== "undefined") module.exports = Object.assign(api, { _set: function (e, c, l, sp) { en = e; cat = c; lang = l || "en"; sportCat = sp || {}; } });
   if (typeof document === "undefined") return;
   var want = chosen();
   if (!want) {   /* English: the HTML already says it; keys built in JS (I18n.t(key) with no default) read en.json, so load it and let callers await ready */
@@ -66,9 +74,9 @@
     api.ready = load("en").then(function (r) { en = r || {}; });
     return;
   }
-  api.ready = Promise.all([load("en"), load(want)]).then(function (r) {
+  api.ready = Promise.all([load("en"), load(want), loadSports(want)]).then(function (r) {
     if (!r[1]) return;
-    en = r[0] || {}; cat = r[1]; lang = want;
+    en = r[0] || {}; cat = r[1]; lang = want; sportCat = r[2] || {};
     document.documentElement.lang = want;
     var go = function () { apply(document); var m = document.getElementById("langRow"); if (m) mount(m); };
     if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();

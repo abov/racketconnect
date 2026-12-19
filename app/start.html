@@ -867,14 +867,14 @@ async function listClosest(name, n, note) {   // "top 3": the n closest venues a
 }
 let listFor = "";
 function renderSports2() {   // every sport of the map data, each with its own blurb; built once the data is in
-  const only = view.only || "", key = sports.length + "|" + only;
-  $("svH").textContent = only || tr("start.sports.h", "All the sports");
+  const only = view.only || "", key = sports.length + "|" + only + "|" + I18n.lang();
+  $("svH").textContent = (only && I18n.sportName(only)) || tr("start.sports.h", "All the sports");
   $("svSub").textContent = only ? (Scope.RISING.includes(only) ? tr("start.rising", "Our sports list labels it a growing sport. That is the list's label, not a measured trend.") : "") : tr("start.sports.sub", "Pick one to learn about it or to find the closest venue.");
   $("svAll").hidden = !only;
   if (!D || listFor === key) return; listFor = key;
   $("sportList").replaceChildren(...sports.filter(s => !only || s.n === only).sort((a, b) => fold(a.n).localeCompare(fold(b.n))).map(s => {
     const li = document.createElement("li"), n = document.createElement("b"), d = document.createElement("small"), a = document.createElement("div");
-    li.className = "srow"; a.className = "racts"; n.textContent = s.n; d.textContent = s.d || ""; if (!only) li.append(n); if (s.d) li.append(d);
+    li.className = "srow"; a.className = "racts"; n.textContent = I18n.sportName(s.n); d.textContent = s.d ? I18n.sportBlurb(s.n, s.d) : ""; if (!only) li.append(n); if (s.d) li.append(d);
     const url = s.u && /^https:\/\//.test(s.u.l || "") ? s.u.l : "", learn = document.createElement(url ? "a" : "button");   // the About this sport link-out; no link of its own: the map's About panel
     learn.textContent = tr("start.learn", "Learn more");
     if (url) { learn.href = url; learn.target = "_blank"; learn.rel = "noopener noreferrer"; }

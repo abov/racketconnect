@@ -145,5 +145,19 @@ assert.strictEqual(I.pick("pt-PT"), "pt-BR");               // no pt-PT catalog:
 assert.strictEqual(I.pick("fr"), "");                       // not available: stays English
 assert.strictEqual(I.t("zz.k", null, "Default {a}"), "Default {a}");
 assert.strictEqual(I.t("zz.k", { a: 1 }, "Default {a}"), "Default 1");
+// 4. Sport names and blurbs (ADR 0072 item 3): translated when the catalog has them, the English text otherwise.
+{
+  const sp = JSON.parse(fs.readFileSync(path.join(app, "i18n", "sports", "pt-BR.json"), "utf8"));
+  I._set({}, {}, "pt-BR", sp);
+  assert.strictEqual(I.sportName("Table Tennis"), "Tênis de mesa");
+  assert.strictEqual(I.sportBlurb("Table Tennis", "English blurb"), sp["Table Tennis"].d);
+  assert.strictEqual(I.sportName("Battlebird"), "Battlebird");            // no row: English name
+  assert.strictEqual(I.sportBlurb("Battlebird", "English blurb"), "English blurb");   // no row: English blurb
+  assert.strictEqual(I.sportName("constructor"), "constructor");          // not an inherited property
+  I._set({}, {}, "en");                                                    // English: no catalog loaded, nothing changes
+  assert.strictEqual(I.sportName("Table Tennis"), "Table Tennis");
+  assert.strictEqual(I.sportBlurb("Table Tennis", "English blurb"), "English blurb");
+  n++;
+}
 assert.ok(n >= 200, "converted sites: " + n);
 console.log("test_i18n ok: " + n + " elements match en.json");
