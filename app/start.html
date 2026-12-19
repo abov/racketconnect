@@ -268,6 +268,7 @@ const OLD_CARD = {join: "join", players: "set.players", practice: saved.pr === "
 const oldScope = typeof saved.sc === "string" ? (saved.sc === "trips" ? "experiences" : saved.sc) : saved.top !== undefined ? (saved.top === "play" ? (saved.sub ? saved.sub + (saved.opt ? "." + saved.opt : "") : "play") : saved.top) : OLD_CARD[saved.a] || "";
 const FROM = location.hash === "#first" ? "first-visit" : location.hash === "#change" ? "change" : "link";   // index.html: #first on a first visit, #change from "Change my answers"
 const KINDS = Scope.JOIN_KINDS;
+Scope.translate = (k, d) => I18n.t(k, null, d);   // scope.js labels, short names and notes (keys scope.*, kind.*) go through the catalog (ADR 0072)
 const oldKinds = (Array.isArray(saved.kd) ? saved.kd : []).map(k => k in KINDS ? k : Object.keys(KINDS).find(g => typeof k === "string" && k.length === 1 && KINDS[g].offer.includes(k))).filter(Boolean);   // ADR 0051 saved offer letters
 const A = {sc: FROM === "change" && Scope.find(oldScope) ? Scope.find(oldScope).id : "",   // the saved pick comes back only for "Change my answers"; sport, place, day and distance always do
   s: Array.isArray(saved.s) ? saved.s.filter(x => typeof x === "string") : [], loc: false, q: typeof saved.q === "string" ? saved.q : "", ar: typeof saved.ar === "string" ? saved.ar : "", mi: Scope.MI_STEPS.includes(saved.mi) ? saved.mi : 0, ms: Scope.MI_STEPS.includes(saved.mi) || (saved.mi === 0 && saved.ms === true), d: savedDay(saved.d),   // ms: the visitor chose a distance, "Any" included; an older saved `mi: 0` without it counts as not chosen
@@ -487,7 +488,7 @@ function showText(c, z) {
   if (mode() === "watch") return tr("start.st.list", "Show {N}{sp}{noun}", {N, sp, noun: one ? tr("start.noun.tournament", "tournament") : tr("start.noun.tournaments", "tournaments")});
   if (mode() === "experiences") return tr("start.st.list", "Show {N}{sp}{noun}", {N, sp, noun: one ? tr("start.noun.experience", "experience") : tr("start.noun.experiences", "experiences")});
   if (sc === "join") return N ? tr("start.st.join", "Show {N}{sp}{noun} to join in", {N, sp, noun: place}) : tr("start.st.things", "Show {sp}things to join", {sp});
-  const what = node.short || node.label.toLowerCase();   // the scope's short name (scope.js) stays English until that file is converted
+  const what = node.short || node.label.toLowerCase();   // translated by Scope.translate
   return N ? tr("start.st.whatn", "Show {what} ({N}{noun})", {what, N, noun: place}) : tr("start.st.what", "Show {what}", {what});
 }
 const where = () => A.loc ? "near you" : arNow() ? areaName(A.ar) : A.q ? (centre && centre.label) || A.q : "";
@@ -624,12 +625,13 @@ async function suggest() {
   }
   ul.replaceChildren(...out.map(s => {
     const li = document.createElement("li"), b = document.createElement("button"), k = document.createElement("small");
-    b.type = "button"; b.append(s.label); k.textContent = s.kind; b.append(k);
+    b.type = "button"; b.append(s.label); k.textContent = KINDTXT(s.kind); b.append(k);
     b.addEventListener("click", () => { if (s.area) { pickArea(s.area); $("wq").focus(); return; } A.q = s.q; setArea(""); A.loc = false; pos = null; centre = {lat: s.c.lat, lng: s.c.lng, label: s.label, kind: s.kind}; $("wq").value = s.label; hideSugg(); update(); $("wq").focus(); });
     li.append(b); return li;
   }));
   ul.hidden = !out.length;
 }
+const KINDTXT = k => ({ZIP: tr("start.kind.zip", "ZIP"), city: tr("start.kind.city", "city"), venue: tr("start.kind.venue", "venue"), country: tr("start.kind.country", "country"), "US state": tr("start.kind.usstate", "US state"), province: tr("start.kind.province", "province"), "Mexican state": tr("start.kind.mxstate", "Mexican state")}[k] || k);   // s.kind stays the code the logic reads
 function hideSugg() { $("sugg").hidden = true; $("sugg").replaceChildren(); }
 function matchTyped() {   // a typed (or saved) ZIP or city gets its centre back, so the distance limit and the count can use it
   if (/^\d{5}$/.test(A.q)) loadZips().then(z => { if (z[A.q] && $("wq").value.trim() === A.q) { centre = {lat: z[A.q][0], lng: z[A.q][1], label: "ZIP " + A.q, kind: "ZIP"}; update(); } });
@@ -722,10 +724,11 @@ $("askF").addEventListener("submit", async e => {
 // ---------- screens ----------
 for (const b of document.querySelectorAll("[data-goal]")) b.addEventListener("click", () => pickScope(Scope.GOALS[b.dataset.goal]));
 for (const b of document.querySelectorAll("[data-sc]")) b.addEventListener("click", () => pickScope(b.dataset.sc));
-$("kinds").replaceChildren(...Object.keys(KINDS).map(k => {
-  const b = mk("button", "chip", KINDS[k].label); b.type = "button"; b.dataset.kd = k; b.setAttribute("aria-pressed", "false");
+const buildKinds = () => $("kinds").replaceChildren(...Object.keys(KINDS).map(k => {
+  const b = mk("button", "chip", Scope.kindLabel(k)); b.type = "button"; b.dataset.kd = k; b.setAttribute("aria-pressed", "false");
   b.addEventListener("click", () => { A.kd.has(k) ? A.kd.delete(k) : A.kd.add(k); update(); }); return b;
 }));
+buildKinds();
 for (const b of document.querySelectorAll("[data-day]")) b.addEventListener("click", () => {
   const m = b.dataset.day;
   A.d = m === "date" ? {mode: "date", from: A.d.from || DatePick.todayIn(null).iso, to: ""} : {mode: m, from: "", to: ""};
@@ -887,6 +890,7 @@ Promise.all([window.CC_CORE, window.CC_PINS]).then(([core, pins]) => core && cor
   .catch(() => {});
 $("wq").value = A.q; if (A.q) matchTyped();
 renderSports(); update();
+I18n.ready.then(() => { buildKinds(); renderSports(); update(); });   // a catalog that arrives after the first render: rebuild the JS-built text
 if (step === 2) $("h2").focus({preventScroll: true});   // "Change my answers" opens the goal's screen directly
 </script>
 </body>
