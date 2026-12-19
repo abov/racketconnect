@@ -80,7 +80,7 @@ for (const f of ["index.html", "start.html"]) {
       }
     }
   }
-  for (const m of h.matchAll(/\b(?:tr|tsent)\("([\w.\-]+)",\s*("(?:[^"\\]|\\.)*")/g)) {
+  for (const m of h.matchAll(/\b(?:tr|tsent|trParts)\("([\w.\-]+)",\s*("(?:[^"\\]|\\.)*")/g)) {
     assert.ok(m[1] in en, f + ": key missing from en.json: " + m[1]);
     assert.strictEqual(en[m[1]], JSON.parse(m[2]), f + ": English default differs for " + m[1]);
     n++;
@@ -154,6 +154,72 @@ for (const f of ["index.html", "start.html"]) {
     " (" + g.c + ", 3.2 mi from the map centre): " + en["g.kind.both"] + ". " + g.d + ". " + "Read " + g.vo + "."); n++;
   assert.strictEqual(I0.t("sf.howstart", {sport: "Padel"}), "How to start Padel"); n++;
   assert.ok(/text: tr\("sf\.howstart", "How to start \{sport\}"/.test(html), "How-to-start button uses the catalog"); n++;
+}
+// 10. Tables and sentences converted 2026-12-19 (event/experience/social labels, popup, setting and cost lines): English output equals the old literals.
+{
+  global.tr = (k, d, v) => I0.t(k, v, d);
+  const OLD2 = {
+    SRC: {o: "OpenStreetMap", p: "Places directory", b: "OpenStreetMap + places directory", m: "Hand-curated"},
+    ACTION: {league: "League", tournament: "Tournament", clinic: "Clinic", private_lesson: "Private lessons", group_class: "Group classes", open_play: "Open play", drop_in: "Drop-in", social_event: "Social event", court_booking: "Court booking", club_page: "Club page", social: "Social media"},
+    FORMAT: {in_person_ticketed: "Tickets required", in_person_free: "Free to watch", in_person_unconfirmed: "Check ticket access", watch_party: "Watch party", dome_screening: "Dome screening", broadcast_only: "Broadcast only"},
+    LEVEL: {pro: "Pro", college: "College", amateur: "Amateur", junior: "Junior", exhibition: "Exhibition"},
+    EXPERIENCE_KIND: {resort: "Resort", camp: "Camp", academy: "Academy", tour: "Tour"},
+    SOCIAL_KIND: {social_night: "Social night", open_play: "Open play", mixer: "Mixer", club_night: "Club night", match_play: "Match play", meetup: "Meetup", league: "League"},
+    SOCIAL_AGE: {all_ages: "All ages", juniors: "Juniors", "18_plus": "18+", "21_plus": "21+", "40_plus": "40+", "45_plus": "45+", "50_plus": "50+", "55_plus": "55+", "60_plus": "60+", "65_plus": "65+"},
+    SOCIAL_AUD: {women: "Women's session", men: "Men's night", mixed: "Mixed"},
+    SOCIAL_SRC: {official_site: "Found on the organizer's own site", instagram: "Found on the organizer's Instagram", partiful: "Found on a public Partiful page", meetup: "Found on a public Meetup page", whatsapp: "Found on a public WhatsApp link", email: "Found on an organizer email", owner_report: "Found on a player report"},
+    WALL_TYPE: {one_wall: "One-wall", three_wall: "Three-wall", backboard: "Backboard", fronton: "Frontón", other: "Wall"},
+    WALL_LINK_TYPE: {one_wall: "one-wall", three_wall: "three-wall", backboard: "backboard", fronton: "fronton", other: "handball-type"},
+  };
+  for (const [name, old] of Object.entries(OLD2)) {
+    const m = html.match(new RegExp("const " + name + " = (\\{[\\s\\S]*?\\});\\n"));
+    assert.ok(m, "table not found: " + name);
+    assert.deepStrictEqual(eval("(" + m[1] + ")"), old, name); n++;
+  }
+  // [key, vars, the sentence as the old code built it]
+  const S8 = [
+    ["ev.venuetba", {c: "Miami"}, "Miami" + " · venue TBA (pin shows the city)"],
+    ["xs.range", {a: "Jan 5", b: "Jan 9", y: "2027"}, "Jan 5" + " to " + "Jan 9" + ", " + "2027"],
+    ["xs.one", {a: "Jan 5", y: "2027"}, "Jan 5" + ", " + "2027"],
+    ["xs.named", {name: "Week 1", dates: "Jan 5, 2027"}, "Week 1" + ": " + "Jan 5, 2027"],
+    ["xs.dates", {list: "a; b"}, "Session dates from the camp's own page: " + "a; b" + ". Places and availability are not known: check with the organiser."],
+    ["xs.nolisted", null, "No upcoming session dates are listed. " + "For dates and availability, contact this experience's organiser through its page."],
+    ["xp.camp", {date: "Jan 5, 2027"}, "Day camp (no lodging unless the page says so); the pin is approximate. Checked " + "Jan 5, 2027"],
+    ["xp.resort", {date: "Jan 5, 2027"}, "The pin shows the resort, not the courts. Checked " + "Jan 5, 2027"],
+    ["soc.through", {date: "Jan 5"}, "Listed through " + "Jan 5"],
+    ["pop.courtsn", {n: 4}, 4 + " courts"], ["pop.court1", null, 1 + " court"],
+    ["js.coming_next_for", {name: "Padel"}, "Coming up next" + " · " + "Padel"],
+    ["js.on_now_when", {when: "Jan 5"}, "On now · " + "Jan 5"],
+    ["toast.back", {name: "Foo"}, "Welcome back. You were looking at " + "Foo" + "."],
+    ["toast.back.anon", null, "Welcome back. You were looking at " + "these courts" + "."],
+    ["resume.filters", {n: 3}, 3 + " filters"], ["resume.filter1", null, 1 + " filter"],
+    ["resume.line", {bits: "A · B"}, "Picked up where you left off: " + "A · B" + "."],
+    ["wiz.tiers", {names: "Established + Casual"}, "Established + Casual" + " sports"],
+    ["wiz.within", {mi: "10 mi"}, "Within " + "10 mi" + " (no centre yet)"],
+    ["rep.players.on", {date: "Mar 2026"}, "(reported by players" + ", " + "Mar 2026" + ")"],
+    ["surf.likely", {label: "clay", why: "x"}, "Likely " + "clay" + " (inferred: " + "x" + ")"],
+    ["set.indoor.inf", {why: "name says indoor"}, "Likely indoor (inferred: " + "name says indoor" + ")"],
+    ["sw.hard", {n: "Padel"}, "outdoor " + "Padel" + " courts are hard courts"], ["sw.on", {n: "Padel", surface: "clay"}, "Padel" + " is played on " + "clay"],
+    ["cost.both.src", {page: "site", date: "2026-12-01"}, "Free and paid (some courts or times)" + " (per " + "site" + ", " + "2026-12-01" + ")"],
+    ["cost.free.src", {page: "site", date: "2026-12-01"}, "Free" + " (per site, 2026-12-01)"], ["cost.paid.tag", null, "Paid" + " (tagged)"],
+    ["cost.both.tag", null, "Free and paid (some courts or times)" + " (tagged)"],
+    ["sp.walls", {n: 3}, "(inferred from 3 hitting walls)"],
+    ["sp.planned", {n: 4}, "(4 courts planned)"], ["sp.courts", {n: 4}, "(4 courts)"], ["sp.total", {n: 6}, "6 courts listed"],
+    ["sp.optional", {list: "Squash"}, "(optional on these courts: Squash)"],
+    ["sp.variants", {k: "Basque Pelota", list: "Xare, Jai Alai"}, "Basque Pelota" + " may suit these variants, court size unconfirmed (inferred): " + "Xare, Jai Alai"],
+    ["src.line.guess", {src: "Places directory"}, "Source: " + "Places directory" + ". Name is a guess from the park or school the courts sit inside."],
+    ["sug.nothing", {a: "Padel", t: "Pickleball"}, "Nothing for Padel in view. Try Pickleball?"], ["sug.like", {a: "Padel", t: "Pickleball"}, "Like Padel? Try Pickleball."],
+    ["sug.fine", {n: 3, t: "Pickleball"}, "Our own suggestion from a hand-made list, not measured. " + "3 places" + " for Pickleball in view."],
+    ["sug.fine1", {t: "Pickleball"}, "Our own suggestion from a hand-made list, not measured. " + "1 place" + " for Pickleball in view."],
+    ["none.place", {sport: "Padel", link: "{link}"}, "No place for Padel is listed in the covered regions yet. Know one? {link}."],
+    ["wallnote.a", {sport: "Padel", pub: " (only walls marked public; the others are left out)", n: "12"}, "Orange pins are hitting walls where Padel can be played" + " (only walls marked public; the others are left out)" + ": " + "12" + " places" + " so far, inferred from the wall type, not confirmed play."],
+    ["solo.public", {n: 5}, "Public only (" + 5 + ")"],
+    ["load.err", {err: "boom"}, "Could not load the venue data (" + "boom" + "). If you opened this file directly, serve the folder with a web server."],
+  ].filter(Boolean);
+  for (const [k, v, old] of S8) { assert.strictEqual(I0.t(k, v || undefined), old, k); n++; }
+  // the `{link}` templates split around the link in every language word order
+  assert.strictEqual(I0.t("ev.missing").split("{link}").length, 2);
+  assert.strictEqual(I0.t("xp.note").split("{link}").length, 2);
 }
 const I = require(path.join(app, "i18n.js"));
 I._set({ "a.b": "Hello {name}, {n} left", only_en: "English only" }, { "a.b": "Olá {name}, faltam {n}" }, "pt-BR");

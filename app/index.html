@@ -718,6 +718,8 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 import * as maplibregl from "maplibre-gl";
 await I18n.ready;   // wait for the catalogs: en.json (JS-built keys) and the chosen language (ADR 0072)
 const tr = (k, d, v) => I18n.t(k, v, d);
+// A sentence with one link inside it: the template carries {link}; returns text node, the given node, text node (word order follows the language).
+const trParts = (k, d, node, v) => { const p = I18n.t(k, v, d).split("{link}"); return [document.createTextNode(p[0]), node, document.createTextNode(p.slice(1).join(""))]; };
 // ---------- anonymous usage counts (ADR 0013) ----------
 // GoatCounter: no cookies, no personal data, honours Do Not Track. OFF until the owner sets the site code (the part before .goatcounter.com).
 // Display name and scope for text built in script. The static <title>, <meta> and About text below repeat them: change both (docs/decisions/0029).
@@ -847,10 +849,10 @@ const QNAME = {get c() { return I18n.t("qname.c"); }, get p() { return I18n.t("q
 const QTIP = {get c() { return I18n.t("qtip.c"); }, get p() { return I18n.t("qtip.p"); }, get i() { return I18n.t("qtip.i"); }, get u() { return I18n.t("qtip.u"); }};
 const QSHORT = {get c() { return I18n.t("qshort.c"); }, get p() { return I18n.t("qshort.p"); }, get i() { return I18n.t("qshort.i"); }, get u() { return I18n.t("qshort.u"); }};
 const CONFIRM = {get v() { return I18n.t("confirm.person"); }, get o() { return I18n.t("confirm.operator"); }, get r() { return I18n.t("confirm.reported"); }};
-const SRC = {o: "OpenStreetMap", p: "Places directory", b: "OpenStreetMap + places directory", m: "Hand-curated"};
+const SRC = {o: tr("src.o", "OpenStreetMap"), p: tr("src.p", "Places directory"), b: tr("src.b", "OpenStreetMap + places directory"), m: tr("src.m", "Hand-curated")};
 const OFFER = {O: tr("offer.O", "Open play"), C: tr("offer.C", "Clinics"), L: tr("offer.L", "Private lessons"), G: tr("offer.G", "Group classes"), D: tr("offer.D", "Drop-in"), T: tr("offer.T", "Tournaments"), E: tr("offer.E", "Leagues"), S: tr("offer.S", "Social events")};
-const ACTION = {league: "League", tournament: "Tournament", clinic: "Clinic", private_lesson: "Private lessons", group_class: "Group classes",
-                open_play: "Open play", drop_in: "Drop-in", social_event: "Social event", court_booking: "Court booking", club_page: "Club page", social: "Social media"};
+const ACTION = {league: tr("act.league", "League"), tournament: tr("act.tournament", "Tournament"), clinic: tr("act.clinic", "Clinic"), private_lesson: tr("act.private_lesson", "Private lessons"), group_class: tr("act.group_class", "Group classes"),
+                open_play: tr("act.open_play", "Open play"), drop_in: tr("act.drop_in", "Drop-in"), social_event: tr("act.social_event", "Social event"), court_booking: tr("act.court_booking", "Court booking"), club_page: tr("act.club_page", "Club page"), social: tr("act.social", "Social media")};
 const PROVIDER = {la_rap: "LA Recreation & Parks", mbbc_site: "Manhattan Beach Badminton Club", lagunitas_site: "Lagunitas Country Club", padelup_site: "Padel Up", purapadel_site: "Pura Padel", thepadelcourts_site: "The Padel Courts", padelcalifornia_site: "Padel California", parkpadel_site: "Park Padel", baypadel_site: "Bay Padel", btsm_site: "Beach Tennis Santa Monica", btcc_site: "BT Cali Club", bracketsync: "BracketSync", playtomic: "Playtomic", playbypoint: "PlayByPoint", pickleballbrackets: "PickleballBrackets", instagram: "Instagram", whatsapp: "WhatsApp",
   meetup: "Meetup",
   partiful: "Partiful", facebook: "Facebook",
@@ -921,8 +923,8 @@ function hideToast() { clearTimeout(showToast.t); $("toast").hidden = true; }
 function showToast(v) {
   const t = $("toast"), keep = el("button", {class: "chip", type: "button", text: tr("js.keep_looking", "Keep looking")});
   keep.addEventListener("click", hideToast);
-  t.replaceChildren(el("div", {class: "nm", text: "Welcome back. You were looking at " + (v.n || "these courts") + "."}),
-    el("div", {class: "meta", text: "Pick up where you left off."}),
+  t.replaceChildren(el("div", {class: "nm", text: v.n ? tr("toast.back", "Welcome back. You were looking at {name}.", {name: v.n}) : tr("toast.back.anon", "Welcome back. You were looking at these courts.")}),
+    el("div", {class: "meta", text: tr("toast.pickup", "Pick up where you left off.")}),
     el("div", {class: "chips"}, keep));
   t.hidden = false; clearTimeout(showToast.t); showToast.t = setTimeout(hideToast, 30000);
 }
@@ -933,14 +935,14 @@ document.addEventListener("visibilitychange", () => {
 function hideResume() { $("resume").hidden = true; }
 function showResume() {
   const n = state.on.size + state.offers.size;
-  const bits = [state.mode === "watch" ? "Events" : state.mode === "experiences" ? "Experiences" : "", pickedSports().filter(i => sports[i]).map(i => sports[i].n).join(" + "), state.text ? "“" + state.text + "”" : "", n ? n + (n === 1 ? " filter" : " filters") : ""].filter(Boolean);
+  const bits = [state.mode === "watch" ? tr("map.tab.events", "Events") : state.mode === "experiences" ? tr("map.tab.exp", "Experiences") : "", pickedSports().filter(i => sports[i]).map(i => sports[i].n).join(" + "), state.text ? "“" + state.text + "”" : "", n ? (n === 1 ? tr("resume.filter1", "1 filter") : tr("resume.filters", "{n} filters", {n})) : ""].filter(Boolean);
   if (!bits.length) return;
   const b = el("button", {class: "link", type: "button", text: tr("js.start_over", "Start over")});
   b.addEventListener("click", () => {
     hideResume(); store.set("hash", ""); $("reset").click();
     if (state.mode !== "play") setMode("play"); else if (mapReady) map.fitBounds(HOME_BOUNDS, {padding: 20, duration: 600});
   });
-  $("resume").replaceChildren(el("span", {text: "Picked up where you left off: " + bits.join(" · ") + "."}), b);
+  $("resume").replaceChildren(el("span", {text: tr("resume.line", "Picked up where you left off: {bits}.", {bits: bits.join(" · ")})}), b);
   $("resume").hidden = false;
 }
 
@@ -1023,10 +1025,10 @@ function filtered() {
 }
 
 // ---------- watch events (link-out discovery, never booking) ----------
-const FORMAT = {in_person_ticketed: "Tickets required", in_person_free: "Free to watch", in_person_unconfirmed: "Check ticket access",
-                watch_party: "Watch party", dome_screening: "Dome screening", broadcast_only: "Broadcast only"};
+const FORMAT = {in_person_ticketed: tr("fmt.in_person_ticketed", "Tickets required"), in_person_free: tr("fmt.in_person_free", "Free to watch"), in_person_unconfirmed: tr("fmt.in_person_unconfirmed", "Check ticket access"),
+                watch_party: tr("fmt.watch_party", "Watch party"), dome_screening: tr("fmt.dome_screening", "Dome screening"), broadcast_only: tr("fmt.broadcast_only", "Broadcast only")};
 const SCREENING = new Set(["watch_party", "dome_screening", "broadcast_only"]);   // shown on a screen, not played at the pin (ADR 0022)
-const LEVEL = {pro: "Pro", college: "College", amateur: "Amateur", junior: "Junior", exhibition: "Exhibition"};
+const LEVEL = {pro: tr("lvl.pro", "Pro"), college: tr("lvl.college", "College"), amateur: tr("lvl.amateur", "Amateur"), junior: tr("lvl.junior", "Junior"), exhibition: tr("lvl.exhibition", "Exhibition")};
 function todayIso() { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
 const STALE_MONTHS = 12;                                                // a hand confirmation older than this is shown as aging, never as current (no recheck cost)
 function monthsSince(iso) { const m = /^(\d{4})-(\d{2})/.exec(iso || ""); if (!m) return null; const n = new Date(); return (n.getFullYear() - +m[1]) * 12 + (n.getMonth() + 1 - +m[2]); }
@@ -1053,8 +1055,8 @@ const socialStatus = s => state.at ? socialAt(s) : state.now ? socialNow(s) : so
 const eventStatus = ev => state.at ? eventAt(ev) : eventToday(ev);
 const todayOk = st => !(state.today || state.now || state.at) || st !== "no";
 function todayBadge(st, dateOnly) {   // dateOnly: watch events carry dates, no times, so On now / At a time show them by date
-  if (state.now && !dateOnly) return st === "yes" ? el("span", {class: "badge", text: tr("js.on_now_organizer_s_listing", "On now (organizer's listing)")}) : el("span", {class: "badge warn", text: st === "unk" ? "Time not listed" : "Not on now"});
-  if (state.at) return el("span", {class: "badge" + (st === "yes" ? "" : " warn"), text: st === "yes" ? (pick.mode === "today" ? "Listed for today" : "Listed for that day") : dateOnly ? "Dates not listed" : "Day not listed"});
+  if (state.now && !dateOnly) return st === "yes" ? el("span", {class: "badge", text: tr("js.on_now_organizer_s_listing", "On now (organizer's listing)")}) : el("span", {class: "badge warn", text: st === "unk" ? tr("badge.timenl", "Time not listed") : tr("badge.notnow", "Not on now")});
+  if (state.at) return el("span", {class: "badge" + (st === "yes" ? "" : " warn"), text: st === "yes" ? (pick.mode === "today" ? tr("js.listed_for_today", "Listed for today") : tr("badge.thatday", "Listed for that day")) : dateOnly ? tr("badge.datesnl", "Dates not listed") : tr("js.day_not_listed", "Day not listed")});
   return !(state.today || state.now || state.at) ? null : st === "yes" ? el("span", {class: "badge", text: tr("js.listed_for_today", "Listed for today")}) : el("span", {class: "badge warn", text: tr("js.day_not_listed", "Day not listed")});
 }
 function eventsFiltered() {
@@ -1063,7 +1065,7 @@ function eventsFiltered() {
 }
 function fmtDate(iso, o) { return new Date(iso + "T00:00:00Z").toLocaleDateString("en-US", Object.assign({timeZone: "UTC"}, o)); }
 function fmtRange(ev) {
-  if (!ev.s) return "Dates to be confirmed";
+  if (!ev.s) return tr("ev.tbc", "Dates to be confirmed");
   if (!ev.e || ev.e === ev.s) return fmtDate(ev.s, {month: "short", day: "numeric", year: "numeric"});
   const a = new Date(ev.s + "T00:00:00Z"), b = new Date(ev.e + "T00:00:00Z");
   if (a.getUTCFullYear() === b.getUTCFullYear() && a.getUTCMonth() === b.getUTCMonth()) return fmtDate(ev.s, {month: "short"}) + " " + a.getUTCDate() + " \u2013 " + b.getUTCDate() + ", " + a.getUTCFullYear();
@@ -1079,11 +1081,11 @@ function eventNode(ev) {
   box.append(el("div", {}, el("span", {class: "badge ev" + (ev.l === "pro" ? " pro" : ""), text: LEVEL[ev.l] || ev.l}), el("span", {class: "badge", text: ev.sp}), el("span", {class: "badge", text: FORMAT[ev.f] || ev.f}), ageBadge(ev)));
   box.append(el("p", {}, el("b", {text: fmtRange(ev)})));
   const cityPin = /city/.test(ev.pr);
-  box.append(el("p", {class: "meta", text: (cityPin ? ev.c + " · venue TBA (pin shows the city)" : ev.v + ", " + ev.c)}));
+  box.append(el("p", {class: "meta", text: (cityPin ? tr("ev.venuetba", "{c} · venue TBA (pin shows the city)", {c: ev.c}) : ev.v + ", " + ev.c)}));
   const row = el("div", {class: "btnrow cta"});
   const info = ev.u ? safeUrl(ev.u) : "", tix = ev.k ? safeUrl(ev.k) : "";
-  if (tix) row.append(ctaBtn(tix, "Tickets", "tickets", true));
-  if (info) row.append(ctaBtn(info, "Event page", "event-page", !tix));
+  if (tix) row.append(ctaBtn(tix, tr("cta.tickets", "Tickets"), "tickets", true));
+  if (info) row.append(ctaBtn(info, tr("cta.eventpage", "Event page"), "event-page", !tix));
   if (!cityPin && !pinIsArea(ev.pr)) row.append(dirBtn(ev.y, ev.x, ev.v, !tix && !info, pinIsApprox(ev.pr)));
   box.append(row);
   if (SCREENING.has(ev.f)) box.append(el("p", {class: "meta", text: tr("js.shown_on_a_screen_here_not_playe", "Shown on a screen here; not played at this venue.")}));
@@ -1119,7 +1121,7 @@ function renderEventList(ul) {                                          // rows 
 }
 
 // ---------- Experiences (ADR 0036, first named racket vacations: camps, academies, resorts and tours; verified rows only, link-out only, nothing is booked here) ----------
-const EXPERIENCE_KIND = {resort: "Resort", camp: "Camp", academy: "Academy", tour: "Tour"};
+const EXPERIENCE_KIND = {resort: tr("xk.resort", "Resort"), camp: tr("xk.camp", "Camp"), academy: tr("xk.academy", "Academy"), tour: tr("xk.tour", "Tour")};
 const EXPERIENCE_WHO = {get guests() { return I18n.t("who.guests"); }, get anyone() { return I18n.t("who.anyone"); }, get booking() { return I18n.t("who.booking"); }};
 const EXPERIENCE_COUNTRY = {US: "United States", MX: "Mexico"};
 function experiencesFiltered() {
@@ -1134,11 +1136,11 @@ const experienceStatus = t => DatePick.experienceStatus(t, pick, USER_ZONE, new 
 const EXPERIENCE_NO_DATES = tr("dn.nodates", "Dates not listed: contact the organiser");
 function experienceDayBadge(t) {
   if (!dayOn()) return null;
-  return experienceStatus(t) === "yes" ? el("span", {class: "badge", text: "Session listed for " + (pick.mode === "today" ? "today" : pick.mode === "date" ? "that day" : "those days")}) : el("span", {class: "badge warn", text: EXPERIENCE_NO_DATES});
+  return experienceStatus(t) === "yes" ? el("span", {class: "badge", text: pick.mode === "today" ? tr("xs.today", "Session listed for today") : pick.mode === "date" ? tr("xs.date", "Session listed for that day") : tr("xs.days", "Session listed for those days")}) : el("span", {class: "badge warn", text: EXPERIENCE_NO_DATES});
 }
 function experienceSessions(t) {   // sessions not yet ended, in the camp's own words of date; the year shown once per session
   const today = DatePick.todayIn(USER_ZONE, new Date()).iso, md = {month: "short", day: "numeric"};
-  return (t.ss || []).filter(x => (x[1] || x[0]) >= today).map(x => (x[2] ? x[2] + ": " : "") + (x[1] && x[1] !== x[0] ? fmtDate(x[0], md) + " to " + fmtDate(x[1], md) : fmtDate(x[0], md)) + ", " + (x[1] || x[0]).slice(0, 4));
+  return (t.ss || []).filter(x => (x[1] || x[0]) >= today).map(x => { const y = (x[1] || x[0]).slice(0, 4), d = x[1] && x[1] !== x[0] ? tr("xs.range", "{a} to {b}, {y}", {a: fmtDate(x[0], md), b: fmtDate(x[1], md), y}) : tr("xs.one", "{a}, {y}", {a: fmtDate(x[0], md), y}); return x[2] ? tr("xs.named", "{name}: {dates}", {name: x[2], dates: d}) : d; });
 }
 const experienceBadges = t => el("div", {}, el("span", {class: "badge ev", text: EXPERIENCE_KIND[t.k] || t.k}), ...t.sp.map(s => el("span", {class: "badge", text: s})), el("span", {class: "badge" + (t.w === "guests" ? " warn" : ""), text: EXPERIENCE_WHO[t.w] || t.w}), experienceDayBadge(t));
 function experienceNode(t) {
@@ -1147,11 +1149,11 @@ function experienceNode(t) {
   box.append(el("p", {class: "meta", text: t.d + ", " + (EXPERIENCE_COUNTRY[t.co] || t.co)}));
   if (t.p) box.append(el("p", {text: t.p}));
   const sess = experienceSessions(t);
-  box.append(el("p", {class: "meta", text: sess.length ? "Session dates from the camp's own page: " + sess.join("; ") + ". Places and availability are not known: check with the organiser." : (t.ss ? "No upcoming session dates are listed. " : "") + "For dates and availability, contact this experience's organiser through its page."}));
+  box.append(el("p", {class: "meta", text: sess.length ? tr("xs.dates", "Session dates from the camp's own page: {list}. Places and availability are not known: check with the organiser.", {list: sess.join("; ")}) : t.ss ? tr("xs.nolisted", "No upcoming session dates are listed. For dates and availability, contact this experience's organiser through its page.") : tr("xs.contact", "For dates and availability, contact this experience's organiser through its page.")}));
   const row = el("div", {class: "btnrow"}), info = t.u ? safeUrl(t.u) : "";
   if (info) row.append(el("a", {class: "btn primary", href: info, "data-kind": "experience-page", target: "_blank", rel: "noopener noreferrer", text: tr("js.official_page", "Official page")}));
   box.append(row);
-  box.append(el("p", {class: "meta", text: (t.k === "camp" ? "Day camp (no lodging unless the page says so); the pin is approximate. Checked " : "The pin shows the resort, not the courts. Checked ") + fmtDate(t.vo, {month: "short", day: "numeric", year: "numeric"})}));
+  box.append(el("p", {class: "meta", text: (t.k === "camp" ? tr("xp.camp", "Day camp (no lodging unless the page says so); the pin is approximate. Checked {date}", {date: fmtDate(t.vo, {month: "short", day: "numeric", year: "numeric"})}) : tr("xp.resort", "The pin shows the resort, not the courts. Checked {date}", {date: fmtDate(t.vo, {month: "short", day: "numeric", year: "numeric"})}))}));
   return box;
 }
 function showExperience(t, fly) {
@@ -1172,10 +1174,10 @@ function renderExperienceList() {
     btn.addEventListener("click", () => showExperience(t, true));
     ul.append(el("li", {}, btn));
   }
-  if (!viewExperiences.length) ul.append(emptyItem("No experiences (camps, academies, resorts, tours) match these filters yet. Try all sports.", "Show all sports"));
+  if (!viewExperiences.length) ul.append(emptyItem(tr("xp.empty", "No experiences (camps, academies, resorts, tours) match these filters yet. Try all sports."), tr("empty.allsports", "Show all sports")));
   else if (!shown.length) ul.append(el("li", {class: "empty"}, el("p", {text: tr("empty.view", "Nothing in this view. Zoom out or pan the map to see more.")})));
-  ul.append(el("li", {class: "meta"}, document.createTextNode("We list an experience only after reading its own page, and take no bookings. Know one we are missing? "),
-    el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us_about_it", "Tell us about it")}), document.createTextNode(".")));
+  ul.append(el("li", {class: "meta"}, ...trParts("xp.note", "We list an experience only after reading its own page, and take no bookings. Know one we are missing? {link}.",
+    el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us_about_it", "Tell us about it")}))));
   updateCount();
 }
 
@@ -1193,11 +1195,11 @@ function linkLeagueSeries() {
   }
 }
 // ---------- social get-togethers (recurring series, link-out only; ages and audiences are only what the organizer states) ----------
-const SOCIAL_KIND = {social_night: "Social night", open_play: "Open play", mixer: "Mixer", club_night: "Club night", match_play: "Match play", meetup: "Meetup", league: "League"};
-const SOCIAL_AGE = {all_ages: "All ages", juniors: "Juniors", "18_plus": "18+", "21_plus": "21+", "40_plus": "40+", "45_plus": "45+", "50_plus": "50+", "55_plus": "55+", "60_plus": "60+", "65_plus": "65+"};
-const SOCIAL_AUD = {women: "Women's session", men: "Men's night", mixed: "Mixed"};
-const SOCIAL_SRC = {official_site: "the organizer's own site", instagram: "the organizer's Instagram", partiful: "a public Partiful page", meetup: "a public Meetup page",
-                    whatsapp: "a public WhatsApp link", email: "an organizer email", owner_report: "a player report"};
+const SOCIAL_KIND = {social_night: tr("sk.social_night", "Social night"), open_play: tr("sk.open_play", "Open play"), mixer: tr("sk.mixer", "Mixer"), club_night: tr("sk.club_night", "Club night"), match_play: tr("sk.match_play", "Match play"), meetup: tr("sk.meetup", "Meetup"), league: tr("sk.league", "League")};
+const SOCIAL_AGE = {all_ages: tr("sage.all_ages", "All ages"), juniors: tr("sage.juniors", "Juniors"), "18_plus": "18+", "21_plus": "21+", "40_plus": "40+", "45_plus": "45+", "50_plus": "50+", "55_plus": "55+", "60_plus": "60+", "65_plus": "65+"};
+const SOCIAL_AUD = {women: tr("saud.women", "Women's session"), men: tr("saud.men", "Men's night"), mixed: tr("saud.mixed", "Mixed")};
+const SOCIAL_SRC = {official_site: tr("ssrc.official_site", "Found on the organizer's own site"), instagram: tr("ssrc.instagram", "Found on the organizer's Instagram"), partiful: tr("ssrc.partiful", "Found on a public Partiful page"), meetup: tr("ssrc.meetup", "Found on a public Meetup page"),
+                    whatsapp: tr("ssrc.whatsapp", "Found on a public WhatsApp link"), email: tr("ssrc.email", "Found on an organizer email"), owner_report: tr("ssrc.owner_report", "Found on a player report")};
 const isCurrentSocial = s => !s.ll || s.ll >= todayIso();                // recomputed in the browser, like watch events
 // The Events (Watch) view lists dated tournaments only. Recurring series (leagues, open play, social nights, mixers) belong to Play: "Join a game" and "Find people to play with".
 function socialFiltered() {
@@ -1221,12 +1223,12 @@ function socialBadges(s) {
 const phoneWidth = () => window.matchMedia("(max-width: 800px)").matches;
 const popupRoom = () => [0, Math.round(map.getContainer().clientHeight * (phoneWidth() ? 0 : 0.22))];   // desktop: leave room above the pin for the popup; phones: it is a bottom sheet, so the pin is centred
 function socialDetails(s) {                                              // everything below the name and schedule, shared by both layouts
-  const parts = [], bits = [I18n.t("litinf.short"), s.sl, s.pi, s.ll ? "Listed through " + fmtDate(s.ll, {month: "short", day: "numeric"}) : ""].filter(Boolean);
+  const parts = [], bits = [I18n.t("litinf.short"), s.sl, s.pi, s.ll ? tr("soc.through", "Listed through {date}", {date: fmtDate(s.ll, {month: "short", day: "numeric"})}) : ""].filter(Boolean);
   if (bits.length) parts.push(el("p", {class: "meta", text: bits.join(" · ")}));
   const row = el("div", {class: "btnrow"}), signup = s.g ? safeUrl(s.g) : "", info = s.u ? safeUrl(s.u) : "";
   if (signup) row.append(el("a", {class: "btn primary", href: signup, "data-kind": "signup", target: "_blank", rel: "noopener noreferrer", text: tr("js.sign_up", "Sign up")}));
   if (info) row.append(el("a", {class: "btn", href: info, "data-kind": "details", target: "_blank", rel: "noopener noreferrer", text: tr("js.details", "Details")}));
-  parts.push(row, el("p", {class: "meta", text: tr("js.checked", "Checked ") + fmtDate(s.vo, {month: "short", day: "numeric"}), title: "Found on " + (SOCIAL_SRC[s.sk] || s.sk)}));
+  parts.push(row, el("p", {class: "meta", text: tr("js.checked", "Checked ") + fmtDate(s.vo, {month: "short", day: "numeric"}), title: SOCIAL_SRC[s.sk] || tr("ssrc.other", "Found on {src}", {src: s.sk})}));
   return parts;
 }
 function socialNode(g) {
@@ -1247,7 +1249,7 @@ function socialNode(g) {
     if (e.target.open) for (const d of box.querySelectorAll("details[open]")) if (d !== e.target) d.open = false;
   }, true);
   const courts = Math.max(...g.items.map(s => s.ct || 0));
-  if (courts) box.append(el("p", {class: "meta", text: courts + (courts === 1 ? " court" : " courts")}));
+  if (courts) box.append(el("p", {class: "meta", text: courts === 1 ? tr("pop.court1", "1 court") : tr("pop.courtsn", "{n} courts", {n: courts})}));
   return box;
 }
 function showSocial(g, fly) {
@@ -1260,11 +1262,11 @@ function showSocial(g, fly) {
 function buildComingUp() {
   const view = map.getBounds(), name = [...(pickedNames() || [])].join(" + ");
   const next = eventsFiltered().filter(ev => ev.s && view.contains([ev.x, ev.y])).sort((a, b) => a.s.localeCompare(b.s) || a.n.localeCompare(b.n)).slice(0, 3);
-  const li = el("li", {class: "thisweek"}, el("p", {class: "lh2", text: tr("js.coming_up_next", "Coming up next") + (name ? " · " + name : "")}));
+  const li = el("li", {class: "thisweek"}, el("p", {class: "lh2", text: name ? tr("js.coming_next_for", "Coming up next · {name}", {name}) : tr("js.coming_up_next", "Coming up next")}));
   if (!next.length) li.append(el("p", {class: "meta none", text: tr("js.none_in_this_map_view_zoom_out_t", "None in this map view. Zoom out to see more.")}));
   for (const ev of next) {
     const live = ev.s <= todayIso(), when = ev.s.slice(0, 4) === todayIso().slice(0, 4) && (ev.e || ev.s).slice(0, 4) === ev.s.slice(0, 4) ? fmtRange(ev).replace(/, \d{4}/g, "") : fmtRange(ev);   // year only when it is not this year
-    const btn = el("button", {type: "button"}, el("span", {class: "meta when", text: (live ? "On now · " : "") + when}), el("span", {class: "nm", text: ev.n, translate: "no"}), el("span", {class: "meta", text: ev.c}));   // date first: it is what you scan for, and the long name is what gets cut
+    const btn = el("button", {type: "button"}, el("span", {class: "meta when", text: live ? tr("js.on_now_when", "On now · {when}", {when}) : when}), el("span", {class: "nm", text: ev.n, translate: "no"}), el("span", {class: "meta", text: ev.c}));   // date first: it is what you scan for, and the long name is what gets cut
     btn.addEventListener("click", () => { track("this-week-open"); showEvent(ev, true); });
     li.append(btn);
   }
@@ -1274,17 +1276,17 @@ function renderWatchList() {
   const ul = $("list"); ul.replaceChildren();
   ul.append(buildComingUp());
   viewEv = renderEventList(ul); viewSoc = [];
-  if (!viewEv.length) ul.append(emptyItem("No tournaments match these filters. Try all sports.", "Show all sports"));
+  if (!viewEv.length) ul.append(emptyItem(tr("ev.empty", "No tournaments match these filters. Try all sports."), tr("empty.allsports", "Show all sports")));
   else if (!viewEv.some(inMapView)) ul.append(el("li", {class: "empty"}, el("p", {text: tr("empty.view", "Nothing in this view. Zoom out or pan the map to see more.")})));
-  ul.append(el("li", {class: "meta"}, document.createTextNode("Know a tournament we are missing? "),
-    el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us_about_it", "Tell us about it")}), document.createTextNode(".")));
+  ul.append(el("li", {class: "meta"}, ...trParts("ev.missing", "Know a tournament we are missing? {link}.",
+    el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us_about_it", "Tell us about it")}))));
   updateCount();
 }
 
 // ---------- hitting walls (ADR 0032: a wall is a venue) ----------
 // A hitting wall that stands at no listed court venue is a venue of kind kd "w" (details in v.hw); walls at a court venue are v.wl on that venue. The wall type decides the sports
 // (export: seed wall_type_sports.csv, flag 128 in p = inferred from the wall type, never confirmed play), so there is no wall-specific sport table here.
-const WALL_TYPE = {one_wall: "One-wall", three_wall: "Three-wall", backboard: "Backboard", fronton: "Frontón", other: "Wall"};
+const WALL_TYPE = {one_wall: tr("walltype.one_wall", "One-wall"), three_wall: tr("walltype.three_wall", "Three-wall"), backboard: tr("walltype.backboard", "Backboard"), fronton: tr("walltype.fronton", "Frontón"), other: tr("walltype.other", "Wall")};
 const WALL_CONF = {get reported() { return I18n.t("wallconf.reported"); }, get official() { return I18n.t("wallconf.official"); }, get tagged() { return I18n.t("wallconf.tagged"); }, get inferred() { return I18n.t("wallconf.inferred"); }};
 // Who may use a wall: the same access vocabulary as venues (public / customers / private / members), blank = not known.
 const WALL_ACCESS_LABEL = {get public() { return I18n.t("wallaccess.public"); }, get customers() { return I18n.t("wallaccess.customers"); }, get private() { return I18n.t("wallaccess.private"); }, get members() { return I18n.t("wallaccess.members"); }};
@@ -1294,7 +1296,7 @@ const isWall = v => v.kd === "w";
 const SOLO_TYPE = new Set(["one_wall", "backboard", "three_wall"]);
 const soloType = types => types.split(";").some(t => SOLO_TYPE.has(t));
 // Venue popup line: walls standing at this court venue (v.wl = [[types, walls, confirmation, access], ...], from int_wall_venue_link).
-const WALL_LINK_TYPE = {one_wall: "one-wall", three_wall: "three-wall", backboard: "backboard", fronton: "fronton", other: "handball-type"};
+const WALL_LINK_TYPE = {one_wall: tr("wlt.one_wall", "one-wall"), three_wall: tr("wlt.three_wall", "three-wall"), backboard: tr("wlt.backboard", "backboard"), fronton: tr("wlt.fronton", "fronton"), other: tr("wlt.other", "handball-type")};
 const WALL_LINK_CONF = {get tagged() { return I18n.t("walllink.tagged"); }, get inferred() { return I18n.t("walllink.inferred"); }, get reported() { return I18n.t("walllink.reported"); }, get official() { return I18n.t("walllink.official"); }};
 function wallLinkText(wl) {
   return wl.map(([types, n, cf]) => n + " " + types.split(";").map(t => WALL_LINK_TYPE[t] || t).join(" / ") + " (" + (WALL_LINK_CONF[cf] || cf) + ")").join("; ");
@@ -1313,13 +1315,13 @@ function directionsNode(y, x, name, approx) {
   return el("p", {class: "meta"}, el("b", {text: tr("pop.directions", "Directions: ")}),
     a("https://www.google.com/maps/dir/?api=1&destination=" + ll, "Google Maps"), document.createTextNode(" · "),
     a("https://maps.apple.com/?daddr=" + ll + "&q=" + encodeURIComponent(name || "Courts"), "Apple Maps"),
-    approx ? document.createTextNode(" (pin is approximate)") : null);
+    approx ? document.createTextNode(" " + tr("pop.dir.approx", "(pin is approximate)")) : null);
 }
 // Share a place: a link that opens the map on this pin (#venue=<map id>). ?ref=friend (allowlisted above) lets the visit counts show how many visits come from shared links.
 // Phones get the system share sheet; elsewhere the link is copied, and if copying is blocked it is shown in a prompt. Nothing about the visitor is sent anywhere.
 function shareUrl(v) { return location.origin + location.pathname + "?ref=friend#venue=" + encodeURIComponent(v.i); }
 function shareNode(v) {
-  const label = "Share this place", b = el("button", {class: "share", type: "button", text: label}), msg = el("span", {class: "meta", role: "status"});
+  const label = tr("pop.share", "Share this place"), b = el("button", {class: "share", type: "button", text: label}), msg = el("span", {class: "meta", role: "status"});
   b.addEventListener("click", async () => {
     const url = shareUrl(v), title = (v.n || "Courts") + (v.c ? ", " + v.c : "");
     track("share");
@@ -1327,13 +1329,13 @@ function shareNode(v) {
       if (navigator.share && matchMedia("(pointer: coarse)").matches) { await navigator.share({title: title + " on " + BRAND, url}); return; }
       await navigator.clipboard.writeText(url);
       msg.textContent = tr("js.link_copied", "Link copied"); setTimeout(() => { msg.textContent = ""; }, 2500);
-    } catch (e) { if (e.name !== "AbortError") window.prompt("Copy this link", url); }
+    } catch (e) { if (e.name !== "AbortError") window.prompt(tr("pop.copylink", "Copy this link"), url); }
   });
   return el("p", {class: "sharerow"}, b, msg);
 }
 function triState(v) { return v === 1 ? tr("tri.yes", "Yes") : v === 0 ? tr("tri.no", "No") : tr("tri.unk", "Not known"); }
 // Wall counts read from OSM tags alone are an assumption (one-wall unless a source says otherwise), so say so.
-function wallTypeLabel(w, t) { return (WALL_TYPE[t] || t) + (w.cf === "tagged" && t === "one_wall" ? " (assumed)" : ""); }
+function wallTypeLabel(w, t) { return (WALL_TYPE[t] || t) + (w.cf === "tagged" && t === "one_wall" ? " " + tr("wall.assumed", "(assumed)") : ""); }
 function wallNode(v) {
   const w = v.hw, box = el("div"), approx = /approx/.test(w.pr), acc = wallAccess(w), {place, tag} = placeOf(v);
   box.append(el("h2", {text: v.n || tr("wall.default", "Handball / wall court"), translate: "no"}));
@@ -1567,38 +1569,39 @@ function sportParts(v, withOptional = true) {
     else if (sports[p[0]].st) bases.forEach(b => (twins[b] = twins[b] || []).push(sports[p[0]].n));   // same equipment, equally valid (Teqis on a Teqpong table): named next to the base sport
     else bases.forEach(b => (extras[b] = extras[b] || []).push(sports[p[0]].n));
   }
-  const cntP = p => p[2] & 128 ? " (inferred from " + p[1] + (p[1] === 1 ? " hitting wall)" : " hitting walls)") : cnt(p[1]);   // a sport only a hitting wall supports here: said so, not counted as courts
-  const cnt = c => v.up ? (c ? " (" + c + " courts planned)" : " (planned)") : c ? " (" + c + (c === 1 ? " court)" : " courts)") : " (at least 1 court)";   // no count listed: the venue still has a court; not open yet: planned
+  const cntP = p => p[2] & 128 ? " " + (p[1] === 1 ? tr("sp.wall1", "(inferred from 1 hitting wall)") : tr("sp.walls", "(inferred from {n} hitting walls)", {n: p[1]})) : cnt(p[1]);   // a sport only a hitting wall supports here: said so, not counted as courts
+  const cnt = c => " " + (v.up ? (c ? tr("sp.planned", "({n} courts planned)", {n: c}) : tr("sp.planned0", "(planned)")) : c ? (c === 1 ? tr("sp.court1", "(1 court)") : tr("sp.courts", "({n} courts)", {n: c})) : tr("sp.atleast", "(at least 1 court)"));   // no count listed: the venue still has a court; not open yet: planned
   // variants of one game ("Basque Pelota: Xare", "Basque Pelota: Jai Alai"…) share the same court: show it once, variants as inferred options
   const fam = {}, solo = [];
   for (const p of plain) { const k = famOf(sports[p[0]].n); if (k) (fam[k] = fam[k] || []).push(p); else solo.push(p); }
   const extra = [];
   const parts = solo.map(p => {
     const x = extras[p[0]];   // same courts, also playable: shown in the Plays line, marked optional (it used to sit only in the details section)
-    return [sports[p[0]].n, ...(twins[p[0]] || [])].join(" / ") + cntP(p) + (x && withOptional ? " (optional on these courts: " + x.join(", ") + ")" : "");
+    return [sports[p[0]].n, ...(twins[p[0]] || [])].join(" / ") + cntP(p) + (x && withOptional ? " " + tr("sp.optional", "(optional on these courts: {list})", {list: x.join(", ")}) : "");
   }), counts = solo.map(p => p[2] & 128 ? 0 : p[1] || 0);
   for (const [k, ps] of Object.entries(fam)) {
     const c = Math.max(...ps.map(p => p[1] || 0)); counts.push(c);
     if (ps.length < 2) { parts.push(sports[ps[0][0]].n + cnt(c)); continue; }
     parts.push(k + cnt(c));
-    extra.push(k + " may suit these variants, court size unconfirmed (inferred): " + ps.map(p => sports[p[0]].n.slice(k.length + 2)).join(", "));
+    extra.push(tr("sp.variants", "{k} may suit these variants, court size unconfirmed (inferred): {list}", {k, list: ps.map(p => sports[p[0]].n.slice(k.length + 2)).join(", ")}));
   }
   const total = counts.reduce((a, c) => a + c, 0);
-  return {main: parts.join(", ") + (counts.filter(Boolean).length > 1 ? " · " + total + " courts listed" : ""), extra};
+  return {main: parts.join(", ") + (counts.filter(Boolean).length > 1 ? " · " + tr("sp.total", "{n} courts listed", {n: total}) : ""), extra, inferred: solo.some(p => p[2] & 128)};
 }
 const sportLine = v => sportParts(v, false).main;   // list rows stay short: the optional sports show in the popup's Plays line
 const famOf = n => { const i = n.indexOf(": "); return i > 0 ? n.slice(0, i) : null; };
 // why the export set bit 512, same order as mart_venue_finder.indoor_inferred_reason: 4096 = an untagged court sits inside a mapped building, else the sheet lists the sport as indoor-only (sx "i"), else the venue name says "indoor"
-const indoorWhy = (v, entry) => { const ps = entry ? [entry] : v.p.filter(p => p[2] & 512); return ps.some(p => p[2] & 4096) ? "inside a mapped building" : ps.some(p => sports[p[0]] && sports[p[0]].sx === "i") ? "indoor-only sport" : "name says indoor"; };
+const indoorWhy = (v, entry) => { const ps = entry ? [entry] : v.p.filter(p => p[2] & 512); return ps.some(p => p[2] & 4096) ? tr("why.building", "inside a mapped building") : ps.some(p => sports[p[0]] && sports[p[0]].sx === "i") ? tr("why.indoorsport", "indoor-only sport") : tr("why.nameindoor", "name says indoor"); };
 // 8192 = the setting comes from players' reports (venue_setting_reports, reviewed; never over a tag or an official page); v.sr = month of the newest report
-const reportedBy = (m, v) => m & 8192 ? " (reported by players" + (v.sr ? ", " + fmtDate(v.sr + "-01", {month: "short", year: "numeric"}) : "") + ")" : "";
+const reportedBy = (m, v) => m & 8192 ? " " + (v.sr ? tr("rep.players.on", "(reported by players, {date})", {date: fmtDate(v.sr + "-01", {month: "short", year: "numeric"})}) : tr("rep.players", "(reported by players)")) : "";
 // 16384 = the surface bits on that sport are INFERRED (mart_venue_finder.surface_inferred_reason; no tag, hand entry or venue page states one); 32768 = from shared basketball markings.
 // Venue-wide (no entry), a surface stated for any sport is shown plain and an inferred one only when no sport states it.
-const SURF_LABEL = [["sand", "Sand"], ["clay", "Clay"], ["grass", "Grass"], ["hard", "Hard court"], ["turf", "Turf"]];
+const SURF_LABEL = [["sand", tr("surf.sand", "Sand")], ["clay", tr("surf.clay", "Clay")], ["grass", tr("surf.grass", "Grass")], ["hard", tr("surf.hard", "Hard court")], ["turf", tr("surf.turf", "Turf")]];
+const SURF_WORD = {sand: tr("surfw.sand", "sand"), clay: tr("surfw.clay", "clay"), grass: tr("surfw.grass", "grass"), hard: tr("surfw.hard", "hard"), turf: tr("surfw.turf", "turf")};
 function surfWhy(k, e) {
-  const n = sports[e[0]] ? sports[e[0]].n : "this sport";
-  if (k === "hard") return e[2] & 32768 ? "shares a basketball court" : n === "Tennis" ? "outdoor tennis in a public park" : "outdoor " + n + " courts are hard courts";
-  return n + " is played on " + k;
+  const n = sports[e[0]] ? sports[e[0]].n : tr("sw.thissport", "this sport");
+  if (k === "hard") return e[2] & 32768 ? tr("sw.basket", "shares a basketball court") : n === "Tennis" ? tr("sw.tennis", "outdoor tennis in a public park") : tr("sw.hard", "outdoor {n} courts are hard courts", {n});
+  return tr("sw.on", "{n} is played on {surface}", {n, surface: SURF_WORD[k]});
 }
 function surfLabels(v, entry) {
   const ps = entry ? [entry] : v.p.filter(p => p[2] !== 128), out = [];
@@ -1606,28 +1609,30 @@ function surfLabels(v, entry) {
   for (const [k, label] of SURF_LABEL) {
     if (stated & SURF[k]) { out.push(label); continue; }
     const e = ps.find(p => (p[2] & 16384) && (p[2] & SURF[k]));
-    if (e) out.push("Likely " + label.toLowerCase() + " (inferred: " + surfWhy(k, e) + ")");
+    if (e) out.push(tr("surf.likely", "Likely {label} (inferred: {why})", {label: label.toLowerCase(), why: surfWhy(k, e)}));
   }
   return out;
 }
 function facts(v, entry) {
   const out = [], m = entry ? entry[2] : v.m, rep = reportedBy(m, v);
-  if (m & 1) out.push("Indoor" + rep);
-  else if (m & 512) out.push("Likely indoor (inferred: " + indoorWhy(v, entry) + ")");   // 512 = export guess where nothing states a setting
+  if (m & 1) out.push(tr("set.indoor", "Indoor") + rep);
+  else if (m & 512) out.push(tr("set.indoor.inf", "Likely indoor (inferred: {why})", {why: indoorWhy(v, entry)}));   // 512 = export guess where nothing states a setting
   if (m & 2048) out.push(tr("set.covered", "Covered (roofed, open sides)") + rep);   // 2048 = a court is tagged covered; also outdoor, so Outdoor still matches it
   else if (m & 2) out.push(m & 256 ? tr("set.outdoor", "Outdoor") + rep : tr("set.outdoor.inf", "Likely outdoor (inferred: court not tagged)"));   // 256 = a tag or a person says outdoor; older exports lack it, so they all read as inferred
   if (!(m & 515) && !(m & 128)) out.push(tr("set.unknown", "Indoor or outdoor: unknown"));
   out.push(...surfLabels(v, entry));
   if (v.f & 1) out.push(tr("lit.tagged", "Lights (tagged)")); else if (v.f & 16) out.push(tr("lit.none", "No lights (tagged)")); else if (v.f & 64) out.push(tr("lit.indoor", "Likely lit (inferred: indoor courts)")); if (v.f & 2) out.push(tr("who.public", "Public")); if (v.f & 8) out.push(tr("who.members", "Private / members"));
   if (v.f & 36) {   // cost: only what a fee tag or a quoted page says (fs = [page, date]); unknown shows nothing
-    const what = (v.f & 4) && (v.f & 32) ? "Free and paid (some courts or times)" : (v.f & 4) ? "Free" : "Paid";
-    out.push(what + (v.fs ? " (per " + v.fs[0] + ", " + v.fs[1] + ")" : " (tagged)"));
+    const both = (v.f & 4) && (v.f & 32), free = v.f & 4, a = v.fs ? {page: v.fs[0], date: v.fs[1]} : null;
+    out.push(a ? (both ? tr("cost.both.src", "Free and paid (some courts or times) (per {page}, {date})", a) : free ? tr("cost.free.src", "Free (per {page}, {date})", a) : tr("cost.paid.src", "Paid (per {page}, {date})", a))
+               : (both ? tr("cost.both.tag", "Free and paid (some courts or times) (tagged)") : free ? tr("cost.free.tag", "Free (tagged)") : tr("cost.paid.tag", "Paid (tagged)")));
   }
   return out;
 }
 // "Indoor or outdoor? Tell us": only where no tag, page or report states the setting. Opens the existing GitHub issue form prefilled (label setting-report); no new backend.
 // ci/aggregate_setting_reports.py counts reports per venue and proposes a seed row only when at least 2 different reporters agree. Per browser: once per venue, 5 a day.
-const SETTING_CHOICES = ["Indoor", "Outdoor", "Covered", "Both"];
+const SETTING_CHOICES = ["Indoor", "Outdoor", "Covered", "Both"];   // sent to the report form as written (English)
+const SETTING_LABEL = {Indoor: tr("set.indoor", "Indoor"), Outdoor: tr("set.outdoor", "Outdoor"), Covered: tr("set.covered.short", "Covered"), Both: tr("set.both", "Both")};
 // No-GitHub route (docs/community_reports_plan.md, "Setting reports"): the owner pastes the community form's entry ids here ("Get pre-filled link"); empty = GitHub only.
 // type = "What are you reporting?", setting = "Courts setting", sport = "Sport" (optional). Each value looks like "entry.123456789".
 const SETTING_FORM_ENTRY = {type: "", setting: "", sport: ""};
@@ -1638,10 +1643,10 @@ function settingReportBox(v) {
   const box = el("details", {class: "srcs setrep"}, el("summary", {text: tr("js.indoor_or_outdoor_tell_us", "Indoor or outdoor? Tell us")}));
   if (sent[v.i]) { box.append(el("p", {class: "meta", text: tr("js.thanks_you_already_told_us_about", "Thanks, you already told us about this place.")})); return box; }
   if (todayN >= 5) { box.append(el("p", {class: "meta", text: tr("js.that_is_enough_reports_for_today", "That is enough reports for today. Thank you.")})); return box; }
-  const chips = el("div", {class: "chips"}), note = el("input", {type: "text", maxlength: "200", placeholder: tr("js.optional_note_no_names_or_contac", "Optional note (no names or contact details)"), "aria-label": "Optional note"});
+  const chips = el("div", {class: "chips"}), note = el("input", {type: "text", maxlength: "200", placeholder: tr("js.optional_note_no_names_or_contac", "Optional note (no names or contact details)"), "aria-label": tr("js.optional_note", "Optional note")});
   let pick = "";
   for (const c of SETTING_CHOICES) {
-    const b = el("button", {class: "chip", type: "button", "aria-pressed": "false", text: c});
+    const b = el("button", {class: "chip", type: "button", "aria-pressed": "false", text: SETTING_LABEL[c]});
     b.addEventListener("click", () => { pick = c; chips.querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", String(x === b))); go.disabled = false; if (goForm) goForm.disabled = false; });
     chips.append(b);
   }
@@ -1670,7 +1675,7 @@ function settingReportBox(v) {
     trackD("setting-report", pick);
     done();
   });
-  box.append(el("p", {class: "meta", text: tr("js.pick_what_you_saw", "Pick what you saw. ") + (sports[state.sport] ? "This applies to " + sports[state.sport].n + ". " : "This applies to every sport here. ") + "Opens a GitHub form with this place filled in; a reviewer counts reports and a setting shows only when at least 2 people agree."}), chips, note, el("p", {class: "meta"}, go, ...(goForm ? [document.createTextNode(" "), goForm] : [])));
+  box.append(el("p", {class: "meta", text: sports[state.sport] ? tr("js.pick_sport", "Pick what you saw. This applies to {sport}. Opens a GitHub form with this place filled in; a reviewer counts reports and a setting shows only when at least 2 people agree.", {sport: sports[state.sport].n}) : tr("js.pick_all", "Pick what you saw. This applies to every sport here. Opens a GitHub form with this place filled in; a reviewer counts reports and a setting shows only when at least 2 people agree.")}), chips, note, el("p", {class: "meta"}, go, ...(goForm ? [document.createTextNode(" "), goForm] : [])));
   return box;
 }
 function placeOf(v) {   // address line and its inferred-ness label, shared by the court and hitting-wall popups
@@ -1691,7 +1696,7 @@ const IOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform 
 const ctaBtn = (href, text, kind, main) => el("a", {class: "btn" + (main ? " primary" : ""), href, "data-kind": kind, target: "_blank", rel: "noopener noreferrer", text});
 function dirBtn(y, x, name, main, approx) {   // Apple Maps on iOS, Google Maps elsewhere
   const ll = y + "," + x;
-  return ctaBtn(IOS ? "https://maps.apple.com/?daddr=" + ll + "&q=" + encodeURIComponent(name || "Courts") : "https://www.google.com/maps/dir/?api=1&destination=" + ll, approx ? "Directions (pin approximate)" : "Directions", "directions", main);
+  return ctaBtn(IOS ? "https://maps.apple.com/?daddr=" + ll + "&q=" + encodeURIComponent(name || "Courts") : "https://www.google.com/maps/dir/?api=1&destination=" + ll, approx ? tr("cta.dirapprox", "Directions (pin approximate)") : tr("cta.directions", "Directions"), "directions", main);
 }
 // Event and social pins: a city or town centre is not the venue, so no Directions button there; a pin the source calls approximate says so on the button
 const pinIsArea = pr => /^(city|town|area)/i.test(pr || "");
@@ -1798,7 +1803,7 @@ function venueNode(v) {
   }
   const src = el("details", {class: "srcs"}, el("summary", {text: tr("js.details_sources_and_corrections", "Details, sources and corrections")}));
   for (const t of more) src.append(el("p", {class: "meta", text: t}));
-  src.append(el("p", {class: "meta", text: tr("js.source", "Source: ") + SRC[v.s]+ (v.q === "i" ? ". Name is a guess from the park or school the courts sit inside." : "")}));
+  src.append(el("p", {class: "meta", text: v.q === "i" ? tr("src.line.guess", "Source: {src}. Name is a guess from the park or school the courts sit inside.", {src: SRC[v.s]}) : tr("js.source", "Source: ") + SRC[v.s]}));
   const q = new URLSearchParams({template: "suggest-a-change.yml", title: "Change: " + (v.n || "Unnamed courts") + (v.c ? " (" + v.c + ")" : ""), venue: v.n || "", city: v.c || "", map_id: v.i});
   const rq = new URLSearchParams({usp: "pp_url", "entry.643805557": v.n || "", "entry.251841484": v.c || "", "entry.401515442": v.i});   // Venue name, City, Map ID of the report form
   src.append(el("p", {class: "meta"}, el("a", {href: REPORT_FORM + "?" + rq, target: "_blank", rel: "noopener noreferrer", text: tr("pop.report", "Report a problem or add info")}), document.createTextNode(tr("pop.report.note", " (short form, no account)"))));
@@ -2105,10 +2110,10 @@ function applyMode(fit) {
   }
   refresh(); showWallNote(); syncSolo();   // Watch and Social return early from refresh(), so the wall-pin note (play-only) is updated here
 }
-// A list row is the name plus one line: the honesty labels first (never cut off), then distance, city and sports. A line that says something is inferred or assumed wraps instead of being cut.
+// A list row is the name plus one line: the honesty labels first (never cut off), then distance, city and sports. A line that says something is inferred wraps instead of being cut (the `wrap` flag).
 const tag = (cls, text, title) => el("span", Object.assign({class: "tag " + cls, text}, title ? {title} : {}));
-function metaLine(tags, bits) {
-  const rest = bits.filter(Boolean).join(" · "), line = el("div", {class: /inferred|assumed/.test(rest) ? "meta" : "meta one"});
+function metaLine(tags, bits, wrap) {   // wrap: the line says something is inferred (a flag from the data, never a test on the rendered words)
+  const rest = bits.filter(Boolean).join(" · "), line = el("div", {class: wrap ? "meta" : "meta one"});
   [...tags, rest].filter(Boolean).forEach((p, i) => line.append(...(i ? [" · ", p] : [p])));
   return line;
 }
@@ -2141,7 +2146,7 @@ function renderList() {
         metaLine([tag("ev", v.hw.t.map(t => wallTypeLabel(v.hw, t)).join(", ")), wallAccess(v.hw) === "restricted" ? tag("warn", tr("wall.restricted", "Restricted access")) : tag("", wallAccess(v.hw) === "public" ? tr("wall.public", "Public") : tr("wall.accessunk", "Access not known"))], [distLabel(v), v.c, v.hw.sp.join(", ")]))
       : el("button", {type: "button", class: "q" + v.q},
         el("div", {class: "nm", translate: v.n ? "no" : "yes"}, venueIcons(v), document.createTextNode(v.n || (v.c ? tr("row.unnamed.in", "Unnamed courts in {c}", {c: v.c}) : tr("legend.u", "Unnamed courts")))),
-        metaLine([tag(v.q, QSHORT[v.q], QTIP[v.q]), v.up ? tag("warn", v.up) : null, popularTip(v) ? tag("p", tr("js.popular_on_racketconnect", "Popular on RacketConnect"), popularTip(v)) : null, dayOn() ? tag("", accessWord(v)) : null, dayOn() && !listsDays(v, state.sport) ? tag("warn", tr("row.daysnl", "Days not listed")) : null, daysOnly(v) && (dayOn() || state.on.has("opennow")) ? tag("", state.on.has("opennow") && !dayOn() ? tr("row.opentoday", "Open today, hours not listed") : tr("day.openhn", "Open {days}, hours not listed", {days: DatePick.fmtMask(v.dw)})) : null], [distLabel(v), v.c, noPrograms() ? "" : v.ac && v.ac.some(a => a[0] !== "social") ? tr("row.joinonline", "Join online") : v.o ? tr("row.offers", "Offers lessons/play") : "", sportLine(v)]));
+        metaLine([tag(v.q, QSHORT[v.q], QTIP[v.q]), v.up ? tag("warn", v.up) : null, popularTip(v) ? tag("p", tr("js.popular_on_racketconnect", "Popular on RacketConnect"), popularTip(v)) : null, dayOn() ? tag("", accessWord(v)) : null, dayOn() && !listsDays(v, state.sport) ? tag("warn", tr("row.daysnl", "Days not listed")) : null, daysOnly(v) && (dayOn() || state.on.has("opennow")) ? tag("", state.on.has("opennow") && !dayOn() ? tr("row.opentoday", "Open today, hours not listed") : tr("day.openhn", "Open {days}, hours not listed", {days: DatePick.fmtMask(v.dw)})) : null], [distLabel(v), v.c, noPrograms() ? "" : v.ac && v.ac.some(a => a[0] !== "social") ? tr("row.joinonline", "Join online") : v.o ? tr("row.offers", "Offers lessons/play") : "", sportLine(v)], sportParts(v, false).inferred));
     btn.addEventListener("click", () => showVenue(v, true));
     ul.append(el("li", {}, btn));
   }
@@ -2231,16 +2236,16 @@ let wiz = null;   // {simple: controls folded, all: "Show everything" on, saved:
 const titleCase = t => t.replace(/(^|[\s-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
 function wizPicks() {
   const out = [];
-  if (state.mode === "watch") out.push("Events"); else if (state.mode === "experiences") out.push("Experiences");
+  if (state.mode === "watch") out.push(tr("map.tab.events", "Events")); else if (state.mode === "experiences") out.push(tr("map.tab.exp", "Experiences"));
   for (const i of pickedSports()) if (sports[i]) out.push(sports[i].n);
-  if (state.solo) out.push("Hitting alone");
-  if (!pickedSports().length && tierOn()) out.push([...state.tier].sort().map(t => ["", "Established", "Organized", "Casual"][t]).join(" + ") + " sports");
-  const where = state.text ? titleCase(state.text) : userPos || askNear ? "Near you" : "";
+  if (state.solo) out.push(tr("wiz.solo", "Hitting alone"));
+  if (!pickedSports().length && tierOn()) out.push(tr("wiz.tiers", "{names} sports", {names: [...state.tier].sort().map(t => ["", tr("wiz.tier1", "Established"), tr("wiz.tier2", "Organized"), tr("wiz.tier3", "Casual")][t]).join(" + ")}));
+  const where = state.text ? titleCase(state.text) : userPos || askNear ? tr("wiz.near", "Near you") : "";
   const mi = state.mi ? state.mi + " mi" : "";   // distance limits every path (ADR 0046)
-  if (where || mi) out.push([where, mi && (radiusCentre() ? mi : "Within " + mi + " (no centre yet)")].filter(Boolean).join(" · "));
+  if (where || mi) out.push([where, mi && (radiusCentre() ? mi : tr("wiz.within", "Within {mi} (no centre yet)", {mi}))].filter(Boolean).join(" · "));
   for (const k of state.on) out.push(FLABEL[k] || k);
   for (const c of state.offers) out.push(OFFER[c] || c);
-  if (state.today) out.push("Today"); if (state.now) out.push("On now"); if (dayOn()) out.push(DatePick.label(pick)[0].toUpperCase() + DatePick.label(pick).slice(1));
+  if (state.today) out.push(tr("map.day.today", "Today")); if (state.now) out.push(tr("ui.on_now", "On now")); if (dayOn()) out.push(DatePick.label(pick)[0].toUpperCase() + DatePick.label(pick).slice(1));
   return out;
 }
 function renderWiz() {
@@ -2478,7 +2483,7 @@ function renderMulti() {
     cb.addEventListener("change", () => { state.solo = false; state.soloPub = false; const nxt = new Set(pickedSports()); cb.checked ? nxt.add(i) : nxt.delete(i); setPicked([...nxt]); if (cb.checked) { bumpSportSeen(sports[i].n); track("sport", sports[i].n); trackD("sport-pick", sports[i].n); } populateSports(); applyPick(); });
     list.append(el("label", o.classList.contains("nomap") ? {class: "nomap"} : {}, cb, el("span", {text: o.textContent})));
   }
-  $("sportSum").textContent = names.length ? names.join(", ") : state.solo ? "Hitting walls (all types)" : sel.options[0] ? sel.options[0].textContent : "All sports";
+  $("sportSum").textContent = names.length ? names.join(", ") : state.solo ? tr("sum.walls", "Hitting walls (all types)") : sel.options[0] ? sel.options[0].textContent : tr("js.all_sports", "All sports");
   if (focused !== null) list.querySelector('input[value="' + focused + '"]')?.focus({preventScroll: true});
   list._filter?.();   // a tick rebuilds the list: keep what was typed in the "find a sport" box applied
 }
@@ -2854,12 +2859,12 @@ function renderSuggest() {
   if (!o) { box.hidden = true; box.dataset.key = ""; return; }
   const a = sports[from].n, t = sports[o.to].n, key = a + "-" + t;
   if (box.dataset.key === key && !box.hidden) return;   // already showing this one: a map move must not rebuild it
-  const go = el("button", {class: "chip", type: "button", text: "Show me " + t}), no = el("button", {class: "chip", type: "button", text: tr("js.not_now", "Not now")});
+  const go = el("button", {class: "chip", type: "button", text: tr("sug.show", "Show me {t}", {t})}), no = el("button", {class: "chip", type: "button", text: tr("js.not_now", "Not now")});
   const how = el("button", {class: "chip", type: "button", text: tr("sf.howstart", "How to start {sport}", {sport: I18n.sportName(t)})}); how.addEventListener("click", () => openGuide(o.to, "suggest"));
   go.addEventListener("click", () => { trackD("suggest-accept", key); const sel = $("sport"); sel.value = String(o.to); sel.dispatchEvent(new Event("change")); });
   no.addEventListener("click", () => { trackD("suggest-dismiss", key); const q = store.get("suggested", {}); q[a] = new Date().toISOString(); store.set("suggested", q); box.hidden = true; box.dataset.key = ""; });
-  box.replaceChildren(el("p", {}, el("b", {text: o.nothing ? "Nothing for " + a + " in view. Try " + t + "?" : "Like " + a + "? Try " + t + "."}), document.createTextNode(" " + o.why + ".")),
-    el("p", {class: "fine", text: tr("js.our_own_suggestion_from_a_hand_m", "Our own suggestion from a hand-made list, not measured. ") + countWord(o.n, "place", "places") + " for " + t + " in view."}), el("div", {class: "chips"}, go, how, no));
+  box.replaceChildren(el("p", {}, el("b", {text: o.nothing ? tr("sug.nothing", "Nothing for {a} in view. Try {t}?", {a, t}) : tr("sug.like", "Like {a}? Try {t}.", {a, t})}), document.createTextNode(" " + o.why + ".")),
+    el("p", {class: "fine", text: o.n === 1 ? tr("sug.fine1", "Our own suggestion from a hand-made list, not measured. 1 place for {t} in view.", {t}) : tr("sug.fine", "Our own suggestion from a hand-made list, not measured. {n} places for {t} in view.", {n: o.n, t})}), el("div", {class: "chips"}, go, how, no));
   box.dataset.key = key; box.hidden = false; trackD("suggest-shown", key);
 }
 function showAnywhere() {
@@ -2872,8 +2877,8 @@ function showAnywhere() {
   n.replaceChildren();
   if (s && s.w) n.textContent = s.wn;
   else if (none) {
-    n.append(document.createTextNode("No place for " + s.n + " is listed in the covered regions yet. Know one? "),
-      el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us_about_it", "Tell us about it")}), document.createTextNode("."));
+    n.append(...trParts("none.place", "No place for {sport} is listed in the covered regions yet. Know one? {link}.",
+      el("a", {href: REPORT_FORM, target: "_blank", rel: "noopener noreferrer", text: tr("js.tell_us_about_it", "Tell us about it")}), {sport: s.n}));
   }
   syncSportMore();
 }
@@ -2886,8 +2891,11 @@ function showWallNote() {
   const n = $("wallnote"), s = state.mode === "play" && state.sport >= 0 ? sports[state.sport] : null;
   n.hidden = !(s && s.ws);
   if (!n.hidden) {
-    $("wallnote-b").textContent = "Orange pins are hitting walls where " + s.n + " can be played" + (s.ws === 2 ? " (only walls marked public; the others are left out)" : "") + ": " + fmt(s.v) + (s.v === 1 ? " place" : " places") + " so far, inferred from the wall type, not confirmed play. Wall sizes are the sport's standard, not measured at each wall. "
-      + fmt(DATA.meta.walls_unchecked || 0) + " more handball and wall courts are mapped, but their wall type was not checked, so they are left out. Walls come from OpenStreetMap, city pages and visit reports across parts of the US, Canada, Mexico, Brazil and Iceland; ones nobody has mapped or reported are missing.";
+    const pub = s.ws === 2 ? " " + tr("wallnote.pub", "(only walls marked public; the others are left out)") : "";
+    $("wallnote-b").textContent = [s.v === 1 ? tr("wallnote.a1", "Orange pins are hitting walls where {sport} can be played{pub}: {n} place so far, inferred from the wall type, not confirmed play.", {sport: s.n, pub, n: fmt(s.v)}) : tr("wallnote.a", "Orange pins are hitting walls where {sport} can be played{pub}: {n} places so far, inferred from the wall type, not confirmed play.", {sport: s.n, pub, n: fmt(s.v)}),
+      tr("wallnote.b", "Wall sizes are the sport's standard, not measured at each wall."),
+      tr("wallnote.c", "{n} more handball and wall courts are mapped, but their wall type was not checked, so they are left out.", {n: fmt(DATA.meta.walls_unchecked || 0)}),
+      tr("wallnote.d", "Walls come from OpenStreetMap, city pages and visit reports across parts of the US, Canada, Mexico, Brazil and Iceland; ones nobody has mapped or reported are missing.")].join(" ");
   }
   syncSportMore();
 }
@@ -2896,7 +2904,7 @@ function syncSolo() {
   const bar = $("soloBar"), on = state.mode === "play" && !!state.solo;
   bar.hidden = !on; if (!on) return;
   $("soloText").textContent = tr("js.hitting_walls_to_use_on_your_own", "Hitting walls to use on your own: orange pins, plus court venues that have walls on site. Every wall type is shown together (1-wall, backboard, 3-wall), only where the wall type is known. Access is mostly not known (only walls marked Public are confirmed open), so check before you go. Wall sizes are not measured. Walls come from OpenStreetMap, city pages and visit reports; ones nobody has mapped are missing.");
-  const b = el("button", {class: "chip", type: "button", text: "Public only (" + venues.filter(v => soloWallCount(v, true) > 0).length + ")", "aria-pressed": String(state.soloPub)});
+  const b = el("button", {class: "chip", type: "button", text: tr("solo.public", "Public only ({n})", {n: venues.filter(v => soloWallCount(v, true) > 0).length}), "aria-pressed": String(state.soloPub)});
   b.addEventListener("click", () => { state.soloPub = !state.soloPub; trackD("solo-public", String(state.soloPub)); applyMode(true); });
   $("soloChips").replaceChildren(b);
 }
@@ -2993,7 +3001,7 @@ function initControls() {
       body.classList.toggle("sheet-up", i === 0); body.classList.toggle("sheet-peek", i === 2);
       body.style.removeProperty("--map-h");
       h.setAttribute("aria-expanded", String(i === 0));
-      h.setAttribute("aria-label", i === 1 ? "Show more results" : i === 0 ? "Show more map" : "Show the results");
+      h.setAttribute("aria-label", i === 1 ? tr("sheet.more.results", "Show more results") : i === 0 ? tr("sheet.more.map", "Show more map") : tr("sheet.show.results", "Show the results"));
       map && map.resize();
     };
     const settle = (i, from, i0) => {   // glide from the finger's height to stop i, then hand over to the CSS class
@@ -3102,9 +3110,8 @@ function initCoverage() {
   // the numbers are proof, not the opener: they sit in the About dialog with the credits (product brief)
   $("stats").textContent = fmt(m.venues) + " places mapped" + (m.hitting_walls ? " (" + fmt(m.hitting_walls) + " of them hitting walls)" : "") + " · " + m.sports_with_venues + " of " + m.sports_total + " racket sports found"
     + (DATA.venues.some(v => v.r === "NV") ? "" : " · California only so far; Nevada coming next");   // honest until Nevada data loads (ADR 0014)
-  $("covIntro").textContent = "This map combines OpenStreetMap courts and hitting walls with the Overture Maps places dataset. " + fmt(m.named) + " of " + fmt(m.venues) +
-    " venues have a name, and only " + fmt(m.confirmed) + " of those names are confirmed; the rest are guessed from the park or school the courts sit in. " +
-    "Only " + m.sports_with_venues + " of " + m.sports_total + " racket sports have any venue here. Data as of " + m.generated + ".";
+  $("covIntro").textContent = tr("cov.intro", "This map combines OpenStreetMap courts and hitting walls with the Overture Maps places dataset. {named} of {venues} venues have a name, and only {confirmed} of those names are confirmed; the rest are guessed from the park or school the courts sit in. Only {sw} of {st} racket sports have any venue here. Data as of {date}.",
+    {named: fmt(m.named), venues: fmt(m.venues), confirmed: fmt(m.confirmed), sw: m.sports_with_venues, st: m.sports_total, date: m.generated});
   const body = $("covBody");
   const order = {covered: 0, sparse: 1, possible_only: 2, tagged_none_found: 3, not_found: 4};
   [...sports].sort((a, b) => (order[a.s] - order[b.s]) || (b.v - a.v)).forEach(s =>
@@ -3204,7 +3211,7 @@ loadVenueData().then(async d => {
   if (state.mode === "watch") renderWatchList();
   if (mapReady) { $("loading").remove(); $("panel").inert = false; }
   else { $("loading").dataset.wait = "1"; $("loading").classList.add("early"); $("loadmsg").textContent = tr("js.loading_the_list_and_filters", "Loading the list and filters..."); $("panel").inert = true; }   // initMap removes it once the pins are drawn
-}).catch(err => { $("loading").classList.remove("early"); document.querySelector("#loading .spin")?.remove(); $("loadmsg").textContent = "Could not load the venue data (" + err.message + "). If you opened this file directly, serve the folder with a web server."; });
+}).catch(err => { $("loading").classList.remove("early"); document.querySelector("#loading .spin")?.remove(); $("loadmsg").textContent = tr("load.err", "Could not load the venue data ({err}). If you opened this file directly, serve the folder with a web server.", {err: err.message}); });
 </script>
 </body>
 </html>
