@@ -123,6 +123,16 @@ for (const f of ["index.html", "start.html"]) {
   S.translate = (k, d) => d;
   assert.strictEqual(S.find("practice.wall").label, "Solo: find hitting walls");
 }
+// 8. Country names (start.html cname): English keeps the literals; Intl.DisplayNames("en") agrees with them, so a browser fallback cannot change English.
+{
+  const h = fs.readFileSync(path.join(app, "start.html"), "utf8");
+  const lit = eval("(" + h.match(/const COUNTRIES = (\{.*?\});/)[1] + ")");
+  Object.assign(lit, {US: "United States", CA: "Canada"});
+  const dn = new Intl.DisplayNames(["en"], {type: "region", fallback: "none"});
+  for (const [c, name] of Object.entries(lit)) { assert.strictEqual(dn.of(c), name, "country " + c); n++; }
+  assert.ok(new Intl.DisplayNames(["pt-BR"], {type: "region", fallback: "none"}).of("CA"), "pt-BR country name"); n++;
+  assert.ok(/const cname = \(c, en\) => \{ if \(I18n\.lang\(\) === "en"\) return en;/.test(h), "cname returns the English literal for en"); n++;
+}
 const I = require(path.join(app, "i18n.js"));
 I._set({ "a.b": "Hello {name}, {n} left", only_en: "English only" }, { "a.b": "Olá {name}, faltam {n}" }, "pt-BR");
 assert.strictEqual(I.t("a.b", { name: "Ana", n: 3 }), "Olá Ana, faltam 3");

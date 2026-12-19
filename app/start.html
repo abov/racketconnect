@@ -582,13 +582,15 @@ const US_STATES = {AZ: "Arizona", AR: "Arkansas", CA: "California", CO: "Colorad
 const PROVINCES = {BC: "British Columbia", ON: "Ontario", QC: "Quebec", AB: "Alberta", SK: "Saskatchewan", MB: "Manitoba", NB: "New Brunswick", NS: "Nova Scotia", PE: "Prince Edward Island", NL: "Newfoundland and Labrador", YT: "Yukon", NT: "Northwest Territories", NU: "Nunavut"};
 const COUNTRIES = {MX: "Mexico", BR: "Brazil", IS: "Iceland", GL: "Greenland"};
 const MX_STATES = {AGU: "Aguascalientes", BCN: "Baja California", BCS: "Baja California Sur", CAM: "Campeche", CHH: "Chihuahua", CHP: "Chiapas", CMX: "Ciudad de México", COA: "Coahuila", COL: "Colima", DUR: "Durango", GRO: "Guerrero", GUA: "Guanajuato", HID: "Hidalgo", JAL: "Jalisco", MEX: "Estado de México", MIC: "Michoacán", MOR: "Morelos", NAY: "Nayarit", NLE: "Nuevo León", OAX: "Oaxaca", PUE: "Puebla", QUE: "Querétaro", ROO: "Quintana Roo", SIN: "Sinaloa", SLP: "San Luis Potosí", SON: "Sonora", TAB: "Tabasco", TAM: "Tamaulipas", TLA: "Tlaxcala", VER: "Veracruz", YUC: "Yucatán", ZAC: "Zacatecas"};   // the 32 federal entities of app/data/mx_state_outline.json (ISO 3166-2:MX codes); the map zooms to the entity's outline
-const areaName = v => v === "US" ? "the United States" : v === "CA" ? "Canada" : v.startsWith("MX-") ? MX_STATES[v.slice(3)] || "" : COUNTRIES[v] || US_STATES[v.slice(3)] || PROVINCES[v.slice(3)] || "";
+// Country names: English keeps the literals above (no browser data involved); other languages ask Intl.DisplayNames (ADR 0072), English literal if it has none. State, province and Mexican-state names have no Intl source and stay as written.
+const cname = (c, en) => { if (I18n.lang() === "en") return en; try { return new Intl.DisplayNames([I18n.lang()], {type: "region", fallback: "none"}).of(c) || en; } catch { return en; } };
+const areaName = v => v === "US" ? tr("start.area.us", "the United States") : v === "CA" ? cname("CA", "Canada") : v.startsWith("MX-") ? MX_STATES[v.slice(3)] || "" : (COUNTRIES[v] && cname(v, COUNTRIES[v])) || US_STATES[v.slice(3)] || PROVINCES[v.slice(3)] || "";
 function buildArea() {
   const have = new Set(venues.map(v => v.r)), grp = (kind, list) => REGIONS.push(...list.map(o => ({...o, kind})));
   const opt = (value, text) => ({value, text});
   const provs = Object.keys(PROVINCES).filter(k => have.has(k)), states = Object.keys(US_STATES).filter(k => have.has(k)), ctry = Object.keys(COUNTRIES).filter(k => have.has(k));
   REGIONS.length = 0;
-  grp("country", [...(states.length ? [opt("US", "United States")] : []), ...(provs.length ? [opt("CA", "Canada")] : []), ...ctry.map(k => opt(k, COUNTRIES[k]))]);
+  grp("country", [...(states.length ? [opt("US", cname("US", "United States"))] : []), ...(provs.length ? [opt("CA", cname("CA", "Canada"))] : []), ...ctry.map(k => opt(k, cname(k, COUNTRIES[k])))]);
   grp("US state", states.map(k => opt("US-" + k, US_STATES[k])));
   grp("province", provs.map(k => opt("CA-" + k, PROVINCES[k])));
   grp("Mexican state", have.has("MX") ? Object.keys(MX_STATES).sort((a, b) => MX_STATES[a].localeCompare(MX_STATES[b], "es")).map(k => opt("MX-" + k, MX_STATES[k])) : []);
@@ -885,7 +887,7 @@ function renderSports2() {   // every sport of the map data, each with its own b
 }
 
 // Data: map.json + pins.json on the live site (or locally after make app-data), else the full venues.json, as on the map.
-Promise.all([window.CC_CORE, window.CC_PINS]).then(([core, pins]) => core && core.vc && (core.vc.dy || pins) ? VenueData.decodeCore(core, pins) : fetch("data/venues.json", {cache: "no-cache"}).then(r => r.json()))
+Promise.all([window.CC_CORE, window.CC_PINS, I18n.ready]).then(([core, pins]) => core && core.vc && (core.vc.dy || pins) ? VenueData.decodeCore(core, pins) : fetch("data/venues.json", {cache: "no-cache"}).then(r => r.json()))
   .then(d => { D = d; sports = d.sports || []; venues = d.venues || []; buildArea(); linkLeagues(); renderSports(); update(); })
   .catch(() => {});
 $("wq").value = A.q; if (A.q) matchTyped();
