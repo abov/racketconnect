@@ -373,8 +373,11 @@ try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("c
     select, input[type=search] { font-size: 16px; }
     .drop { position: fixed; top: auto; bottom: 0; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); border-radius: var(--r-md) var(--r-md) 0 0; }   /* phones: the sport list is its own bottom sheet, so all of it is in reach */
     .drop .mlist { max-height: 52vh; max-height: 52dvh; }
+    /* Keyboard up (--kb/--vvh set from visualViewport): the sheets sit on the keyboard, under the search pill, and the list shrinks to fit (iOS Safari otherwise pans the page and the pill slides under the address bar) */
+    .drop, #filtersBox { bottom: var(--kb, 0px); }
+    .drop { display: flex; flex-direction: column; max-height: calc(var(--vvh, 100dvh) - 72px); } .drop > * { flex: none; } .drop .mlist { flex: 0 1 auto; min-height: 96px; }
     .dropfoot { display: flex; }
-    #filtersBox { position: fixed; top: auto; bottom: 0; left: 0; right: 0; max-height: 72vh; max-height: 72dvh; padding: 8px 12px 0; border-radius: var(--r-md) var(--r-md) 0 0; }
+    #filtersBox { position: fixed; top: auto; bottom: 0; left: 0; right: 0; max-height: 72vh; max-height: min(72dvh, calc(var(--vvh, 100dvh) - 72px)); padding: 8px 12px 0; border-radius: var(--r-md) var(--r-md) 0 0; }
     .filtfoot { padding-bottom: calc(8px + env(safe-area-inset-bottom)); }
     .msel > summary { font-size: 15px; } #modeCourt { font-size: 14px; }
     #count { padding-left: 14px; padding-right: 14px; }
@@ -866,6 +869,13 @@ const $ = id => document.getElementById(id);
 { const top = document.querySelector("#panel > .top"), panel = $("panel"), mq = matchMedia("(max-width: 800px)");
   const place = () => { if (mq.matches) { if (top.parentNode !== document.body) document.body.insertBefore(top, panel); } else if (top.parentNode !== panel) panel.insertBefore(top, panel.querySelector(".controls")); };
   place(); mq.addEventListener("change", place); }
+// Phones, on-screen keyboard: --kb = keyboard height, --vvh = visible height, so the bottom sheets sit on the keyboard (CSS above). The page never scrolls on phones,
+// so a pan iOS Safari makes to show a focused field is undone: the search pill stays put instead of sliding under the address bar.
+if (window.visualViewport) { const vv = visualViewport, rs = document.documentElement.style;
+  const fit = () => { if (!matchMedia("(max-width: 800px)").matches || vv.scale > 1.01) { rs.removeProperty("--kb"); rs.removeProperty("--vvh"); return; }
+    if (window.scrollY || vv.offsetTop) window.scrollTo(0, 0);
+    rs.setProperty("--kb", Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop)) + "px"); rs.setProperty("--vvh", Math.round(vv.height) + "px"); };
+  vv.addEventListener("resize", fit); vv.addEventListener("scroll", fit); fit(); }
 // ADR 0073 step 1, phones only (owner 2026-12-18): fewer controls on top. The sport-type chips move into the sport picker, the day picker to the top of Filters
 // while Play is on (Events and Experiences, and the simple view from the start page, keep it on top), and the map key opens from a Filters row. Desktop: everything back as before.
 // Nodes move, their listeners stay. Runs on load, on the media change, in syncControls (every mode change) and when the simple view turns on or off.
@@ -2490,7 +2500,7 @@ function renderMulti() {
 // A type-to-find box above a long tick list: narrows the rows as you type (letters and digits only, any case); Enter ticks the first match.
 function typeFilter(list, label) {
   const norm = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "");
-  const inp = el("input", {type: "search", class: "mfilter", placeholder: tr("js.type_to_find_a_sport", "Type to find a sport"), "aria-label": label, autocomplete: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "go"});
+  const inp = el("input", {type: "search", class: "mfilter", placeholder: tr("js.type_to_find_a_sport", "Type to find a sport"), "aria-label": label, name: "sport-search", autocomplete: "off", autocapitalize: "off", spellcheck: "false", enterkeyhint: "go"});
   const none = el("p", {class: "mnone", text: tr("js.no_sport_matches_that", "No sport matches that."), role: "status"}); none.hidden = true;
   list.before(inp); list.after(none);
   const run = () => {
