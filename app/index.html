@@ -1131,7 +1131,7 @@ function experienceGeojson(list) {
 }
 // Camp sessions (owner 2026-12-10, ADR 0047): `ss` = the camp's own dates; a picked day keeps a camp when a session overlaps it. No dates = stays, labelled.
 const experienceStatus = t => DatePick.experienceStatus(t, pick, USER_ZONE, new Date());
-const EXPERIENCE_NO_DATES = "Dates not listed: contact the organiser";
+const EXPERIENCE_NO_DATES = tr("dn.nodates", "Dates not listed: contact the organiser");
 function experienceDayBadge(t) {
   if (!dayOn()) return null;
   return experienceStatus(t) === "yes" ? el("span", {class: "badge", text: "Session listed for " + (pick.mode === "today" ? "today" : pick.mode === "date" ? "that day" : "those days")}) : el("span", {class: "badge warn", text: EXPERIENCE_NO_DATES});
@@ -2365,7 +2365,7 @@ function renderActiveRow() {
   if (wiz && phoneMq.matches) row.append(el("a", {class: "wizlink", href: "start.html#change", text: $("wizChange").textContent}));   // step 2, phones: the start page's "Change my answers" beside the chips
   row.hidden = !items.length && !(wiz && phoneMq.matches);
 }
-function accessWord(v) { return v.f & 2 && v.f & 8 ? "Public and members" : v.f & 2 ? "Public" : v.f & 8 ? "Private / members" : "Access not stated"; }
+function accessWord(v) { return v.f & 2 && v.f & 8 ? tr("acc.both", "Public and members") : v.f & 2 ? tr("wall.public", "Public") : v.f & 8 ? tr("acc.members", "Private / members") : tr("acc.none", "Access not stated"); }
 function syncPicker() {   // one day picker on the day row, for every tab
   const t = DatePick.todayIn(USER_ZONE, new Date()).iso, m = pick.mode;
   $("dpMode").value = m; $("dpFrom").value = pick.from; $("dpTo").value = pick.to;
@@ -2375,10 +2375,10 @@ function syncPicker() {   // one day picker on the day row, for every tab
   const dn = $("dayNote"), what = DatePick.label(pick);
   dn.hidden = !dayOn();
   dn.textContent = !dayOn() ? "" : state.mode === "experiences"
-    ? "Showing camps with a session listed for " + what + ", by the dates on the camp's own page. Experiences with no dates listed (resorts and most camps) stay, marked \"" + EXPERIENCE_NO_DATES + "\". Availability is not known: check with the organiser."
+    ? tr("dn.exp", "Showing camps with a session listed for {what}, by the dates on the camp's own page. Experiences with no dates listed (resorts and most camps) stay, marked \"{nd}\". Availability is not known: check with the organiser.", {what: what, nd: EXPERIENCE_NO_DATES})
     : state.mode === "watch"
-    ? "Showing what is listed for " + what + ": tournaments by the dates the organiser lists. Listings with no readable day stay, marked \"Day not listed\". Unchecked; changes and holidays are not known."
-    : "Showing places that list " + what + " among their open days (posted hours, listed days or an official open-play schedule, unchecked), whether public, members or private." + (state.dayKnown ? " Places with no days listed are hidden." : " Places with no days listed (most courts) stay, marked \"Days not listed\".") + " Open is not bookable: check the place's page.";
+    ? tr("dn.watch", "Showing what is listed for {what}: tournaments by the dates the organiser lists. Listings with no readable day stay, marked \"{nd}\". Unchecked; changes and holidays are not known.", {what: what, nd: tr("js.day_not_listed", "Day not listed")})
+    : tr("dn.play", "Showing places that list {what} among their open days (posted hours, listed days or an official open-play schedule, unchecked), whether public, members or private.", {what: what}) + " " + (state.dayKnown ? tr("dn.play.hide", "Places with no days listed are hidden.") : tr("dn.play.stay", "Places with no days listed (most courts) stay, marked \"{nd}\".", {nd: tr("row.daysnl", "Days not listed")})) + " " + tr("dn.play.tail", "Open is not bookable: check the place's page.");
 }
 // "Nothing listed for this date" (ADR 0047 item 2): said plainly, never padded with other dates' results; the nearest listed days are separate buttons that change the date.
 let dayVenuesKey = "", dayVenues = [];
@@ -2399,9 +2399,9 @@ function syncDayNone() {
   const box = $("dayNone"); box.replaceChildren(); box.hidden = true;
   if (!dayOn() || !DATA || listedCount(pick) > 0) return;
   box.hidden = false;
-  box.append(el("p", {text: "Nothing listed for " + DatePick.label(pick) + (state.mode === "play" ? " (places with no days listed are not counted)" : "") + ". Other dates are not shown here as results."}));
-  const near = DatePick.nearestListed(listedCount, pick, USER_ZONE, new Date(), 60), unit = state.mode === "experiences" ? "experiences" : state.mode === "watch" ? "listings" : "places";
-  for (const [lead, x] of [["Previous listed", near.prev], ["Next listed", near.next]]) {
+  box.append(el("p", {text: state.mode === "play" ? tr("dn.none.play", "Nothing listed for {what} (places with no days listed are not counted). Other dates are not shown here as results.", {what: DatePick.label(pick)}) : tr("dn.none", "Nothing listed for {what}. Other dates are not shown here as results.", {what: DatePick.label(pick)})}));
+  const near = DatePick.nearestListed(listedCount, pick, USER_ZONE, new Date(), 60), unit = state.mode === "experiences" ? tr("dn.u.x", "experiences") : state.mode === "watch" ? tr("dn.u.l", "listings") : tr("dn.u.p", "places");
+  for (const [lead, x] of [[tr("dn.prev", "Previous listed"), near.prev], [tr("dn.next", "Next listed"), near.next]]) {
     if (!x) continue;
     const b = el("button", {type: "button", text: lead + ": " + DatePick.fmt(x.iso) + ", " + x.n + " " + unit});
     b.addEventListener("click", () => { pick = DatePick.dayOnly({mode: "date", from: x.iso}, new Date(), USER_ZONE); state.at = true; syncControls(); reSearch(false); trackD("filter", "date-nearest"); });

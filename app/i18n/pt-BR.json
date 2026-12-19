@@ -649,5 +649,22 @@
  "g.gear": "Equipamento",
  "g.need": "Você vai precisar de: {g}. Pergunte ao local se ele empresta equipamento para iniciantes.",
  "g.read": "Lido em {d}.",
- "g.noshop": "Nenhuma loja de {sport} confirmada a menos de {mi} milhas {of}. Listamos só lojas que confirmamos pela página delas."
+ "g.noshop": "Nenhuma loja de {sport} confirmada a menos de {mi} milhas {of}. Listamos só lojas que confirmamos pela página delas.",
+ "dn.nodates": "Datas não informadas: contate o organizador",
+ "acc.both": "Público e sócios",
+ "acc.members": "Privado / sócios",
+ "acc.none": "Acesso não informado",
+ "dn.exp": "Mostrando acampamentos com sessão listada para {what}, pelas datas na página do próprio acampamento. Experiências sem datas listadas (resorts e a maioria dos acampamentos) continuam, marcadas como “{nd}”. A disponibilidade não é conhecida: consulte o organizador.",
+ "dn.watch": "Mostrando o que está listado para {what}: torneios pelas datas que o organizador informa. Listagens sem dia legível continuam, marcadas como “{nd}”. Não verificado; mudanças e feriados não são conhecidos.",
+ "dn.play": "Mostrando lugares que listam {what} entre seus dias de funcionamento (horários divulgados, dias listados ou uma programação oficial de jogo aberto, não verificados), sejam públicos, para sócios ou privados.",
+ "dn.play.hide": "Lugares sem dias listados ficam ocultos.",
+ "dn.play.stay": "Lugares sem dias listados (a maioria das quadras) continuam, marcados como “{nd}”.",
+ "dn.play.tail": "Aberto não significa reservável: confira a página do local.",
+ "dn.none.play": "Nada listado para {what} (lugares sem dias listados não são contados). Outras datas não aparecem aqui como resultados.",
+ "dn.none": "Nada listado para {what}. Outras datas não aparecem aqui como resultados.",
+ "dn.u.x": "experiências",
+ "dn.u.l": "listagens",
+ "dn.u.p": "lugares",
+ "dn.prev": "Anterior listado",
+ "dn.next": "Próximo listado"
 }

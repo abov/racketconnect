@@ -649,5 +649,22 @@
  "g.gear": "Gear",
  "g.need": "You will need: {g}. Ask the venue whether it lends gear to beginners.",
  "g.read": "Read {d}.",
- "g.noshop": "No confirmed {sport} shop within {mi} miles {of}. We list only shops we have confirmed from their own page."
+ "g.noshop": "No confirmed {sport} shop within {mi} miles {of}. We list only shops we have confirmed from their own page.",
+ "dn.nodates": "Dates not listed: contact the organiser",
+ "acc.both": "Public and members",
+ "acc.members": "Private / members",
+ "acc.none": "Access not stated",
+ "dn.exp": "Showing camps with a session listed for {what}, by the dates on the camp's own page. Experiences with no dates listed (resorts and most camps) stay, marked \"{nd}\". Availability is not known: check with the organiser.",
+ "dn.watch": "Showing what is listed for {what}: tournaments by the dates the organiser lists. Listings with no readable day stay, marked \"{nd}\". Unchecked; changes and holidays are not known.",
+ "dn.play": "Showing places that list {what} among their open days (posted hours, listed days or an official open-play schedule, unchecked), whether public, members or private.",
+ "dn.play.hide": "Places with no days listed are hidden.",
+ "dn.play.stay": "Places with no days listed (most courts) stay, marked \"{nd}\".",
+ "dn.play.tail": "Open is not bookable: check the place's page.",
+ "dn.none.play": "Nothing listed for {what} (places with no days listed are not counted). Other dates are not shown here as results.",
+ "dn.none": "Nothing listed for {what}. Other dates are not shown here as results.",
+ "dn.u.x": "experiences",
+ "dn.u.l": "listings",
+ "dn.u.p": "places",
+ "dn.prev": "Previous listed",
+ "dn.next": "Next listed"
 }
