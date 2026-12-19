@@ -553,6 +553,42 @@ vars:
     NU: {south: 51.15, west: -120.7, north: 83.35, east: -59.6}
     BR: {south: -33.88, west: -73.99, north: 5.28, east: -28.62}
     IU: {south: 6.54, west: 67.91, north: 35.68, east: 97.41}
+    AN: {south: 6.75, west: 92.19, north: 13.69, east: 94.29}
+    AP: {south: 12.61, west: 76.75, north: 19.18, east: 84.78}
+    AU: {south: 26.64, west: 91.55, north: 29.38, east: 97.41}
+    AS: {south: 24.13, west: 89.69, north: 27.98, east: 96.02}
+    BI: {south: 24.28, west: 83.31, north: 27.53, east: 88.3}
+    CH: {south: 30.65, west: 76.69, north: 30.8, east: 76.86}
+    CI: {south: 17.77, west: 80.23, north: 24.12, east: 84.41}
+    DL: {south: 28.39, west: 76.83, north: 28.89, east: 77.36}
+    DN: {south: 20.04, west: 70.86, north: 20.78, east: 73.23}
+    GO: {south: 14.74, west: 73.67, north: 15.81, east: 74.35}
+    GJ: {south: 20.11, west: 68.17, north: 24.72, east: 74.49}
+    HP: {south: 30.37, west: 75.58, north: 33.27, east: 79.02}
+    HR: {south: 27.64, west: 74.46, north: 30.94, east: 77.61}
+    JH: {south: 21.96, west: 83.32, north: 25.36, east: 87.97}
+    JK: {south: 32.27, west: 73.74, north: 34.8, east: 76.79}
+    KA: {south: 11.58, west: 74.04, north: 18.49, east: 78.6}
+    KL: {south: 8.28, west: 74.85, north: 12.81, east: 77.42}
+    LD: {south: 32.33, west: 75.32, north: 35.68, east: 79.47}
+    LK: {south: 8.05, west: 71.51, north: 12.61, east: 73.92}
+    MH: {south: 15.6, west: 72.64, north: 22.04, east: 80.91}
+    ML: {south: 25.02, west: 89.8, north: 26.13, east: 92.81}
+    MP: {south: 23.82, west: 92.96, north: 25.7, east: 94.76}
+    MY: {south: 21.06, west: 74.02, north: 26.88, east: 82.82}
+    MZ: {south: 21.93, west: 92.25, north: 24.53, east: 93.45}
+    NA: {south: 25.19, west: 93.32, north: 27.05, east: 95.25}
+    OD: {south: 17.8, west: 81.38, north: 22.58, east: 87.5}
+    PB: {south: 29.53, west: 73.87, north: 32.52, east: 76.95}
+    PY: {south: 10.82, west: 75.52, north: 16.77, east: 82.32}
+    RJ: {south: 23.05, west: 69.47, north: 30.21, east: 78.28}
+    SI: {south: 27.07, west: 88.0, north: 28.13, east: 88.93}
+    TG: {south: 15.83, west: 77.23, north: 19.93, east: 81.33}
+    TA: {south: 8.07, west: 76.22, north: 13.57, east: 80.37}
+    TR: {south: 22.93, west: 91.14, north: 24.54, east: 92.35}
+    UK: {south: 28.71, west: 77.56, north: 31.47, east: 81.06}
+    UP: {south: 23.86, west: 77.07, north: 30.42, east: 84.64}
+    WB: {south: 21.54, west: 85.81, north: 27.23, east: 89.89}
   hide_unverified_regions: []   # off by default (owner 2026-11-12: one rule for every region, automatic pins show labelled inferred; QC was listed for a few hours on 2026-12-16 until the owner approved the Quebec extract, ADR 0057). List a region code here to show only seed-backed pins there (mart_venue_finder; docs/mexico_metro_trial.md)
   expected_racket_sports: 84  # the sheet should list 84 racket sports (no sport is excluded by the sync script now); a warn-level test flags any gap
   manual_match_radius_m: 150   # a hand-added venue within this distance of a known court/place is merged into it

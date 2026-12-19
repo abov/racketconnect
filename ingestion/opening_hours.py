@@ -270,3 +270,4 @@ _ONE_ZONE = {"CO": "America/Denver", "MT": "America/Denver", "WY": "America/Denv
              "SC": "America/New_York", "VT": "America/New_York", "VA": "America/New_York", "WV": "America/New_York",
              "AB": "America/Edmonton", "SK": "America/Regina", "MB": "America/Winnipeg", "NB": "America/Moncton", "NS": "America/Halifax",
              "PE": "America/Halifax", "NL": "America/St_Johns", "YT": "America/Whitehorse", "NT": "America/Edmonton"}
+_ONE_ZONE.update({k: "Asia/Kolkata" for k in ["AN", "AP", "AU", "AS", "BI", "CH", "CI", "DL", "DN", "GO", "GJ", "HP", "HR", "JH", "JK", "KA", "KL", "LD", "LK", "MH", "ML", "MP", "MY", "MZ", "NA", "OD", "PB", "PY", "RJ", "SI", "TG", "TA", "TR", "UK", "UP", "WB"]})   # India's 36 states and territories: one zone (ADR 0071)
