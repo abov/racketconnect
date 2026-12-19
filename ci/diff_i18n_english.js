@@ -25,7 +25,7 @@ const HASHES = ["#all", "#sport=Pickleball", "#sport=Tennis", "#sport=Padel"];
 
 function serve(dir, port) { return spawn("python3", ["-m", "http.server", String(port)], { cwd: dir, stdio: "ignore" }); }
 // Intentional additions that are not a translation of an old string: the language switcher line (ADR 0072).
-const ADDED = [/English · Português ?/g];
+const ADDED = [/English · (Español · )?Português ?/g];   // the language switcher (Español added with ADR 0072 item 5)
 const norm = s => ADDED.reduce((t, re) => t.replace(re, ""), (s || "").replace(/\s+/g, " ")).trim();
 
 async function run(port) {

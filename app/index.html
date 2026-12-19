@@ -123,6 +123,7 @@ try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("c
   .mlist .nomap { color: color-mix(in srgb, var(--muted) 60%, var(--panel)); font-style: italic; }
   .mlist label[hidden] { display: none; }
   .mfilter { display: block; width: 100%; box-sizing: border-box; margin: 0 0 6px; padding: 7px 10px; font-size: 14px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg); color: var(--text); }
+  #langRow .lc, #langNote { display: none; }   /* language short codes: phones only (max-width: 800px block) */
   .mnone { margin: 6px 4px; font-size: 13px; color: var(--muted); }
   /* Sport + Filters row. The sport list drops over the panel and spans the whole row. */
   .sportrow { position: relative; display: flex; align-items: center; gap: 8px; }
@@ -367,6 +368,7 @@ try { if (!location.hash.slice(1) && !location.search && localStorage.getItem("c
     .searchrow input[type=search] { border-color: transparent; background: transparent; padding-left: 6px; padding-right: 4px; text-overflow: ellipsis; }
     .searchrow .chip { border-radius: var(--r-pill); } .searchrow #nearMe { min-height: 44px; }
     .sug { top: calc(100% + 4px); }
+    #langRow .ln { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; } #langRow .lc { display: inline; } #langRow .lmt { display: none; } #langNote:not([hidden]) { display: block; margin: 0 0 6px; }   /* language switcher in the search pill: short codes (EN · ES · PT); full names stay for screen readers */
     .maplibregl-ctrl-top-right { top: 62px; }   /* zoom buttons sit under the floating search */
     body.sheet-up .maplibregl-ctrl-top-right { display: none; }   /* too little map left for them; pinch still zooms */
     /* iOS Safari zooms the page when a field under 16px gets focus */
@@ -465,6 +467,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
   </div>
 
   <div class="controls">
+    <p class="meta" id="langNote" hidden></p>
     <div id="wiz" role="region" aria-label="Your picks" hidden data-i18n-attr="aria-label:ui.your_picks">
       <div class="wizhead"><b id="wizHead" data-i18n="ui.your_picks">Your picks</b><a id="wizChange" href="start.html#change" data-i18n="ui.change_my_answers">Change my answers</a></div>
       <div id="wizChips" role="list" aria-label="Your answers" data-i18n-attr="aria-label:ui.your_answers"></div>

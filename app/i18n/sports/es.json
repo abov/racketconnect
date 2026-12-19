@@ -1,0 +1,330 @@
+{
+"1-wall Paddleball": {
+"d": "Juego estadounidense en el que se golpea una pequeña pelota de goma contra una sola pared con paletas; la pelota solo puede botar una vez entre golpes. Popular al aire libre.",
+"n": "1-wall Paddleball"
+},
+"3-wall Paddleball": {
+"d": "Paddleball en una cancha con pared frontal y dos laterales, a menudo una cancha de handball; los jugadores golpean una pelota de goma con una paleta.",
+"n": "3-wall Paddleball"
+},
+"360Ball": {
+"d": "Juego de raqueta en una cancha redonda alrededor de un disco central que los jugadores pueden rodear por completo; individuales o dobles.",
+"n": "360Ball"
+},
+"4-wall Paddleball": {
+"d": "Juego de paleta bajo techo en una cancha de cuatro paredes; inventado en 1930 en la Universidad de Michigan. Lo rige la National Paddleball Association.",
+"n": "4-wall Paddleball"
+},
+"Australian Racquetball": {
+"d": "Variante del ráquetbol que se juega en una cancha de squash con una raqueta de cabeza más grande y una pelota con más rebote que la de squash.",
+"n": "Australian Racquetball"
+},
+"Badminton": {
+"d": "Deporte de raqueta en el que se golpea un gallito de plumas por encima de una red alta, en individuales o dobles.",
+"n": "Bádminton"
+},
+"Ball Badminton": {
+"d": "Deporte de raqueta de la India que se juega con una pelota de lana en lugar de un gallito.",
+"n": "Ball Badminton"
+},
+"Basque Pelota: Frontenis": {
+"d": "Especialidad de pelota con raquetas tipo tenis y pelota de goma contra la pared frontal de un frontón de 30 m; a nivel mundial solo se juega en parejas. Nació en México hacia 1900.",
+"n": "Pelota vasca: Frontenis"
+},
+"Basque Pelota: Grand Chistera": {
+"d": "Pelota vasca por equipos, jugada sobre todo en Francia: dos equipos de tres con una cesta larga en una cancha abierta de 16 m de ancho y 100 m de largo, sin paredes laterales.",
+"n": "Pelota vasca: Gran Chistera"
+},
+"Basque Pelota: Jai Alai": {
+"d": "La federación la llama cesta punta: los jugadores atrapan la pelota en una cesta curva de mimbre y la lanzan a la pared frontal hasta a 300 km/h. Lideran España y Francia.",
+"n": "Pelota vasca: Jai Alai"
+},
+"Basque Pelota: Joko Garbi": {
+"d": "Juego vasco de cesta con una cesta más corta y menos profunda que la de cesta punta; la pelota solo puede retenerse un instante. El nombre significa 'juego limpio'. Solo hombres.",
+"n": "Pelota vasca: Joko Garbi"
+},
+"Basque Pelota: Pala Corta": {
+"d": "Pelota vasca con una pala corta de madera de una pieza y una pelota gruesa de cuero, en parejas en un frontón de 36 m. Especialidad muy física; lidera España.",
+"n": "Pelota vasca: Pala Corta"
+},
+"Basque Pelota: Paleta Cuero": {
+"d": "Pelota vasca con paleta de madera y la más pequeña de las pelotas de cuero, en un frontón de 36 m o un trinquete. Rápida y espectacular; lideran España, Francia y Argentina.",
+"n": "Pelota vasca: Paleta Cuero"
+},
+"Basque Pelota: Paleta Frontón": {
+"d": "Deporte peruano de pared y pelota con raíces en la pelota vasca.",
+"n": "Pelota vasca: Paleta Frontón"
+},
+"Basque Pelota: Paleta Goma": {
+"d": "La especialidad de pelota vasca más jugada: paleta de madera, carbono o fibra de vidrio y pelota de goma en un frontón de 30 m o trinquete. Nació en Sudamérica.",
+"n": "Pelota vasca: Paleta Goma"
+},
+"Basque Pelota: Xare": {
+"d": "Los jugadores lanzan, más que golpean, una pelota de cuero muy viva con un aro de mimbre encordado, en parejas en un trinquete. Domina Francia.",
+"n": "Pelota vasca: Xare"
+},
+"Beach Pickle": {
+"d": "Juego de paleta solo de volea: dos o cuatro jugadores golpean una pelota silenciosa de pickleball sobre una red de 5 pies 7 pulgadas en una cancha de 16 x 44 pies, en arena, pasto o gimnasio.",
+"n": "Beach Pickle"
+},
+"Beach Tennis": {
+"d": "Tenis y voleibol combinados: se juega en arena con paletas sólidas, sin cuerdas.",
+"n": "Beach Tennis"
+},
+"Biraq": {
+"d": "Juego brasileño con una raqueta en cada mano y una pelota de tenis sobre una red de unos 1,15 m de altura en una cancha de 14 x 4,5 m.",
+"n": "Biraq"
+},
+"Crossminton": {
+"d": "Juego de raqueta sin red: se golpea un volante speeder entre dos zonas en el suelo, sobre todo al aire libre.",
+"n": "Crossminton"
+},
+"Downside Ball Game": {
+"d": "Raro juego escolar inglés con una pala de madera y una pelota de cuero en una cancha llamada Ball Place, en la Downside School de Somerset.",
+"n": "Downside Ball Game"
+},
+"Eclipseball": {
+"d": "Juego de raqueta por equipos que mezcla voleibol, bádminton y tenis: se golpea una pelota grande y ligera sobre una red, y puede botar una vez entre golpes. Creado en Michigan en los años 80.",
+"n": "Eclipseball"
+},
+"Floor Pro Mini Tennis": {
+"d": "Versión de tenis en cancha pequeña, registrada por primera vez en 1984.",
+"n": "Floor Pro Mini Tennis"
+},
+"Frescoball": {
+"d": "Juego de raqueta de playa brasileño en el que dos compañeros se pasan una pelota de ida y vuelta.",
+"n": "Frescobol"
+},
+"Frescotennis": {
+"d": "Juego de paleta en una cancha de tenis o pickleball donde la pelota puede botar hasta dos veces por lado; de 2 a 6 jugadores, paletas y pelotas de goma de 50 mm o de ráquetbol.",
+"n": "Frescotennis"
+},
+"Goodminton": {
+"d": "Juego tipo bádminton para dos a cuatro jugadores, con paletas y un gallito.",
+"n": "Goodminton"
+},
+"Hand Tennis": {
+"d": "Tenis jugado con una raqueta tipo guante puesta en la mano en lugar de una raqueta encordada, promovido como la forma original de tenis golpeado con la mano.",
+"n": "Hand Tennis"
+},
+"Indiaca Tennis": {
+"d": "Juego de red brasileño basado en la peteca: se golpea un volante de plumas sobre una red con la mano o una raqueta.",
+"n": "Indiaca Tennis"
+},
+"Jazzminton": {
+"d": "Juego de paleta para dos jugadores con un gallito o una pelota.",
+"n": "Jazzminton"
+},
+"Jokari": {
+"d": "Juego de raqueta con una pelota de goma atada con un cordel a un ancla en el suelo; se juega solo o en parejas.",
+"n": "Jokari"
+},
+"Ketball": {
+"d": "Juego de paleta para dos jugadores que se juega en el agua con una pelota de goma.",
+"n": "Ketball"
+},
+"Knuckle Racket": {
+"d": "Juego de raqueta a dos manos: una raqueta pequeña sobre los nudillos de cada mano para golpear una pelota contra las paredes, solo o contra un rival como en ráquetbol.",
+"n": "Knuckle Racket"
+},
+"Lite Tennis": {
+"d": "Tenis en una cancha del tamaño de pickleball con raqueta normal y una pelota especial, con reglas de tenis de la USTA adaptadas a cancha pequeña.",
+"n": "Lite Tennis"
+},
+"Loboton": {
+"d": "Juego social por equipos que surgió del tenis; no hay saque, así que es más fácil empezar que en el tenis.",
+"n": "Loboton"
+},
+"Micro Pickleball": {
+"d": "Versión de pickleball del tamaño de una mesa, en una mesa de 9 x 5 pies con paleta y pelota de plástico.",
+"n": "Micro Pickleball"
+},
+"Miniten Thug": {
+"d": "Juego tipo tenis en cancha pequeña con palas de madera en forma de caja llamadas thugs y pelotas de tenis, con puntuación de tenis. Creado en los años 30 para clubes con poco espacio.",
+"n": "Miniten Thug"
+},
+"Naked Tennis": {
+"d": "Variante del tenis sin red: los saques y peloteos apuntan a la zona neutral del rival, dividida en dos mitades. Inventado en Italia en 2020.",
+"n": "Naked Tennis"
+},
+"Outdoor Racquetball": {
+"d": "Ráquetbol al aire libre contra una o tres paredes; no hay un tamaño de cancha estándar, y las reglas de World Outdoor Racquetball permiten un solo saque.",
+"n": "Outdoor Racquetball"
+},
+"Padel": {
+"d": "Deporte de raqueta en dobles en una cancha pequeña cerrada con paredes de vidrio y malla, donde la pelota puede jugarse en las paredes. No es pop tennis, que es una cancha abierta con red baja.",
+"n": "Pádel"
+},
+"Padel Pingpong": {
+"d": "Juego de mesa que combina pádel y ping pong, con paletas.",
+"n": "Padel Pingpong"
+},
+"Pang Pong": {
+"d": "Híbrido de tenis y tenis de mesa; el nombre imita el sonido de la pelota.",
+"n": "Pang Pong"
+},
+"Pickleball": {
+"d": "Deporte de paleta para dos o cuatro jugadores: una pelota de plástico perforada sobre una red baja en una cancha pequeña.",
+"n": "Pickleball"
+},
+"Pitton": {
+"d": "Juego tipo bádminton con una paleta dura de pickleball y un gallito sobre una red en una cancha techada de 44 x 20 pies. Registrado por primera vez en una secundaria de EE. UU.",
+"n": "Pitton"
+},
+"Platform Tennis": {
+"d": "Juego de paleta en dobles en una plataforma elevada al aire libre rodeada de malla, popular en climas fríos; la malla está en juego.",
+"n": "Platform Tennis"
+},
+"Pop Tennis": {
+"d": "Versión de tenis en cancha más pequeña (también llamada paddle tennis), con paletas sólidas en una cancha abierta de concreto con red baja y sin paredes. No es pádel.",
+"n": "Pop Tennis"
+},
+"Pro Sunball": {
+"d": "Beach Tennis con puntuación tipo voleibol y una red a la altura del voleibol.",
+"n": "Pro Sunball"
+},
+"Qianball": {
+"d": "Deporte de raqueta en el que ambos jugadores están del mismo lado de la red y golpean una pelota atada a un cordel.",
+"n": "Qianball"
+},
+"Racket Hockey": {
+"d": "Juego de cuatro contra cuatro con raquetas de tenis y una pelota hueca transparente para anotar en porterías del tamaño de hockey. Creado en Misuri en 2016.",
+"n": "Racket Hockey"
+},
+"Racquetball": {
+"d": "Juego rápido con una pelota hueca de goma en una cancha cerrada, jugado en todas las paredes.",
+"n": "Ráquetbol"
+},
+"Rapidball": {
+"d": "Juego de pared bajo techo entre el squash y el ráquetbol, con raqueta y pelota de goma. Se puede jugar en cualquier cancha pública de squash.",
+"n": "Rapidball"
+},
+"Real Tennis": {
+"d": "El juego de raqueta bajo techo original del que surgió el tenis moderno, jugado en una cancha cerrada con techos inclinados.",
+"n": "Tenis real"
+},
+"Riftball": {
+"d": "Juego de paleta y pelota para dos a cuatro jugadores, en concreto, pasto o arena.",
+"n": "Riftball"
+},
+"Road Tennis": {
+"d": "Juego callejero parecido al tenis, de Barbados, que se juega con paletas de madera.",
+"n": "Road Tennis"
+},
+"Sandball": {
+"d": "Pickleball jugado en arena, parecido al beach pickleball, en una cancha de 44 x 20 pies.",
+"n": "Sandball"
+},
+"Shuttleball": {
+"d": "Juego escolar de raqueta con paletas y un gallito, cooperativo o competitivo, con o sin red.",
+"n": "Shuttleball"
+},
+"Skyball": {
+"d": "Deporte de raqueta rápido en una cancha del tamaño de pickleball, con raquetas de cuerdas y una pelota de espuma de alto rebote.",
+"n": "Skyball"
+},
+"Smashball": {
+"d": "Juego de paletas de playa, conocido en Israel como matkot: los compañeros pelotean una pequeña pelota de goma con paletas de madera, manteniéndola en el aire lo más posible.",
+"n": "Smashball"
+},
+"Smolball": {
+"d": "Juego por equipos de Suiza para educación física: se pasa una pelota de espuma con raquetas pequeñas y se anota en porterías de 2 m. En gimnasio o al aire libre; las paredes son parte de la cancha.",
+"n": "Smolball"
+},
+"Soft Tennis": {
+"d": "Tenis jugado con una pelota de goma blanda y hueca; popular en Japón y en toda Asia.",
+"n": "Soft Tennis"
+},
+"Spec Tennis": {
+"d": "Juego tipo tenis en una cancha de 44 x 20 pies con paleta y pelota de baja presión; saque por abajo, gana el juego quien llega a cuatro puntos. Creado en 2016 en el norte de California.",
+"n": "Spec Tennis"
+},
+"Speedball": {
+"d": "Juego individual parecido al tether tennis, con una paleta y una pelota.",
+"n": "Speedball"
+},
+"Squash": {
+"d": "Dos o cuatro jugadores golpean una pequeña pelota de goma contra las paredes de una cancha de cuatro paredes.",
+"n": "Squash"
+},
+"Street Racket": {
+"d": "Juego escolar suizo de raqueta: tres cuadros dibujados en el suelo, sin jugar el del medio; la pelota bota una vez antes de cada devolución y no se permite rematar hacia abajo.",
+"n": "Street Racket"
+},
+"Street Tennis": {
+"d": "Juego callejero derivado del road tennis, en una cancha pequeña de 21 x 10 pies con raqueta y una pelota de goma con fieltro.",
+"n": "Street Tennis"
+},
+"String Paddleball": {
+"d": "Juego individual de habilidad: mantén rebotando una pelota de goma atada a una paleta pequeña con un elástico, el mayor número de golpes seguidos que puedas.",
+"n": "String Paddleball"
+},
+"Table Squash": {
+"d": "Squash jugado en una mesa de ping pong apoyada contra una pared, golpeando la pelota en la mesa y la pared, así que se puede jugar donde haya una mesa.",
+"n": "Table Squash"
+},
+"Table Tennis": {
+"d": "Ping-pong: una pelota ligera de plástico se golpea sobre la red de una mesa con paletas pequeñas.",
+"n": "Tenis de mesa"
+},
+"Taiji Bailong": {
+"d": "Juego de red chino, también llamado Roliball: se atrapa y se lanza una pelota de goma con arena con una raqueta de membrana de silicona sobre una red. Individuales o dobles. Surgió en 1991 en Shanxi.",
+"n": "Taiji Bailong"
+},
+"Tamburello": {
+"d": "Juego de cancha italiano, inventado en el siglo XVI, que se juega con una pala tipo pandero.",
+"n": "Tamburello"
+},
+"Tenis criollo": {
+"d": "Variante argentina del tenis jugada con una paleta de madera en lugar de raqueta encordada, en una cancha más pequeña. Nació en Santa Fe en los años 40.",
+"n": "Tenis criollo"
+},
+"Tennis": {
+"d": "Deporte de raqueta en individuales o dobles: una pelota con fieltro se golpea sobre una red en canchas duras, de arcilla o de pasto.",
+"n": "Tenis"
+},
+"Tennis Baseball": {
+"d": "Juego por equipos que mezcla tenis y béisbol, en pasto con raqueta y una pelota de goma con fieltro.",
+"n": "Tennis Baseball"
+},
+"Tennis Triples": {
+"d": "Tenis jugado de a tres en una cancha completa de 78 x 36 pies, para seis a ocho jugadores.",
+"n": "Tennis Triples"
+},
+"Teqis": {
+"d": "Juego de paleta para dos en la mesa curva Teq, la misma que se usa para Teqpong; lo rige FITEQ.",
+"n": "Teqis"
+},
+"Teqpong": {
+"d": "Juego de paleta tipo tenis de mesa para dos en la mesa curva Teq, la misma que se usa para Teqis; lo rige FITEQ.",
+"n": "Teqpong"
+},
+"Toccer": {
+"d": "Juego de campo por equipos, también llamado tennis polo: se pasa y se lleva una pelota de tenis y se anota lanzándola más allá de un portero que defiende con raqueta.",
+"n": "Toccer"
+},
+"Totem Tennis": {
+"d": "Dos jugadores golpean una pelota atada a un poste con raquetas o paletas, intentando enrollar la cuerda en el poste en su propia dirección (se vende como Swingball).",
+"n": "Totem Tennis"
+},
+"Touchtennis": {
+"d": "Versión compacta del tenis con pelotas de espuma y raquetas cortas en una cancha pequeña.",
+"n": "Touchtennis"
+},
+"Typti": {
+"d": "Juego de raqueta en una cancha del tamaño de pickleball con una pelota de espuma silenciosa; no hay zona de no volea y una pelota que roza la red sigue en juego.",
+"n": "Typti"
+},
+"Wackitball": {
+"d": "Juego de raqueta dentro de un círculo alrededor de un poste central: se golpea la pelota por encima del poste y dentro del círculo. Sin red ni mitades; individuales o dobles.",
+"n": "Wackitball"
+},
+"Wacquetball": {
+"d": "Ráquetbol jugado con una pelota blanda de espuma en una cancha techada de 40 x 20 pies.",
+"n": "Wacquetball"
+},
+"Wall Pong": {
+"d": "Ráquetbol y tenis de mesa juntos: dos jugadores se colocan a lo largo de una mesa de ping pong puesta a 14 pulgadas de una pared y golpean la pelota sobre la red y contra la pared.",
+"n": "Wall Pong"
+}
+}

@@ -230,6 +230,8 @@ assert.strictEqual(I.t("a.b", { name: "Ana" }), "Olá Ana, faltam {n}");
 assert.strictEqual(I.pick("pt-BR"), "pt-BR");
 assert.strictEqual(I.pick("pt"), "pt-BR");
 assert.strictEqual(I.pick("pt-PT"), "pt-BR");               // no pt-PT catalog: the Portuguese we have (ADR 0072)
+assert.strictEqual(I.pick("es-MX"), "es");                 // any Spanish gets the one Spanish catalog (Mexico first)
+assert.strictEqual(I.pick("es"), "es");
 assert.strictEqual(I.pick("fr"), "");                       // not available: stays English
 assert.strictEqual(I.t("zz.k", null, "Default {a}"), "Default {a}");
 assert.strictEqual(I.t("zz.k", { a: 1 }, "Default {a}"), "Default 1");
