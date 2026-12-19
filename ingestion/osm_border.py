@@ -19,6 +19,7 @@ from shapely.ops import linemerge, polygonize, unary_union
 
 from overpass import REGIONS, _gap_closers
 from rawdir import raw_dir
+from region_lookup import region_arg
 from useragent import HEADERS
 
 
@@ -46,7 +47,7 @@ def border(relation: int):
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--region", required=True)
+    ap.add_argument("--region", required=True, type=region_arg, help="stored key, id or name (QC, CA-QC, quebec); see ingestion/region_lookup.py")
     ap.add_argument("--out-dir", default=None, help="default: the raw data folder")
     a = ap.parse_args()
     cfg = REGIONS[a.region.upper()]

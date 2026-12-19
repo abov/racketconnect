@@ -1,6 +1,6 @@
 # RacketConnect
 
-Racket-sport venue finder for parts of the US, Canada, Mexico, Brazil and Iceland (region list: `ingestion/regions.json`; ADR 0014, 0028): Python ingestion -> dbt (DuckDB, the only warehouse) -> static MapLibre map in `app/`. Product name RacketConnect (ADR 0029); the repo, DB file, dbt project and env vars keep the `courtconnect` names.
+Racket-sport venue finder for parts of the US, Canada, Mexico, Brazil and Iceland (region list: `ingestion/regions.json`; ADR 0014, 0028): Python ingestion -> dbt (DuckDB, the only warehouse) -> static MapLibre map in `app/`. Regions are country regions (id `IN` India, `BR`) or subdivision regions, i.e. states/provinces/territories (id `US-IN` Indiana, `CA-BC`, `IN-TN`); never use a bare code to tell them apart: `python ingestion/region_lookup.py find <text>` (ADR 0075). Product name RacketConnect (ADR 0029); the repo, DB file, dbt project and env vars keep the `courtconnect` names.
 README.md has the full story; read it only if you need background. Mission (ADR 0015): one map for every racket sport in every region covered: find a court, watch a match, try a new sport, find people to play with. Long-term goal: run itself with as little human review as possible, agents working behind automated gates (`docs/status.md`).
 Decisions are in `docs/decisions/` (numbered ADRs, one file each, status in its header; read only the one you need).
 

@@ -18,6 +18,7 @@ import csv
 import sys
 
 import osm_pbf
+from region_lookup import region_arg
 from rawdir import raw_path
 
 KINDS = {"leisure=golf_course", "tourism=resort", "tourism=hotel", "tourism=camp_site"}   # kind_group resort_or_other
@@ -31,7 +32,7 @@ def _csv(name: str, code: str) -> str:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--region", required=True, help="region code, e.g. TX")
+    ap.add_argument("--region", required=True, type=region_arg, help="region: stored key, id or name (TX, US-TX, texas); see ingestion/region_lookup.py")
     args = ap.parse_args()
     code = args.region.upper()
 

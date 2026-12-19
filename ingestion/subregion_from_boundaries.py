@@ -22,6 +22,7 @@ from pathlib import Path
 
 import duckdb
 from dbfile import db_path
+from region_lookup import region_arg
 from extract_overture_places import BUCKET, latest_release, overture_connection
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -34,7 +35,7 @@ SOURCE = "Overture Maps divisions municipio boundary (CDLA-Permissive)"   # Icel
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--region", default="MX", choices=["MX", "IS", "BR", "IU"])
+    ap.add_argument("--region", default="MX", type=region_arg, choices=["MX", "IS", "BR", "IU"], help="MX, IS, BR or India (IU, id IN, name india)")
     region = ap.parse_args().region
     # region code in dim_venue -> Overture country and ISO 3166-2 prefix (IU is India's region code; its entities are IN-*)
     country, prefix = {"IU": ("IN", "IN"), "MX": ("MX", "MX"), "IS": ("IS", "IS"), "BR": ("BR", "BR")}[region]

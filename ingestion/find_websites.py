@@ -54,6 +54,7 @@ from page_reader import html_to_text, robots_allows
 from rawdir import ROOT, raw_dir
 from useragent import USER_AGENT
 from dbfile import db_path
+from region_lookup import region_arg
 
 DB = db_path()
 SEED = ROOT / "transform" / "seeds" / "venue_website_official.csv"
@@ -472,7 +473,7 @@ def load_hints(path: str | None) -> dict[str, list[str]]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--region", help="region code from ingestion/regions.json (CA, OR, ...)")
+    ap.add_argument("--region", type=region_arg, help="region: stored key, id or name (CA, OR, US-IN, india); see ingestion/region_lookup.py")
     ap.add_argument("--city", help="comma-separated city names as the map shows them")
     ap.add_argument("--bbox", type=float, nargs=4, metavar=("S", "W", "N", "E"))
     ap.add_argument("--sport", default="Tennis")

@@ -28,6 +28,7 @@ from pathlib import Path
 import duckdb
 
 import overpass  # reused for the CA/NV border clip
+from region_lookup import region_arg
 from rawdir import raw_path
 
 BUCKET = "overturemaps-us-west-2"
@@ -132,7 +133,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--release", default=None)
     ap.add_argument("--out", default=raw_path("overture_places.csv"))
-    ap.add_argument("--region", default=None, choices=sorted(overpass.REGIONS),
+    ap.add_argument("--region", default=None, type=region_arg,
                     help="fetch only this region's rows and replace them in the existing file (default: all regions, rewrite)")
     ap.add_argument("--force", action="store_true", help="re-extract even when the file already has the newest release")
     args = ap.parse_args()

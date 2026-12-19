@@ -34,6 +34,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "app" / "data"
+sys.path.insert(0, str(ROOT / "ingestion"))
+from region_lookup import region_arg  # noqa: E402
 REGIONS = json.loads((ROOT / "ingestion" / "regions.json").read_text(encoding="utf-8"))["regions"]
 
 BORDER_TOLERANCE_KM = 3.0
@@ -238,7 +240,7 @@ def markdown(report, missing, seed) -> str:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--region", action="append", help="region code (repeatable); default every exported region")
+    ap.add_argument("--region", action="append", type=region_arg, help="region: stored key, id or name (repeatable; IN alone is refused: US-IN or india); default every exported region")
     ap.add_argument("--sample", type=int, default=10)
     ap.add_argument("--seed", default=None)
     ap.add_argument("--venues", type=Path, default=DATA / "venues.json")

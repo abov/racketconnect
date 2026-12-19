@@ -32,6 +32,7 @@ import requests
 ROOT = Path(__file__).resolve().parents[1]
 SEED = ROOT / "transform" / "seeds" / "nominatim_addresses.csv"
 from useragent import HEADERS as UA
+from region_lookup import region_arg
 from dbfile import db_path
 URL = "https://nominatim.openstreetmap.org/reverse"
 FIELDS = ["venue_id", "lat", "lon", "status", "address_line", "city", "distance_m", "osm_ref", "queried_on"]   # lat/lon = the pin queried (a moved pin is re-queried and its old row ignored)
@@ -127,7 +128,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--cities", action="store_true")
-    ap.add_argument("--region", default=None, help="only pins of this region code (e.g. MX)")
+    ap.add_argument("--region", default=None, type=region_arg, help="only pins of this region: stored key, id or name (MX, IU, india); see ingestion/region_lookup.py")
     args = ap.parse_args()
     cache = load_cache()
     if args.cities:

@@ -121,6 +121,8 @@ jobs:
       - if: steps.changes.outputs.code == 'true'
         run: python ci/test_init_fork.py  # fork script (docs/fork_guide.md), offline
       - if: steps.changes.outputs.code == 'true'
+        run: python ci/test_region_lookup.py  # region lookup: IN (India or Indiana) is refused, ids/names resolve (ADR 0075), offline
+      - if: steps.changes.outputs.code == 'true'
         run: python ingestion/eval_match_gold.py --check
       # ADR 0019 gate 4: fires only when this branch appends a scorecard line worse than main's last line.
       - if: steps.changes.outputs.code == 'true'

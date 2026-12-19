@@ -8,7 +8,7 @@ Owner 2026-11-03: every new state (and country, ADR 0034) gets the same work the
 
 ## 0. Naming (ADR 0075)
 - [ ] Choose the canonical `id` first: a whole country = ISO 3166-1 alpha-2 (`DE`), a state/province = ISO 3166-2 with the country prefix (`DE-BY`, `US-IN`); set `kind` ("country" or "subdivision"), `country` and, for a subdivision, `subdivision` (= id).
-- [ ] Then the stored key (object key in `regions.json`, the `region` column): the id-derived two letters (country: the id; subdivision: the part after the prefix) if free in the stored-key space, else the next free two-letter alias (India: key `IU`, id `IN`, because `IN` is Indiana). Never reuse a key. `python ci/check_regions.py --config-only` checks ids and keys. Code tells a country from a subdivision by `kind` / `id`, never by the bare key.
+- [ ] Then the stored key (object key in `regions.json`, the `region` column): the id-derived two letters (country: the id; subdivision: the part after the prefix) if free in the stored-key space, else the next free two-letter alias (India: key `IU`, id `IN`, because `IN` is Indiana). Never reuse a key. `python ci/check_regions.py --config-only` checks ids and keys. Code tells a country from a subdivision by `kind` / `id`, never by the bare key. Check a new region with `python ingestion/region_lookup.py find <id>`: it must resolve to exactly one region (a bare code that two regions share is refused by design; `ci/test_region_lookup.py` checks every id and name).
 
 ## 1. Data layer (one PR, mostly configuration)
 Stage 1 (ADR 0050): `python ci/region_parity.py --stage1 [--region XX]` checks only the items below that need no extract or research. It never says "done".
