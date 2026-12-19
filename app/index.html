@@ -2530,20 +2530,20 @@ const SPORT_LINKS = [["r", "Rules"], ["c", "Court size"], ["g", "Gear"], ["l", "
 function showSportInfo() {
   const box = $("sportinfo"), s = state.sport >= 0 ? sports[state.sport] : null, f = (s && s.f) || {}, u = (s && s.u) || {};
   const facts = [];
-  if (f.p) facts.push(f.p + " players");
-  if (f.c) facts.push("Typical court " + f.c + (/^[\d.]+[x×][\d.]+$/.test(f.c) ? " ft" : ""));
-  if (f.g) facts.push("Typical gear: " + f.g);
-  if (f.o) facts.push("Governing body: " + f.o);
-  if (s && s.t) facts.push("How organized (inferred): " + ["", "Established", "Organized", "Casual"][s.t]);
+  if (f.p) facts.push(tr("sf.players", "{n} players", {n: f.p}));
+  if (f.c) facts.push(/^[\d.]+[x×][\d.]+$/.test(f.c) ? tr("sf.courtft", "Typical court {c} ft", {c: f.c}) : tr("sf.court", "Typical court {c}", {c: f.c}));
+  if (f.g) facts.push(tr("sf.gear", "Typical gear: {g}", {g: f.g}));
+  if (f.o) facts.push(tr("sf.body", "Governing body: {o}", {o: f.o}));
+  if (s && s.t) facts.push(tr("sf.org", "How organized (inferred): {t}", {t: ["", tr("sf.org1", "Established"), tr("sf.org2", "Organized"), tr("sf.org3", "Casual")][s.t]}));
   const links = SPORT_LINKS.filter(([k]) => u[k]);
-  if (f.ou) links.push(["ou", "Official site"]);
+  if (f.ou) links.push(["ou", tr("sf.official", "Official site")]);
   box.hidden = !(s && (s.d || facts.length || links.length));
   if (box.hidden) return;
   const body = $("sportinfo-b"); body.replaceChildren();
-  $("sportinfo-t").textContent = "About " + s.n;
+  $("sportinfo-t").textContent = tr("sf.about", "About {sport}", {sport: s.n});
   if (s.d) body.append(el("p", {text: s.d}));
   if (facts.length) body.append(el("p", {class: "facts", text: facts.join(" · ")}));
-  const gb = el("button", {class: "link", type: "button", text: "Get started with " + s.n}); gb.addEventListener("click", () => openGuide(state.sport, "about")); body.append(el("p", {}, gb));
+  const gb = el("button", {class: "link", type: "button", text: tr("sf.start", "Get started with {sport}", {sport: s.n})}); gb.addEventListener("click", () => openGuide(state.sport, "about")); body.append(el("p", {}, gb));
   if (links.length) {
     const row = el("p", {class: "links"});
     for (const [k, label] of links) {
@@ -2580,8 +2580,7 @@ function showPeople() {
   const g = picks.length ? playerGroups(-1).filter(s => names.has(s.sp)).length : 0, a = picks.length ? platforms.filter(p => picks.some(i => p.sp.includes(i))).length : 0;
   b.hidden = !(g + a);
   if (b.hidden) return;
-  b.textContent = "Find people to play (" +
-    [a ? countWord(a, "app", "apps") : "", g ? countWord(g, "group", "groups") : ""].filter(Boolean).join(", ") + ") ›";   // apps first, as in the box (owner 2026-12-17)
+  b.textContent = tr("people.btn", "Find people to play ({c}) ›", {c: [a ? (a === 1 ? tr("people.app1", "{n} app", {n: a}) : tr("people.apps", "{n} apps", {n: a})) : "", g ? (g === 1 ? tr("people.group1", "{n} group", {n: g}) : tr("people.groups", "{n} groups", {n: g})) : ""].filter(Boolean).join(", ")});   // apps first, as in the box (owner 2026-12-17)
 }
 function playerCard(s) {
   const card = el("div", {class: "pcard"}), where = [s.v, s.c].filter(Boolean).join(", "), dist = distLabel(s);
@@ -2598,18 +2597,18 @@ function playerCard(s) {
 function renderPlayers() {
   const ids = [...document.querySelectorAll("#playersSport input:checked")].map(c => +c.value), all = ids.length ? ids : [-1];
   const groups = [...new Set(all.flatMap(playerGroups))].sort((a, b) => nearCmp(a, b) || a.c.localeCompare(b.c) || a.n.localeCompare(b.n)), apps = [...new Set(all.flatMap(playerApps))];
-  const name = ids.length > 2 ? ids.length + " sports" : ids.map(i => sports[i].n).join(" or ");
-  $("playersTitle").textContent = "Find people to play " + (name || "with");
+  const name = ids.length > 2 ? tr("people.nsports", "{n} sports", {n: ids.length}) : ids.map(i => sports[i].n).join(" " + tr("zip.or", "or") + " ");
+  $("playersTitle").textContent = name ? tr("people.find", "Find people to play {sport}", {sport: name}) : tr("start.people", "Find people to play with");
   const gb = $("playersGroups"), ab = $("playersApps"); gb.replaceChildren(); ab.replaceChildren();
   const scoped = !!scopeBounds();
   if (scoped) gb.append(el("p", {class: "meta", text: tr("js.showing_groups_inside_the_map_vi", "Showing groups inside the map view you zoomed to. Zoom out to see them all.")}));
-  if (!groups.length) gb.append(el("p", {class: "meta", text: tr("js.no_recurring_group_or_open_play", "No recurring group or open play is listed") + (name ? " for " + name : "") + (scoped ? " in this map view" : "") + " yet."}));
+  if (!groups.length) gb.append(el("p", {class: "meta", text: name ? (scoped ? tr("pg.none.for.view", "No recurring group or open play is listed for {name} in this map view yet.", {name: name}) : tr("pg.none.for", "No recurring group or open play is listed for {name} yet.", {name: name})) : (scoped ? tr("pg.none.view", "No recurring group or open play is listed in this map view yet.") : tr("pg.none", "No recurring group or open play is listed yet."))}));
   for (const s of groups) gb.append(playerCard(s));
-  if (!apps.length) ab.append(el("p", {class: "meta", text: tr("js.no_matching_app_is_listed", "No matching app is listed") + (name ? " for " + name : "") + " yet."}));
+  if (!apps.length) ab.append(el("p", {class: "meta", text: name ? tr("pa.none.for", "No matching app is listed for {name} yet.", {name: name}) : tr("pa.none", "No matching app is listed yet.")}));
   for (const p of apps) {
     const sp = p.sp.map(i => sports[i].n).join(", ");
     ab.append(el("p", {}, el("a", {href: p.u, "data-kind": "player-app", target: "_blank", rel: "noopener noreferrer", text: p.n}), document.createTextNode(": " + p.d + ". "),
-      el("span", {class: "facts", text: sp + " · " + p.p + " · read " + p.vo})));
+      el("span", {class: "facts", text: sp + " · " + p.p + " · " + tr("people.read", "read {d}", {d: p.vo})})));
   }
 }
 // ---------- Find by court: the court size you pick -> sports whose court it fits inside (INFERRED from each sport's standard court in the sheet, never measured at a venue) ----------
@@ -2784,14 +2783,14 @@ function openPlayers(idx, src) {   // idx: one sport index, a list of them, or -
 }
 // "Get started with <sport>": what it is, where to try it near you, gear, shops and where to learn more. Every row is sourced or hidden, link-outs only, no affiliate links.
 // "Near you" is the searched place, else the "Near me" spot, else the map centre; nothing is stored or sent anywhere.
-const GUIDE_WAYS = ["group_class", "clinic", "private_lesson", "drop_in", "open_play"], GUIDE_MI = 25, GUIDE_KIND = {buy: "Sells gear", rent: "Demo or rental", both: "Sells and lends gear"};
-function guideCentre() { if (searchCentre) return {c: searchCentre, from: "your search"}; if (userPos) return {c: userPos, from: "your location"}; const m = map.getCenter(); return {c: {lat: m.lat, lng: m.lng}, from: "the map centre"}; }
+const GUIDE_WAYS = ["group_class", "clinic", "private_lesson", "drop_in", "open_play"], GUIDE_MI = 25, GUIDE_KIND = {buy: tr("g.kind.buy", "Sells gear"), rent: tr("g.kind.rent", "Demo or rental"), both: tr("g.kind.both", "Sells and lends gear")};
+function guideCentre() { if (searchCentre) return {c: searchCentre, from: tr("g.from.search", "from your search"), of: tr("g.of.search", "of your search")}; if (userPos) return {c: userPos, from: tr("g.from.loc", "from your location"), of: tr("g.of.loc", "of your location")}; const m = map.getCenter(); return {c: {lat: m.lat, lng: m.lng}, from: tr("g.from.map", "from the map centre"), of: tr("g.of.map", "of the map centre")}; }
 function guideSection(box, title, ...kids) { const k = kids.filter(Boolean); if (k.length) box.append(el("h3", {text: title}), ...k); }
 function openGuide(idx, src) {
   const s = sports[idx]; if (!s) return;
-  const box = $("guideBody"), {c, from} = guideCentre(), f = s.f || {}, u = s.u || {}, mi = p => distKm(p, c) * 0.621371, miLabel = p => { const m = mi(p); return m < 10 ? m.toFixed(1) + " mi" : Math.round(m) + " mi"; };
-  $("guideTitle").textContent = "Get started with " + s.n; box.replaceChildren();
-  guideSection(box, "What it is", s.d ? el("p", {text: s.d}) : null, f.p || f.g ? el("p", {class: "facts", text: [f.p ? f.p + " players" : "", f.g ? "Typical gear: " + f.g : ""].filter(Boolean).join(" · ")}) : null);
+  const box = $("guideBody"), {c, from, of} = guideCentre(), f = s.f || {}, u = s.u || {}, mi = p => distKm(p, c) * 0.621371, miLabel = p => { const m = mi(p); return m < 10 ? m.toFixed(1) + " mi" : Math.round(m) + " mi"; };
+  $("guideTitle").textContent = tr("sf.start", "Get started with {sport}", {sport: s.n}); box.replaceChildren();
+  guideSection(box, tr("g.what", "What it is"), s.d ? el("p", {text: s.d}) : null, f.p || f.g ? el("p", {class: "facts", text: [f.p ? tr("sf.players", "{n} players", {n: f.p}) : "", f.g ? tr("sf.gear", "Typical gear: {g}", {g: f.g}) : ""].filter(Boolean).join(" · ")}) : null);
   const near = venues.filter(v => !v.kd && !(v.f & 8) && v.p.some(x => x[0] === idx)).sort((a, b) => distKm(a, c) - distKm(b, c));
   const lc = s.n.toLowerCase(), longer = sports.map(x => x.n.toLowerCase()).filter(n => n !== lc && n.includes(lc)), named = t => { t = t.toLowerCase(); return t.includes(lc) && !longer.some(n => t.includes(n)); };   // "Beach Tennis class" is not a Tennis link
   const ways = [];
@@ -2800,27 +2799,27 @@ function openGuide(idx, src) {
     if (acts.length) ways.push({v, acts});
     if (ways.length === 3) break;
   }
-  const way = ({v, acts}) => el("div", {class: "pcard"}, el("h4", {text: v.n || "Unnamed courts", translate: "no"}), el("p", {class: "meta", text: [v.c, miLabel(v) + " from " + from].filter(Boolean).join(" · ")}),
+  const way = ({v, acts}) => el("div", {class: "pcard"}, el("h4", {text: v.n || tr("legend.u", "Unnamed courts"), translate: "no"}), el("p", {class: "meta", text: [v.c, miLabel(v) + " " + from].filter(Boolean).join(" · ")}),
     ...acts.slice(0, 3).map(a => el("a", {class: "act", href: safeUrl(a[2]), target: "_blank", rel: "noopener noreferrer"}, document.createTextNode(a[1]), el("span", {class: "sub", text: (ACTION[a[0]] || a[0]) + " · " + (PROVIDER[a[3]] || a[3])}))));
-  if (ways.length) guideSection(box, "Try it near you", ...ways.map(way), el("p", {class: "fine", text: "Links whose title names " + s.n + ", from each venue's own page, nearest first. RacketConnect takes no bookings."}));
-  else if (near.length) guideSection(box, "Try it near you", el("p", {text: "No lesson, clinic or drop-in link is listed yet. The closest place with " + s.n + " is " + (near[0].n || "unnamed courts") + (near[0].c ? " in " + near[0].c : "") + " (" + miLabel(near[0]) + " from " + from + "): ask them about beginners."}));
+  if (ways.length) guideSection(box, tr("g.try", "Try it near you"), ...ways.map(way), el("p", {class: "fine", text: tr("g.ways.note", "Links whose title names {sport}, from each venue's own page, nearest first. RacketConnect takes no bookings.", {sport: s.n})}));
+  else if (near.length) guideSection(box, tr("g.try", "Try it near you"), el("p", {text: tr("g.noways", "No lesson, clinic or drop-in link is listed yet. The closest place with {sport} is {place} ({d}): ask them about beginners.", {sport: s.n, place: (near[0].n || tr("g.unnamed", "unnamed courts")) + (near[0].c ? " " + tr("g.in", "in") + " " + near[0].c : ""), d: miLabel(near[0]) + " " + from})}));
   const shops = gear.filter(g => g.sp.includes(idx) && mi(g) <= GUIDE_MI).sort((a, b) => distKm(a, c) - distKm(b, c)).slice(0, 3);
-  const links = [["g", "Gear guide"], ["l", "Learn more"], ["r", "Rules"]].filter(([k]) => u[k]);
-  if (f.ou) links.push(["ou", "Official site"]);
-  guideSection(box, "Gear",
-    f.g ? el("p", {text: tr("js.you_will_need", "You will need: ") + f.g + ". Ask the venue whether it lends gear to beginners."}) : null,
-    ...shops.map(g => el("p", {}, el("a", {href: g.u, target: "_blank", rel: "noopener noreferrer", text: g.n}), document.createTextNode(" (" + g.c + ", " + miLabel(g) + "): " + GUIDE_KIND[g.k] + ". " + g.d + ". Read " + g.vo + "."))),
-    !shops.length && gear.some(g => g.sp.includes(idx)) ? el("p", {class: "fine", text: "No confirmed " + s.n + " shop within " + GUIDE_MI + " miles of " + from + ". We list only shops we have confirmed from their own page."}) : null,
+  const links = [["g", tr("g.gearguide", "Gear guide")], ["l", tr("g.learn", "Learn more")], ["r", tr("g.rules", "Rules")]].filter(([k]) => u[k]);
+  if (f.ou) links.push(["ou", tr("sf.official", "Official site")]);
+  guideSection(box, tr("g.gear", "Gear"),
+    f.g ? el("p", {text: tr("g.need", "You will need: {g}. Ask the venue whether it lends gear to beginners.", {g: f.g})}) : null,
+    ...shops.map(g => el("p", {}, el("a", {href: g.u, target: "_blank", rel: "noopener noreferrer", text: g.n}), document.createTextNode(" (" + g.c + ", " + miLabel(g) + "): " + GUIDE_KIND[g.k] + ". " + g.d + ". " + tr("g.read", "Read {d}.", {d: g.vo})))),
+    !shops.length && gear.some(g => g.sp.includes(idx)) ? el("p", {class: "fine", text: tr("g.noshop", "No confirmed {sport} shop within {mi} miles {of}. We list only shops we have confirmed from their own page.", {sport: s.n, mi: GUIDE_MI, of: of})}) : null,
     shops.length ? el("p", {class: "fine", text: tr("js.a_short_hand_checked_list_not_ev", "A short, hand-checked list, not every shop. Call before you go: stock changes.")}) : null);
   const row = links.map(([k, label]) => { const url = k === "ou" ? f.ou : u[k]; let host = ""; try { host = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return null; } return el("a", {href: url, target: "_blank", rel: "noopener noreferrer"}, document.createTextNode(label + " "), el("small", {text: "(" + host + ")"})); }).filter(Boolean);
-  guideSection(box, "Learn more", row.length ? el("p", {class: "links"}, ...row) : null);
+  guideSection(box, tr("g.learn", "Learn more"), row.length ? el("p", {class: "links"}, ...row) : null);
   $("guide").showModal(); trackD("guide-open", src + "-" + s.n);
 }
 // The sport blurb and the wall note share one disclosure under the picker, shown only while one of them has something to say.
 function syncSportMore() {
   const box = $("sportmore"), s = state.sport >= 0 ? sports[state.sport] : null;
   box.hidden = [...box.querySelectorAll(":scope > div")].every(d => d.hidden || getComputedStyle(d).display === "none");
-  $("sportmore-t").textContent = s ? "About " + s.n : "About this sport";
+  $("sportmore-t").textContent = s ? tr("sf.about", "About {sport}", {sport: s.n}) : tr("sf.aboutthis", "About this sport");
 }
 // "If you like X, try Y" (docs/sport_recommendation_plan.md, step 3): one optional card from a hand-made list (seed sport_related.csv, export key rl). Not learned and not a ranker.
 // Shown when the same sport was picked on 3 different days (counted only in this browser: cc.sportSeen) or when the picked sport has nothing in view.
