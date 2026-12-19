@@ -12,6 +12,8 @@ import sys
 from pathlib import Path
 
 APP = Path(__file__).resolve().parent.parent / "app"
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ingestion"))
+import build_sport_i18n  # noqa: E402
 SKIP = {"i18n.js"}  # the helper's own doc comments mention data-i18n; its own t("lang.*") calls are read below
 
 
@@ -40,6 +42,27 @@ def used_keys():
     return keys
 
 
+def sport_errors():
+    """Sport names and blurbs (ADR 0072 item 3): app/i18n/sports/<lang>.json equals the seed, every sport exists in the sheet seed,
+    every sport with an English blurb has a translation, none is blank or over 200 characters."""
+    import csv
+    root = APP.parent
+    errs = []
+    sheet = {r["sport"].strip(): r["blurb"].strip() for r in csv.DictReader((root / "transform/seeds/all_racquet.csv").open(encoding="utf-8"))}
+    if subprocess.call([sys.executable, str(root / "ingestion/build_sport_i18n.py"), "--check"]):
+        errs.append("app/i18n/sports/*.json is stale against sport_translations.csv")
+    for lang, d in build_sport_i18n.build().items():
+        for sport, e in d.items():
+            if sport not in sheet:
+                errs.append(f"sport_translations {lang}: {sport} is not in all_racquet.csv")
+            if not e["n"] or not e["d"] or len(e["d"]) > 200:
+                errs.append(f"sport_translations {lang}: {sport} has a blank name/blurb or a blurb over 200 characters")
+        for sport, blurb in sheet.items():
+            if blurb and sport not in d:
+                errs.append(f"sport_translations {lang}: no translation for {sport} (English shows)")
+    return errs
+
+
 def main():
     errors, warns = [], []
     en = json.loads((APP / "i18n" / "en.json").read_text(encoding="utf-8"))
@@ -66,6 +89,7 @@ def main():
                 errors.append(f"{lang}: placeholders differ from English in {k}")
         if extra:
             warns.append(f"{lang}: {len(extra)} keys not in en.json: {', '.join(extra[:5])}")
+    errors += sport_errors()
     for w in warns:
         print("WARN", w)
     for e in errors:

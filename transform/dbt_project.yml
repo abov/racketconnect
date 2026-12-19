@@ -14,6 +14,9 @@ seeds:
     all_racquet:   # master sports list, synced from the Google Sheet (tab 'All Raquet')
       +column_types:
         year_origin: varchar   # intentionally raw: values like '1500/1700'
+    sport_translations:   # ADR 0072 item 3
+      +column_types:
+        machine_translated: varchar
     osm_sport_map:
       +schema: raw
     manual_venues:           # the folder of region files (ADR 0065): keep text columns as text even when a column happens to be blank or numeric-looking

@@ -2540,10 +2540,10 @@ function showSportInfo() {
   box.hidden = !(s && (s.d || facts.length || links.length));
   if (box.hidden) return;
   const body = $("sportinfo-b"); body.replaceChildren();
-  $("sportinfo-t").textContent = tr("sf.about", "About {sport}", {sport: s.n});
-  if (s.d) body.append(el("p", {text: s.d}));
+  $("sportinfo-t").textContent = tr("sf.about", "About {sport}", {sport: I18n.sportName(s.n)});
+  if (s.d) body.append(el("p", {text: I18n.sportBlurb(s.n, s.d)}));
   if (facts.length) body.append(el("p", {class: "facts", text: facts.join(" · ")}));
-  const gb = el("button", {class: "link", type: "button", text: tr("sf.start", "Get started with {sport}", {sport: s.n})}); gb.addEventListener("click", () => openGuide(state.sport, "about")); body.append(el("p", {}, gb));
+  const gb = el("button", {class: "link", type: "button", text: tr("sf.start", "Get started with {sport}", {sport: I18n.sportName(s.n)})}); gb.addEventListener("click", () => openGuide(state.sport, "about")); body.append(el("p", {}, gb));
   if (links.length) {
     const row = el("p", {class: "links"});
     for (const [k, label] of links) {
@@ -2790,7 +2790,7 @@ function openGuide(idx, src) {
   const s = sports[idx]; if (!s) return;
   const box = $("guideBody"), {c, from, of} = guideCentre(), f = s.f || {}, u = s.u || {}, mi = p => distKm(p, c) * 0.621371, miLabel = p => { const m = mi(p); return m < 10 ? m.toFixed(1) + " mi" : Math.round(m) + " mi"; };
   $("guideTitle").textContent = tr("sf.start", "Get started with {sport}", {sport: s.n}); box.replaceChildren();
-  guideSection(box, tr("g.what", "What it is"), s.d ? el("p", {text: s.d}) : null, f.p || f.g ? el("p", {class: "facts", text: [f.p ? tr("sf.players", "{n} players", {n: f.p}) : "", f.g ? tr("sf.gear", "Typical gear: {g}", {g: f.g}) : ""].filter(Boolean).join(" · ")}) : null);
+  guideSection(box, tr("g.what", "What it is"), s.d ? el("p", {text: I18n.sportBlurb(s.n, s.d)}) : null, f.p || f.g ? el("p", {class: "facts", text: [f.p ? tr("sf.players", "{n} players", {n: f.p}) : "", f.g ? tr("sf.gear", "Typical gear: {g}", {g: f.g}) : ""].filter(Boolean).join(" · ")}) : null);
   const near = venues.filter(v => !v.kd && !(v.f & 8) && v.p.some(x => x[0] === idx)).sort((a, b) => distKm(a, c) - distKm(b, c));
   const lc = s.n.toLowerCase(), longer = sports.map(x => x.n.toLowerCase()).filter(n => n !== lc && n.includes(lc)), named = t => { t = t.toLowerCase(); return t.includes(lc) && !longer.some(n => t.includes(n)); };   // "Beach Tennis class" is not a Tennis link
   const ways = [];
@@ -2819,7 +2819,7 @@ function openGuide(idx, src) {
 function syncSportMore() {
   const box = $("sportmore"), s = state.sport >= 0 ? sports[state.sport] : null;
   box.hidden = [...box.querySelectorAll(":scope > div")].every(d => d.hidden || getComputedStyle(d).display === "none");
-  $("sportmore-t").textContent = s ? tr("sf.about", "About {sport}", {sport: s.n}) : tr("sf.aboutthis", "About this sport");
+  $("sportmore-t").textContent = s ? tr("sf.about", "About {sport}", {sport: I18n.sportName(s.n)}) : tr("sf.aboutthis", "About this sport");
 }
 // "If you like X, try Y" (docs/sport_recommendation_plan.md, step 3): one optional card from a hand-made list (seed sport_related.csv, export key rl). Not learned and not a ranker.
 // Shown when the same sport was picked on 3 different days (counted only in this browser: cc.sportSeen) or when the picked sport has nothing in view.

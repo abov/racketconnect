@@ -1141,6 +1141,32 @@ seeds:
           - relationships:
               arguments: {to: "ref('all_racquet')", field: sport}
 
+  - name: sport_translations
+    description: >
+      Display name and blurb of a sport in another language (ADR 0072 item 3), keyed by the English sport name of the sheet (all_racquet).
+      The sheet stays the English source; a sport without a row shows English. machine_translated stays true until a native reviewer
+      has gone through the row. ingestion/build_sport_i18n.py writes app/i18n/sports/<lang>.json from it (ci/check_i18n.py keeps the two equal).
+    columns:
+      - name: sport
+        tests:
+          - not_null
+          - relationships:
+              arguments: {to: "ref('all_racquet')", field: sport}
+      - name: lang
+        tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ["pt-BR"]}
+      - name: name
+        tests: [not_null]
+      - name: blurb
+        tests: [not_null]
+      - name: machine_translated
+        tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ["true", "false"]}
+
   - name: closed_places
     description: >
       Overture places that no longer exist but are still listed as open. Excluded from the map. One row per place_id; each row needs
