@@ -25,7 +25,7 @@ const html = fs.readFileSync(path.join(ROOT, "app", "index.html"), "utf8");
 if (!html.includes("maplibre-gl@" + VERSION + "/")) throw new Error("app/index.html no longer loads maplibre-gl@" + VERSION + ": update VERSION and SHA384 in ingestion/first_view.mjs");
 // index.html's pin rules, read from the page itself so there is one copy: familyOf (sport family) and wallAccess (h 1 / 2)
 const grab = re => { const m = html.match(re); if (!m) throw new Error("ingestion/first_view.mjs: " + re + " not found in app/index.html"); return m[0]; };
-const rules = new Function(grab(/^const FAMILY = [\s\S]*?\n(?=const familyOf)/m) + grab(/^const familyOf = .*$/m) + "\n" + grab(/^const WALL_ACCESS_LABEL = .*$/m) + "\n" +
+const rules = new Function("const I18n = {t: k => k};\n" + grab(/^const FAMILY = [\s\S]*?\n(?=const familyOf)/m) + grab(/^const familyOf = .*$/m) + "\n" + grab(/^const WALL_ACCESS_LABEL = .*$/m) + "\n" +
                            grab(/^function wallAccess\(w\) .*$/m) + "\nreturn {familyOf, wallAccess};")();
 // earlyGeojson + pinFeature (index.html); ci/test_split_data.js checks every lone pin against pins.json
 const VenueData = createRequire(import.meta.url)(path.join(ROOT, "app", "venue-data.js"));

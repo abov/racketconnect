@@ -35,7 +35,7 @@ from overpass import REGIONS
 from useragent import HEADERS as UA
 
 URL = "https://www2.census.gov/geo/docs/maps-data/data/gazetteer/2023_Gazetteer/2023_Gaz_place_national.zip"
-NON_CENSUS = ("MX", "BR", "BC", "QC", "ON", "IS", "GL")   # regions the Census list does not cover: a plain run keeps their rows
+NON_CENSUS = ("MX", "BR", "IU", "BC", "QC", "ON", "IS", "GL")   # regions the Census list does not cover: a plain run keeps their rows
 STATES = set(REGIONS)  # region codes from ingestion/regions.json
 SUFFIX = re.compile(r"\s+(city|town|village|borough|municipality|CDP|city and borough|urban county|consolidated government \(balance\)|metropolitan government \(balance\)|unified government \(balance\))$", re.I)
 OUT = Path(__file__).resolve().parent.parent / "app" / "data" / "places.json"
@@ -108,6 +108,27 @@ def br_places() -> list:
         if name.lower() not in seen:
             seen.add(name.lower())
             out.append([name, "BR", lat, lon])
+    return out
+
+
+IU_MIN_POP = 1000
+
+
+def iu_places() -> list:
+    """India (ADR 0071, region IU): every Overture `locality` division of India (country IN) with IU_MIN_POP people or more as [name, "IU", lat, lon] (one row per name, the most populous wins; network, same S3 access as the places extract). Indian towns that are not localities are filled from venue cities by --fill."""
+    from extract_overture_places import BUCKET, latest_release, overture_connection
+    con = overture_connection()
+    con.execute("install spatial; load spatial")
+    rows = con.execute(f"""select names.primary, round(st_y(geometry), 3), round(st_x(geometry), 3)
+        from read_parquet('s3://{BUCKET}/release/{latest_release()}/theme=divisions/type=division/*', hive_partitioning=1)
+        where country = 'IN' and subtype = 'locality' and names.primary is not null and population >= ? order by population desc nulls last, 1""", [IU_MIN_POP]).fetchall()
+    if not rows:
+        raise SystemExit("no Indian localities in the Overture divisions")
+    seen, out = set(), []
+    for name, lat, lon in rows:
+        if name.lower() not in seen:
+            seen.add(name.lower())
+            out.append([name, "IU", lat, lon])
     return out
 
 
@@ -220,6 +241,9 @@ def main() -> None:
         return
     if "--br" in sys.argv:   # Brazil (network, from the Overture divisions)
         write([p for p in old if p[1] != "BR"] + br_places())
+        return
+    if "--iu" in sys.argv:   # India (network, from the Overture divisions)
+        write([p for p in old if p[1] != "IU"] + iu_places())
         return
     if "--gl" in sys.argv:   # Greenland (network, from the Overture divisions)
         write([p for p in old if p[1] != "GL"] + is_places("GL"))

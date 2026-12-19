@@ -73,7 +73,7 @@ POINTS = [
     # Stage 1 (ADR 0050): central and northern states. Census cartographic-boundary lines until the owner's Overpass session records OSM relation IDs.
     (44.98, -93.27, "MN"),        # Minneapolis
     (46.79, -92.10, "MN"),        # Duluth, across the bay from Superior, Wisconsin
-    (46.70, -92.10, None),        # Superior, Wisconsin
+    (46.70, -92.10, "WI"),        # Superior, Wisconsin
     (44.02, -92.47, "MN"),        # Rochester, Minnesota
     (46.87, -96.74, "MN"),        # Moorhead, Minnesota, across the Red River from Fargo
     (46.88, -96.82, "ND"),        # Fargo, North Dakota
@@ -82,11 +82,11 @@ POINTS = [
     (47.93, -96.98, "MN"),        # East Grand Forks, Minnesota, across the Red River
     (43.65, -93.37, "MN"),        # Albert Lea, near the Iowa line
     (43.15, -93.20, "IA"),        # Mason City, Iowa, just south of it
-    (49.90, -97.14, None),        # Winnipeg, Manitoba
+    (49.90, -97.14, "MB"),        # Winnipeg, Manitoba
     (41.59, -93.62, "IA"),        # Des Moines
     (41.98, -91.67, "IA"),        # Cedar Rapids
     (41.52, -90.58, "IA"),        # Davenport, on the Mississippi
-    (41.50, -90.50, None),        # Moline, Illinois, across the river
+    (41.50, -90.50, "IL"),        # Moline, Illinois, across the river
     (41.26, -95.82, "IA"),        # Council Bluffs, Iowa
     (41.26, -96.00, "NE"),        # Omaha, Nebraska, across the Missouri River
     (42.50, -96.40, "IA"),        # Sioux City, Iowa
@@ -94,14 +94,14 @@ POINTS = [
     (39.12, -94.70, "KS"),        # Kansas City, Kansas, across State Line Road
     (38.98, -94.67, "KS"),        # Overland Park, Kansas
     (38.63, -90.20, "MO"),        # St. Louis
-    (38.62, -90.08, None),        # East St. Louis, Illinois, across the Mississippi
+    (38.62, -90.08, "IL"),        # East St. Louis, Illinois, across the Mississippi
     (37.21, -93.29, "MO"),        # Springfield, Missouri
     (37.08, -94.51, "MO"),        # Joplin, Missouri, near the Kansas and Oklahoma lines
     (38.95, -92.33, "MO"),        # Columbia, Missouri
     (39.77, -94.85, "MO"),        # St. Joseph, Missouri
     (39.56, -95.12, "KS"),        # Atchison, Kansas, across the Missouri River
     (39.71, -91.36, "MO"),        # Hannibal, Missouri
-    (39.93, -91.41, None),        # Quincy, Illinois, across the river
+    (39.93, -91.41, "IL"),        # Quincy, Illinois, across the river
     (36.24, -90.06, "MO"),        # Kennett, Missouri, near the Arkansas line
     (34.75, -92.29, "AR"),        # Little Rock
     (36.06, -94.16, "AR"),        # Fayetteville, Arkansas
@@ -109,7 +109,7 @@ POINTS = [
     (33.44, -94.10, "TX"),        # Texarkana, Texas
     (33.43, -94.00, "AR"),        # Texarkana, Arkansas, across State Line Avenue
     (35.15, -90.18, "AR"),        # West Memphis, Arkansas
-    (35.15, -90.00, None),        # Memphis, Tennessee, across the Mississippi
+    (35.15, -90.00, "TN"),        # Memphis, Tennessee, across the Mississippi
     # Louisiana stage 1 (ADR 0050; ADR 0049: the whole state, so both banks of the Mississippi). OSM relation 224922 verified on Overpass 2026-12-15.
     (32.51, -92.12, "LA"),        # Monroe, Louisiana, south of the Arkansas line (was None before LA)
     (32.5160, -93.7321, "LA"),    # Bossier City, across the Red River from Shreveport
@@ -130,13 +130,13 @@ POINTS = [
     (30.4755, -90.1001, "LA"),    # Covington, north shore of Lake Pontchartrain
     (30.5044, -90.4612, "LA"),    # Hammond
     (30.7799, -91.3762, "LA"),    # St. Francisville, east bank, near the Mississippi line
-    (31.1043, -91.2993, None),    # Woodville, Mississippi, just north of it
-    (30.5255, -89.6784, None),    # Picayune, Mississippi, east of the Pearl River line
-    (30.3674, -89.0928, None),    # Gulfport, Mississippi, inside Louisiana's bounding box
+    (31.1043, -91.2993, "MS"),    # Woodville, Mississippi, just north of it
+    (30.5255, -89.6784, "MS"),    # Picayune, Mississippi, east of the Pearl River line
+    (30.3674, -89.0928, "MS"),    # Gulfport, Mississippi, inside Louisiana's bounding box
     (31.5568, -91.4251, "LA"),    # Vidalia, Louisiana, west bank
-    (31.5604, -91.4032, None),    # Natchez, Mississippi, across the river
+    (31.5604, -91.4032, "MS"),    # Natchez, Mississippi, across the river
     (32.4082, -91.1869, "LA"),    # Tallulah, Louisiana
-    (32.3526, -90.8779, None),    # Vicksburg, Mississippi, across the river
+    (32.3526, -90.8779, "MS"),    # Vicksburg, Mississippi, across the river
     (30.2241, -92.0198, "LA"),    # Lafayette
     (29.5958, -90.7195, "LA"),    # Houma
     (31.3113, -92.4451, "LA"),    # Alexandria
@@ -163,24 +163,24 @@ POINTS = [
     (42.0073, -76.5047, "NY"),    # Waverly, on the Pennsylvania line
     (43.0962, -79.0377, "NY"),    # Niagara Falls, New York
     (44.9298, -74.8947, "NY"),    # Massena, on the St. Lawrence
-    (40.7178, -74.0431, None),    # Jersey City, New Jersey, across the Hudson from Manhattan
-    (40.7440, -74.0324, None),    # Hoboken, New Jersey
-    (40.7357, -74.1724, None),    # Newark, New Jersey
-    (40.8509, -73.9701, None),    # Fort Lee, New Jersey, across the Hudson from Manhattan
-    (41.0262, -73.6282, None),    # Greenwich, Connecticut, across the Byram River from Port Chester
-    (41.0534, -73.5387, None),    # Stamford, Connecticut
-    (42.8781, -73.1968, None),    # Bennington, Vermont, east of Hoosick Falls
-    (44.4759, -73.2121, None),    # Burlington, Vermont, across Lake Champlain
-    (41.4090, -75.6624, None),    # Scranton, Pennsylvania
-    (42.1292, -80.0851, None),    # Erie, Pennsylvania
-    (41.3687, -74.7010, None),    # Matamoras, Pennsylvania, across the Delaware from Port Jervis
-    (41.9784, -76.5155, None),    # Sayre, Pennsylvania, across the line from Waverly
+    (40.7178, -74.0431, "NJ"),    # Jersey City, New Jersey, across the Hudson from Manhattan
+    (40.7440, -74.0324, "NJ"),    # Hoboken, New Jersey
+    (40.7357, -74.1724, "NJ"),    # Newark, New Jersey
+    (40.8509, -73.9701, "NJ"),    # Fort Lee, New Jersey, across the Hudson from Manhattan
+    (41.0262, -73.6282, "CT"),    # Greenwich, Connecticut, across the Byram River from Port Chester
+    (41.0534, -73.5387, "CT"),    # Stamford, Connecticut
+    (42.8781, -73.1968, "VT"),    # Bennington, Vermont, east of Hoosick Falls
+    (44.4759, -73.2121, "VT"),    # Burlington, Vermont, across Lake Champlain
+    (41.4090, -75.6624, "PA"),    # Scranton, Pennsylvania
+    (42.1292, -80.0851, "PA"),    # Erie, Pennsylvania
+    (41.3687, -74.7010, "PA"),    # Matamoras, Pennsylvania, across the Delaware from Port Jervis
+    (41.9784, -76.5155, "PA"),    # Sayre, Pennsylvania, across the line from Waverly
     (43.6532, -79.3832, "ON"),    # Toronto, Ontario (was None before ON, ADR 0060)
     (43.0896, -79.0849, "ON"),    # Niagara Falls, Ontario, across the Niagara River
     (45.4215, -75.6972, "ON"),    # Ottawa, Ontario
     (45.0213, -74.7307, "ON"),    # Cornwall, Ontario, across the St. Lawrence from Massena
     (45.5017, -73.5673, "QC"),    # Montreal, Quebec (was None before QC, ADR 0057)
-    (41.1710, -71.5775, None),    # Block Island, Rhode Island, off Montauk
+    (41.1710, -71.5775, "RI"),    # Block Island, Rhode Island, off Montauk
     # Massachusetts stage 1 (ADR 0050, ADR 0056). OSM relation 61315 verified on Overpass 2026-12-15. Border points are on the right side of each line; neighbours are None while Rhode Island, Connecticut, New Hampshire and Vermont are not covered.
     (42.3601, -71.0589, "MA"),           # Boston
     (42.3736, -71.1097, "MA"),           # Cambridge, across the Charles from Boston
@@ -206,16 +206,16 @@ POINTS = [
     (42.0501, -72.5828, "MA"),           # Longmeadow, on the Connecticut line
     (42.5875, -72.5995, "MA"),           # Greenfield, near Vermont and New Hampshire
     (42.3251, -72.6412, "MA"),           # Northampton
-    (41.824, -71.4128, None),            # Providence, Rhode Island
-    (41.8787, -71.3826, None),           # Pawtucket, Rhode Island, across the line from Attleboro
-    (41.4901, -71.3128, None),           # Newport, Rhode Island
-    (42.7654, -71.4676, None),           # Nashua, New Hampshire
-    (42.8365, -71.095, None),            # Plaistow, New Hampshire, across the line from Haverhill
-    (42.9337, -72.2781, None),           # Keene, New Hampshire
-    (41.7658, -72.6734, None),           # Hartford, Connecticut
-    (41.9959, -72.5917, None),           # Enfield, Connecticut, across the line from Longmeadow
-    (41.9151, -71.9084, None),           # Putnam, Connecticut
-    (42.8509, -72.5579, None),           # Brattleboro, Vermont
+    (41.824, -71.4128, "RI"),            # Providence, Rhode Island
+    (41.8787, -71.3826, "RI"),           # Pawtucket, Rhode Island, across the line from Attleboro
+    (41.4901, -71.3128, "RI"),           # Newport, Rhode Island
+    (42.7654, -71.4676, "NH"),           # Nashua, New Hampshire
+    (42.8365, -71.095, "NH"),            # Plaistow, New Hampshire, across the line from Haverhill
+    (42.9337, -72.2781, "NH"),           # Keene, New Hampshire
+    (41.7658, -72.6734, "CT"),           # Hartford, Connecticut
+    (41.9959, -72.5917, "CT"),           # Enfield, Connecticut, across the line from Longmeadow
+    (41.9151, -71.9084, "CT"),           # Putnam, Connecticut
+    (42.8509, -72.5579, "VT"),           # Brattleboro, Vermont
     (42.1773, -73.5235, "NY"),           # Hillsdale, New York, across the line from Great Barrington
     (42.6526, -73.7562, "NY"),           # Albany, New York, west of the Berkshires
     (37.69, -97.34, "KS"),        # Wichita
@@ -253,7 +253,7 @@ POINTS = [
     (45.18, -113.90, "ID"),       # Salmon, Idaho, across the Continental Divide
     (44.66, -111.10, "MT"),       # West Yellowstone, Montana, on the Idaho line
     (44.80, -106.96, "WY"),       # Sheridan, Wyoming, just south of Montana
-    (49.69, -112.83, None),       # Lethbridge, Alberta
+    (49.69, -112.83, "AB"),       # Lethbridge, Alberta
     (42.85, -106.32, "WY"),       # Casper
     (43.48, -110.76, "WY"),       # Jackson, Wyoming
     (41.31, -105.59, "WY"),       # Laramie
@@ -278,8 +278,8 @@ POINTS = [
     (66.0749, -23.1350, "IS"),    # Isafjordur, the Westfjords
     (63.4427, -20.2734, "IS"),    # Vestmannaeyjar (Westman Islands)
     (62.0100, -6.7700, None),     # Torshavn, Faroe Islands, outside both
-    (82.5018, -62.3481, None),    # Alert, Nunavut, inside Greenland's box across Nares Strait
-    (63.7467, -68.5170, None),    # Iqaluit, Nunavut
+    (82.5018, -62.3481, "NU"),    # Alert, Nunavut, inside Greenland's box across Nares Strait
+    (63.7467, -68.5170, "NU"),    # Iqaluit, Nunavut
     (32.5150, -117.0382, "MX"),   # Tijuana
     (32.5350, -117.0290, "MX"),   # Tijuana, just south of the San Ysidro crossing
     (32.5560, -117.0460, "CA"),   # San Ysidro, San Diego
@@ -314,15 +314,15 @@ POINTS = [
     (50.67, -120.33, "BC"),       # Kamloops
     (53.92, -122.75, "BC"),       # Prince George
     (49.50, -117.29, "BC"),       # Castlegar, Kootenays
-    (51.18, -115.57, None),       # Banff, Alberta, east of the Continental Divide
-    (51.05, -114.07, None),       # Calgary, Alberta
-    (60.72, -135.06, None),       # Whitehorse, Yukon
+    (51.18, -115.57, "AB"),       # Banff, Alberta, east of the Continental Divide
+    (51.05, -114.07, "AB"),       # Calgary, Alberta
+    (60.72, -135.06, "YT"),       # Whitehorse, Yukon
     (46.81, -71.21, "QC"),        # Quebec City
     (45.48, -75.70, "QC"),        # Gatineau, across the river from Ottawa
     (45.42, -75.70, "ON"),        # Ottawa, Ontario (inside Quebec's box, outside its polygon)
     (45.40, -71.89, "QC"),        # Sherbrooke
     (48.45, -68.52, "QC"),        # Rimouski, the lower St Lawrence
-    (44.48, -73.21, None),        # Burlington, Vermont (not covered), inside Quebec's box
+    (44.48, -73.21, "VT"),        # Burlington, Vermont (not covered), inside Quebec's box
     (43.2557, -79.8711, "ON"),    # Hamilton
     (48.3809, -89.2477, "ON"),    # Thunder Bay
     (49.7667, -94.4894, "ON"),    # Kenora, near the Manitoba line
@@ -337,7 +337,7 @@ POINTS = [
     (25.7617, -80.1918, "FL"),    # Miami
     (30.4383, -84.2807, "FL"),    # Tallahassee
     (30.6944, -87.2000, "FL"),    # Pensacola
-    (31.4000, -84.5000, None),    # Georgia side of the line, outside Florida
+    (31.4000, -84.5000, "GA"),    # Georgia side of the line, outside Florida
     (35.2271, -80.8431, "NC"),    # Charlotte
     (35.7796, -78.6382, "NC"),    # Raleigh
     (35.5951, -82.5515, "NC"),    # Asheville, the mountains
@@ -346,8 +346,16 @@ POINTS = [
     (34.8526, -82.3940, "SC"),    # Greenville, South Carolina: across the line, in SC
     (37.5407, -77.4360, "VA"),    # Richmond, Virginia: north of the line, in VA
     (36.3134, -82.3535, "TN"),    # Johnson City, Tennessee: across the line, in TN
-    (60.7212, -135.0568, None),   # Whitehorse, Yukon: inside Alaska's box, outside its polygon
+    (60.7212, -135.0568, "YT"),   # Whitehorse, Yukon: inside Alaska's box, outside its polygon
     (64.7300, 177.5100, None),    # Anadyr, Chukotka: east of 180, north of the Aleutian box
+    (28.6139, 77.2090, "IU"),     # New Delhi (ADR 0071)
+    (19.0760, 72.8777, "IU"),     # Mumbai
+    (13.0827, 80.2707, "IU"),     # Chennai
+    (22.5726, 88.3639, "IU"),     # Kolkata
+    (11.6234, 92.7265, "IU"),     # Port Blair, Andaman Islands, far offshore
+    (27.7172, 85.3240, None),     # Kathmandu, Nepal, inside India's box
+    (23.8103, 90.4125, None),     # Dhaka, Bangladesh, inside the box
+    (6.9271, 79.8612, None),      # Colombo, Sri Lanka, inside the box to the south
     (-23.5505, -46.6333, "BR"),   # Sao Paulo (ADR 0071)
     (-22.9068, -43.1729, "BR"),   # Rio de Janeiro
     (-15.7939, -47.8828, "BR"),   # Brasilia
@@ -376,6 +384,33 @@ def check_dbt_var() -> int:
     ok2 = all(len(f) == 2 and f.isdigit() for f in fips) and len(set(fips)) == len(fips)
     print(f"{'ok  ' if ok2 else 'FAIL'} Census fips codes are unique two-digit strings {fips}")
     return (not ok) + (not ok2)
+
+
+def check_ids() -> int:
+    """ADR 0075: every region has a unique canonical `id` and a `kind`; the id format matches the kind and `country` matches the id prefix."""
+    import re
+    cfg = json.loads((Path(__file__).resolve().parent.parent / "ingestion" / "regions.json").read_text(encoding="utf-8"))["regions"]
+    bad, seen = [], {}
+    for key, c in cfg.items():
+        rid, kind = c.get("id", ""), c.get("kind", "")
+        country = c.get("country", "US")
+        if kind == "country":
+            ok = re.fullmatch(r"[A-Z]{2}", rid) is not None and country == rid and "subdivision" not in c
+        elif kind == "subdivision":
+            ok = re.fullmatch(r"[A-Z]{2}-[A-Z0-9]{1,3}", rid) is not None and rid.split("-")[0] == country and c.get("subdivision", rid) == rid
+        else:
+            ok = False
+        if not ok:
+            bad.append(f"{key}: id {rid!r} kind {kind!r} country {country!r}")
+        if rid in seen:
+            bad.append(f"{key}: duplicate id {rid} (also {seen[rid]})")
+        seen[rid] = key
+    if len(set(cfg)) != len(cfg):
+        bad.append("duplicate stored keys")
+    print(f"{'ok  ' if not bad else 'FAIL'} every region has a unique id and kind, format matches kind, country matches id prefix (ADR 0075)")
+    for b in bad:
+        print("  " + b)
+    return len(bad)
 
 
 def check_outlines() -> int:
@@ -424,8 +459,17 @@ def check_is_gl_outline() -> int:
     return not ok
 
 
+def check_br_state_outline() -> int:
+    """app/data/br_state_outline.json draws Brazil's 27 federative units (BR-AC ... BR-TO). Rebuild with `python ingestion/build_br_state_outline.py`."""
+    fc = json.loads((Path(__file__).resolve().parent.parent / "app" / "data" / "br_state_outline.json").read_text(encoding="utf-8"))
+    n = len({f["properties"]["code"] for f in fc["features"]})
+    ok = n == 27
+    print(f"{'ok  ' if ok else 'FAIL'} br_state_outline.json has {n} lines (want 27 federative units)")
+    return not ok
+
+
 def main() -> int:
-    bad = check_dbt_var() + check_outlines() + check_us_ca_outline() + check_is_gl_outline()
+    bad = check_dbt_var() + check_ids() + check_outlines() + check_us_ca_outline() + check_is_gl_outline() + check_br_state_outline()
     if "--config-only" in sys.argv:
         return 1 if bad else 0
     # region_at skips a region with no OSM relation and no cached border (stage 1, ADR 0050), so a point that expects such a region

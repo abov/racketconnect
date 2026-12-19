@@ -6,6 +6,10 @@ Owner 2026-11-03: every new state (and country, ADR 0034) gets the same work the
 
 **Tiers (ADR 0068, proposed, report only):** `python ci/region_parity.py --tiers` shows each region at T1 (automatic pins live), T2 (public facilities + link-outs) or T3 (full parity = `--strict`). The rule above is unchanged: "done" means T3.
 
+## 0. Naming (ADR 0075)
+- [ ] Choose the canonical `id` first: a whole country = ISO 3166-1 alpha-2 (`DE`), a state/province = ISO 3166-2 with the country prefix (`DE-BY`, `US-IN`); set `kind` ("country" or "subdivision"), `country` and, for a subdivision, `subdivision` (= id).
+- [ ] Then the stored key (object key in `regions.json`, the `region` column): the id-derived two letters (country: the id; subdivision: the part after the prefix) if free in the stored-key space, else the next free two-letter alias (India: key `IU`, id `IN`, because `IN` is Indiana). Never reuse a key. `python ci/check_regions.py --config-only` checks ids and keys. Code tells a country from a subdivision by `kind` / `id`, never by the bare key.
+
 ## 1. Data layer (one PR, mostly configuration)
 Stage 1 (ADR 0050): `python ci/region_parity.py --stage1 [--region XX]` checks only the items below that need no extract or research. It never says "done".
 - [ ] `ingestion/regions.json` entry (bbox, OSM relation checked on openstreetmap.org, `fips`, cache file) and the `regions` var in `transform/dbt_project.yml`; test points in `ci/check_regions.py` (cities inside, neighbours across each border, and a nearby foreign city as `None`).

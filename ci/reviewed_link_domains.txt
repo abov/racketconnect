@@ -1509,3 +1509,5 @@ w1tennislza.blogspot.com  # W1 Tennis Luziânia
 winner.com.br  # Winner Tennis
 winnertennis.com.br  # Winner Tennis
 wintennisteam.com.br  # Win - International Tennis Academy
+# Brazil stage 1 review, retry (2026-12-18): page now loads (200), same host, title 'Fly Sports - Academia de Tênis' names the venue.
+flysports.com.br  # Fly Sports

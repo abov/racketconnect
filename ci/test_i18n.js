@@ -1,0 +1,139 @@
+// Offline test for app/i18n.js and every converted surface (About, map key, honesty labels, filter labels) (ADR 0072): `node ci/test_i18n.js`.
+// The English catalog must equal the literal English text left in app/index.html (byte for byte), so converting
+// a surface cannot change what English visitors read. Also covers t(): fallback, {name} substitution.
+const fs = require("fs"), path = require("path"), assert = require("assert");
+const app = path.join(__dirname, "..", "app");
+const en = JSON.parse(fs.readFileSync(path.join(app, "i18n", "en.json"), "utf8"));
+const html = fs.readFileSync(path.join(app, "index.html"), "utf8");
+let n = 0;
+// 1. Static markup, whole page: every element with data-i18n carries exactly the English text of its catalog entry.
+for (const m of html.matchAll(/<(\w+)[^>]*\sdata-i18n="([^"]+)"[^>]*>([^<]*)<\/\1>/g)) {
+  assert.ok(m[2] in en, "key missing from en.json: " + m[2]);
+  assert.strictEqual(en[m[2]], m[3], "English text differs for " + m[2]);
+  n++;
+}
+// 2. Every data-i18n-attr pair: the literal attribute in the same tag equals the catalog entry.
+for (const m of html.matchAll(/<\w+[^>]*>/g)) {
+  const am = m[0].match(/data-i18n-attr="([^"]+)"/);
+  if (!am) continue;
+  for (const kv of am[1].split(";")) {
+    const [a, k] = kv.split(":");
+    const lit = m[0].match(new RegExp("\\s" + a + '="([^"]*)"'));
+    assert.ok(lit, "attribute " + a + " missing next to data-i18n-attr: " + m[0].slice(0, 80));
+    assert.strictEqual(lit[1], en[k], "attribute " + a + " differs for " + k);
+    n++;
+  }
+}
+assert.ok(n >= 60, "converted elements: " + n);
+// 3. Strings built in JS (honesty labels, filter labels): t() output must equal the old English literal, byte for byte.
+const I0 = require(path.join(app, "i18n.js"));
+I0._set(en, {}, "en");
+global.I18n = I0;
+const OLD = {
+  QNAME: {c: "Name confirmed", p: "Listed business", i: "Name guessed from nearby park or school", u: "No name known"},
+  QTIP: {c: "The name comes from a source that names this place.", p: "Listed in a business places directory.", i: "Inferred: the name is a guess from the park or school the courts sit inside, not confirmed.", u: "Courts are mapped but no name is known."},
+  QSHORT: {c: "Name confirmed", p: "Listed business", i: "Name guessed", u: "No name"},
+  CONFIRM: {v: "Confirmed in person", o: "Stated by the operator", r: "Reported, not independently confirmed"},
+  EXPERIENCE_WHO: {guests: "Hotel guests only", anyone: "Open to non-guests", booking: "Open by booking"},
+  WALL_CONF: {reported: "Reported by a player, not independently verified", official: "Confirmed from an official source", tagged: "From OpenStreetMap tags", inferred: "Inferred"},
+  WALL_ACCESS_LABEL: {public: "Public", customers: "Customers only", private: "Private, not open to walk-up use", members: "Members only"},
+  WALL_LINK_CONF: {tagged: "from OpenStreetMap tags, not checked", inferred: "inferred", reported: "reported, not verified", official: "official source"},
+  FLABEL: {indoor: "Indoor", outdoor: "Outdoor", public: "Public", members: "Private / members", opennow: "Open now", atwhen: "Open at a time", sand: "Sand / beach", clay: "Clay", grass: "Grass", hard: "Hard", lit: "Lit (tagged)", litinf: "Lit (inferred, indoor)", unlit: "Unlit (tagged)", litunk: "Lights not stated", free: "Free", paid: "Paid", feeunk: "Cost not stated", web: "Has website", named: "Named only", likelyL: "Likely lessons (inferred)", setunk: "Indoor/outdoor not stated"},
+};
+for (const [name, old] of Object.entries(OLD)) {
+  const m = html.match(new RegExp("const " + name + " = (\\{.*?\\});\\n"));
+  assert.ok(m, "map not found in index.html: " + name);
+  const got = eval("(" + m[1] + ")");
+  assert.deepStrictEqual(Object.keys(got), Object.keys(old), "keys differ: " + name);
+  for (const k of Object.keys(old)) { assert.strictEqual(got[k], old[k], name + "." + k); n++; }
+}
+// 4. Inline I18n.t("key", {vars}) calls: the English output equals the old sentence.
+const T = [
+  ["badge.noaccess", null, "Public access not confirmed"],
+  ["event.litinf", null, "Likely lit (inferred: events are usually lit; check the event page)"],
+  ["litinf.short", null, "Likely lit (inferred)"],
+  ["soon.line.lead", null, "Not open yet; not confirmed by the club"],
+  ["soon.line.club", null, "Not open yet, per the club"],
+  ["soon.more.lead", {when: "2026-12-01"}, "Not open yet, and not confirmed by the club's own page: a directory or press listing (checked 2026-12-01) says it is coming. The location is approximate and the court count, address and date may change or never happen."],
+  ["soon.more.club", {when: "recently"}, "Not open yet. The club's own page (checked recently) says it is coming; court counts, address and opening date can change, and the pin may be approximate. Check the club before you go."],
+];
+for (const [k, v, old] of T) { assert.strictEqual(I0.t(k, v || undefined), old, k); n++; }
+assert.strictEqual(I0.t("soon.line.club") + " " + I0.t("soon.checked", {when: "2026-12-01"}), "Not open yet, per the club (checked 2026-12-01)");
+// 5. start.html (whole page) and tr("key", "English default") call sites in both pages: defaults and static text equal en.json.
+for (const f of ["index.html", "start.html"]) {
+  const h = fs.readFileSync(path.join(app, f), "utf8");
+  if (f === "start.html") {
+    for (const m of h.matchAll(/<(\w+)[^>]*\sdata-i18n="([^"]+)"[^>]*>([^<]*)<\/\1>/g)) {
+      assert.ok(m[2] in en, f + ": key missing from en.json: " + m[2]);
+      assert.strictEqual(en[m[2]], m[3], f + ": English text differs for " + m[2]);
+      n++;
+    }
+    for (const m of h.matchAll(/<\w+[^>]*>/g)) {
+      const am = m[0].match(/data-i18n-attr="([^"]+)"/);
+      if (!am) continue;
+      for (const kv of am[1].split(";")) {
+        const [a, k] = kv.split(":");
+        const lit = m[0].match(new RegExp("\\s" + a + '="([^"]*)"'));
+        assert.ok(lit, f + ": attribute " + a + " missing: " + m[0].slice(0, 80));
+        assert.strictEqual(lit[1], en[k], f + ": attribute " + a + " differs for " + k);
+        n++;
+      }
+    }
+  }
+  for (const m of h.matchAll(/\b(?:tr|tsent)\("([\w.\-]+)",\s*("(?:[^"\\]|\\.)*")/g)) {
+    assert.ok(m[1] in en, f + ": key missing from en.json: " + m[1]);
+    assert.strictEqual(en[m[1]], JSON.parse(m[2]), f + ": English default differs for " + m[1]);
+    n++;
+  }
+}
+// 6. start.html button sentences (zeroLines, showText): the I18n versions give the same English as the frozen old ones, over a matrix of states
+//    (fixture ci/fixtures/start_sentences_old.js). A line is [before, name, after]; with no name it is compared as one string.
+{
+  const grab = (src, re) => { const m = src.match(re); assert.ok(m, "not found: " + re); return m[0]; };
+  const startHtml = fs.readFileSync(path.join(app, "start.html"), "utf8"), oldSrc = fs.readFileSync(path.join(__dirname, "fixtures", "start_sentences_old.js"), "utf8");
+  const newSrc = grab(startHtml, /^const NAMEMARK[^\n]*\n/m) + grab(startHtml, /^function tsent\([\s\S]*?\n\}\n/m) + grab(startHtml, /^function zeroLines\(z, sp\) \{[\s\S]*?\n\}\n/m) + grab(startHtml, /^function showText\(c, z\) \{[\s\S]*?\n\}\n/m);
+  const SC = {"set.book": {label: "Find a court", short: "courts"}, "set.players": {label: "Find people"}, spectate: {label: "Watch a match", short: "events"}, join: {label: "Join in", short: "things to join"}, "practice.wall": {label: "Solo: find hitting walls", short: "hitting walls"}, experiences: {label: "Experiences"}, "practice.group": {label: "Group lessons", short: "group lessons"}};
+  const MODE = {spectate: "watch", experiences: "experiences"}, norm = ls => ls.map(l => l[1] === "" ? [l[0] + l[2]] : l);
+  I0._set(en, {}, "en");
+  let cases = 0;
+  for (const sc of Object.keys(SC)) for (const mi of [0, 25]) for (const ex of [true, false]) for (const sport of ["", "padel "]) for (const nn of [0, 1, 5, 1234]) for (const apps of [0, 1, 3]) for (const kind of ["wide", "all", "venue", "none"]) for (const narrowed of [false, true]) for (const view of [null, {sport: "Padel"}]) for (const wide of [0, 50]) {
+    const env = "const tr=(k,d,v)=>I18n.t(k,v,d);const scopeNow=()=>" + JSON.stringify(sc) + ",mode=()=>" + JSON.stringify(MODE[sc] || "play") + ",miNow=()=>" + mi + ",exact=()=>" + ex + ",view=" + JSON.stringify(view) + ",Scope={find:s=>(" + JSON.stringify(SC) + ")[s]},has=()=>true,wall=()=>false,A={s:[]},peopleFor=()=>({apps:" + apps + "});";
+    const mk = src => new Function("I18n", env + src + "\nreturn {zeroLines,showText};")(I0);
+    const o = mk(oldSrc), w = mk(newSrc), z = {k: kind, n: nn, mi: kind === "wide" ? wide : kind === "venue" ? 12 : 0, v: {n: "Padel Club"}, narrowed}, c = {n: nn}, zz = kind === "none" && nn === 0 && apps === 0 ? null : z;
+    const label = [sc, mi, ex, sport, nn, apps, kind, narrowed, !!view, wide].join("|");
+    assert.deepStrictEqual(norm(w.zeroLines(z, sport)), norm(o.zeroLines(z, sport)), "zeroLines " + label);
+    assert.strictEqual(w.showText(c, zz), o.showText(c, zz), "showText(z) " + label);
+    assert.strictEqual(w.showText(c, null), o.showText(c, null), "showText " + label);
+    cases += 3;
+  }
+  console.log("test_i18n: start.html sentences identical to the old English in " + cases + " checks");
+}
+// 7. scope.js labels, short names, notes and kind chips: en.json equals scope.js, and find() with a translator returns the catalog text.
+{
+  const S = require(path.join(app, "scope.js")), want = {};
+  for (const [a, top] of Object.entries(S.TREE)) { if (a === "watch") continue; const add = (id, nd) => { for (const f of ["label", "short", "note"]) if (nd[f]) want["scope." + id + "." + f] = nd[f]; }; add(a, top); for (const [b, nd] of Object.entries(top.opts || {})) add(a + "." + b, nd); }
+  for (const [k, g] of Object.entries(S.JOIN_KINDS)) want["kind." + k] = g.label;
+  for (const [k, v] of Object.entries(want)) { assert.strictEqual(en[k], v, "scope.js English differs for " + k); n++; }
+  assert.deepStrictEqual(Object.keys(en).filter(k => /^(scope|kind)\./.test(k)).sort(), Object.keys(want).sort(), "en.json scope/kind keys differ from scope.js");
+  const pt = JSON.parse(fs.readFileSync(path.join(app, "i18n", "pt-BR.json"), "utf8"));
+  S.translate = (k, d) => pt[k] || d;
+  assert.strictEqual(S.find("practice.wall").label, pt["scope.practice.wall.label"]);
+  assert.strictEqual(S.find("watch").short, pt["scope.spectate.short"]);   // the alias reads the same text
+  assert.strictEqual(S.kindLabel("open"), pt["kind.open"]);
+  S.translate = (k, d) => d;
+  assert.strictEqual(S.find("practice.wall").label, "Solo: find hitting walls");
+}
+const I = require(path.join(app, "i18n.js"));
+I._set({ "a.b": "Hello {name}, {n} left", only_en: "English only" }, { "a.b": "Olá {name}, faltam {n}" }, "pt-BR");
+assert.strictEqual(I.t("a.b", { name: "Ana", n: 3 }), "Olá Ana, faltam 3");
+assert.strictEqual(I.t("only_en"), "English only");        // missing in the language: English
+assert.strictEqual(I.t("nope.key"), "nope.key");            // missing everywhere: the key, visible
+assert.strictEqual(I.t("a.b", { name: "Ana" }), "Olá Ana, faltam {n}");
+assert.strictEqual(I.pick("pt-BR"), "pt-BR");
+assert.strictEqual(I.pick("pt"), "pt-BR");
+assert.strictEqual(I.pick("pt-PT"), "pt-BR");               // no pt-PT catalog: the Portuguese we have (ADR 0072)
+assert.strictEqual(I.pick("fr"), "");                       // not available: stays English
+assert.strictEqual(I.t("zz.k", null, "Default {a}"), "Default {a}");
+assert.strictEqual(I.t("zz.k", { a: 1 }, "Default {a}"), "Default 1");
+assert.ok(n >= 200, "converted sites: " + n);
+console.log("test_i18n ok: " + n + " elements match en.json");
