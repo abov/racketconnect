@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 import overpass  # noqa: E402
+from region_lookup import region_arg  # noqa: E402
 import manual_venues_io as mv  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -277,19 +278,19 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     q = sub.add_parser("query")
-    q.add_argument("--region", nargs="*", choices=REGIONS)
+    q.add_argument("--region", nargs="*", type=region_arg, choices=REGIONS)
     q.add_argument("--out", required=True)
     q.add_argument("--tags-only", action="store_true", help="only sport=pickleball/table_tennis (skipped in the keyword run)")
     q.set_defaults(fn=cmd_query)
     df = sub.add_parser("diff")
-    df.add_argument("--region", nargs="*", choices=REGIONS)
+    df.add_argument("--region", nargs="*", type=region_arg, choices=REGIONS)
     df.add_argument("--out", required=True)
     df.add_argument("--tags-only", action="store_true")
     df.add_argument("--radius", type=float, default=200)
     df.set_defaults(fn=cmd_diff)
     em = sub.add_parser("emit")
     em.add_argument("--out", required=True)
-    em.add_argument("--region", default="MX")
+    em.add_argument("--region", default="MX", type=region_arg)
     em.add_argument("--file", default="candidates.csv")
     em.add_argument("--date", default="2026-11-23")
     em.set_defaults(fn=cmd_emit)

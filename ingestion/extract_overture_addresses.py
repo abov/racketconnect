@@ -24,6 +24,7 @@ from pathlib import Path
 
 
 import overpass
+from region_lookup import region_arg
 from extract_overture_places import BUCKET, current_release, latest_release, overture_connection
 from rawdir import raw_path
 import manual_venues_io as mv
@@ -36,7 +37,7 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--release", default=None)
     ap.add_argument("--out", default=raw_path("overture_addresses.csv"))
-    ap.add_argument("--region", default=None, choices=sorted(overpass.REGIONS),
+    ap.add_argument("--region", default=None, type=region_arg,
                     help="only the pins of this region; replace those cells in the existing file (default: all, rewrite)")
     ap.add_argument("--force", action="store_true", help="re-extract even when the file already has the newest release")
     args = ap.parse_args()

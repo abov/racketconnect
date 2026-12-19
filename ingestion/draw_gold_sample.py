@@ -22,6 +22,7 @@ import duckdb
 ROOT = Path(__file__).resolve().parents[1]
 GOLD = ROOT / "ci" / "gold" / "place_osm_pairs.csv"
 from dbfile import db_path
+from region_lookup import region_arg
 DB = db_path()
 
 SQL = """
@@ -55,7 +56,7 @@ def main() -> None:
     ap.add_argument("--close", type=int, default=12)
     ap.add_argument("--mid", type=int, default=14)
     ap.add_argument("--far", type=int, default=20)
-    ap.add_argument("--region", help="only places in this region (dim_place.region), e.g. to give an unlabelled region its first pairs")
+    ap.add_argument("--region", type=region_arg, help="only places in this region (dim_place.region), e.g. to give an unlabelled region its first pairs")
     a = ap.parse_args()
     with GOLD.open(newline="", encoding="utf-8") as f:
         have = {r["place_id"] for r in csv.DictReader(f)}

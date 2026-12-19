@@ -24,6 +24,7 @@ sys.path.insert(0, str(ROOT / "ingestion"))
 import overpass  # noqa: E402
 import rawdir  # noqa: E402
 import manual_venues_io as mv  # noqa: E402
+from region_lookup import region_arg  # noqa: E402
 
 REGIONS = json.loads((ROOT / "ingestion" / "regions.json").read_text(encoding="utf-8"))["regions"]
 SEEDS = ROOT / "transform" / "seeds"
@@ -221,7 +222,7 @@ def audit():
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--region")
+    ap.add_argument("--region", type=region_arg, help="stored key, id or name (AZ, US-AZ, arizona; India = IU, id IN, or name india); a bare code two regions answer to (IN) is refused. python ingestion/region_lookup.py find <text>")
     ap.add_argument("--strict", action="store_true")
     ap.add_argument("--stage1", action="store_true", help="data-layer items only (ADR 0050); never says a state is done")
     ap.add_argument("--tiers", action="store_true", help="coverage tier per region (ADR 0068); report only")
