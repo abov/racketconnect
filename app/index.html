@@ -905,7 +905,7 @@ function el(tag, props, ...kids) {
   return e;
 }
 function safeUrl(u) { try { const x = new URL(u.includes("//") ? u : "http://" + u); return /^https?:$/.test(x.protocol) ? x.href : ""; } catch { return ""; } }
-const fmt = n => n.toLocaleString("en-US");
+const fmt = n => n.toLocaleString(I18n.lang() === "en" ? "en-US" : I18n.lang());
 
 // ---------- focus helpers: for visitors who get distracted easily (docs/product_brief.md, PR 3) ----------
 // A nudge back after a link-out and "pick up where you left off". The list shows 5 places at a time (it was an opt-in Focus mode until 2026-11-01; the shortlist was removed the same day, to come back as Favorites).
@@ -2063,7 +2063,7 @@ function renderSug() {
   const ul = $("qsug"); sugItems = suggest($("q").value); sugActive = -1; ul.replaceChildren();
   if (!sugItems.length) { closeSug(); return; }
   sugItems.forEach((it, i) => {
-    const sub = it.kind === "place" ? it.what + " · zoom the map" : it.kind === "city" ? "City · " + fmt(it.n) + (it.n === 1 ? " venue" : " venues")
+    const sub = it.kind === "place" ? it.what + " · " + tr("sug.zoom", "zoom the map") : it.kind === "city" ? (it.n === 1 ? tr("sug.city1", "City · {n} venue", {n: fmt(it.n)}) : tr("sug.city", "City · {n} venues", {n: fmt(it.n)}))
       : it.v.c + (it.v.p.some(p => !(sports[p[0]].b || []).length) ? " · " + it.v.p.filter(p => !(sports[p[0]].b || []).length).slice(0, 2).map(p => sports[p[0]].n).join(", ") : "");
     const li = el("li", {role: "option", id: "qsug-" + i, "aria-selected": "false"}, el("b", {text: sugName(it), translate: "no"}), el("span", {class: "meta", text: sub}));
     li.addEventListener("pointerdown", e => e.preventDefault());   // keep focus in the box so the list does not close before the click lands
@@ -2127,25 +2127,25 @@ function renderList() {
       ul.append(el("li", {}, el("div", {class: "qgame"},
         el("div", {class: "nm", translate: "no"}, document.createTextNode(s.n)),
         socialBadges(s), el("p", {class: "meta", text: [s.v, s.c, s.sc].filter(Boolean).join(" · ")}),
-        link ? el("a", {class: "btn", href: link, target: "_blank", rel: "noopener noreferrer", "data-kind": s.g ? "signup" : "details", text: s.g ? "Sign up (organiser's site)" : "Details (organiser's site)"}) : null)));
+        link ? el("a", {class: "btn", href: link, target: "_blank", rel: "noopener noreferrer", "data-kind": s.g ? "signup" : "details", text: s.g ? tr("game.signup", "Sign up (organiser's site)") : tr("game.details", "Details (organiser's site)")}) : null)));
     }
-    if (!games.length) ul.append(el("li", {class: "empty"}, el("p", {text: tr("js.no_games_or_leagues_listed_in_th", "No games or leagues listed in this view yet") + (dayOn() ? " for this day" : "") + ". Venues are below; zoom out or clear a filter to look wider."})));
-    if (games.length > 3) { const more = el("button", {type: "button", text: "All " + games.length + " games and leagues in view"}); more.addEventListener("click", () => setMode("watch")); ul.append(el("li", {class: "empty"}, more)); }
+    if (!games.length) ul.append(el("li", {class: "empty"}, el("p", {text: (dayOn() ? tr("game.none.day", "No games or leagues listed in this view yet for this day.") : tr("game.none", "No games or leagues listed in this view yet.")) + " " + tr("game.none.tail", "Venues are below; zoom out or clear a filter to look wider.")})));
+    if (games.length > 3) { const more = el("button", {type: "button", text: tr("game.all", "All {n} games and leagues in view", {n: games.length})}); more.addEventListener("click", () => setMode("watch")); ul.append(el("li", {class: "empty"}, more)); }
     if (!games.length) ul.append(el("li", {class: "empty"}, el("p", {class: "meta", text: tr("js.no_games_or_leagues_listed_here", "No games or leagues listed here yet; venues below.")})));   // honest empty state: say so, still list venues
   }
   for (const v of top) {
     const wall = isWall(v);
     const btn = wall ? el("button", {type: "button", class: wallAccess(v.hw) === "restricted" ? "qwr" : "qw"},
-        el("div", {class: "nm", translate: "no"}, venueIcons(v), document.createTextNode((v.n || "Handball / wall court") + (v.hw.wn ? " (" + v.hw.wn + " walls)" : ""))),
-        metaLine([tag("ev", v.hw.t.map(t => wallTypeLabel(v.hw, t)).join(", ")), wallAccess(v.hw) === "restricted" ? tag("warn", "Restricted access") : tag("", wallAccess(v.hw) === "public" ? "Public" : "Access not known")], [distLabel(v), v.c, v.hw.sp.join(", ")]))
+        el("div", {class: "nm", translate: "no"}, venueIcons(v), document.createTextNode((v.n || tr("wall.default", "Handball / wall court")) + (v.hw.wn ? " (" + tr("wall.walls", "{n} walls", {n: v.hw.wn}) + ")" : ""))),
+        metaLine([tag("ev", v.hw.t.map(t => wallTypeLabel(v.hw, t)).join(", ")), wallAccess(v.hw) === "restricted" ? tag("warn", tr("wall.restricted", "Restricted access")) : tag("", wallAccess(v.hw) === "public" ? tr("wall.public", "Public") : tr("wall.accessunk", "Access not known"))], [distLabel(v), v.c, v.hw.sp.join(", ")]))
       : el("button", {type: "button", class: "q" + v.q},
-        el("div", {class: "nm", translate: v.n ? "no" : "yes"}, venueIcons(v), document.createTextNode(v.n || "Unnamed courts" + (v.c ? " in " + v.c : ""))),
-        metaLine([tag(v.q, QSHORT[v.q], QTIP[v.q]), v.up ? tag("warn", v.up) : null, popularTip(v) ? tag("p", tr("js.popular_on_racketconnect", "Popular on RacketConnect"), popularTip(v)) : null, dayOn() ? tag("", accessWord(v)) : null, dayOn() && !listsDays(v, state.sport) ? tag("warn", "Days not listed") : null, daysOnly(v) && (dayOn() || state.on.has("opennow")) ? tag("", state.on.has("opennow") && !dayOn() ? "Open today, hours not listed" : "Open " + DatePick.fmtMask(v.dw) + ", hours not listed") : null], [distLabel(v), v.c, noPrograms() ? "" : v.ac && v.ac.some(a => a[0] !== "social") ? "Join online" : v.o ? "Offers lessons/play" : "", sportLine(v)]));
+        el("div", {class: "nm", translate: v.n ? "no" : "yes"}, venueIcons(v), document.createTextNode(v.n || (v.c ? tr("row.unnamed.in", "Unnamed courts in {c}", {c: v.c}) : tr("legend.u", "Unnamed courts")))),
+        metaLine([tag(v.q, QSHORT[v.q], QTIP[v.q]), v.up ? tag("warn", v.up) : null, popularTip(v) ? tag("p", tr("js.popular_on_racketconnect", "Popular on RacketConnect"), popularTip(v)) : null, dayOn() ? tag("", accessWord(v)) : null, dayOn() && !listsDays(v, state.sport) ? tag("warn", tr("row.daysnl", "Days not listed")) : null, daysOnly(v) && (dayOn() || state.on.has("opennow")) ? tag("", state.on.has("opennow") && !dayOn() ? tr("row.opentoday", "Open today, hours not listed") : tr("day.openhn", "Open {days}, hours not listed", {days: DatePick.fmtMask(v.dw)})) : null], [distLabel(v), v.c, noPrograms() ? "" : v.ac && v.ac.some(a => a[0] !== "social") ? tr("row.joinonline", "Join online") : v.o ? tr("row.offers", "Offers lessons/play") : "", sportLine(v)]));
     btn.addEventListener("click", () => showVenue(v, true));
     ul.append(el("li", {}, btn));
   }
   if (all.length > listShown) {
-    const more = el("button", {type: "button", text: "Show " + LIST_STEP + " more"});
+    const more = el("button", {type: "button", text: tr("list.more", "Show {n} more", {n: LIST_STEP})});
     more.addEventListener("click", () => { listShown += LIST_STEP; renderList(); });
     ul.append(el("li", {class: "empty"}, more));   // reuses the centred pill-button row of the empty state
   }
@@ -2180,12 +2180,12 @@ function updateCount() {
     let courts = 0, known = 0;
     for (const v of cv) { const c = venueCourts(v); courts += c || 1; if (c) known++; }   // a venue with no listed count has at least 1 court
     const part = inView.length !== current.length;   // "12 of 40 venues": the noun follows the total
-    const kids = [el("b", {text: fmt(inView.length)}), document.createTextNode((part ? " of " + fmt(current.length) : "") + noun(part ? current.length : inView.length, " venue", " venues"))];
-    if (state.on.has("opennow")) { const nd = inView.filter(daysOnly).length; if (nd) kids.push(document.createTextNode(" (" + fmt(inView.length - nd) + " open now, " + fmt(nd) + " more open today with no hours listed)")); }   // never mixed: days-only venues are not "open now"
-    if (cv.length && !phoneMq.matches) kids.push(document.createTextNode(" · at least "), el("b", {text: fmt(courts)}), document.createTextNode(noun(courts, " court", " courts")));
+    const kids = [el("b", {text: fmt(inView.length)}), document.createTextNode((part ? " " + tr("cnt.of", "of") + " " + fmt(current.length) : "") + noun(part ? current.length : inView.length, " " + tr("cnt.venue", "venue"), " " + tr("cnt.venues", "venues")))];
+    if (state.on.has("opennow")) { const nd = inView.filter(daysOnly).length; if (nd) kids.push(document.createTextNode(" (" + tr("cnt.opennow", "{a} open now, {b} more open today with no hours listed", {a: fmt(inView.length - nd), b: fmt(nd)}) + ")")); }   // never mixed: days-only venues are not "open now"
+    if (cv.length && !phoneMq.matches) kids.push(document.createTextNode(" · " + tr("cnt.atleast", "at least") + " "), el("b", {text: fmt(courts)}), document.createTextNode(noun(courts, " " + tr("cnt.court", "court"), " " + tr("cnt.courts", "courts"))));
     const wn = inView.reduce((s, v) => s + wallsIn(v), 0), wall = current.reduce((s, v) => s + wallsIn(v), 0);
-    if (wall && !phoneMq.matches) kids.push(document.createTextNode(" · "), el("b", {text: fmt(wn)}), document.createTextNode(noun(wn, " hitting wall", " hitting walls")));
-    const basis = !cv.length ? "" : "Court count: " + (known === cv.length ? "all venues in view list one." : fmt(known) + " of " + fmt(cv.length) + " court venues in view list one; the rest count as 1.");   // how "at least" is worked out: in the map key and on hover
+    if (wall && !phoneMq.matches) kids.push(document.createTextNode(" · "), el("b", {text: fmt(wn)}), document.createTextNode(noun(wn, " " + tr("cnt.wall", "hitting wall"), " " + tr("cnt.walls", "hitting walls"))));
+    const basis = !cv.length ? "" : (known === cv.length ? tr("cnt.basis.all", "Court count: all venues in view list one.") : tr("cnt.basis.some", "Court count: {a} of {b} court venues in view list one; the rest count as 1.", {a: fmt(known), b: fmt(cv.length)}));   // how "at least" is worked out: in the map key and on hover
     $("countbasis").textContent = basis; box.title = basis;
     box.replaceChildren(...kids);
     renderSuggest();
@@ -2195,11 +2195,11 @@ function updateCount() {
   if (state.mode === "experiences") {
     const nt = viewExperiences.filter(pin).length;
     const part = nt !== viewExperiences.length;
-    box.replaceChildren(el("b", {text: fmt(nt)}), document.createTextNode((part ? " of " + fmt(viewExperiences.length) : "") + noun(part ? viewExperiences.length : nt, " experience", " experiences")));
+    box.replaceChildren(el("b", {text: fmt(nt)}), document.createTextNode((part ? " " + tr("cnt.of", "of") + " " + fmt(viewExperiences.length) : "") + noun(part ? viewExperiences.length : nt, " " + tr("cnt.experience", "experience"), " " + tr("cnt.experiences", "experiences"))));
     return;
   }
   const ne = viewEv.filter(pin).length, pe = ne !== viewEv.length;   // "N of M" like Play and Experiences when some matches are outside the view
-  box.replaceChildren(el("b", {text: fmt(ne)}), document.createTextNode((pe ? " of " + fmt(viewEv.length) : "") + noun(pe ? viewEv.length : ne, " tournament", " tournaments")));
+  box.replaceChildren(el("b", {text: fmt(ne)}), document.createTextNode((pe ? " " + tr("cnt.of", "of") + " " + fmt(viewEv.length) : "") + noun(pe ? viewEv.length : ne, " " + tr("cnt.tournament", "tournament"), " " + tr("cnt.tournaments", "tournaments"))));
 }
 function refresh() {
   renderActive();
@@ -2254,14 +2254,14 @@ function renderWiz() {
   $("wizNote").hidden = !thin;
   $("wizNote").textContent = tr("js.hours_lights_cost_and_what_place", "Hours, lights, cost and what places offer: only what is listed. Most places don't say, so some that fit are not shown.");
   const n = state.mode === "experiences" ? viewExperiences.length : state.mode === "watch" ? viewEv.length : current.length;
-  const noun = state.mode === "experiences" ? (n === 1 ? " experience" : " experiences") : state.mode === "watch" ? (n === 1 ? " tournament" : " tournaments") : (n === 1 ? " place" : " places");
+  const na = {n: fmt(n)}, noun = state.mode === "experiences" ? (n === 1 ? tr("wiz.x1", "{n} experience", na) : tr("wiz.x", "{n} experiences", na)) : state.mode === "watch" ? (n === 1 ? tr("wiz.t1", "{n} tournament", na) : tr("wiz.t", "{n} tournaments", na)) : (n === 1 ? tr("wiz.p1", "{n} place", na) : tr("wiz.p", "{n} places", na));
   const only = picks.length > (state.mode === "play" ? 0 : 1);   // Events/Experiences alone is a tab, not a filter
   const bare = !only && !wiz.all;   // "Just show me the map" from the questions: nothing picked, so no picks box and no "Show everything" (owner 2026-12-18)
-  $("wizHead").textContent = bare ? "The whole map" : "Your picks";
-  $("wizChange").textContent = bare ? "Narrow it down" : "Change my answers";
+  $("wizHead").textContent = bare ? tr("wiz.whole", "The whole map") : tr("wiz.picks", "Your picks");
+  $("wizChange").textContent = bare ? tr("wiz.narrow", "Narrow it down") : tr("wiz.change", "Change my answers");
   $("wizAll").hidden = bare;
-  $("wizCount").replaceChildren(...(only ? [el("b", {text: fmt(n) + noun}), document.createTextNode(n === 1 ? " matches your picks" : " match your picks")]
-    : [document.createTextNode("Showing everything: "), el("b", {text: fmt(n) + noun})]));
+  $("wizCount").replaceChildren(...(only ? [el("b", {text: noun}), document.createTextNode(" " + (n === 1 ? tr("wiz.match1", "matches your picks") : tr("wiz.match", "match your picks")))]
+    : [document.createTextNode(tr("wiz.all", "Showing everything:") + " "), el("b", {text: noun})]));
   renderActiveRow();   // phones: the chip row carries the "Change my answers" wording
 }
 function initWiz() {
