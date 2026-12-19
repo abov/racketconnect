@@ -36,6 +36,7 @@ The owner wants RacketConnect to stay free, asks about (1) a donation button and
 - **License (owner decision 2026-12-18):** future work is under PolyForm Noncommercial 1.0.0 (`LICENSE`), repo still public; work up to commit 7f35e59 stays MIT too (`LICENSE-MIT`). OSM-derived data stays under ODbL share-alike and Overture under its own licenses (`NOTICE.md`), whatever the code license.
 - **Trigger to go private:** before selling any data product (reports, API, data feed, ADR 0023/0025), since the seeds and research history are then the product. Prefer GitHub Pro (simplest, same address) once income covers it.
 - **Fallback without Pro (worked out 2026-12-18, not built):** rename this repo (e.g. `racketconnect-src`) and make it private; a new public repo named `racketconnect` serves only the built site from `gh-pages`, so the address stays `abov.github.io/racketconnect/`. `pages.yml` pushes the build there with a token limited to that repo. Drop `/dbt-docs/` or publish it without SQL (it contains every model's code). Point the visitor issue links (`app/index.html`, `app/ask.js`, `app/ask-widget.js`) at the public repo's issues (copy the templates; `ask-issues.yml` reads them with the token), and the hub's and how-its-built's GitHub doc links at `all-docs.html`. CI then needs a self-hosted runner (e.g. a free cloud VM) or deep cuts (site builds only on `app/` changes, `eval-match` daily instead of per PR, far fewer PRs). Branch protection is gone; sessions keep merging only on a green `dbt-build` (`ship-pr`), and CLAUDE.md says so.
+- **Hosting (owner 2026-12-19): stay public for now on GitHub Pages**, confirming the 2026-12-18 call; the Sat Dec 19 step is done. If going private comes back: a private repo on GitHub Free gets $12 of Actions a month, about 2,000 Linux minutes (Facts checked), below this repo's use; Cloudflare Pages' free plan connects through its GitHub app, which lists any repo she can access, so a private repo should work, though its docs don't say so outright ([Cloudflare GitHub integration](https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/), checked 2026-12-19).
 - **Before any income, whichever path:** UptimeRobot's free plan is non-commercial (ADR 0037); replace or upgrade it.
 
 ## Consequences
@@ -43,7 +44,7 @@ Tips are a small, honest start that changes nothing about how the map works. Tak
 
 ## Abby's steps (Fri Dec 18 to Thu Dec 24, 2026)
 - **Fri Dec 18:** Read this ADR. Decide whether income stays tips-only for now (proposed) or whether paid listings or ads are planned soon.
-- **Sat Dec 19:** Settle hosting before any money: stay public on GitHub Pages (proposed), or pick GitHub Pro or Cloudflare Pages. If going private, look at GitHub Settings > Billing for this month's Actions use first.
+- **Sat Dec 19 (done):** Hosting settled: stay public on GitHub Pages for now (owner 2026-12-19).
 - **Sun Dec 20:** Check your own city's business license rule for an online side project, and ask your tax preparer how to report tips.
 - **Mon Dec 21:** Pick the platform (Ko-fi proposed) and set up the project contact address it will use. Create the Ko-fi page yourself.
 - **Tue Dec 22:** Ask Claude for a PR with the privacy page and the "Support RacketConnect" link (wording above). Nothing goes live until you OK the merge.
