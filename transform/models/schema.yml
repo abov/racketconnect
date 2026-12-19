@@ -1156,7 +1156,7 @@ seeds:
         tests:
           - not_null
           - accepted_values:
-              arguments: {values: ["pt-BR"]}
+              arguments: {values: ["pt-BR", "es"]}
       - name: name
         tests: [not_null]
       - name: blurb

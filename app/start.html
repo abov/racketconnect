@@ -145,6 +145,7 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
     footer { padding: 3px 8px calc(3px + env(safe-area-inset-bottom)); }
     .btn { min-height: 36px; font-size: 13px; border-radius: 9px; }
   }
+  #langRow .lc { display: none; }   /* short language codes are for the map's phone search pill only */
 </style>
 </head>
 <body>

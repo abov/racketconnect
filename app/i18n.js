@@ -8,7 +8,8 @@
    "<0.1 mi", guide miLabel); use I18n.n() when metric lands for non-US regions. */
 (function () {
   "use strict";
-  var AVAILABLE = ["pt-BR"];
+  var AVAILABLE = ["pt-BR", "es"];
+  var LANGS = [["en", "English", "EN"], ["es", "Español", "ES"], ["pt-BR", "Português", "PT"]];   /* switcher order: [tag, own name, short code] */
   var cat = {}, en = {}, lang = "en", sportCat = {};
   /* t(key, vars, dflt): dflt is the English text written at the call site, used when no catalog has the key, so English
      needs no fetch; ci/test_i18n.js proves every dflt equals en.json. {name} placeholders are filled from vars. */
@@ -56,10 +57,16 @@
   function mount(el) {
     if (!el || typeof document === "undefined") return;
     var base = location.pathname + location.search.replace(/([?&])lang=[^&]*&?/, "$1").replace(/[?&]$/, ""), join = base.indexOf("?") < 0 ? "?" : "&";
-    var h = '<span lang="en">' + (lang === "en" ? "<b>English</b>" : '<a href="' + base + join + 'lang=en" hreflang="en">English</a>') + "</span> · " +
-      '<span lang="pt-BR">' + (lang === "pt-BR" ? "<b>Português</b>" : '<a href="' + base + join + 'lang=pt-BR" hreflang="pt-BR">Português</a>') + "</span>";
-    if (lang !== "en") h += '<br><span>' + t("lang.mt", null, "Machine translated, may contain errors.") + ' <a href="https://github.com/abov/racketconnect/issues/new?title=Translation%20(' + lang + ')" target="_blank" rel="noopener noreferrer">' + t("lang.report", null, "Report a problem") + "</a></span>";
+    var h = LANGS.map(function (L) {   /* full name, plus a short code that phones show in the floating search pill (CSS .ln/.lc) */
+      var inner = '<span class="ln">' + L[1] + '</span><span class="lc" aria-hidden="true">' + L[2] + "</span>";
+      return '<span lang="' + L[0] + '">' + (lang === L[0] ? "<b>" + inner + "</b>" : '<a href="' + base + join + "lang=" + L[0] + '" hreflang="' + L[0] + '">' + inner + "</a>") + "</span>";
+    }).join(" · ");
+    var note = lang === "en" ? "" : t("lang.mt", null, "Machine translated, may contain errors.") + ' <a href="https://github.com/abov/racketconnect/issues/new?title=Translation%20(' + lang + ')" target="_blank" rel="noopener noreferrer">' + t("lang.report", null, "Report a problem") + "</a>";
+    if (note) h += '<br class="lmt"><span class="lmt">' + note + "</span>";
     el.innerHTML = h;
+    /* phones: the map's search pill has no room for the note, so index.html shows it in the sheet (#langNote) instead */
+    var n = document.getElementById("langNote");
+    if (n) { n.innerHTML = note; n.hidden = !note; }
   }
   function nf(x, opts) { try { return new Intl.NumberFormat(lang, opts).format(x); } catch (e) { return String(x); } }
   function df(d, opts) { try { return new Intl.DateTimeFormat(lang, opts).format(d); } catch (e) { return String(d); } }
