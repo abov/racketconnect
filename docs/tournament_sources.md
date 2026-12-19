@@ -413,3 +413,10 @@ Last run: 2026-12-15. Added 0 events; re-dated 25 upcoming rows (same dates at s
 - Browser-only, skipped in cloud: Playtomic club pages.
 - Not built: cloud bootstrap failed (raw-data release not available); docs-only diff.
 - Last run: 2026-12-16
+
+## Brazil sweep, all racket sports (2026-12-19)
+No row added to `watch_events.csv`: no 2027 Brazil event was found on an organizer page with a venue. Rio Open 2027 is already seeded (2026-12-18).
+- **Read at source:** Corcovado Tennis Open (ATP Challenger, Rio Tennis Academy, 6-13 Dec 2026), Diário do Rio, 2026-10-22: finished, not added. BWF/IPC para badminton world championships, São Paulo, 14-20 Feb 2028, paralympic.org mirror (BWF page blocked the script): venue not named, so a lead.
+- **Leads (not added):** Davis Cup qualifiers 2027, Brazil vs Netherlands, first round, 5-7 Feb 2027 (Lance! draw report, 29 Nov 2026); venue and city not announced; confirm on daviscup.com once named. ITF 2027 beach tennis provisional calendar (Oct 2026), seen in search snippets only (PDF not read; ITF bot check): BT400 Rio de Janeiro and Feira Santana (April 2027), BT200 Montes Claros and Aracaju (September 2027, venue TBC).
+- **No 2027 calendar found (search snippets only):** tennis CBT, ATP Challenger Brazil early 2027; padel Brasil Padel Tour; pickleball CBP, Moveer, SP Open; beach tennis LNBT and CBI; badminton CBBd national calendar (PDFs not read); table tennis CBTM; squash (no result).
+- **Next:** read CBBd and CBT calendar PDFs and ligabt.com once a browser or public page is available; recheck the Davis Cup venue and the ITF beach pages in January 2027.
