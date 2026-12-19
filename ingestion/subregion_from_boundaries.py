@@ -1,13 +1,13 @@
-"""Subregion (Mexican federal entity, Icelandic landshluti) for every pin of a country region, by boundary lookup (ADR 0034, 0055).
+"""Subregion (Mexican federal entity, Icelandic landshluti, Brazilian or Indian state) for every pin of a country region, by boundary lookup (ADR 0034, 0055, 0071).
 
 For each pin with region MX, find the Overture municipio (raw.census_boundaries, kind `county`, state_fips = ISO 3166-2 code such as
 MX-BCN) whose land polygon contains it; a pin just off the simplified coast takes the nearest municipio within about 5 km. Results go
 to transform/seeds/venue_subregion.csv (one row per pin, lat/lon = the pin looked up), so the dbt model needs no spatial SQL and CI
 needs no boundary data. `core.dim_venue.subregion` reads it, and only while the pin is still where it was looked up.
 
-    python ingestion/subregion_from_boundaries.py [--region MX|IS|BR]
+    python ingestion/subregion_from_boundaries.py [--region MX|IS|BR|IU]
 
-Iceland (IS, ADR 0055) and Brazil (BR, ADR 0071; codes BR-SP ...): the shapes are Overture divisions `region` land polygons (IS-1 to IS-8, BR-AC to BR-TO) read from S3 (needs network, ~20 s); rows of other regions in the seed are left alone.
+Iceland (IS, ADR 0055), Brazil (BR, ADR 0071; codes BR-SP ...) and India (IU, ADR 0071; codes IN-MH ..., the region code is IU, the Overture country is IN): the shapes are Overture divisions `region` land polygons (IS-1 to IS-8, BR-AC to BR-TO, IN-AN to IN-WB) read from S3 (needs network, ~20 s); rows of other regions in the seed are left alone.
 
 Needs a built racketconnect.duckdb with raw.census_boundaries loaded (`make load` appends census_boundaries_mx.csv) and DuckDB's spatial
 extension. Nothing runs it automatically: run it after adding or moving Mexican pins and after every Mexican extract, then rebuild.
@@ -34,8 +34,10 @@ SOURCE = "Overture Maps divisions municipio boundary (CDLA-Permissive)"   # Icel
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--region", default="MX", choices=["MX", "IS", "BR"])
+    ap.add_argument("--region", default="MX", choices=["MX", "IS", "BR", "IU"])
     region = ap.parse_args().region
+    # region code in dim_venue -> Overture country and ISO 3166-2 prefix (IU is India's region code; its entities are IN-*)
+    country, prefix = {"IU": ("IN", "IN"), "MX": ("MX", "MX"), "IS": ("IS", "IS"), "BR": ("BR", "BR")}[region]
     con = duckdb.connect(str(db_path()), read_only=True)
     try:
         con.execute("load spatial")
@@ -52,11 +54,11 @@ def main() -> None:
     if region == "MX":
         con.execute("""create temp table shape as select state_fips as subregion, st_geomfromtext(wkt) as geom
                        from raw.census_boundaries where kind = 'county' and state_fips like 'MX-%'""")
-    else:   # Iceland (8 landshlutar) and Brazil (27 states, BR-SP ...): Overture divisions `region` polygons (CDLA-Permissive), the same polygons the outline layer was built from
+    else:   # Iceland (8 landshlutar), Brazil (27 states, BR-SP ...) and India (36 states and UTs, IN-MH ...): Overture divisions `region` polygons (CDLA-Permissive), the same polygons the outline layer was built from
         oc = overture_connection()
         oc.execute("load spatial")
         rows = oc.execute(f"""select region, st_astext(geometry) from read_parquet('s3://{BUCKET}/release/{latest_release()}/theme=divisions/type=division_area/*', hive_partitioning=1)
-                              where country = '{region}' and subtype = 'region' and class = 'land' and region is not null""").fetchall()
+                              where country = '{country}' and subtype = 'region' and class = 'land' and region is not null""").fetchall()
         con.execute("create temp table shape(subregion varchar, geom geometry)")
         for sub, wkt_ in rows:
             con.execute("insert into shape values (?, st_geomfromtext(?))", [sub, wkt_])
@@ -74,8 +76,8 @@ def main() -> None:
     today = date.today().isoformat()
     with SEED.open(newline="", encoding="utf-8") as f:
         all_old = {r["venue_id"]: r for r in csv.DictReader(f)}
-    # rows of other regions (another subregion prefix, MX- or IS-) are left alone; rows of this region whose pin is gone drop out
-    others = {k: r for k, r in all_old.items() if not r["subregion"].startswith(region + "-")}
+    # rows of other regions (another subregion prefix, MX-, IS-, BR- or IN-) are left alone; rows of this region whose pin is gone drop out
+    others = {k: r for k, r in all_old.items() if not r["subregion"].startswith(prefix + "-")}
     old = {k: r for k, r in all_old.items() if k not in others}
     rows = []
     kept = 0

@@ -618,6 +618,21 @@ seeds:
       - name: entity_name
         tests: [not_null]
 
+  - name: in_entities
+    description: >
+      India's 36 states and union territories (28 states, 8 union territories; ADR 0071), keyed by the IN- code Overture divisions use
+      (IN-OD, IN-TS, IN-UK, IN-CG, IN-DH, where ISO 3166-2 has OR, TG, UT, CT and DD/DN). Pins of region IU carry these codes.
+      Names follow the Overture region polygons; India's borders are disputed (region IU note in ingestion/regions.json).
+    columns:
+      - name: subregion
+        tests: [unique, not_null]
+      - name: entity_name
+        tests: [not_null]
+      - name: entity_type
+        tests:
+          - accepted_values:
+              arguments: {values: [state, union territory]}
+
   - name: mx_entities
     description: Mexico's 32 federal entities (31 states and Mexico City) plus Greenland's 5 municipalities (ADR 0054), keyed by ISO 3166-2 code (docs/mexico_states_outline.md).
     columns:
@@ -1283,7 +1298,7 @@ models:
       - name: venue_id
         tests: [unique, not_null]
       - name: subregion
-        description: ISO 3166-2 subregion for an MX pin (Mexican federal entity, e.g. MX-BCN) an IS pin (Icelandic region, IS-1 to IS-8) or a BR pin (Brazilian state, e.g. BR-SP); null elsewhere (seeds/venue_subregion.csv). Checked by assert_subregion_known.
+        description: ISO 3166-2 subregion for an MX pin (Mexican federal entity, e.g. MX-BCN) an IS pin (Icelandic region, IS-1 to IS-8), a BR pin (Brazilian state, e.g. BR-SP) or an IU pin (Indian state or union territory, e.g. IN-MH); null elsewhere (seeds/venue_subregion.csv). Checked by assert_subregion_known.
       - name: venue_kind
         description: courts = a court facility; hitting_wall = a wall pin that stands at no listed venue (ADR 0032).
         tests:
