@@ -1852,10 +1852,11 @@ const radiusCentre = () => searchCentre || userPos;   // the distance limit need
 const inRadius = v => !state.mi || !radiusCentre() || distKm(v, radiusCentre()) <= state.mi * 1.609344;
 const nearCmp = (a, b) => { const c = searchCentre || userPos; return c ? distKm(a, c) - distKm(b, c) : 0; };   // a searched place wins; after "Near me", events and groups sort by distance from the user
 // "1.2 mi" from the user's position (set by "Near me"; kept in this tab only, never sent anywhere); empty until then
+// Distances are always miles for now (metric for non-US regions is a later ADR 0072 step); only the unit text and decimal mark follow the language.
+function miText(mi) { return mi < 0.1 ? tr("dist.lt", "<0.1 mi") : tr("dist.mi", "{n} mi", {n: mi < 10 ? mi.toFixed(1).replace(".", I18n.n(0.5).charAt(1)) : String(Math.round(mi))}); }   // toFixed keeps English rounding exactly; only the decimal mark follows the language
 function distLabel(p) {
   if (!userPos || !isFinite(p.x) || !isFinite(p.y)) return "";
-  const mi = distKm(p, userPos) * 0.621371;
-  return mi < 0.1 ? "<0.1 mi" : (mi < 10 ? mi.toFixed(1) : Math.round(mi)) + " mi";
+  return miText(distKm(p, userPos) * 0.621371);
 }
 function editDist(a, b) {
   let prev = Array.from({length: b.length + 1}, (_, j) => j);
@@ -2788,7 +2789,7 @@ function guideCentre() { if (searchCentre) return {c: searchCentre, from: tr("g.
 function guideSection(box, title, ...kids) { const k = kids.filter(Boolean); if (k.length) box.append(el("h3", {text: title}), ...k); }
 function openGuide(idx, src) {
   const s = sports[idx]; if (!s) return;
-  const box = $("guideBody"), {c, from, of} = guideCentre(), f = s.f || {}, u = s.u || {}, mi = p => distKm(p, c) * 0.621371, miLabel = p => { const m = mi(p); return m < 10 ? m.toFixed(1) + " mi" : Math.round(m) + " mi"; };
+  const box = $("guideBody"), {c, from, of} = guideCentre(), f = s.f || {}, u = s.u || {}, mi = p => distKm(p, c) * 0.621371, miLabel = p => miText(mi(p));   // miles, same formatter as distLabel
   $("guideTitle").textContent = tr("sf.start", "Get started with {sport}", {sport: s.n}); box.replaceChildren();
   guideSection(box, tr("g.what", "What it is"), s.d ? el("p", {text: I18n.sportBlurb(s.n, s.d)}) : null, f.p || f.g ? el("p", {class: "facts", text: [f.p ? tr("sf.players", "{n} players", {n: f.p}) : "", f.g ? tr("sf.gear", "Typical gear: {g}", {g: f.g}) : ""].filter(Boolean).join(" · ")}) : null);
   const near = venues.filter(v => !v.kd && !(v.f & 8) && v.p.some(x => x[0] === idx)).sort((a, b) => distKm(a, c) - distKm(b, c));
@@ -2808,7 +2809,7 @@ function openGuide(idx, src) {
   if (f.ou) links.push(["ou", tr("sf.official", "Official site")]);
   guideSection(box, tr("g.gear", "Gear"),
     f.g ? el("p", {text: tr("g.need", "You will need: {g}. Ask the venue whether it lends gear to beginners.", {g: f.g})}) : null,
-    ...shops.map(g => el("p", {}, el("a", {href: g.u, target: "_blank", rel: "noopener noreferrer", text: g.n}), document.createTextNode(" (" + g.c + ", " + miLabel(g) + "): " + GUIDE_KIND[g.k] + ". " + g.d + ". " + tr("g.read", "Read {d}.", {d: g.vo})))),
+    ...shops.map(g => el("p", {}, el("a", {href: g.u, target: "_blank", rel: "noopener noreferrer", text: g.n}), document.createTextNode(tr("g.shop", " ({c}, {d}): {kind}. {desc}. {read}", {c: g.c, d: miLabel(g), kind: GUIDE_KIND[g.k], desc: g.d, read: tr("g.read", "Read {d}.", {d: g.vo})})))),
     !shops.length && gear.some(g => g.sp.includes(idx)) ? el("p", {class: "fine", text: tr("g.noshop", "No confirmed {sport} shop within {mi} miles {of}. We list only shops we have confirmed from their own page.", {sport: s.n, mi: GUIDE_MI, of: of})}) : null,
     shops.length ? el("p", {class: "fine", text: tr("js.a_short_hand_checked_list_not_ev", "A short, hand-checked list, not every shop. Call before you go: stock changes.")}) : null);
   const row = links.map(([k, label]) => { const url = k === "ou" ? f.ou : u[k]; let host = ""; try { host = new URL(url).hostname.replace(/^www\./, ""); } catch (e) { return null; } return el("a", {href: url, target: "_blank", rel: "noopener noreferrer"}, document.createTextNode(label + " "), el("small", {text: "(" + host + ")"})); }).filter(Boolean);
@@ -2854,7 +2855,7 @@ function renderSuggest() {
   const a = sports[from].n, t = sports[o.to].n, key = a + "-" + t;
   if (box.dataset.key === key && !box.hidden) return;   // already showing this one: a map move must not rebuild it
   const go = el("button", {class: "chip", type: "button", text: "Show me " + t}), no = el("button", {class: "chip", type: "button", text: tr("js.not_now", "Not now")});
-  const how = el("button", {class: "chip", type: "button", text: "How to start " + t}); how.addEventListener("click", () => openGuide(o.to, "suggest"));
+  const how = el("button", {class: "chip", type: "button", text: tr("sf.howstart", "How to start {sport}", {sport: I18n.sportName(t)})}); how.addEventListener("click", () => openGuide(o.to, "suggest"));
   go.addEventListener("click", () => { trackD("suggest-accept", key); const sel = $("sport"); sel.value = String(o.to); sel.dispatchEvent(new Event("change")); });
   no.addEventListener("click", () => { trackD("suggest-dismiss", key); const q = store.get("suggested", {}); q[a] = new Date().toISOString(); store.set("suggested", q); box.hidden = true; box.dataset.key = ""; });
   box.replaceChildren(el("p", {}, el("b", {text: o.nothing ? "Nothing for " + a + " in view. Try " + t + "?" : "Like " + a + "? Try " + t + "."}), document.createTextNode(" " + o.why + ".")),

@@ -133,6 +133,28 @@ for (const f of ["index.html", "start.html"]) {
   assert.ok(new Intl.DisplayNames(["pt-BR"], {type: "region", fallback: "none"}).of("CA"), "pt-BR country name"); n++;
   assert.ok(/const cname = \(c, en\) => \{ if \(I18n\.lang\(\) === "en"\) return en;/.test(h), "cname returns the English literal for en"); n++;
 }
+// 9. Distance text (miText, used by distLabel and the guide's miLabel) and the guide shop line: same English as the frozen old code; pt-BR gets the decimal comma.
+{
+  const src = html.match(/function miText\(mi\) \{.*\}(?=   \/\/)/)[0];
+  const mk = () => new Function("tr", "I18n", src + "return miText;")((k, d, v) => I0.t(k, v, d), I0);
+  const oldLabel = m => m < 10 ? m.toFixed(1) + " mi" : Math.round(m) + " mi", oldDist = mi => mi < 0.1 ? "<0.1 mi" : (mi < 10 ? mi.toFixed(1) : Math.round(mi)) + " mi";
+  I0._set(en, {}, "en");
+  const mt = mk();
+  for (const m of [0, 0.04, 0.0999, 0.1, 0.25, 1, 9.949, 9.95, 9.96, 9.999, 10, 10.4, 10.5, 99.5, 1234.5, 12345]) {
+    assert.strictEqual(mt(m), oldDist(m), "distLabel " + m);
+    if (m >= 0.1) assert.strictEqual(mt(m), oldLabel(m), "miLabel " + m);
+    n++;
+  }
+  const pt = JSON.parse(fs.readFileSync(path.join(app, "i18n", "pt-BR.json"), "utf8"));
+  I0._set(en, pt, "pt-BR");
+  assert.strictEqual(mk()(2.5), "2,5 mi"); assert.strictEqual(mk()(1234.5), "1235 mi");
+  I0._set(en, {}, "en");
+  const g = {c: "Austin", d: "Racket specialist", vo: "2026-11-02"};
+  assert.strictEqual(I0.t("g.shop", {c: g.c, d: "3.2 mi from the map centre", kind: en["g.kind.both"], desc: g.d, read: I0.t("g.read", {d: g.vo})}, en["g.shop"]),
+    " (" + g.c + ", 3.2 mi from the map centre): " + en["g.kind.both"] + ". " + g.d + ". " + "Read " + g.vo + "."); n++;
+  assert.strictEqual(I0.t("sf.howstart", {sport: "Padel"}), "How to start Padel"); n++;
+  assert.ok(/text: tr\("sf\.howstart", "How to start \{sport\}"/.test(html), "How-to-start button uses the catalog"); n++;
+}
 const I = require(path.join(app, "i18n.js"));
 I._set({ "a.b": "Hello {name}, {n} left", only_en: "English only" }, { "a.b": "Olá {name}, faltam {n}" }, "pt-BR");
 assert.strictEqual(I.t("a.b", { name: "Ana", n: 3 }), "Olá Ana, faltam 3");

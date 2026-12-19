@@ -723,5 +723,9 @@
  "start.kind.usstate": "estado dos EUA",
  "start.kind.province": "província",
  "start.kind.mxstate": "estado do México",
- "start.area.us": "Estados Unidos"
+ "start.area.us": "Estados Unidos",
+ "dist.lt": "<0,1 mi",
+ "dist.mi": "{n} mi",
+ "g.shop": " ({c}, {d}): {kind}. {desc}. {read}",
+ "sf.howstart": "Como começar com {sport}"
 }
