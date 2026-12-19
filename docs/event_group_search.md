@@ -725,3 +725,10 @@ Searched (public pages and search snippets only): 2027 pickleball tournaments in
 - **Quebec social (2026-12-19):** seven series added to `social_events.csv` (Badminton CVM and Badminton Montreal Meetup doubles; Île-Bizard badminton and pickleball libre, which end 20 Dec 2026), two groups to `player_groups.csv`, and one Parc Lefebvre link-out. Squash, tennis and table tennis searched with nothing current (logged in `ci/parity_logged_empty.csv`).
 
 - **Still open for Quebec:** walls (three-wall, backboard, hand-added), zip codes (by design: US Census table only, log later), doc sections.
+- **Still open for Quebec:** walls (three-wall, backboard, hand-added), social series, link-outs, zip codes (by design: US Census table only, log later), doc sections.
+
+## Quebec walls (2026-12-19, pass 3)
+
+- **Backboard (practice walls):** Montreal's "Murales de pratique" series decorates the practice walls at the tennis courts of Parc Marcel-Laurin (Saint-Laurent), per montreal.ca news page (published 2026-08-13, read 2026-12-19). Added to `manual_walls.csv` as a backboard pin at the park centre (Nominatim), marked approximate. The wall count is not stated. The Brook park wall news page returned 404 and was not used. Parc La Fontaine tennis page lists no practice wall.
+- **Three-wall, handball, one-wall:** web searches (French and English, Montreal, Laval, Quebec City) found no outdoor handball, three-wall or racquetball wall court. Logged as searched-empty in `ci/parity_logged_empty.csv`, with the caveat below.
+- **Not yet done:** the OSM wall extract (`extract_osm_walls.py --area quebec`) could not run here because the Geofabrik download was refused (connection errors). Run it when the network allows, then check the three logged rows again.
