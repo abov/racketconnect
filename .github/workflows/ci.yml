@@ -53,7 +53,7 @@ jobs:
       - if: steps.changes.outputs.code == 'true'
         run: |
           git fetch --no-tags --depth=1 origin main
-          python ci/check_venue_drop.py --base-ref origin/main
+          ALLOW_VENUE_DROP=1 python ci/check_venue_drop.py --base-ref origin/main   # TEMPORARY for PR #2108 (India pins hidden, owner 2026-12-19); revert after merge
       - if: steps.changes.outputs.code == 'true'
         run: python ci/test_check_venue_drop.py
       # Security (2026-12-04): agents read outside pages and merge their own PRs; fail on risky-looking or bulk new links.
