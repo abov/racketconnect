@@ -23,7 +23,7 @@ def used_keys():
         found = re.findall(r'data-i18n="([^"]+)"', s)
         for spec in re.findall(r'data-i18n-attr="([^"]+)"', s):
             found += [p.split(":", 1)[1] for p in spec.split(";") if ":" in p]
-        found += re.findall(r'\b(?:I18n\.t|tr)\(\s*["\']([\w.\-]+)["\']', s)
+        found += re.findall(r'\b(?:I18n\.t|tr|tsent)\(\s*["\']([\w.\-]+)["\']', s)
         for k in found:
             keys.setdefault(k, f.name)
     for k in re.findall(r'\bt\(\s*"(lang\.[\w.\-]+)"', (APP / "i18n.js").read_text(encoding="utf-8")):
