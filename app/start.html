@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title data-i18n="start.title">Find my court · RacketConnect</title>
-<meta name="description" content="RacketConnect: find a court, find people to play with, watch a match or join in. Pick one and see a map of the racket-sport places that fit.">
+<meta name="description" content="RacketConnect: find a court, find games, find players or watch games. Pick one and see a map of the racket-sport places that fit.">
 <link rel="canonical" href="https://abov.github.io/racketconnect/start.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.png" type="image/png" sizes="64x64">
@@ -161,9 +161,9 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
       <div class="head"><h1 tabindex="-1" data-i18n="start.h1">What are you up for?</h1><p class="sub" data-i18n="start.sub">Pick one to get started.</p></div>
       <div class="acts" role="group" aria-label="What are you up for?" data-i18n-attr="aria-label:start.h1">
         <button type="button" class="act" data-goal="court"><svg viewBox="0 0 24 24" stroke="var(--accent)" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1"/><path d="M12 5v14M3 12h18"/></svg><b data-i18n="start.court">Find a court</b><small data-i18n="start.court.sub">Tennis, padel, pickleball and 80 more</small></button>
-        <button type="button" class="act" data-goal="people"><svg viewBox="0 0 24 24" stroke="var(--soc)" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2.7 6 6"/></svg><b data-i18n="start.people">Find people to play with</b><small data-i18n="start.people.sub">Apps that match you with players</small></button>
-        <button type="button" class="act" data-goal="watch"><svg viewBox="0 0 24 24" stroke="var(--ev)" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b data-i18n="start.watch">Watch a match</b><small data-i18n="start.watch.sub">Tournaments and games</small></button>
-        <button type="button" class="act" data-goal="join"><svg viewBox="0 0 24 24" stroke="var(--casual)" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 20 20"/><circle cx="18" cy="6" r="2"/></svg><b data-i18n="start.join">Join in</b><small data-i18n="start.join.sub">Open play, clinics, leagues, socials</small></button>
+        <button type="button" class="act" data-goal="join"><svg viewBox="0 0 24 24" stroke="var(--casual)" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="M13.5 13.5 20 20"/><circle cx="18" cy="6" r="2"/></svg><b data-i18n="start.join">Find games</b><small data-i18n="start.join.sub">Open play, clinics, leagues, socials</small></button>
+        <button type="button" class="act" data-goal="people"><svg viewBox="0 0 24 24" stroke="var(--soc)" aria-hidden="true"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.3c.6-.2 1.3-.3 2-.3 3.3 0 6 2.7 6 6"/></svg><b data-i18n="start.people">Find players</b><small data-i18n="start.people.sub">Apps that match you with players</small></button>
+        <button type="button" class="act" data-goal="watch"><svg viewBox="0 0 24 24" stroke="var(--ev)" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b data-i18n="start.watch">Watch games</b><small data-i18n="start.watch.sub">Tournaments and matches</small></button>
       </div>
       <a class="quiet" id="skip1" href="./#all&from=start" data-i18n="start.skip">Just show me the map</a>
       <form id="askF" autocomplete="off">
@@ -204,6 +204,16 @@ window.CC_CORE = fetch("data/map.json", {cache: "no-cache"}).then(r => r.ok ? r.
           <p class="note"><button type="button" class="link" id="browseAll" data-i18n="start.browse">Browse all 80+ sports</button></p>
         </div>
         <p class="note" id="sqNote" aria-live="polite"></p>
+      </div>
+
+      <!-- Court size (owner 2026-12-19): only on Find a court. Carries open=court, so the map opens its own "Find by court size" picker with the sport and place already set. -->
+      <div class="blk" data-f="size">
+        <p class="q" id="sizeQ" data-i18n="start.size">Any particular court size?</p>
+        <div class="chips" role="group" aria-labelledby="sizeQ">
+          <button type="button" class="chip" id="sizeAny" aria-pressed="true" data-i18n="start.size.any">Any size</button>
+          <button type="button" class="chip" id="sizePick" aria-pressed="false" data-i18n="start.size.pick">Pick a court size</button>
+        </div>
+        <p class="note" id="sizeNote" data-i18n="start.size.note">Pick a size and the map opens its court-size picker: tick the sizes and see the venues with those courts. Sizes are each sport's standard, inferred; no venue's court has been measured.</p>
       </div>
 
       <div class="blk" data-f="where">
@@ -272,8 +282,8 @@ Scope.translate = (k, d) => I18n.t(k, null, d);   // scope.js labels, short name
 const oldKinds = (Array.isArray(saved.kd) ? saved.kd : []).map(k => k in KINDS ? k : Object.keys(KINDS).find(g => typeof k === "string" && k.length === 1 && KINDS[g].offer.includes(k))).filter(Boolean);   // ADR 0051 saved offer letters
 const A = {sc: FROM === "change" && Scope.find(oldScope) ? Scope.find(oldScope).id : "",   // the saved pick comes back only for "Change my answers"; sport, place, day and distance always do
   s: Array.isArray(saved.s) ? saved.s.filter(x => typeof x === "string") : [], loc: false, q: typeof saved.q === "string" ? saved.q : "", ar: typeof saved.ar === "string" ? saved.ar : "", mi: Scope.MI_STEPS.includes(saved.mi) ? saved.mi : 0, ms: Scope.MI_STEPS.includes(saved.mi) || (saved.mi === 0 && saved.ms === true), d: savedDay(saved.d),   // ms: the visitor chose a distance, "Any" included; an older saved `mi: 0` without it counts as not chosen
-  kd: new Set(oldKinds)};
-const save = () => store.set({sc: A.sc, s: A.s, q: A.q, ar: A.ar, mi: A.mi, ms: A.ms, d: A.d, kd: [...A.kd]});
+  kd: new Set(oldKinds), sz: saved.sz === true};   // sz: "Pick a court size" -> the map opens its court-size picker (owner 2026-12-19)
+const save = () => store.set({sc: A.sc, s: A.s, q: A.q, ar: A.ar, mi: A.mi, ms: A.ms, d: A.d, kd: [...A.kd], sz: A.sz});
 let view = null;   // null | {k:"sports", only?} | {k:"closest", sport} | {k:"apps"}: the sports list (or one sport of it), "closest venue", and the find-people app list
 let step = A.sc && A.sc !== "play" ? 2 : 1;   // 1 = the four goals, 2 = the goal's one screen
 let D = null, sports = [], venues = [], pos = null, centre = null, places = null, zips = null;   // pos: this tab only, never stored or sent
@@ -342,7 +352,8 @@ function trackEnd(how, intent) {   // how: "show-on-map", "closest-venue", "lear
 function linkParams() {
   const sc = scopeNow(), p = new URLSearchParams(Scope.params(sc) || {});
   if (has("sport") && !wall()) { if (A.s.length) p.set("sport", A.s.join("|")); }   // no tier filter: the start page never narrows by the inferred tier (ADR 0051, 2026-12-12)
-  if (has("kind") && A.kd.size) p.set("offer", kindOffer());   // the picked kinds' offer letters win over the scope's
+  if (has("kind") && A.kd.size) p.set("offer", kindOffer());
+  if (has("size") && A.sz) p.set("open", "court");   // the map opens Find by court size with these picks (owner 2026-12-19)   // the picked kinds' offer letters win over the scope's
   if (dayOn()) p.set("date", DatePick.serialize(DatePick.dayOnly(A.d)));   // days only
   if (has("where")) {
     if (miNow() && radius()) p.set("mi", miNow());   // distance limits every path (ADR 0046)
@@ -455,9 +466,9 @@ function zeroLines(z, sp) {
   const within = ppl ? tsent("start.z.nogroups", "No {sp}groups within {mi} miles", {mi: miNow()}, s, true) : [tr("start.z.none", "None within {mi} miles", {mi: miNow()}), "", ""], all1 = exact() && z.n === 1;
   const noun = m === "watch" ? (all1 ? tr("start.noun.tournament", "tournament") : tr("start.noun.tournaments", "tournaments"))
     : m === "experiences" ? (all1 ? tr("start.noun.experience", "experience") : tr("start.noun.experiences", "experiences"))
-    : sc === "join" ? (all1 ? tr("start.noun.joinplace", "place to join in") : tr("start.noun.joinplaces", "places to join in"))
+    : sc === "join" ? (all1 ? tr("start.noun.joinplace", "place with games") : tr("start.noun.joinplaces", "places with games"))
     : all1 ? tr("start.noun.place", "place") : tr("start.noun.places", "places");
-  const plural = m === "watch" ? tr("start.noun.tournaments", "tournaments") : m === "experiences" ? tr("start.noun.experiences", "experiences") : sc === "join" ? tr("start.noun.joinplaces", "places to join in") : tr("start.noun.places", "places");
+  const plural = m === "watch" ? tr("start.noun.tournaments", "tournaments") : m === "experiences" ? tr("start.noun.experiences", "experiences") : sc === "join" ? tr("start.noun.joinplaces", "places with games") : tr("start.noun.places", "places");
   const plain = t => [t, "", ""], showMap = plain(tr("start.show", "Show the map"));
   const showN = () => !exact() ? "" : z.n === 1 ? tsent("start.z.show1", "Show the 1 {sp}{noun}", {noun}, s, true) : tsent("start.z.showall", "Show all {n} {sp}{noun}", {n: num(z.n || 0), noun}, s, true);   // "" when the count is not previewed
   if (z.k === "venue") return [within, tsent("start.z.closest", "Closest: {v}, about {mi} mi", {mi: num(z.mi)}, z.v.n, false)];
@@ -487,7 +498,7 @@ function showText(c, z) {
   }
   if (mode() === "watch") return tr("start.st.list", "Show {N}{sp}{noun}", {N, sp, noun: one ? tr("start.noun.tournament", "tournament") : tr("start.noun.tournaments", "tournaments")});
   if (mode() === "experiences") return tr("start.st.list", "Show {N}{sp}{noun}", {N, sp, noun: one ? tr("start.noun.experience", "experience") : tr("start.noun.experiences", "experiences")});
-  if (sc === "join") return N ? tr("start.st.join", "Show {N}{sp}{noun} to join in", {N, sp, noun: place}) : tr("start.st.things", "Show {sp}things to join", {sp});
+  if (sc === "join") return N ? tr("start.st.join", "Show {N}{sp}{noun}", {N, sp, noun: one ? tr("start.noun.joinplace", "place with games") : tr("start.noun.joinplaces", "places with games")}) : tr("start.st.things", "Show {sp}games", {sp});
   const what = node.short || node.label.toLowerCase();   // translated by Scope.translate
   return N ? tr("start.st.whatn", "Show {what} ({N}{noun})", {what, N, noun: place}) : tr("start.st.what", "Show {what}", {what});
 }
@@ -741,6 +752,9 @@ for (const id of ["dpFrom", "dpTo"]) $(id).addEventListener("change", () => {
   A.d = {mode: c.mode, from: c.from, to: c.to}; update();
 });
 
+$("sizeAny").addEventListener("click", () => { A.sz = false; update(); });
+$("sizePick").addEventListener("click", () => { A.sz = true; update(); });
+
 // Screen 2 headings for the four goals; any other pick (the "More" row, old saved answers) shows its own name.
 const HEAD = {get "set.book"() { return tr("start.s2.h", "Which sport, and where?"); }, get "set.players"() { return tr("start.head.players", "Which sport do you want to find a player for?"); }, get spectate() { return tr("start.head.watch", "What would you like to watch?"); }, get join() { return tr("start.head.join", "What sounds fun?"); }};
 let said = "", zero = null, idsAsked = false;   // zero: the count is 0 (zeroCase), so the button offers the closest place instead
@@ -758,6 +772,7 @@ function update() {
   $("scopeNote").textContent = view ? view.msg || tr("start.nearest", "Tell us where you are. We open the nearest venue we list for {sport}.", {sport: view.sport}) : two && node && node.note || "";
   for (const b of document.querySelectorAll("[data-n]")) b.setAttribute("aria-pressed", A.s.includes(b.dataset.n));
   if ($("anySport")) $("anySport").setAttribute("aria-pressed", !A.s.length);
+  $("sizeAny").setAttribute("aria-pressed", !A.sz); $("sizePick").setAttribute("aria-pressed", A.sz);
   for (const b of document.querySelectorAll("[data-mi]")) b.setAttribute("aria-pressed", +b.dataset.mi === miNow());
   for (const b of document.querySelectorAll("[data-kd]")) b.setAttribute("aria-pressed", A.kd.has(b.dataset.kd));
   $("useLoc").setAttribute("aria-pressed", A.loc); $("locTxt").textContent = A.loc ? tr("start.usingloc", "Using your location") : tr("start.useloc", "Use my location");

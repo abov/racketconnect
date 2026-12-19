@@ -672,7 +672,7 @@ fetch("data/popular.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null
 </dialog>
 
 <dialog id="players" aria-labelledby="playersTitle">
-  <div class="dlg-h"><h2 id="playersTitle" data-i18n="start.people">Find people to play with</h2><button class="link" id="closePlayers" type="button" data-i18n="about.close">Close</button></div>
+  <div class="dlg-h"><h2 id="playersTitle" data-i18n="start.people">Find players</h2><button class="link" id="closePlayers" type="button" data-i18n="about.close">Close</button></div>
   <div class="dlg-b">
     <span class="l" id="playersSportL" data-i18n="ui.sports_tick_one_or_more_none_all">Sports (tick one or more; none = all)</span>
     <div id="playersSport" class="mlist" role="group" aria-labelledby="playersSportL"></div>
@@ -2618,7 +2618,7 @@ function renderPlayers() {
   const ids = [...document.querySelectorAll("#playersSport input:checked")].map(c => +c.value), all = ids.length ? ids : [-1];
   const groups = [...new Set(all.flatMap(playerGroups))].sort((a, b) => nearCmp(a, b) || a.c.localeCompare(b.c) || a.n.localeCompare(b.n)), apps = [...new Set(all.flatMap(playerApps))];
   const name = ids.length > 2 ? tr("people.nsports", "{n} sports", {n: ids.length}) : ids.map(i => sports[i].n).join(" " + tr("zip.or", "or") + " ");
-  $("playersTitle").textContent = name ? tr("people.find", "Find people to play {sport}", {sport: name}) : tr("start.people", "Find people to play with");
+  $("playersTitle").textContent = name ? tr("people.find", "Find people to play {sport}", {sport: name}) : tr("start.people", "Find players");
   const gb = $("playersGroups"), ab = $("playersApps"); gb.replaceChildren(); ab.replaceChildren();
   const scoped = !!scopeBounds();
   if (scoped) gb.append(el("p", {class: "meta", text: tr("js.showing_groups_inside_the_map_vi", "Showing groups inside the map view you zoomed to. Zoom out to see them all.")}));
